@@ -1,0 +1,88 @@
+{
+  "experiment": "E058",
+  "input_commit": "358cfdca5adecabb3b2c61a51fb0f358e383aeb5",
+  "stemSelect": {
+    "n": 500,
+    "pass": 500
+  },
+  "marks": {
+    "n": 288000,
+    "pass": 288000
+  },
+  "flowCheck": {
+    "n": 10,
+    "pass": 10
+  },
+  "horseCheck": {
+    "n": 24,
+    "pass": 24
+  },
+  "horseUnknown": {
+    "n": 36,
+    "pass": 36
+  },
+  "hourStem": {
+    "n": 120,
+    "pass": 120
+  },
+  "missingStem": {
+    "n": 500,
+    "pass": 500
+  },
+  "missingSite": {
+    "n": 288000,
+    "pass": 288000
+  },
+  "layerInvariant": {
+    "n": 72000,
+    "pass": 72000
+  },
+  "explicitBinding": {
+    "n": 2000,
+    "pass": 2000
+  },
+  "scopeOnly": {
+    "n": 2000,
+    "pass": 2000
+  },
+  "wrongTarget": {
+    "n": 2000,
+    "pass": 2000
+  },
+  "wrongLayer": {
+    "n": 2000,
+    "pass": 2000
+  },
+  "conflictingBinding": {
+    "n": 2000,
+    "pass": 2000
+  },
+  "examples": {
+    "n": 4,
+    "pass": 4
+  },
+  "negative": {
+    "n": 500,
+    "wrong_stem_changes_marks": 450,
+    "wrong_stem_changes_flow": 450,
+    "wrong_stem_same_marks": 50,
+    "wrong_stem_same_flow": 50
+  },
+  "overlay": {
+    "n": 1000,
+    "raw": 8000,
+    "dedup_without_layer": 7580,
+    "groups_with_loss": 120,
+    "multi_kind_same_carrier_groups": 640,
+    "distinct_flow_entities": 14000,
+    "pooled_flow_name_site": 12860
+  },
+  "limitations": [
+    "abstract resolved stems and branches only; no production engine",
+    "flow star tables transcribed from source rules; not independent engine diff",
+    "horse checked for decade/year only; smaller scopes unknown",
+    "observed binding separate from research calculation; no automatic production promotion",
+    "no temporal force or prediction semantics",
+    "no Lean compilation"
+  ]
+}
