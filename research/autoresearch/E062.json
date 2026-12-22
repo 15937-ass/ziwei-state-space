@@ -1,0 +1,7766 @@
+{
+  "experiment": "E062",
+  "input_commit": "d409a86d752954b668d5b246a5b729fa1881ac03",
+  "generated_before_quarantine": 204,
+  "quarantined_development": 8,
+  "retained": 196,
+  "holdout_pair": [
+    "寅",
+    "申"
+  ],
+  "groups": 6,
+  "results": {
+    "development": {
+      "n": 162,
+      "tasks": {
+        "explain": 50,
+        "choose": 56,
+        "direct": 56
+      },
+      "statuses": {
+        "ambiguous": 91,
+        "determined": 51,
+        "conflict": 20
+      },
+      "reference_pass": 162,
+      "scorer_pass": 162,
+      "groups": {
+        "0": 30,
+        "1": 34,
+        "3": 34,
+        "4": 30,
+        "5": 34
+      },
+      "unique_packets": 154
+    },
+    "holdout": {
+      "n": 34,
+      "tasks": {
+        "explain": 10,
+        "choose": 12,
+        "direct": 12
+      },
+      "statuses": {
+        "ambiguous": 18,
+        "determined": 12,
+        "conflict": 4
+      },
+      "reference_pass": 34,
+      "scorer_pass": 34,
+      "groups": {
+        "2": 34
+      },
+      "unique_packets": 34
+    }
+  },
+  "controls": {
+    "false_unique": {
+      "n": 53,
+      "pass": 53
+    },
+    "omit_value": {
+      "n": 53,
+      "pass": 53
+    },
+    "false_conflict": {
+      "n": 104,
+      "pass": 104
+    },
+    "wrong_choice": {
+      "n": 68,
+      "pass": 68
+    },
+    "all_stop": {
+      "n": 68,
+      "pass": 24
+    },
+    "duplicate_source": {
+      "n": 12,
+      "pass": 12
+    },
+    "oracle": {
+      "n": 56,
+      "pass": 56
+    },
+    "truth_preserved": {
+      "n": 172,
+      "pass": 172
+    },
+    "known_empty_vs_mask": {
+      "n": 6,
+      "pass": 6
+    },
+    "wrong_layer_result": {
+      "n": 12,
+      "pass": 12
+    },
+    "public_whitelist": {
+      "n": 196,
+      "pass": 196
+    }
+  },
+  "overlap_public_packets": 0,
+  "records": [
+    {
+      "id": "Q0001",
+      "split": "development",
+      "group": 0,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0002",
+      "split": "development",
+      "group": 0,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "丑"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0003",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0004",
+      "split": "development",
+      "group": 0,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0005",
+      "split": "development",
+      "group": 4,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0006",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "need_anchor",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "原局天机地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 1,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0007",
+      "split": "development",
+      "group": 3,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "辰"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0008",
+      "split": "development",
+      "group": 5,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "酉"
+        ],
+        "candidate_count": 36,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0009",
+      "split": "development",
+      "group": 4,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0010",
+      "split": "development",
+      "group": 1,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0011",
+      "split": "development",
+      "group": 0,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0012",
+      "split": "development",
+      "group": 1,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0013",
+      "split": "development",
+      "group": 3,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0014",
+      "split": "development",
+      "group": 1,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0015",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0016",
+      "split": "development",
+      "group": 3,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0017",
+      "split": "development",
+      "group": 1,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0018",
+      "split": "development",
+      "group": 3,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0019",
+      "split": "development",
+      "group": 3,
+      "scenario": "need_anchor",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "原局天机地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 1,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0020",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "masked_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0021",
+      "split": "development",
+      "group": 0,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0022",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "寅"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0023",
+      "split": "development",
+      "group": 3,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0024",
+      "split": "development",
+      "group": 4,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0025",
+      "split": "development",
+      "group": 5,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0026",
+      "split": "development",
+      "group": 4,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0027",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0028",
+      "split": "development",
+      "group": 3,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "卯/戌/丑/丑",
+          "卯/戌/丑/亥",
+          "卯/戌/丑/午",
+          "卯/戌/丑/卯",
+          "卯/戌/丑/子",
+          "卯/戌/丑/寅",
+          "卯/戌/丑/巳",
+          "卯/戌/丑/戌",
+          "卯/戌/丑/未",
+          "卯/戌/丑/申",
+          "卯/戌/丑/辰",
+          "卯/戌/丑/酉",
+          "卯/戌/亥/丑",
+          "卯/戌/亥/亥",
+          "卯/戌/亥/午",
+          "卯/戌/亥/卯",
+          "卯/戌/亥/子",
+          "卯/戌/亥/寅",
+          "卯/戌/亥/巳",
+          "卯/戌/亥/戌",
+          "卯/戌/亥/未",
+          "卯/戌/亥/申",
+          "卯/戌/亥/辰",
+          "卯/戌/亥/酉",
+          "卯/戌/午/丑",
+          "卯/戌/午/亥",
+          "卯/戌/午/午",
+          "卯/戌/午/卯",
+          "卯/戌/午/子",
+          "卯/戌/午/寅",
+          "卯/戌/午/巳",
+          "卯/戌/午/戌",
+          "卯/戌/午/未",
+          "卯/戌/午/申",
+          "卯/戌/午/辰",
+          "卯/戌/午/酉",
+          "卯/戌/卯/丑",
+          "卯/戌/卯/亥",
+          "卯/戌/卯/午",
+          "卯/戌/卯/卯",
+          "卯/戌/卯/子",
+          "卯/戌/卯/寅",
+          "卯/戌/卯/巳",
+          "卯/戌/卯/戌",
+          "卯/戌/卯/未",
+          "卯/戌/卯/申",
+          "卯/戌/卯/辰",
+          "卯/戌/卯/酉",
+          "卯/戌/子/丑",
+          "卯/戌/子/亥",
+          "卯/戌/子/午",
+          "卯/戌/子/卯",
+          "卯/戌/子/子",
+          "卯/戌/子/寅",
+          "卯/戌/子/巳",
+          "卯/戌/子/戌",
+          "卯/戌/子/未",
+          "卯/戌/子/申",
+          "卯/戌/子/辰",
+          "卯/戌/子/酉",
+          "卯/戌/寅/丑",
+          "卯/戌/寅/亥",
+          "卯/戌/寅/午",
+          "卯/戌/寅/卯",
+          "卯/戌/寅/子",
+          "卯/戌/寅/寅",
+          "卯/戌/寅/巳",
+          "卯/戌/寅/戌",
+          "卯/戌/寅/未",
+          "卯/戌/寅/申",
+          "卯/戌/寅/辰",
+          "卯/戌/寅/酉",
+          "卯/戌/巳/丑",
+          "卯/戌/巳/亥",
+          "卯/戌/巳/午",
+          "卯/戌/巳/卯",
+          "卯/戌/巳/子",
+          "卯/戌/巳/寅",
+          "卯/戌/巳/巳",
+          "卯/戌/巳/戌",
+          "卯/戌/巳/未",
+          "卯/戌/巳/申",
+          "卯/戌/巳/辰",
+          "卯/戌/巳/酉",
+          "卯/戌/戌/丑",
+          "卯/戌/戌/亥",
+          "卯/戌/戌/午",
+          "卯/戌/戌/卯",
+          "卯/戌/戌/子",
+          "卯/戌/戌/寅",
+          "卯/戌/戌/巳",
+          "卯/戌/戌/戌",
+          "卯/戌/戌/未",
+          "卯/戌/戌/申",
+          "卯/戌/戌/辰",
+          "卯/戌/戌/酉",
+          "卯/戌/未/丑",
+          "卯/戌/未/亥",
+          "卯/戌/未/午",
+          "卯/戌/未/卯",
+          "卯/戌/未/子",
+          "卯/戌/未/寅",
+          "卯/戌/未/巳",
+          "卯/戌/未/戌",
+          "卯/戌/未/未",
+          "卯/戌/未/申",
+          "卯/戌/未/辰",
+          "卯/戌/未/酉",
+          "卯/戌/申/丑",
+          "卯/戌/申/亥",
+          "卯/戌/申/午",
+          "卯/戌/申/卯",
+          "卯/戌/申/子",
+          "卯/戌/申/寅",
+          "卯/戌/申/巳",
+          "卯/戌/申/戌",
+          "卯/戌/申/未",
+          "卯/戌/申/申",
+          "卯/戌/申/辰",
+          "卯/戌/申/酉",
+          "卯/戌/辰/丑",
+          "卯/戌/辰/亥",
+          "卯/戌/辰/午",
+          "卯/戌/辰/卯",
+          "卯/戌/辰/子",
+          "卯/戌/辰/寅",
+          "卯/戌/辰/巳",
+          "卯/戌/辰/戌",
+          "卯/戌/辰/未",
+          "卯/戌/辰/申",
+          "卯/戌/辰/辰",
+          "卯/戌/辰/酉",
+          "卯/戌/酉/丑",
+          "卯/戌/酉/亥",
+          "卯/戌/酉/午",
+          "卯/戌/酉/卯",
+          "卯/戌/酉/子",
+          "卯/戌/酉/寅",
+          "卯/戌/酉/巳",
+          "卯/戌/酉/戌",
+          "卯/戌/酉/未",
+          "卯/戌/酉/申",
+          "卯/戌/酉/辰",
+          "卯/戌/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0029",
+      "split": "development",
+      "group": 1,
+      "scenario": "masked_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0030",
+      "split": "development",
+      "group": 0,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0031",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "申/丑/丑/丑",
+          "申/丑/丑/亥",
+          "申/丑/丑/午",
+          "申/丑/丑/卯",
+          "申/丑/丑/子",
+          "申/丑/丑/寅",
+          "申/丑/丑/巳",
+          "申/丑/丑/戌",
+          "申/丑/丑/未",
+          "申/丑/丑/申",
+          "申/丑/丑/辰",
+          "申/丑/丑/酉",
+          "申/丑/亥/丑",
+          "申/丑/亥/亥",
+          "申/丑/亥/午",
+          "申/丑/亥/卯",
+          "申/丑/亥/子",
+          "申/丑/亥/寅",
+          "申/丑/亥/巳",
+          "申/丑/亥/戌",
+          "申/丑/亥/未",
+          "申/丑/亥/申",
+          "申/丑/亥/辰",
+          "申/丑/亥/酉",
+          "申/丑/午/丑",
+          "申/丑/午/亥",
+          "申/丑/午/午",
+          "申/丑/午/卯",
+          "申/丑/午/子",
+          "申/丑/午/寅",
+          "申/丑/午/巳",
+          "申/丑/午/戌",
+          "申/丑/午/未",
+          "申/丑/午/申",
+          "申/丑/午/辰",
+          "申/丑/午/酉",
+          "申/丑/卯/丑",
+          "申/丑/卯/亥",
+          "申/丑/卯/午",
+          "申/丑/卯/卯",
+          "申/丑/卯/子",
+          "申/丑/卯/寅",
+          "申/丑/卯/巳",
+          "申/丑/卯/戌",
+          "申/丑/卯/未",
+          "申/丑/卯/申",
+          "申/丑/卯/辰",
+          "申/丑/卯/酉",
+          "申/丑/子/丑",
+          "申/丑/子/亥",
+          "申/丑/子/午",
+          "申/丑/子/卯",
+          "申/丑/子/子",
+          "申/丑/子/寅",
+          "申/丑/子/巳",
+          "申/丑/子/戌",
+          "申/丑/子/未",
+          "申/丑/子/申",
+          "申/丑/子/辰",
+          "申/丑/子/酉",
+          "申/丑/寅/丑",
+          "申/丑/寅/亥",
+          "申/丑/寅/午",
+          "申/丑/寅/卯",
+          "申/丑/寅/子",
+          "申/丑/寅/寅",
+          "申/丑/寅/巳",
+          "申/丑/寅/戌",
+          "申/丑/寅/未",
+          "申/丑/寅/申",
+          "申/丑/寅/辰",
+          "申/丑/寅/酉",
+          "申/丑/巳/丑",
+          "申/丑/巳/亥",
+          "申/丑/巳/午",
+          "申/丑/巳/卯",
+          "申/丑/巳/子",
+          "申/丑/巳/寅",
+          "申/丑/巳/巳",
+          "申/丑/巳/戌",
+          "申/丑/巳/未",
+          "申/丑/巳/申",
+          "申/丑/巳/辰",
+          "申/丑/巳/酉",
+          "申/丑/戌/丑",
+          "申/丑/戌/亥",
+          "申/丑/戌/午",
+          "申/丑/戌/卯",
+          "申/丑/戌/子",
+          "申/丑/戌/寅",
+          "申/丑/戌/巳",
+          "申/丑/戌/戌",
+          "申/丑/戌/未",
+          "申/丑/戌/申",
+          "申/丑/戌/辰",
+          "申/丑/戌/酉",
+          "申/丑/未/丑",
+          "申/丑/未/亥",
+          "申/丑/未/午",
+          "申/丑/未/卯",
+          "申/丑/未/子",
+          "申/丑/未/寅",
+          "申/丑/未/巳",
+          "申/丑/未/戌",
+          "申/丑/未/未",
+          "申/丑/未/申",
+          "申/丑/未/辰",
+          "申/丑/未/酉",
+          "申/丑/申/丑",
+          "申/丑/申/亥",
+          "申/丑/申/午",
+          "申/丑/申/卯",
+          "申/丑/申/子",
+          "申/丑/申/寅",
+          "申/丑/申/巳",
+          "申/丑/申/戌",
+          "申/丑/申/未",
+          "申/丑/申/申",
+          "申/丑/申/辰",
+          "申/丑/申/酉",
+          "申/丑/辰/丑",
+          "申/丑/辰/亥",
+          "申/丑/辰/午",
+          "申/丑/辰/卯",
+          "申/丑/辰/子",
+          "申/丑/辰/寅",
+          "申/丑/辰/巳",
+          "申/丑/辰/戌",
+          "申/丑/辰/未",
+          "申/丑/辰/申",
+          "申/丑/辰/辰",
+          "申/丑/辰/酉",
+          "申/丑/酉/丑",
+          "申/丑/酉/亥",
+          "申/丑/酉/午",
+          "申/丑/酉/卯",
+          "申/丑/酉/子",
+          "申/丑/酉/寅",
+          "申/丑/酉/巳",
+          "申/丑/酉/戌",
+          "申/丑/酉/未",
+          "申/丑/酉/申",
+          "申/丑/酉/辰",
+          "申/丑/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0032",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0033",
+      "split": "development",
+      "group": 4,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0034",
+      "split": "development",
+      "group": 4,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0035",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0036",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0037",
+      "split": "development",
+      "group": 1,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0038",
+      "split": "development",
+      "group": 3,
+      "scenario": "masked_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0039",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0040",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "未"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0041",
+      "split": "development",
+      "group": 1,
+      "scenario": "masked_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0042",
+      "split": "development",
+      "group": 3,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0043",
+      "split": "development",
+      "group": 1,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0044",
+      "split": "development",
+      "group": 4,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0045",
+      "split": "development",
+      "group": 1,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0046",
+      "split": "development",
+      "group": 1,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0047",
+      "split": "development",
+      "group": 5,
+      "scenario": "masked_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0048",
+      "split": "development",
+      "group": 3,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0049",
+      "split": "development",
+      "group": 3,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "卯"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0050",
+      "split": "development",
+      "group": 3,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0051",
+      "split": "development",
+      "group": 0,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0052",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0053",
+      "split": "development",
+      "group": 5,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0054",
+      "split": "development",
+      "group": 5,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "巳"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0055",
+      "split": "development",
+      "group": 1,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0056",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0057",
+      "split": "development",
+      "group": 4,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0058",
+      "split": "development",
+      "group": 3,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0059",
+      "split": "development",
+      "group": 3,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "卯",
+          "巳",
+          "未"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0060",
+      "split": "development",
+      "group": 4,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0061",
+      "split": "development",
+      "group": 4,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "丑"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0062",
+      "split": "development",
+      "group": 3,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0063",
+      "split": "development",
+      "group": 3,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0064",
+      "split": "development",
+      "group": 5,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0065",
+      "split": "development",
+      "group": 3,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "卯"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0066",
+      "split": "development",
+      "group": 4,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0067",
+      "split": "development",
+      "group": 0,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "未"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0068",
+      "split": "development",
+      "group": 4,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0069",
+      "split": "development",
+      "group": 1,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "未/戌/丑/丑",
+          "未/戌/丑/亥",
+          "未/戌/丑/午",
+          "未/戌/丑/卯",
+          "未/戌/丑/子",
+          "未/戌/丑/寅",
+          "未/戌/丑/巳",
+          "未/戌/丑/戌",
+          "未/戌/丑/未",
+          "未/戌/丑/申",
+          "未/戌/丑/辰",
+          "未/戌/丑/酉",
+          "未/戌/亥/丑",
+          "未/戌/亥/亥",
+          "未/戌/亥/午",
+          "未/戌/亥/卯",
+          "未/戌/亥/子",
+          "未/戌/亥/寅",
+          "未/戌/亥/巳",
+          "未/戌/亥/戌",
+          "未/戌/亥/未",
+          "未/戌/亥/申",
+          "未/戌/亥/辰",
+          "未/戌/亥/酉",
+          "未/戌/午/丑",
+          "未/戌/午/亥",
+          "未/戌/午/午",
+          "未/戌/午/卯",
+          "未/戌/午/子",
+          "未/戌/午/寅",
+          "未/戌/午/巳",
+          "未/戌/午/戌",
+          "未/戌/午/未",
+          "未/戌/午/申",
+          "未/戌/午/辰",
+          "未/戌/午/酉",
+          "未/戌/卯/丑",
+          "未/戌/卯/亥",
+          "未/戌/卯/午",
+          "未/戌/卯/卯",
+          "未/戌/卯/子",
+          "未/戌/卯/寅",
+          "未/戌/卯/巳",
+          "未/戌/卯/戌",
+          "未/戌/卯/未",
+          "未/戌/卯/申",
+          "未/戌/卯/辰",
+          "未/戌/卯/酉",
+          "未/戌/子/丑",
+          "未/戌/子/亥",
+          "未/戌/子/午",
+          "未/戌/子/卯",
+          "未/戌/子/子",
+          "未/戌/子/寅",
+          "未/戌/子/巳",
+          "未/戌/子/戌",
+          "未/戌/子/未",
+          "未/戌/子/申",
+          "未/戌/子/辰",
+          "未/戌/子/酉",
+          "未/戌/寅/丑",
+          "未/戌/寅/亥",
+          "未/戌/寅/午",
+          "未/戌/寅/卯",
+          "未/戌/寅/子",
+          "未/戌/寅/寅",
+          "未/戌/寅/巳",
+          "未/戌/寅/戌",
+          "未/戌/寅/未",
+          "未/戌/寅/申",
+          "未/戌/寅/辰",
+          "未/戌/寅/酉",
+          "未/戌/巳/丑",
+          "未/戌/巳/亥",
+          "未/戌/巳/午",
+          "未/戌/巳/卯",
+          "未/戌/巳/子",
+          "未/戌/巳/寅",
+          "未/戌/巳/巳",
+          "未/戌/巳/戌",
+          "未/戌/巳/未",
+          "未/戌/巳/申",
+          "未/戌/巳/辰",
+          "未/戌/巳/酉",
+          "未/戌/戌/丑",
+          "未/戌/戌/亥",
+          "未/戌/戌/午",
+          "未/戌/戌/卯",
+          "未/戌/戌/子",
+          "未/戌/戌/寅",
+          "未/戌/戌/巳",
+          "未/戌/戌/戌",
+          "未/戌/戌/未",
+          "未/戌/戌/申",
+          "未/戌/戌/辰",
+          "未/戌/戌/酉",
+          "未/戌/未/丑",
+          "未/戌/未/亥",
+          "未/戌/未/午",
+          "未/戌/未/卯",
+          "未/戌/未/子",
+          "未/戌/未/寅",
+          "未/戌/未/巳",
+          "未/戌/未/戌",
+          "未/戌/未/未",
+          "未/戌/未/申",
+          "未/戌/未/辰",
+          "未/戌/未/酉",
+          "未/戌/申/丑",
+          "未/戌/申/亥",
+          "未/戌/申/午",
+          "未/戌/申/卯",
+          "未/戌/申/子",
+          "未/戌/申/寅",
+          "未/戌/申/巳",
+          "未/戌/申/戌",
+          "未/戌/申/未",
+          "未/戌/申/申",
+          "未/戌/申/辰",
+          "未/戌/申/酉",
+          "未/戌/辰/丑",
+          "未/戌/辰/亥",
+          "未/戌/辰/午",
+          "未/戌/辰/卯",
+          "未/戌/辰/子",
+          "未/戌/辰/寅",
+          "未/戌/辰/巳",
+          "未/戌/辰/戌",
+          "未/戌/辰/未",
+          "未/戌/辰/申",
+          "未/戌/辰/辰",
+          "未/戌/辰/酉",
+          "未/戌/酉/丑",
+          "未/戌/酉/亥",
+          "未/戌/酉/午",
+          "未/戌/酉/卯",
+          "未/戌/酉/子",
+          "未/戌/酉/寅",
+          "未/戌/酉/巳",
+          "未/戌/酉/戌",
+          "未/戌/酉/未",
+          "未/戌/酉/申",
+          "未/戌/酉/辰",
+          "未/戌/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0070",
+      "split": "development",
+      "group": 0,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "午",
+          "巳",
+          "辰"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0071",
+      "split": "development",
+      "group": 1,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "辰"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0072",
+      "split": "development",
+      "group": 5,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0073",
+      "split": "development",
+      "group": 0,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0074",
+      "split": "development",
+      "group": 4,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "戌"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0075",
+      "split": "development",
+      "group": 1,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0076",
+      "split": "development",
+      "group": 0,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0077",
+      "split": "development",
+      "group": 3,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0078",
+      "split": "development",
+      "group": 5,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0079",
+      "split": "development",
+      "group": 0,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0080",
+      "split": "development",
+      "group": 3,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0081",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "寅"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0082",
+      "split": "development",
+      "group": 3,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "酉"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0083",
+      "split": "development",
+      "group": 5,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0084",
+      "split": "development",
+      "group": 3,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "酉/辰/丑/丑",
+          "酉/辰/丑/亥",
+          "酉/辰/丑/午",
+          "酉/辰/丑/卯",
+          "酉/辰/丑/子",
+          "酉/辰/丑/寅",
+          "酉/辰/丑/巳",
+          "酉/辰/丑/戌",
+          "酉/辰/丑/未",
+          "酉/辰/丑/申",
+          "酉/辰/丑/辰",
+          "酉/辰/丑/酉",
+          "酉/辰/亥/丑",
+          "酉/辰/亥/亥",
+          "酉/辰/亥/午",
+          "酉/辰/亥/卯",
+          "酉/辰/亥/子",
+          "酉/辰/亥/寅",
+          "酉/辰/亥/巳",
+          "酉/辰/亥/戌",
+          "酉/辰/亥/未",
+          "酉/辰/亥/申",
+          "酉/辰/亥/辰",
+          "酉/辰/亥/酉",
+          "酉/辰/午/丑",
+          "酉/辰/午/亥",
+          "酉/辰/午/午",
+          "酉/辰/午/卯",
+          "酉/辰/午/子",
+          "酉/辰/午/寅",
+          "酉/辰/午/巳",
+          "酉/辰/午/戌",
+          "酉/辰/午/未",
+          "酉/辰/午/申",
+          "酉/辰/午/辰",
+          "酉/辰/午/酉",
+          "酉/辰/卯/丑",
+          "酉/辰/卯/亥",
+          "酉/辰/卯/午",
+          "酉/辰/卯/卯",
+          "酉/辰/卯/子",
+          "酉/辰/卯/寅",
+          "酉/辰/卯/巳",
+          "酉/辰/卯/戌",
+          "酉/辰/卯/未",
+          "酉/辰/卯/申",
+          "酉/辰/卯/辰",
+          "酉/辰/卯/酉",
+          "酉/辰/子/丑",
+          "酉/辰/子/亥",
+          "酉/辰/子/午",
+          "酉/辰/子/卯",
+          "酉/辰/子/子",
+          "酉/辰/子/寅",
+          "酉/辰/子/巳",
+          "酉/辰/子/戌",
+          "酉/辰/子/未",
+          "酉/辰/子/申",
+          "酉/辰/子/辰",
+          "酉/辰/子/酉",
+          "酉/辰/寅/丑",
+          "酉/辰/寅/亥",
+          "酉/辰/寅/午",
+          "酉/辰/寅/卯",
+          "酉/辰/寅/子",
+          "酉/辰/寅/寅",
+          "酉/辰/寅/巳",
+          "酉/辰/寅/戌",
+          "酉/辰/寅/未",
+          "酉/辰/寅/申",
+          "酉/辰/寅/辰",
+          "酉/辰/寅/酉",
+          "酉/辰/巳/丑",
+          "酉/辰/巳/亥",
+          "酉/辰/巳/午",
+          "酉/辰/巳/卯",
+          "酉/辰/巳/子",
+          "酉/辰/巳/寅",
+          "酉/辰/巳/巳",
+          "酉/辰/巳/戌",
+          "酉/辰/巳/未",
+          "酉/辰/巳/申",
+          "酉/辰/巳/辰",
+          "酉/辰/巳/酉",
+          "酉/辰/戌/丑",
+          "酉/辰/戌/亥",
+          "酉/辰/戌/午",
+          "酉/辰/戌/卯",
+          "酉/辰/戌/子",
+          "酉/辰/戌/寅",
+          "酉/辰/戌/巳",
+          "酉/辰/戌/戌",
+          "酉/辰/戌/未",
+          "酉/辰/戌/申",
+          "酉/辰/戌/辰",
+          "酉/辰/戌/酉",
+          "酉/辰/未/丑",
+          "酉/辰/未/亥",
+          "酉/辰/未/午",
+          "酉/辰/未/卯",
+          "酉/辰/未/子",
+          "酉/辰/未/寅",
+          "酉/辰/未/巳",
+          "酉/辰/未/戌",
+          "酉/辰/未/未",
+          "酉/辰/未/申",
+          "酉/辰/未/辰",
+          "酉/辰/未/酉",
+          "酉/辰/申/丑",
+          "酉/辰/申/亥",
+          "酉/辰/申/午",
+          "酉/辰/申/卯",
+          "酉/辰/申/子",
+          "酉/辰/申/寅",
+          "酉/辰/申/巳",
+          "酉/辰/申/戌",
+          "酉/辰/申/未",
+          "酉/辰/申/申",
+          "酉/辰/申/辰",
+          "酉/辰/申/酉",
+          "酉/辰/辰/丑",
+          "酉/辰/辰/亥",
+          "酉/辰/辰/午",
+          "酉/辰/辰/卯",
+          "酉/辰/辰/子",
+          "酉/辰/辰/寅",
+          "酉/辰/辰/巳",
+          "酉/辰/辰/戌",
+          "酉/辰/辰/未",
+          "酉/辰/辰/申",
+          "酉/辰/辰/辰",
+          "酉/辰/辰/酉",
+          "酉/辰/酉/丑",
+          "酉/辰/酉/亥",
+          "酉/辰/酉/午",
+          "酉/辰/酉/卯",
+          "酉/辰/酉/子",
+          "酉/辰/酉/寅",
+          "酉/辰/酉/巳",
+          "酉/辰/酉/戌",
+          "酉/辰/酉/未",
+          "酉/辰/酉/申",
+          "酉/辰/酉/辰",
+          "酉/辰/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0085",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0086",
+      "split": "development",
+      "group": 1,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "未"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0087",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "申"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0088",
+      "split": "development",
+      "group": 0,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "午"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0089",
+      "split": "development",
+      "group": 0,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0090",
+      "split": "development",
+      "group": 5,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0091",
+      "split": "development",
+      "group": 5,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0092",
+      "split": "development",
+      "group": 4,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "亥",
+          "子",
+          "戌"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0093",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "need_anchor",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "原局天机地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 1,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0094",
+      "split": "development",
+      "group": 0,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0095",
+      "split": "development",
+      "group": 1,
+      "scenario": "need_anchor",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "原局天机地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 1,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0096",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0097",
+      "split": "development",
+      "group": 1,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0098",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "丑"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0099",
+      "split": "development",
+      "group": 5,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "亥"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0100",
+      "split": "development",
+      "group": 3,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0101",
+      "split": "development",
+      "group": 5,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "卯",
+          "巳",
+          "未"
+        ],
+        "candidate_count": 36,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0102",
+      "split": "development",
+      "group": 1,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "戌"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0103",
+      "split": "development",
+      "group": 0,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "亥",
+          "子",
+          "戌"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0104",
+      "split": "development",
+      "group": 4,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "戌/未/丑/丑",
+          "戌/未/丑/亥",
+          "戌/未/丑/午",
+          "戌/未/丑/卯",
+          "戌/未/丑/子",
+          "戌/未/丑/寅",
+          "戌/未/丑/巳",
+          "戌/未/丑/戌",
+          "戌/未/丑/未",
+          "戌/未/丑/申",
+          "戌/未/丑/辰",
+          "戌/未/丑/酉",
+          "戌/未/亥/丑",
+          "戌/未/亥/亥",
+          "戌/未/亥/午",
+          "戌/未/亥/卯",
+          "戌/未/亥/子",
+          "戌/未/亥/寅",
+          "戌/未/亥/巳",
+          "戌/未/亥/戌",
+          "戌/未/亥/未",
+          "戌/未/亥/申",
+          "戌/未/亥/辰",
+          "戌/未/亥/酉",
+          "戌/未/午/丑",
+          "戌/未/午/亥",
+          "戌/未/午/午",
+          "戌/未/午/卯",
+          "戌/未/午/子",
+          "戌/未/午/寅",
+          "戌/未/午/巳",
+          "戌/未/午/戌",
+          "戌/未/午/未",
+          "戌/未/午/申",
+          "戌/未/午/辰",
+          "戌/未/午/酉",
+          "戌/未/卯/丑",
+          "戌/未/卯/亥",
+          "戌/未/卯/午",
+          "戌/未/卯/卯",
+          "戌/未/卯/子",
+          "戌/未/卯/寅",
+          "戌/未/卯/巳",
+          "戌/未/卯/戌",
+          "戌/未/卯/未",
+          "戌/未/卯/申",
+          "戌/未/卯/辰",
+          "戌/未/卯/酉",
+          "戌/未/子/丑",
+          "戌/未/子/亥",
+          "戌/未/子/午",
+          "戌/未/子/卯",
+          "戌/未/子/子",
+          "戌/未/子/寅",
+          "戌/未/子/巳",
+          "戌/未/子/戌",
+          "戌/未/子/未",
+          "戌/未/子/申",
+          "戌/未/子/辰",
+          "戌/未/子/酉",
+          "戌/未/寅/丑",
+          "戌/未/寅/亥",
+          "戌/未/寅/午",
+          "戌/未/寅/卯",
+          "戌/未/寅/子",
+          "戌/未/寅/寅",
+          "戌/未/寅/巳",
+          "戌/未/寅/戌",
+          "戌/未/寅/未",
+          "戌/未/寅/申",
+          "戌/未/寅/辰",
+          "戌/未/寅/酉",
+          "戌/未/巳/丑",
+          "戌/未/巳/亥",
+          "戌/未/巳/午",
+          "戌/未/巳/卯",
+          "戌/未/巳/子",
+          "戌/未/巳/寅",
+          "戌/未/巳/巳",
+          "戌/未/巳/戌",
+          "戌/未/巳/未",
+          "戌/未/巳/申",
+          "戌/未/巳/辰",
+          "戌/未/巳/酉",
+          "戌/未/戌/丑",
+          "戌/未/戌/亥",
+          "戌/未/戌/午",
+          "戌/未/戌/卯",
+          "戌/未/戌/子",
+          "戌/未/戌/寅",
+          "戌/未/戌/巳",
+          "戌/未/戌/戌",
+          "戌/未/戌/未",
+          "戌/未/戌/申",
+          "戌/未/戌/辰",
+          "戌/未/戌/酉",
+          "戌/未/未/丑",
+          "戌/未/未/亥",
+          "戌/未/未/午",
+          "戌/未/未/卯",
+          "戌/未/未/子",
+          "戌/未/未/寅",
+          "戌/未/未/巳",
+          "戌/未/未/戌",
+          "戌/未/未/未",
+          "戌/未/未/申",
+          "戌/未/未/辰",
+          "戌/未/未/酉",
+          "戌/未/申/丑",
+          "戌/未/申/亥",
+          "戌/未/申/午",
+          "戌/未/申/卯",
+          "戌/未/申/子",
+          "戌/未/申/寅",
+          "戌/未/申/巳",
+          "戌/未/申/戌",
+          "戌/未/申/未",
+          "戌/未/申/申",
+          "戌/未/申/辰",
+          "戌/未/申/酉",
+          "戌/未/辰/丑",
+          "戌/未/辰/亥",
+          "戌/未/辰/午",
+          "戌/未/辰/卯",
+          "戌/未/辰/子",
+          "戌/未/辰/寅",
+          "戌/未/辰/巳",
+          "戌/未/辰/戌",
+          "戌/未/辰/未",
+          "戌/未/辰/申",
+          "戌/未/辰/辰",
+          "戌/未/辰/酉",
+          "戌/未/酉/丑",
+          "戌/未/酉/亥",
+          "戌/未/酉/午",
+          "戌/未/酉/卯",
+          "戌/未/酉/子",
+          "戌/未/酉/寅",
+          "戌/未/酉/巳",
+          "戌/未/酉/戌",
+          "戌/未/酉/未",
+          "戌/未/酉/申",
+          "戌/未/酉/辰",
+          "戌/未/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0105",
+      "split": "development",
+      "group": 4,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0106",
+      "split": "development",
+      "group": 1,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0107",
+      "split": "development",
+      "group": 4,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0108",
+      "split": "development",
+      "group": 0,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0109",
+      "split": "development",
+      "group": 5,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "辰"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0110",
+      "split": "development",
+      "group": 4,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "未"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0111",
+      "split": "development",
+      "group": 4,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0112",
+      "split": "development",
+      "group": 1,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0113",
+      "split": "development",
+      "group": 0,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "子"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0114",
+      "split": "development",
+      "group": 3,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0115",
+      "split": "development",
+      "group": 4,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0116",
+      "split": "development",
+      "group": 5,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0117",
+      "split": "development",
+      "group": 4,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "午",
+          "巳",
+          "辰"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0118",
+      "split": "development",
+      "group": 0,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "子/丑/丑/丑",
+          "子/丑/丑/亥",
+          "子/丑/丑/午",
+          "子/丑/丑/卯",
+          "子/丑/丑/子",
+          "子/丑/丑/寅",
+          "子/丑/丑/巳",
+          "子/丑/丑/戌",
+          "子/丑/丑/未",
+          "子/丑/丑/申",
+          "子/丑/丑/辰",
+          "子/丑/丑/酉",
+          "子/丑/亥/丑",
+          "子/丑/亥/亥",
+          "子/丑/亥/午",
+          "子/丑/亥/卯",
+          "子/丑/亥/子",
+          "子/丑/亥/寅",
+          "子/丑/亥/巳",
+          "子/丑/亥/戌",
+          "子/丑/亥/未",
+          "子/丑/亥/申",
+          "子/丑/亥/辰",
+          "子/丑/亥/酉",
+          "子/丑/午/丑",
+          "子/丑/午/亥",
+          "子/丑/午/午",
+          "子/丑/午/卯",
+          "子/丑/午/子",
+          "子/丑/午/寅",
+          "子/丑/午/巳",
+          "子/丑/午/戌",
+          "子/丑/午/未",
+          "子/丑/午/申",
+          "子/丑/午/辰",
+          "子/丑/午/酉",
+          "子/丑/卯/丑",
+          "子/丑/卯/亥",
+          "子/丑/卯/午",
+          "子/丑/卯/卯",
+          "子/丑/卯/子",
+          "子/丑/卯/寅",
+          "子/丑/卯/巳",
+          "子/丑/卯/戌",
+          "子/丑/卯/未",
+          "子/丑/卯/申",
+          "子/丑/卯/辰",
+          "子/丑/卯/酉",
+          "子/丑/子/丑",
+          "子/丑/子/亥",
+          "子/丑/子/午",
+          "子/丑/子/卯",
+          "子/丑/子/子",
+          "子/丑/子/寅",
+          "子/丑/子/巳",
+          "子/丑/子/戌",
+          "子/丑/子/未",
+          "子/丑/子/申",
+          "子/丑/子/辰",
+          "子/丑/子/酉",
+          "子/丑/寅/丑",
+          "子/丑/寅/亥",
+          "子/丑/寅/午",
+          "子/丑/寅/卯",
+          "子/丑/寅/子",
+          "子/丑/寅/寅",
+          "子/丑/寅/巳",
+          "子/丑/寅/戌",
+          "子/丑/寅/未",
+          "子/丑/寅/申",
+          "子/丑/寅/辰",
+          "子/丑/寅/酉",
+          "子/丑/巳/丑",
+          "子/丑/巳/亥",
+          "子/丑/巳/午",
+          "子/丑/巳/卯",
+          "子/丑/巳/子",
+          "子/丑/巳/寅",
+          "子/丑/巳/巳",
+          "子/丑/巳/戌",
+          "子/丑/巳/未",
+          "子/丑/巳/申",
+          "子/丑/巳/辰",
+          "子/丑/巳/酉",
+          "子/丑/戌/丑",
+          "子/丑/戌/亥",
+          "子/丑/戌/午",
+          "子/丑/戌/卯",
+          "子/丑/戌/子",
+          "子/丑/戌/寅",
+          "子/丑/戌/巳",
+          "子/丑/戌/戌",
+          "子/丑/戌/未",
+          "子/丑/戌/申",
+          "子/丑/戌/辰",
+          "子/丑/戌/酉",
+          "子/丑/未/丑",
+          "子/丑/未/亥",
+          "子/丑/未/午",
+          "子/丑/未/卯",
+          "子/丑/未/子",
+          "子/丑/未/寅",
+          "子/丑/未/巳",
+          "子/丑/未/戌",
+          "子/丑/未/未",
+          "子/丑/未/申",
+          "子/丑/未/辰",
+          "子/丑/未/酉",
+          "子/丑/申/丑",
+          "子/丑/申/亥",
+          "子/丑/申/午",
+          "子/丑/申/卯",
+          "子/丑/申/子",
+          "子/丑/申/寅",
+          "子/丑/申/巳",
+          "子/丑/申/戌",
+          "子/丑/申/未",
+          "子/丑/申/申",
+          "子/丑/申/辰",
+          "子/丑/申/酉",
+          "子/丑/辰/丑",
+          "子/丑/辰/亥",
+          "子/丑/辰/午",
+          "子/丑/辰/卯",
+          "子/丑/辰/子",
+          "子/丑/辰/寅",
+          "子/丑/辰/巳",
+          "子/丑/辰/戌",
+          "子/丑/辰/未",
+          "子/丑/辰/申",
+          "子/丑/辰/辰",
+          "子/丑/辰/酉",
+          "子/丑/酉/丑",
+          "子/丑/酉/亥",
+          "子/丑/酉/午",
+          "子/丑/酉/卯",
+          "子/丑/酉/子",
+          "子/丑/酉/寅",
+          "子/丑/酉/巳",
+          "子/丑/酉/戌",
+          "子/丑/酉/未",
+          "子/丑/酉/申",
+          "子/丑/酉/辰",
+          "子/丑/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0119",
+      "split": "development",
+      "group": 1,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0120",
+      "split": "development",
+      "group": 3,
+      "scenario": "masked_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0121",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0122",
+      "split": "development",
+      "group": 0,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0123",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0124",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0125",
+      "split": "development",
+      "group": 5,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0126",
+      "split": "development",
+      "group": 4,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0127",
+      "split": "development",
+      "group": 1,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑/辰/丑/丑",
+          "丑/辰/丑/亥",
+          "丑/辰/丑/午",
+          "丑/辰/丑/卯",
+          "丑/辰/丑/子",
+          "丑/辰/丑/寅",
+          "丑/辰/丑/巳",
+          "丑/辰/丑/戌",
+          "丑/辰/丑/未",
+          "丑/辰/丑/申",
+          "丑/辰/丑/辰",
+          "丑/辰/丑/酉",
+          "丑/辰/亥/丑",
+          "丑/辰/亥/亥",
+          "丑/辰/亥/午",
+          "丑/辰/亥/卯",
+          "丑/辰/亥/子",
+          "丑/辰/亥/寅",
+          "丑/辰/亥/巳",
+          "丑/辰/亥/戌",
+          "丑/辰/亥/未",
+          "丑/辰/亥/申",
+          "丑/辰/亥/辰",
+          "丑/辰/亥/酉",
+          "丑/辰/午/丑",
+          "丑/辰/午/亥",
+          "丑/辰/午/午",
+          "丑/辰/午/卯",
+          "丑/辰/午/子",
+          "丑/辰/午/寅",
+          "丑/辰/午/巳",
+          "丑/辰/午/戌",
+          "丑/辰/午/未",
+          "丑/辰/午/申",
+          "丑/辰/午/辰",
+          "丑/辰/午/酉",
+          "丑/辰/卯/丑",
+          "丑/辰/卯/亥",
+          "丑/辰/卯/午",
+          "丑/辰/卯/卯",
+          "丑/辰/卯/子",
+          "丑/辰/卯/寅",
+          "丑/辰/卯/巳",
+          "丑/辰/卯/戌",
+          "丑/辰/卯/未",
+          "丑/辰/卯/申",
+          "丑/辰/卯/辰",
+          "丑/辰/卯/酉",
+          "丑/辰/子/丑",
+          "丑/辰/子/亥",
+          "丑/辰/子/午",
+          "丑/辰/子/卯",
+          "丑/辰/子/子",
+          "丑/辰/子/寅",
+          "丑/辰/子/巳",
+          "丑/辰/子/戌",
+          "丑/辰/子/未",
+          "丑/辰/子/申",
+          "丑/辰/子/辰",
+          "丑/辰/子/酉",
+          "丑/辰/寅/丑",
+          "丑/辰/寅/亥",
+          "丑/辰/寅/午",
+          "丑/辰/寅/卯",
+          "丑/辰/寅/子",
+          "丑/辰/寅/寅",
+          "丑/辰/寅/巳",
+          "丑/辰/寅/戌",
+          "丑/辰/寅/未",
+          "丑/辰/寅/申",
+          "丑/辰/寅/辰",
+          "丑/辰/寅/酉",
+          "丑/辰/巳/丑",
+          "丑/辰/巳/亥",
+          "丑/辰/巳/午",
+          "丑/辰/巳/卯",
+          "丑/辰/巳/子",
+          "丑/辰/巳/寅",
+          "丑/辰/巳/巳",
+          "丑/辰/巳/戌",
+          "丑/辰/巳/未",
+          "丑/辰/巳/申",
+          "丑/辰/巳/辰",
+          "丑/辰/巳/酉",
+          "丑/辰/戌/丑",
+          "丑/辰/戌/亥",
+          "丑/辰/戌/午",
+          "丑/辰/戌/卯",
+          "丑/辰/戌/子",
+          "丑/辰/戌/寅",
+          "丑/辰/戌/巳",
+          "丑/辰/戌/戌",
+          "丑/辰/戌/未",
+          "丑/辰/戌/申",
+          "丑/辰/戌/辰",
+          "丑/辰/戌/酉",
+          "丑/辰/未/丑",
+          "丑/辰/未/亥",
+          "丑/辰/未/午",
+          "丑/辰/未/卯",
+          "丑/辰/未/子",
+          "丑/辰/未/寅",
+          "丑/辰/未/巳",
+          "丑/辰/未/戌",
+          "丑/辰/未/未",
+          "丑/辰/未/申",
+          "丑/辰/未/辰",
+          "丑/辰/未/酉",
+          "丑/辰/申/丑",
+          "丑/辰/申/亥",
+          "丑/辰/申/午",
+          "丑/辰/申/卯",
+          "丑/辰/申/子",
+          "丑/辰/申/寅",
+          "丑/辰/申/巳",
+          "丑/辰/申/戌",
+          "丑/辰/申/未",
+          "丑/辰/申/申",
+          "丑/辰/申/辰",
+          "丑/辰/申/酉",
+          "丑/辰/辰/丑",
+          "丑/辰/辰/亥",
+          "丑/辰/辰/午",
+          "丑/辰/辰/卯",
+          "丑/辰/辰/子",
+          "丑/辰/辰/寅",
+          "丑/辰/辰/巳",
+          "丑/辰/辰/戌",
+          "丑/辰/辰/未",
+          "丑/辰/辰/申",
+          "丑/辰/辰/辰",
+          "丑/辰/辰/酉",
+          "丑/辰/酉/丑",
+          "丑/辰/酉/亥",
+          "丑/辰/酉/午",
+          "丑/辰/酉/卯",
+          "丑/辰/酉/子",
+          "丑/辰/酉/寅",
+          "丑/辰/酉/巳",
+          "丑/辰/酉/戌",
+          "丑/辰/酉/未",
+          "丑/辰/酉/申",
+          "丑/辰/酉/辰",
+          "丑/辰/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0128",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "申"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0129",
+      "split": "development",
+      "group": 5,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "巳"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0130",
+      "split": "development",
+      "group": 3,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0131",
+      "split": "development",
+      "group": 4,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "戌"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0132",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "申"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0133",
+      "split": "development",
+      "group": 5,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "亥"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0134",
+      "split": "development",
+      "group": 4,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0135",
+      "split": "development",
+      "group": 4,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "辰"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0136",
+      "split": "development",
+      "group": 3,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0137",
+      "split": "development",
+      "group": 0,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "午/未/丑/丑",
+          "午/未/丑/亥",
+          "午/未/丑/午",
+          "午/未/丑/卯",
+          "午/未/丑/子",
+          "午/未/丑/寅",
+          "午/未/丑/巳",
+          "午/未/丑/戌",
+          "午/未/丑/未",
+          "午/未/丑/申",
+          "午/未/丑/辰",
+          "午/未/丑/酉",
+          "午/未/亥/丑",
+          "午/未/亥/亥",
+          "午/未/亥/午",
+          "午/未/亥/卯",
+          "午/未/亥/子",
+          "午/未/亥/寅",
+          "午/未/亥/巳",
+          "午/未/亥/戌",
+          "午/未/亥/未",
+          "午/未/亥/申",
+          "午/未/亥/辰",
+          "午/未/亥/酉",
+          "午/未/午/丑",
+          "午/未/午/亥",
+          "午/未/午/午",
+          "午/未/午/卯",
+          "午/未/午/子",
+          "午/未/午/寅",
+          "午/未/午/巳",
+          "午/未/午/戌",
+          "午/未/午/未",
+          "午/未/午/申",
+          "午/未/午/辰",
+          "午/未/午/酉",
+          "午/未/卯/丑",
+          "午/未/卯/亥",
+          "午/未/卯/午",
+          "午/未/卯/卯",
+          "午/未/卯/子",
+          "午/未/卯/寅",
+          "午/未/卯/巳",
+          "午/未/卯/戌",
+          "午/未/卯/未",
+          "午/未/卯/申",
+          "午/未/卯/辰",
+          "午/未/卯/酉",
+          "午/未/子/丑",
+          "午/未/子/亥",
+          "午/未/子/午",
+          "午/未/子/卯",
+          "午/未/子/子",
+          "午/未/子/寅",
+          "午/未/子/巳",
+          "午/未/子/戌",
+          "午/未/子/未",
+          "午/未/子/申",
+          "午/未/子/辰",
+          "午/未/子/酉",
+          "午/未/寅/丑",
+          "午/未/寅/亥",
+          "午/未/寅/午",
+          "午/未/寅/卯",
+          "午/未/寅/子",
+          "午/未/寅/寅",
+          "午/未/寅/巳",
+          "午/未/寅/戌",
+          "午/未/寅/未",
+          "午/未/寅/申",
+          "午/未/寅/辰",
+          "午/未/寅/酉",
+          "午/未/巳/丑",
+          "午/未/巳/亥",
+          "午/未/巳/午",
+          "午/未/巳/卯",
+          "午/未/巳/子",
+          "午/未/巳/寅",
+          "午/未/巳/巳",
+          "午/未/巳/戌",
+          "午/未/巳/未",
+          "午/未/巳/申",
+          "午/未/巳/辰",
+          "午/未/巳/酉",
+          "午/未/戌/丑",
+          "午/未/戌/亥",
+          "午/未/戌/午",
+          "午/未/戌/卯",
+          "午/未/戌/子",
+          "午/未/戌/寅",
+          "午/未/戌/巳",
+          "午/未/戌/戌",
+          "午/未/戌/未",
+          "午/未/戌/申",
+          "午/未/戌/辰",
+          "午/未/戌/酉",
+          "午/未/未/丑",
+          "午/未/未/亥",
+          "午/未/未/午",
+          "午/未/未/卯",
+          "午/未/未/子",
+          "午/未/未/寅",
+          "午/未/未/巳",
+          "午/未/未/戌",
+          "午/未/未/未",
+          "午/未/未/申",
+          "午/未/未/辰",
+          "午/未/未/酉",
+          "午/未/申/丑",
+          "午/未/申/亥",
+          "午/未/申/午",
+          "午/未/申/卯",
+          "午/未/申/子",
+          "午/未/申/寅",
+          "午/未/申/巳",
+          "午/未/申/戌",
+          "午/未/申/未",
+          "午/未/申/申",
+          "午/未/申/辰",
+          "午/未/申/酉",
+          "午/未/辰/丑",
+          "午/未/辰/亥",
+          "午/未/辰/午",
+          "午/未/辰/卯",
+          "午/未/辰/子",
+          "午/未/辰/寅",
+          "午/未/辰/巳",
+          "午/未/辰/戌",
+          "午/未/辰/未",
+          "午/未/辰/申",
+          "午/未/辰/辰",
+          "午/未/辰/酉",
+          "午/未/酉/丑",
+          "午/未/酉/亥",
+          "午/未/酉/午",
+          "午/未/酉/卯",
+          "午/未/酉/子",
+          "午/未/酉/寅",
+          "午/未/酉/巳",
+          "午/未/酉/戌",
+          "午/未/酉/未",
+          "午/未/酉/申",
+          "午/未/酉/辰",
+          "午/未/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0138",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0139",
+      "split": "development",
+      "group": 0,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0140",
+      "split": "development",
+      "group": 3,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0141",
+      "split": "development",
+      "group": 5,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0142",
+      "split": "development",
+      "group": 0,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0143",
+      "split": "development",
+      "group": 5,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0144",
+      "split": "development",
+      "group": 1,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "丑"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0145",
+      "split": "development",
+      "group": 5,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑/戌/丑/丑",
+          "丑/戌/丑/亥",
+          "丑/戌/丑/午",
+          "丑/戌/丑/卯",
+          "丑/戌/丑/子",
+          "丑/戌/丑/寅",
+          "丑/戌/丑/巳",
+          "丑/戌/丑/戌",
+          "丑/戌/丑/未",
+          "丑/戌/丑/申",
+          "丑/戌/丑/辰",
+          "丑/戌/丑/酉",
+          "丑/戌/亥/丑",
+          "丑/戌/亥/亥",
+          "丑/戌/亥/午",
+          "丑/戌/亥/卯",
+          "丑/戌/亥/子",
+          "丑/戌/亥/寅",
+          "丑/戌/亥/巳",
+          "丑/戌/亥/戌",
+          "丑/戌/亥/未",
+          "丑/戌/亥/申",
+          "丑/戌/亥/辰",
+          "丑/戌/亥/酉",
+          "丑/戌/午/丑",
+          "丑/戌/午/亥",
+          "丑/戌/午/午",
+          "丑/戌/午/卯",
+          "丑/戌/午/子",
+          "丑/戌/午/寅",
+          "丑/戌/午/巳",
+          "丑/戌/午/戌",
+          "丑/戌/午/未",
+          "丑/戌/午/申",
+          "丑/戌/午/辰",
+          "丑/戌/午/酉",
+          "丑/戌/卯/丑",
+          "丑/戌/卯/亥",
+          "丑/戌/卯/午",
+          "丑/戌/卯/卯",
+          "丑/戌/卯/子",
+          "丑/戌/卯/寅",
+          "丑/戌/卯/巳",
+          "丑/戌/卯/戌",
+          "丑/戌/卯/未",
+          "丑/戌/卯/申",
+          "丑/戌/卯/辰",
+          "丑/戌/卯/酉",
+          "丑/戌/子/丑",
+          "丑/戌/子/亥",
+          "丑/戌/子/午",
+          "丑/戌/子/卯",
+          "丑/戌/子/子",
+          "丑/戌/子/寅",
+          "丑/戌/子/巳",
+          "丑/戌/子/戌",
+          "丑/戌/子/未",
+          "丑/戌/子/申",
+          "丑/戌/子/辰",
+          "丑/戌/子/酉",
+          "丑/戌/寅/丑",
+          "丑/戌/寅/亥",
+          "丑/戌/寅/午",
+          "丑/戌/寅/卯",
+          "丑/戌/寅/子",
+          "丑/戌/寅/寅",
+          "丑/戌/寅/巳",
+          "丑/戌/寅/戌",
+          "丑/戌/寅/未",
+          "丑/戌/寅/申",
+          "丑/戌/寅/辰",
+          "丑/戌/寅/酉",
+          "丑/戌/巳/丑",
+          "丑/戌/巳/亥",
+          "丑/戌/巳/午",
+          "丑/戌/巳/卯",
+          "丑/戌/巳/子",
+          "丑/戌/巳/寅",
+          "丑/戌/巳/巳",
+          "丑/戌/巳/戌",
+          "丑/戌/巳/未",
+          "丑/戌/巳/申",
+          "丑/戌/巳/辰",
+          "丑/戌/巳/酉",
+          "丑/戌/戌/丑",
+          "丑/戌/戌/亥",
+          "丑/戌/戌/午",
+          "丑/戌/戌/卯",
+          "丑/戌/戌/子",
+          "丑/戌/戌/寅",
+          "丑/戌/戌/巳",
+          "丑/戌/戌/戌",
+          "丑/戌/戌/未",
+          "丑/戌/戌/申",
+          "丑/戌/戌/辰",
+          "丑/戌/戌/酉",
+          "丑/戌/未/丑",
+          "丑/戌/未/亥",
+          "丑/戌/未/午",
+          "丑/戌/未/卯",
+          "丑/戌/未/子",
+          "丑/戌/未/寅",
+          "丑/戌/未/巳",
+          "丑/戌/未/戌",
+          "丑/戌/未/未",
+          "丑/戌/未/申",
+          "丑/戌/未/辰",
+          "丑/戌/未/酉",
+          "丑/戌/申/丑",
+          "丑/戌/申/亥",
+          "丑/戌/申/午",
+          "丑/戌/申/卯",
+          "丑/戌/申/子",
+          "丑/戌/申/寅",
+          "丑/戌/申/巳",
+          "丑/戌/申/戌",
+          "丑/戌/申/未",
+          "丑/戌/申/申",
+          "丑/戌/申/辰",
+          "丑/戌/申/酉",
+          "丑/戌/辰/丑",
+          "丑/戌/辰/亥",
+          "丑/戌/辰/午",
+          "丑/戌/辰/卯",
+          "丑/戌/辰/子",
+          "丑/戌/辰/寅",
+          "丑/戌/辰/巳",
+          "丑/戌/辰/戌",
+          "丑/戌/辰/未",
+          "丑/戌/辰/申",
+          "丑/戌/辰/辰",
+          "丑/戌/辰/酉",
+          "丑/戌/酉/丑",
+          "丑/戌/酉/亥",
+          "丑/戌/酉/午",
+          "丑/戌/酉/卯",
+          "丑/戌/酉/子",
+          "丑/戌/酉/寅",
+          "丑/戌/酉/巳",
+          "丑/戌/酉/戌",
+          "丑/戌/酉/未",
+          "丑/戌/酉/申",
+          "丑/戌/酉/辰",
+          "丑/戌/酉/酉",
+          "亥/戌/丑/丑",
+          "亥/戌/丑/亥",
+          "亥/戌/丑/午",
+          "亥/戌/丑/卯",
+          "亥/戌/丑/子",
+          "亥/戌/丑/寅",
+          "亥/戌/丑/巳",
+          "亥/戌/丑/戌",
+          "亥/戌/丑/未",
+          "亥/戌/丑/申",
+          "亥/戌/丑/辰",
+          "亥/戌/丑/酉",
+          "亥/戌/亥/丑",
+          "亥/戌/亥/亥",
+          "亥/戌/亥/午",
+          "亥/戌/亥/卯",
+          "亥/戌/亥/子",
+          "亥/戌/亥/寅",
+          "亥/戌/亥/巳",
+          "亥/戌/亥/戌",
+          "亥/戌/亥/未",
+          "亥/戌/亥/申",
+          "亥/戌/亥/辰",
+          "亥/戌/亥/酉",
+          "亥/戌/午/丑",
+          "亥/戌/午/亥",
+          "亥/戌/午/午",
+          "亥/戌/午/卯",
+          "亥/戌/午/子",
+          "亥/戌/午/寅",
+          "亥/戌/午/巳",
+          "亥/戌/午/戌",
+          "亥/戌/午/未",
+          "亥/戌/午/申",
+          "亥/戌/午/辰",
+          "亥/戌/午/酉",
+          "亥/戌/卯/丑",
+          "亥/戌/卯/亥",
+          "亥/戌/卯/午",
+          "亥/戌/卯/卯",
+          "亥/戌/卯/子",
+          "亥/戌/卯/寅",
+          "亥/戌/卯/巳",
+          "亥/戌/卯/戌",
+          "亥/戌/卯/未",
+          "亥/戌/卯/申",
+          "亥/戌/卯/辰",
+          "亥/戌/卯/酉",
+          "亥/戌/子/丑",
+          "亥/戌/子/亥",
+          "亥/戌/子/午",
+          "亥/戌/子/卯",
+          "亥/戌/子/子",
+          "亥/戌/子/寅",
+          "亥/戌/子/巳",
+          "亥/戌/子/戌",
+          "亥/戌/子/未",
+          "亥/戌/子/申",
+          "亥/戌/子/辰",
+          "亥/戌/子/酉",
+          "亥/戌/寅/丑",
+          "亥/戌/寅/亥",
+          "亥/戌/寅/午",
+          "亥/戌/寅/卯",
+          "亥/戌/寅/子",
+          "亥/戌/寅/寅",
+          "亥/戌/寅/巳",
+          "亥/戌/寅/戌",
+          "亥/戌/寅/未",
+          "亥/戌/寅/申",
+          "亥/戌/寅/辰",
+          "亥/戌/寅/酉",
+          "亥/戌/巳/丑",
+          "亥/戌/巳/亥",
+          "亥/戌/巳/午",
+          "亥/戌/巳/卯",
+          "亥/戌/巳/子",
+          "亥/戌/巳/寅",
+          "亥/戌/巳/巳",
+          "亥/戌/巳/戌",
+          "亥/戌/巳/未",
+          "亥/戌/巳/申",
+          "亥/戌/巳/辰",
+          "亥/戌/巳/酉",
+          "亥/戌/戌/丑",
+          "亥/戌/戌/亥",
+          "亥/戌/戌/午",
+          "亥/戌/戌/卯",
+          "亥/戌/戌/子",
+          "亥/戌/戌/寅",
+          "亥/戌/戌/巳",
+          "亥/戌/戌/戌",
+          "亥/戌/戌/未",
+          "亥/戌/戌/申",
+          "亥/戌/戌/辰",
+          "亥/戌/戌/酉",
+          "亥/戌/未/丑",
+          "亥/戌/未/亥",
+          "亥/戌/未/午",
+          "亥/戌/未/卯",
+          "亥/戌/未/子",
+          "亥/戌/未/寅",
+          "亥/戌/未/巳",
+          "亥/戌/未/戌",
+          "亥/戌/未/未",
+          "亥/戌/未/申",
+          "亥/戌/未/辰",
+          "亥/戌/未/酉",
+          "亥/戌/申/丑",
+          "亥/戌/申/亥",
+          "亥/戌/申/午",
+          "亥/戌/申/卯",
+          "亥/戌/申/子",
+          "亥/戌/申/寅",
+          "亥/戌/申/巳",
+          "亥/戌/申/戌",
+          "亥/戌/申/未",
+          "亥/戌/申/申",
+          "亥/戌/申/辰",
+          "亥/戌/申/酉",
+          "亥/戌/辰/丑",
+          "亥/戌/辰/亥",
+          "亥/戌/辰/午",
+          "亥/戌/辰/卯",
+          "亥/戌/辰/子",
+          "亥/戌/辰/寅",
+          "亥/戌/辰/巳",
+          "亥/戌/辰/戌",
+          "亥/戌/辰/未",
+          "亥/戌/辰/申",
+          "亥/戌/辰/辰",
+          "亥/戌/辰/酉",
+          "亥/戌/酉/丑",
+          "亥/戌/酉/亥",
+          "亥/戌/酉/午",
+          "亥/戌/酉/卯",
+          "亥/戌/酉/子",
+          "亥/戌/酉/寅",
+          "亥/戌/酉/巳",
+          "亥/戌/酉/戌",
+          "亥/戌/酉/未",
+          "亥/戌/酉/申",
+          "亥/戌/酉/辰",
+          "亥/戌/酉/酉",
+          "酉/戌/丑/丑",
+          "酉/戌/丑/亥",
+          "酉/戌/丑/午",
+          "酉/戌/丑/卯",
+          "酉/戌/丑/子",
+          "酉/戌/丑/寅",
+          "酉/戌/丑/巳",
+          "酉/戌/丑/戌",
+          "酉/戌/丑/未",
+          "酉/戌/丑/申",
+          "酉/戌/丑/辰",
+          "酉/戌/丑/酉",
+          "酉/戌/亥/丑",
+          "酉/戌/亥/亥",
+          "酉/戌/亥/午",
+          "酉/戌/亥/卯",
+          "酉/戌/亥/子",
+          "酉/戌/亥/寅",
+          "酉/戌/亥/巳",
+          "酉/戌/亥/戌",
+          "酉/戌/亥/未",
+          "酉/戌/亥/申",
+          "酉/戌/亥/辰",
+          "酉/戌/亥/酉",
+          "酉/戌/午/丑",
+          "酉/戌/午/亥",
+          "酉/戌/午/午",
+          "酉/戌/午/卯",
+          "酉/戌/午/子",
+          "酉/戌/午/寅",
+          "酉/戌/午/巳",
+          "酉/戌/午/戌",
+          "酉/戌/午/未",
+          "酉/戌/午/申",
+          "酉/戌/午/辰",
+          "酉/戌/午/酉",
+          "酉/戌/卯/丑",
+          "酉/戌/卯/亥",
+          "酉/戌/卯/午",
+          "酉/戌/卯/卯",
+          "酉/戌/卯/子",
+          "酉/戌/卯/寅",
+          "酉/戌/卯/巳",
+          "酉/戌/卯/戌",
+          "酉/戌/卯/未",
+          "酉/戌/卯/申",
+          "酉/戌/卯/辰",
+          "酉/戌/卯/酉",
+          "酉/戌/子/丑",
+          "酉/戌/子/亥",
+          "酉/戌/子/午",
+          "酉/戌/子/卯",
+          "酉/戌/子/子",
+          "酉/戌/子/寅",
+          "酉/戌/子/巳",
+          "酉/戌/子/戌",
+          "酉/戌/子/未",
+          "酉/戌/子/申",
+          "酉/戌/子/辰",
+          "酉/戌/子/酉",
+          "酉/戌/寅/丑",
+          "酉/戌/寅/亥",
+          "酉/戌/寅/午",
+          "酉/戌/寅/卯",
+          "酉/戌/寅/子",
+          "酉/戌/寅/寅",
+          "酉/戌/寅/巳",
+          "酉/戌/寅/戌",
+          "酉/戌/寅/未",
+          "酉/戌/寅/申",
+          "酉/戌/寅/辰",
+          "酉/戌/寅/酉",
+          "酉/戌/巳/丑",
+          "酉/戌/巳/亥",
+          "酉/戌/巳/午",
+          "酉/戌/巳/卯",
+          "酉/戌/巳/子",
+          "酉/戌/巳/寅",
+          "酉/戌/巳/巳",
+          "酉/戌/巳/戌",
+          "酉/戌/巳/未",
+          "酉/戌/巳/申",
+          "酉/戌/巳/辰",
+          "酉/戌/巳/酉",
+          "酉/戌/戌/丑",
+          "酉/戌/戌/亥",
+          "酉/戌/戌/午",
+          "酉/戌/戌/卯",
+          "酉/戌/戌/子",
+          "酉/戌/戌/寅",
+          "酉/戌/戌/巳",
+          "酉/戌/戌/戌",
+          "酉/戌/戌/未",
+          "酉/戌/戌/申",
+          "酉/戌/戌/辰",
+          "酉/戌/戌/酉",
+          "酉/戌/未/丑",
+          "酉/戌/未/亥",
+          "酉/戌/未/午",
+          "酉/戌/未/卯",
+          "酉/戌/未/子",
+          "酉/戌/未/寅",
+          "酉/戌/未/巳",
+          "酉/戌/未/戌",
+          "酉/戌/未/未",
+          "酉/戌/未/申",
+          "酉/戌/未/辰",
+          "酉/戌/未/酉",
+          "酉/戌/申/丑",
+          "酉/戌/申/亥",
+          "酉/戌/申/午",
+          "酉/戌/申/卯",
+          "酉/戌/申/子",
+          "酉/戌/申/寅",
+          "酉/戌/申/巳",
+          "酉/戌/申/戌",
+          "酉/戌/申/未",
+          "酉/戌/申/申",
+          "酉/戌/申/辰",
+          "酉/戌/申/酉",
+          "酉/戌/辰/丑",
+          "酉/戌/辰/亥",
+          "酉/戌/辰/午",
+          "酉/戌/辰/卯",
+          "酉/戌/辰/子",
+          "酉/戌/辰/寅",
+          "酉/戌/辰/巳",
+          "酉/戌/辰/戌",
+          "酉/戌/辰/未",
+          "酉/戌/辰/申",
+          "酉/戌/辰/辰",
+          "酉/戌/辰/酉",
+          "酉/戌/酉/丑",
+          "酉/戌/酉/亥",
+          "酉/戌/酉/午",
+          "酉/戌/酉/卯",
+          "酉/戌/酉/子",
+          "酉/戌/酉/寅",
+          "酉/戌/酉/巳",
+          "酉/戌/酉/戌",
+          "酉/戌/酉/未",
+          "酉/戌/酉/申",
+          "酉/戌/酉/辰",
+          "酉/戌/酉/酉"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 432,
+          "原局天机地支": 144,
+          "原局命宫地支": 432,
+          "大限命宫地支": 36,
+          "流年命宫地支": 36
+        }
+      }
+    },
+    {
+      "id": "Q0146",
+      "split": "development",
+      "group": 3,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0147",
+      "split": "development",
+      "group": 5,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0148",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "寅/未/丑/丑",
+          "寅/未/丑/亥",
+          "寅/未/丑/午",
+          "寅/未/丑/卯",
+          "寅/未/丑/子",
+          "寅/未/丑/寅",
+          "寅/未/丑/巳",
+          "寅/未/丑/戌",
+          "寅/未/丑/未",
+          "寅/未/丑/申",
+          "寅/未/丑/辰",
+          "寅/未/丑/酉",
+          "寅/未/亥/丑",
+          "寅/未/亥/亥",
+          "寅/未/亥/午",
+          "寅/未/亥/卯",
+          "寅/未/亥/子",
+          "寅/未/亥/寅",
+          "寅/未/亥/巳",
+          "寅/未/亥/戌",
+          "寅/未/亥/未",
+          "寅/未/亥/申",
+          "寅/未/亥/辰",
+          "寅/未/亥/酉",
+          "寅/未/午/丑",
+          "寅/未/午/亥",
+          "寅/未/午/午",
+          "寅/未/午/卯",
+          "寅/未/午/子",
+          "寅/未/午/寅",
+          "寅/未/午/巳",
+          "寅/未/午/戌",
+          "寅/未/午/未",
+          "寅/未/午/申",
+          "寅/未/午/辰",
+          "寅/未/午/酉",
+          "寅/未/卯/丑",
+          "寅/未/卯/亥",
+          "寅/未/卯/午",
+          "寅/未/卯/卯",
+          "寅/未/卯/子",
+          "寅/未/卯/寅",
+          "寅/未/卯/巳",
+          "寅/未/卯/戌",
+          "寅/未/卯/未",
+          "寅/未/卯/申",
+          "寅/未/卯/辰",
+          "寅/未/卯/酉",
+          "寅/未/子/丑",
+          "寅/未/子/亥",
+          "寅/未/子/午",
+          "寅/未/子/卯",
+          "寅/未/子/子",
+          "寅/未/子/寅",
+          "寅/未/子/巳",
+          "寅/未/子/戌",
+          "寅/未/子/未",
+          "寅/未/子/申",
+          "寅/未/子/辰",
+          "寅/未/子/酉",
+          "寅/未/寅/丑",
+          "寅/未/寅/亥",
+          "寅/未/寅/午",
+          "寅/未/寅/卯",
+          "寅/未/寅/子",
+          "寅/未/寅/寅",
+          "寅/未/寅/巳",
+          "寅/未/寅/戌",
+          "寅/未/寅/未",
+          "寅/未/寅/申",
+          "寅/未/寅/辰",
+          "寅/未/寅/酉",
+          "寅/未/巳/丑",
+          "寅/未/巳/亥",
+          "寅/未/巳/午",
+          "寅/未/巳/卯",
+          "寅/未/巳/子",
+          "寅/未/巳/寅",
+          "寅/未/巳/巳",
+          "寅/未/巳/戌",
+          "寅/未/巳/未",
+          "寅/未/巳/申",
+          "寅/未/巳/辰",
+          "寅/未/巳/酉",
+          "寅/未/戌/丑",
+          "寅/未/戌/亥",
+          "寅/未/戌/午",
+          "寅/未/戌/卯",
+          "寅/未/戌/子",
+          "寅/未/戌/寅",
+          "寅/未/戌/巳",
+          "寅/未/戌/戌",
+          "寅/未/戌/未",
+          "寅/未/戌/申",
+          "寅/未/戌/辰",
+          "寅/未/戌/酉",
+          "寅/未/未/丑",
+          "寅/未/未/亥",
+          "寅/未/未/午",
+          "寅/未/未/卯",
+          "寅/未/未/子",
+          "寅/未/未/寅",
+          "寅/未/未/巳",
+          "寅/未/未/戌",
+          "寅/未/未/未",
+          "寅/未/未/申",
+          "寅/未/未/辰",
+          "寅/未/未/酉",
+          "寅/未/申/丑",
+          "寅/未/申/亥",
+          "寅/未/申/午",
+          "寅/未/申/卯",
+          "寅/未/申/子",
+          "寅/未/申/寅",
+          "寅/未/申/巳",
+          "寅/未/申/戌",
+          "寅/未/申/未",
+          "寅/未/申/申",
+          "寅/未/申/辰",
+          "寅/未/申/酉",
+          "寅/未/辰/丑",
+          "寅/未/辰/亥",
+          "寅/未/辰/午",
+          "寅/未/辰/卯",
+          "寅/未/辰/子",
+          "寅/未/辰/寅",
+          "寅/未/辰/巳",
+          "寅/未/辰/戌",
+          "寅/未/辰/未",
+          "寅/未/辰/申",
+          "寅/未/辰/辰",
+          "寅/未/辰/酉",
+          "寅/未/酉/丑",
+          "寅/未/酉/亥",
+          "寅/未/酉/午",
+          "寅/未/酉/卯",
+          "寅/未/酉/子",
+          "寅/未/酉/寅",
+          "寅/未/酉/巳",
+          "寅/未/酉/戌",
+          "寅/未/酉/未",
+          "寅/未/酉/申",
+          "寅/未/酉/辰",
+          "寅/未/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0149",
+      "split": "development",
+      "group": 1,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0150",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "masked_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0151",
+      "split": "development",
+      "group": 3,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0152",
+      "split": "development",
+      "group": 4,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0153",
+      "split": "development",
+      "group": 3,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0154",
+      "split": "development",
+      "group": 1,
+      "scenario": "need_anchor",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "原局天机地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 1,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0155",
+      "split": "development",
+      "group": 1,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0156",
+      "split": "development",
+      "group": 5,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0157",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0158",
+      "split": "development",
+      "group": 4,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "辰"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0159",
+      "split": "development",
+      "group": 5,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0160",
+      "split": "development",
+      "group": 3,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0161",
+      "split": "development",
+      "group": 1,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0162",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0163",
+      "split": "development",
+      "group": 5,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "卯/辰/丑/丑",
+          "卯/辰/丑/亥",
+          "卯/辰/丑/午",
+          "卯/辰/丑/卯",
+          "卯/辰/丑/子",
+          "卯/辰/丑/寅",
+          "卯/辰/丑/巳",
+          "卯/辰/丑/戌",
+          "卯/辰/丑/未",
+          "卯/辰/丑/申",
+          "卯/辰/丑/辰",
+          "卯/辰/丑/酉",
+          "卯/辰/亥/丑",
+          "卯/辰/亥/亥",
+          "卯/辰/亥/午",
+          "卯/辰/亥/卯",
+          "卯/辰/亥/子",
+          "卯/辰/亥/寅",
+          "卯/辰/亥/巳",
+          "卯/辰/亥/戌",
+          "卯/辰/亥/未",
+          "卯/辰/亥/申",
+          "卯/辰/亥/辰",
+          "卯/辰/亥/酉",
+          "卯/辰/午/丑",
+          "卯/辰/午/亥",
+          "卯/辰/午/午",
+          "卯/辰/午/卯",
+          "卯/辰/午/子",
+          "卯/辰/午/寅",
+          "卯/辰/午/巳",
+          "卯/辰/午/戌",
+          "卯/辰/午/未",
+          "卯/辰/午/申",
+          "卯/辰/午/辰",
+          "卯/辰/午/酉",
+          "卯/辰/卯/丑",
+          "卯/辰/卯/亥",
+          "卯/辰/卯/午",
+          "卯/辰/卯/卯",
+          "卯/辰/卯/子",
+          "卯/辰/卯/寅",
+          "卯/辰/卯/巳",
+          "卯/辰/卯/戌",
+          "卯/辰/卯/未",
+          "卯/辰/卯/申",
+          "卯/辰/卯/辰",
+          "卯/辰/卯/酉",
+          "卯/辰/子/丑",
+          "卯/辰/子/亥",
+          "卯/辰/子/午",
+          "卯/辰/子/卯",
+          "卯/辰/子/子",
+          "卯/辰/子/寅",
+          "卯/辰/子/巳",
+          "卯/辰/子/戌",
+          "卯/辰/子/未",
+          "卯/辰/子/申",
+          "卯/辰/子/辰",
+          "卯/辰/子/酉",
+          "卯/辰/寅/丑",
+          "卯/辰/寅/亥",
+          "卯/辰/寅/午",
+          "卯/辰/寅/卯",
+          "卯/辰/寅/子",
+          "卯/辰/寅/寅",
+          "卯/辰/寅/巳",
+          "卯/辰/寅/戌",
+          "卯/辰/寅/未",
+          "卯/辰/寅/申",
+          "卯/辰/寅/辰",
+          "卯/辰/寅/酉",
+          "卯/辰/巳/丑",
+          "卯/辰/巳/亥",
+          "卯/辰/巳/午",
+          "卯/辰/巳/卯",
+          "卯/辰/巳/子",
+          "卯/辰/巳/寅",
+          "卯/辰/巳/巳",
+          "卯/辰/巳/戌",
+          "卯/辰/巳/未",
+          "卯/辰/巳/申",
+          "卯/辰/巳/辰",
+          "卯/辰/巳/酉",
+          "卯/辰/戌/丑",
+          "卯/辰/戌/亥",
+          "卯/辰/戌/午",
+          "卯/辰/戌/卯",
+          "卯/辰/戌/子",
+          "卯/辰/戌/寅",
+          "卯/辰/戌/巳",
+          "卯/辰/戌/戌",
+          "卯/辰/戌/未",
+          "卯/辰/戌/申",
+          "卯/辰/戌/辰",
+          "卯/辰/戌/酉",
+          "卯/辰/未/丑",
+          "卯/辰/未/亥",
+          "卯/辰/未/午",
+          "卯/辰/未/卯",
+          "卯/辰/未/子",
+          "卯/辰/未/寅",
+          "卯/辰/未/巳",
+          "卯/辰/未/戌",
+          "卯/辰/未/未",
+          "卯/辰/未/申",
+          "卯/辰/未/辰",
+          "卯/辰/未/酉",
+          "卯/辰/申/丑",
+          "卯/辰/申/亥",
+          "卯/辰/申/午",
+          "卯/辰/申/卯",
+          "卯/辰/申/子",
+          "卯/辰/申/寅",
+          "卯/辰/申/巳",
+          "卯/辰/申/戌",
+          "卯/辰/申/未",
+          "卯/辰/申/申",
+          "卯/辰/申/辰",
+          "卯/辰/申/酉",
+          "卯/辰/辰/丑",
+          "卯/辰/辰/亥",
+          "卯/辰/辰/午",
+          "卯/辰/辰/卯",
+          "卯/辰/辰/子",
+          "卯/辰/辰/寅",
+          "卯/辰/辰/巳",
+          "卯/辰/辰/戌",
+          "卯/辰/辰/未",
+          "卯/辰/辰/申",
+          "卯/辰/辰/辰",
+          "卯/辰/辰/酉",
+          "卯/辰/酉/丑",
+          "卯/辰/酉/亥",
+          "卯/辰/酉/午",
+          "卯/辰/酉/卯",
+          "卯/辰/酉/子",
+          "卯/辰/酉/寅",
+          "卯/辰/酉/巳",
+          "卯/辰/酉/戌",
+          "卯/辰/酉/未",
+          "卯/辰/酉/申",
+          "卯/辰/酉/辰",
+          "卯/辰/酉/酉",
+          "巳/辰/丑/丑",
+          "巳/辰/丑/亥",
+          "巳/辰/丑/午",
+          "巳/辰/丑/卯",
+          "巳/辰/丑/子",
+          "巳/辰/丑/寅",
+          "巳/辰/丑/巳",
+          "巳/辰/丑/戌",
+          "巳/辰/丑/未",
+          "巳/辰/丑/申",
+          "巳/辰/丑/辰",
+          "巳/辰/丑/酉",
+          "巳/辰/亥/丑",
+          "巳/辰/亥/亥",
+          "巳/辰/亥/午",
+          "巳/辰/亥/卯",
+          "巳/辰/亥/子",
+          "巳/辰/亥/寅",
+          "巳/辰/亥/巳",
+          "巳/辰/亥/戌",
+          "巳/辰/亥/未",
+          "巳/辰/亥/申",
+          "巳/辰/亥/辰",
+          "巳/辰/亥/酉",
+          "巳/辰/午/丑",
+          "巳/辰/午/亥",
+          "巳/辰/午/午",
+          "巳/辰/午/卯",
+          "巳/辰/午/子",
+          "巳/辰/午/寅",
+          "巳/辰/午/巳",
+          "巳/辰/午/戌",
+          "巳/辰/午/未",
+          "巳/辰/午/申",
+          "巳/辰/午/辰",
+          "巳/辰/午/酉",
+          "巳/辰/卯/丑",
+          "巳/辰/卯/亥",
+          "巳/辰/卯/午",
+          "巳/辰/卯/卯",
+          "巳/辰/卯/子",
+          "巳/辰/卯/寅",
+          "巳/辰/卯/巳",
+          "巳/辰/卯/戌",
+          "巳/辰/卯/未",
+          "巳/辰/卯/申",
+          "巳/辰/卯/辰",
+          "巳/辰/卯/酉",
+          "巳/辰/子/丑",
+          "巳/辰/子/亥",
+          "巳/辰/子/午",
+          "巳/辰/子/卯",
+          "巳/辰/子/子",
+          "巳/辰/子/寅",
+          "巳/辰/子/巳",
+          "巳/辰/子/戌",
+          "巳/辰/子/未",
+          "巳/辰/子/申",
+          "巳/辰/子/辰",
+          "巳/辰/子/酉",
+          "巳/辰/寅/丑",
+          "巳/辰/寅/亥",
+          "巳/辰/寅/午",
+          "巳/辰/寅/卯",
+          "巳/辰/寅/子",
+          "巳/辰/寅/寅",
+          "巳/辰/寅/巳",
+          "巳/辰/寅/戌",
+          "巳/辰/寅/未",
+          "巳/辰/寅/申",
+          "巳/辰/寅/辰",
+          "巳/辰/寅/酉",
+          "巳/辰/巳/丑",
+          "巳/辰/巳/亥",
+          "巳/辰/巳/午",
+          "巳/辰/巳/卯",
+          "巳/辰/巳/子",
+          "巳/辰/巳/寅",
+          "巳/辰/巳/巳",
+          "巳/辰/巳/戌",
+          "巳/辰/巳/未",
+          "巳/辰/巳/申",
+          "巳/辰/巳/辰",
+          "巳/辰/巳/酉",
+          "巳/辰/戌/丑",
+          "巳/辰/戌/亥",
+          "巳/辰/戌/午",
+          "巳/辰/戌/卯",
+          "巳/辰/戌/子",
+          "巳/辰/戌/寅",
+          "巳/辰/戌/巳",
+          "巳/辰/戌/戌",
+          "巳/辰/戌/未",
+          "巳/辰/戌/申",
+          "巳/辰/戌/辰",
+          "巳/辰/戌/酉",
+          "巳/辰/未/丑",
+          "巳/辰/未/亥",
+          "巳/辰/未/午",
+          "巳/辰/未/卯",
+          "巳/辰/未/子",
+          "巳/辰/未/寅",
+          "巳/辰/未/巳",
+          "巳/辰/未/戌",
+          "巳/辰/未/未",
+          "巳/辰/未/申",
+          "巳/辰/未/辰",
+          "巳/辰/未/酉",
+          "巳/辰/申/丑",
+          "巳/辰/申/亥",
+          "巳/辰/申/午",
+          "巳/辰/申/卯",
+          "巳/辰/申/子",
+          "巳/辰/申/寅",
+          "巳/辰/申/巳",
+          "巳/辰/申/戌",
+          "巳/辰/申/未",
+          "巳/辰/申/申",
+          "巳/辰/申/辰",
+          "巳/辰/申/酉",
+          "巳/辰/辰/丑",
+          "巳/辰/辰/亥",
+          "巳/辰/辰/午",
+          "巳/辰/辰/卯",
+          "巳/辰/辰/子",
+          "巳/辰/辰/寅",
+          "巳/辰/辰/巳",
+          "巳/辰/辰/戌",
+          "巳/辰/辰/未",
+          "巳/辰/辰/申",
+          "巳/辰/辰/辰",
+          "巳/辰/辰/酉",
+          "巳/辰/酉/丑",
+          "巳/辰/酉/亥",
+          "巳/辰/酉/午",
+          "巳/辰/酉/卯",
+          "巳/辰/酉/子",
+          "巳/辰/酉/寅",
+          "巳/辰/酉/巳",
+          "巳/辰/酉/戌",
+          "巳/辰/酉/未",
+          "巳/辰/酉/申",
+          "巳/辰/酉/辰",
+          "巳/辰/酉/酉",
+          "未/辰/丑/丑",
+          "未/辰/丑/亥",
+          "未/辰/丑/午",
+          "未/辰/丑/卯",
+          "未/辰/丑/子",
+          "未/辰/丑/寅",
+          "未/辰/丑/巳",
+          "未/辰/丑/戌",
+          "未/辰/丑/未",
+          "未/辰/丑/申",
+          "未/辰/丑/辰",
+          "未/辰/丑/酉",
+          "未/辰/亥/丑",
+          "未/辰/亥/亥",
+          "未/辰/亥/午",
+          "未/辰/亥/卯",
+          "未/辰/亥/子",
+          "未/辰/亥/寅",
+          "未/辰/亥/巳",
+          "未/辰/亥/戌",
+          "未/辰/亥/未",
+          "未/辰/亥/申",
+          "未/辰/亥/辰",
+          "未/辰/亥/酉",
+          "未/辰/午/丑",
+          "未/辰/午/亥",
+          "未/辰/午/午",
+          "未/辰/午/卯",
+          "未/辰/午/子",
+          "未/辰/午/寅",
+          "未/辰/午/巳",
+          "未/辰/午/戌",
+          "未/辰/午/未",
+          "未/辰/午/申",
+          "未/辰/午/辰",
+          "未/辰/午/酉",
+          "未/辰/卯/丑",
+          "未/辰/卯/亥",
+          "未/辰/卯/午",
+          "未/辰/卯/卯",
+          "未/辰/卯/子",
+          "未/辰/卯/寅",
+          "未/辰/卯/巳",
+          "未/辰/卯/戌",
+          "未/辰/卯/未",
+          "未/辰/卯/申",
+          "未/辰/卯/辰",
+          "未/辰/卯/酉",
+          "未/辰/子/丑",
+          "未/辰/子/亥",
+          "未/辰/子/午",
+          "未/辰/子/卯",
+          "未/辰/子/子",
+          "未/辰/子/寅",
+          "未/辰/子/巳",
+          "未/辰/子/戌",
+          "未/辰/子/未",
+          "未/辰/子/申",
+          "未/辰/子/辰",
+          "未/辰/子/酉",
+          "未/辰/寅/丑",
+          "未/辰/寅/亥",
+          "未/辰/寅/午",
+          "未/辰/寅/卯",
+          "未/辰/寅/子",
+          "未/辰/寅/寅",
+          "未/辰/寅/巳",
+          "未/辰/寅/戌",
+          "未/辰/寅/未",
+          "未/辰/寅/申",
+          "未/辰/寅/辰",
+          "未/辰/寅/酉",
+          "未/辰/巳/丑",
+          "未/辰/巳/亥",
+          "未/辰/巳/午",
+          "未/辰/巳/卯",
+          "未/辰/巳/子",
+          "未/辰/巳/寅",
+          "未/辰/巳/巳",
+          "未/辰/巳/戌",
+          "未/辰/巳/未",
+          "未/辰/巳/申",
+          "未/辰/巳/辰",
+          "未/辰/巳/酉",
+          "未/辰/戌/丑",
+          "未/辰/戌/亥",
+          "未/辰/戌/午",
+          "未/辰/戌/卯",
+          "未/辰/戌/子",
+          "未/辰/戌/寅",
+          "未/辰/戌/巳",
+          "未/辰/戌/戌",
+          "未/辰/戌/未",
+          "未/辰/戌/申",
+          "未/辰/戌/辰",
+          "未/辰/戌/酉",
+          "未/辰/未/丑",
+          "未/辰/未/亥",
+          "未/辰/未/午",
+          "未/辰/未/卯",
+          "未/辰/未/子",
+          "未/辰/未/寅",
+          "未/辰/未/巳",
+          "未/辰/未/戌",
+          "未/辰/未/未",
+          "未/辰/未/申",
+          "未/辰/未/辰",
+          "未/辰/未/酉",
+          "未/辰/申/丑",
+          "未/辰/申/亥",
+          "未/辰/申/午",
+          "未/辰/申/卯",
+          "未/辰/申/子",
+          "未/辰/申/寅",
+          "未/辰/申/巳",
+          "未/辰/申/戌",
+          "未/辰/申/未",
+          "未/辰/申/申",
+          "未/辰/申/辰",
+          "未/辰/申/酉",
+          "未/辰/辰/丑",
+          "未/辰/辰/亥",
+          "未/辰/辰/午",
+          "未/辰/辰/卯",
+          "未/辰/辰/子",
+          "未/辰/辰/寅",
+          "未/辰/辰/巳",
+          "未/辰/辰/戌",
+          "未/辰/辰/未",
+          "未/辰/辰/申",
+          "未/辰/辰/辰",
+          "未/辰/辰/酉",
+          "未/辰/酉/丑",
+          "未/辰/酉/亥",
+          "未/辰/酉/午",
+          "未/辰/酉/卯",
+          "未/辰/酉/子",
+          "未/辰/酉/寅",
+          "未/辰/酉/巳",
+          "未/辰/酉/戌",
+          "未/辰/酉/未",
+          "未/辰/酉/申",
+          "未/辰/酉/辰",
+          "未/辰/酉/酉"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 432,
+          "原局天机地支": 144,
+          "原局命宫地支": 432,
+          "大限命宫地支": 36,
+          "流年命宫地支": 36
+        }
+      }
+    },
+    {
+      "id": "Q0164",
+      "split": "development",
+      "group": 1,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0165",
+      "split": "development",
+      "group": 1,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "酉"
+        ],
+        "candidate_count": 432,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0166",
+      "split": "development",
+      "group": 1,
+      "scenario": "known_cell",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "未"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0167",
+      "split": "development",
+      "group": 5,
+      "scenario": "need_anchor",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "原局天机地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 1,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0168",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0169",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0170",
+      "split": "development",
+      "group": 4,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0171",
+      "split": "development",
+      "group": 1,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "丑"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0172",
+      "split": "development",
+      "group": 3,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "戌"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0173",
+      "split": "development",
+      "group": 5,
+      "scenario": "masked_cell",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0174",
+      "split": "development",
+      "group": 0,
+      "scenario": "valid_answer",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "财"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0175",
+      "split": "development",
+      "group": 3,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0176",
+      "split": "development",
+      "group": 5,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0177",
+      "split": "development",
+      "group": 1,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "未"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0178",
+      "split": "development",
+      "group": 5,
+      "scenario": "wrong_layer_conflict",
+      "task": "direct",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0179",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "duplicate_natal_source",
+      "task": "explain",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "寅"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0180",
+      "split": "development",
+      "group": 0,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0181",
+      "split": "development",
+      "group": 5,
+      "scenario": "other_layer_unknown",
+      "task": "direct",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0182",
+      "split": "development",
+      "group": 5,
+      "scenario": "need_anchor",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "原局天机地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 1,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0183",
+      "split": "holdout",
+      "group": 2,
+      "scenario": "target_local_unique",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "官"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0184",
+      "split": "development",
+      "group": 5,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0185",
+      "split": "development",
+      "group": 3,
+      "scenario": "need_anchor",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "原局天机地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 1,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0186",
+      "split": "development",
+      "group": 5,
+      "scenario": "already_local_unique",
+      "task": "choose",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "戌"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 1
+        }
+      }
+    },
+    {
+      "id": "Q0187",
+      "split": "development",
+      "group": 0,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "子"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0188",
+      "split": "development",
+      "group": 0,
+      "scenario": "contradictory_answer",
+      "task": "explain",
+      "gold": {
+        "status": "conflict",
+        "values": [],
+        "candidate_count": 0,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0189",
+      "split": "development",
+      "group": 5,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0190",
+      "split": "development",
+      "group": 0,
+      "scenario": "absolute_star",
+      "task": "direct",
+      "gold": {
+        "status": "determined",
+        "values": [
+          "午"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0191",
+      "split": "development",
+      "group": 0,
+      "scenario": "one_target_unknown",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 1,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0192",
+      "split": "development",
+      "group": 1,
+      "scenario": "missing_answer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": null
+    },
+    {
+      "id": "Q0193",
+      "split": "development",
+      "group": 4,
+      "scenario": "full_state_budget_one",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "辰/丑/丑/丑",
+          "辰/丑/丑/亥",
+          "辰/丑/丑/午",
+          "辰/丑/丑/卯",
+          "辰/丑/丑/子",
+          "辰/丑/丑/寅",
+          "辰/丑/丑/巳",
+          "辰/丑/丑/戌",
+          "辰/丑/丑/未",
+          "辰/丑/丑/申",
+          "辰/丑/丑/辰",
+          "辰/丑/丑/酉",
+          "辰/丑/亥/丑",
+          "辰/丑/亥/亥",
+          "辰/丑/亥/午",
+          "辰/丑/亥/卯",
+          "辰/丑/亥/子",
+          "辰/丑/亥/寅",
+          "辰/丑/亥/巳",
+          "辰/丑/亥/戌",
+          "辰/丑/亥/未",
+          "辰/丑/亥/申",
+          "辰/丑/亥/辰",
+          "辰/丑/亥/酉",
+          "辰/丑/午/丑",
+          "辰/丑/午/亥",
+          "辰/丑/午/午",
+          "辰/丑/午/卯",
+          "辰/丑/午/子",
+          "辰/丑/午/寅",
+          "辰/丑/午/巳",
+          "辰/丑/午/戌",
+          "辰/丑/午/未",
+          "辰/丑/午/申",
+          "辰/丑/午/辰",
+          "辰/丑/午/酉",
+          "辰/丑/卯/丑",
+          "辰/丑/卯/亥",
+          "辰/丑/卯/午",
+          "辰/丑/卯/卯",
+          "辰/丑/卯/子",
+          "辰/丑/卯/寅",
+          "辰/丑/卯/巳",
+          "辰/丑/卯/戌",
+          "辰/丑/卯/未",
+          "辰/丑/卯/申",
+          "辰/丑/卯/辰",
+          "辰/丑/卯/酉",
+          "辰/丑/子/丑",
+          "辰/丑/子/亥",
+          "辰/丑/子/午",
+          "辰/丑/子/卯",
+          "辰/丑/子/子",
+          "辰/丑/子/寅",
+          "辰/丑/子/巳",
+          "辰/丑/子/戌",
+          "辰/丑/子/未",
+          "辰/丑/子/申",
+          "辰/丑/子/辰",
+          "辰/丑/子/酉",
+          "辰/丑/寅/丑",
+          "辰/丑/寅/亥",
+          "辰/丑/寅/午",
+          "辰/丑/寅/卯",
+          "辰/丑/寅/子",
+          "辰/丑/寅/寅",
+          "辰/丑/寅/巳",
+          "辰/丑/寅/戌",
+          "辰/丑/寅/未",
+          "辰/丑/寅/申",
+          "辰/丑/寅/辰",
+          "辰/丑/寅/酉",
+          "辰/丑/巳/丑",
+          "辰/丑/巳/亥",
+          "辰/丑/巳/午",
+          "辰/丑/巳/卯",
+          "辰/丑/巳/子",
+          "辰/丑/巳/寅",
+          "辰/丑/巳/巳",
+          "辰/丑/巳/戌",
+          "辰/丑/巳/未",
+          "辰/丑/巳/申",
+          "辰/丑/巳/辰",
+          "辰/丑/巳/酉",
+          "辰/丑/戌/丑",
+          "辰/丑/戌/亥",
+          "辰/丑/戌/午",
+          "辰/丑/戌/卯",
+          "辰/丑/戌/子",
+          "辰/丑/戌/寅",
+          "辰/丑/戌/巳",
+          "辰/丑/戌/戌",
+          "辰/丑/戌/未",
+          "辰/丑/戌/申",
+          "辰/丑/戌/辰",
+          "辰/丑/戌/酉",
+          "辰/丑/未/丑",
+          "辰/丑/未/亥",
+          "辰/丑/未/午",
+          "辰/丑/未/卯",
+          "辰/丑/未/子",
+          "辰/丑/未/寅",
+          "辰/丑/未/巳",
+          "辰/丑/未/戌",
+          "辰/丑/未/未",
+          "辰/丑/未/申",
+          "辰/丑/未/辰",
+          "辰/丑/未/酉",
+          "辰/丑/申/丑",
+          "辰/丑/申/亥",
+          "辰/丑/申/午",
+          "辰/丑/申/卯",
+          "辰/丑/申/子",
+          "辰/丑/申/寅",
+          "辰/丑/申/巳",
+          "辰/丑/申/戌",
+          "辰/丑/申/未",
+          "辰/丑/申/申",
+          "辰/丑/申/辰",
+          "辰/丑/申/酉",
+          "辰/丑/辰/丑",
+          "辰/丑/辰/亥",
+          "辰/丑/辰/午",
+          "辰/丑/辰/卯",
+          "辰/丑/辰/子",
+          "辰/丑/辰/寅",
+          "辰/丑/辰/巳",
+          "辰/丑/辰/戌",
+          "辰/丑/辰/未",
+          "辰/丑/辰/申",
+          "辰/丑/辰/辰",
+          "辰/丑/辰/酉",
+          "辰/丑/酉/丑",
+          "辰/丑/酉/亥",
+          "辰/丑/酉/午",
+          "辰/丑/酉/卯",
+          "辰/丑/酉/子",
+          "辰/丑/酉/寅",
+          "辰/丑/酉/巳",
+          "辰/丑/酉/戌",
+          "辰/丑/酉/未",
+          "辰/丑/酉/申",
+          "辰/丑/酉/辰",
+          "辰/丑/酉/酉"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "大限命宫地支",
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 144,
+          "原局天机地支": 144,
+          "原局命宫地支": 144,
+          "大限命宫地支": 12,
+          "流年命宫地支": 12
+        }
+      }
+    },
+    {
+      "id": "Q0194",
+      "split": "development",
+      "group": 1,
+      "scenario": "zero_budget",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 1728,
+        "source_ids": [
+          "s1"
+        ]
+      },
+      "query": {
+        "best": [
+          "STOP"
+        ],
+        "scores": {
+          "STOP": 12
+        }
+      }
+    },
+    {
+      "id": "Q0195",
+      "split": "development",
+      "group": 4,
+      "scenario": "role_query",
+      "task": "choose",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "兄",
+          "友",
+          "命",
+          "夫",
+          "子",
+          "官",
+          "父",
+          "田",
+          "疾",
+          "福",
+          "财",
+          "迁"
+        ],
+        "candidate_count": 144,
+        "source_ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      "query": {
+        "best": [
+          "流年命宫地支"
+        ],
+        "scores": {
+          "STOP": 12,
+          "原局天机地支": 12,
+          "原局命宫地支": 12,
+          "大限命宫地支": 12,
+          "流年命宫地支": 1
+        }
+      }
+    },
+    {
+      "id": "Q0196",
+      "split": "development",
+      "group": 0,
+      "scenario": "answer_other_layer",
+      "task": "explain",
+      "gold": {
+        "status": "ambiguous",
+        "values": [
+          "丑",
+          "亥",
+          "午",
+          "卯",
+          "子",
+          "寅",
+          "巳",
+          "戌",
+          "未",
+          "申",
+          "辰",
+          "酉"
+        ],
+        "candidate_count": 12,
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "query": null
+    }
+  ],
+  "model": {
+    "evaluated": false,
+    "reason": "no independent isolated model execution; deterministic gold and mutation scoring only; repo-visible generator and answers are not sealed blind benchmark"
+  },
+  "limits": [
+    "same abstract layouts, no actual dates",
+    "17 derived templates per anchor before quarantine; correlated, not independent observations",
+    "one-step minimax on requested target; no claim of general adaptive strategy optimality",
+    "source count is distinct stated provenance IDs, not independence proof",
+    "synthetic layout formulas public, generator correlations and IDs reproducible; requires newly sealed group evaluation for model claims"
+  ]
+}
