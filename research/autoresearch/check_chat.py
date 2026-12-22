@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BRANCH = "research/ziwei-autoresearch-pilot"
 # Refresh only when deliberately revising CHAT.md. Ignore line endings at checkout.
-PROMPT_SHA256 = "a612eb7c479f457c2160ce299d72c184d2f3f805669b729ee630096bdc9bc344"
+PROMPT_SHA256 = "a0121afc7111968ba23ff076ea5a75ed2b605d1b601a85015133c790c6681d46"
 EXPERIMENT = re.compile(r"E[0-9]{3,}(?![0-9])")
 
 
@@ -16,7 +16,7 @@ def check(root=ROOT, seen_last=None):
     plan = (root / "CHAT.md").read_text(encoding="utf-8")
     sections = re.findall(r"^## ([0-9]+)\s", plan, re.M)
     if sections != list("12345678") or not plan.rstrip().endswith(
-        "**聊天版 1.0 完｜第 1 至 8 节齐全。**"
+        "**聊天版 1.1 完｜第 1 至 8 节齐全。**"
     ):
         raise ValueError("提示词缺段、末行不全或版本变化，请重新核对全文")
     if hashlib.sha256(plan.rstrip().encode("utf-8")).hexdigest() != PROMPT_SHA256:
@@ -60,5 +60,5 @@ if __name__ == "__main__":
         last, report, todo = check(seen_last=args.seen_last)
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SystemExit(f"需要复核｜{exc}") from None
-    print(f"本地文件结构一致｜聊天版 1.0｜{last}｜{report}\n下一步｜{todo}")
+    print(f"本地文件结构一致｜聊天版 1.1｜{last}｜{report}\n下一步｜{todo}")
     print("还须人工或通过仓库工具核实远端提交、具体结果和结论边界。")

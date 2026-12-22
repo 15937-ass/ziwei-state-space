@@ -1,0 +1,55 @@
+{
+  "E030_sha256": "ca465370ac575ea1c7c278070baf8f4f0a93fbd3b69ed94d8345f4275b87822d",
+  "groups": 29,
+  "queries": 65,
+  "exact_max": 30,
+  "lean_status": "checked",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "compiler": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "checker_sha256": "c1106a612387dc898448776da72c29dbf5213e466198b267471f92095992b834",
+  "files": {
+    "Proofs.lean": {
+      "sha256": "979d769d7588ce43e30c041e3de0ae6b4fc57ab8d36455f0c3845d127e878650",
+      "axioms": {
+        "Ziwei.required_positive": [
+          "propext"
+        ],
+        "Ziwei.unknown_preserved": [
+          "propext"
+        ],
+        "Ziwei.time_separation": [
+          "propext"
+        ],
+        "Ziwei.lost_information": [],
+        "Ziwei.latent_nonunique": []
+      }
+    },
+    "E030.lean": {
+      "sha256": "c6b02d9d6bf3ee2a170b145782026180d6c44c9dcffd4ac4e694b828c8d55146",
+      "axioms": {
+        "Ziwei.E030.one_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Ziwei.E030.total_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Ziwei.E030.frozen_size": [],
+        "Ziwei.E030.frozen_valid": [],
+        "Ziwei.E030.frozen_cap": [],
+        "Ziwei.E030.exact_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Ziwei.E030.attainable": [
+          "Classical.choice",
+          "propext"
+        ]
+      }
+    }
+  }
+}
