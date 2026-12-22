@@ -1,0 +1,232 @@
+{
+  "experiment": "E051",
+  "input_commit": "5568236fe481c471e01dc167772c33112bbaf3af",
+  "table_matches": 40,
+  "carrier_count": 14,
+  "carriers": [
+    "天同",
+    "天府",
+    "天机",
+    "天梁",
+    "太阳",
+    "太阴",
+    "巨门",
+    "廉贞",
+    "文昌",
+    "文曲",
+    "武曲",
+    "破军",
+    "紫微",
+    "贪狼"
+  ],
+  "single": {
+    "禄": {
+      "n": 10,
+      "unique": 10,
+      "ambiguous": 0,
+      "miss": 0,
+      "witnesses": []
+    },
+    "权": {
+      "n": 10,
+      "unique": 10,
+      "ambiguous": 0,
+      "miss": 0,
+      "witnesses": []
+    },
+    "科": {
+      "n": 10,
+      "unique": 8,
+      "ambiguous": 2,
+      "miss": 0,
+      "witnesses": [
+        {
+          "star": "天府",
+          "stems": [
+            "庚",
+            "壬"
+          ]
+        },
+        {
+          "star": "天府",
+          "stems": [
+            "庚",
+            "壬"
+          ]
+        }
+      ]
+    },
+    "忌": {
+      "n": 10,
+      "unique": 10,
+      "ambiguous": 0,
+      "miss": 0,
+      "witnesses": []
+    }
+  },
+  "unlabeled": {
+    "n": 40,
+    "unique": 0,
+    "ambiguous": 40,
+    "max_exact": 14
+  },
+  "pair": {
+    "n": 60,
+    "unique": 60
+  },
+  "full": {
+    "n": 10,
+    "unique": 10
+  },
+  "legal": {
+    "n": 56,
+    "unique": 38,
+    "ambiguous": 1,
+    "conflict": 17
+  },
+  "locations": {
+    "cases": 1440,
+    "marks": 5760,
+    "known": 5760,
+    "missingHour": {
+      "n": 5760,
+      "unknown": 576,
+      "identityPreserved": 1440
+    },
+    "missingAnchor": {
+      "n": 5760,
+      "unknown": 5184,
+      "identityPreserved": 1440
+    },
+    "samePalaceCases": 478,
+    "firstSamePalace": {
+      "z": "子",
+      "hour": "子",
+      "stem": "丁",
+      "records": [
+        {
+          "sourceLayer": "NATAL",
+          "sourceStem": "丁",
+          "kind": "禄",
+          "carrier": "太阴",
+          "site": "巳"
+        },
+        {
+          "sourceLayer": "NATAL",
+          "sourceStem": "丁",
+          "kind": "权",
+          "carrier": "天同",
+          "site": "未"
+        },
+        {
+          "sourceLayer": "NATAL",
+          "sourceStem": "丁",
+          "kind": "科",
+          "carrier": "天机",
+          "site": "亥"
+        },
+        {
+          "sourceLayer": "NATAL",
+          "sourceStem": "丁",
+          "kind": "忌",
+          "carrier": "巨门",
+          "site": "未"
+        }
+      ]
+    },
+    "missingStem": 1440,
+    "missingLayer": 1440
+  },
+  "synthetic_layers": {
+    "n": 1000,
+    "total": 12000,
+    "unique_layer_records": 12000,
+    "pooled_duplicates_cases": 328,
+    "pooled_removed": 1214,
+    "distinct_carrier_collisions": 906,
+    "collision_examples": [
+      {
+        "stems": [
+          "甲",
+          "甲",
+          "甲"
+        ],
+        "duplicate": [
+          "禄|廉贞",
+          "权|破军",
+          "科|武曲",
+          "忌|太阳",
+          "禄|廉贞",
+          "权|破军",
+          "科|武曲",
+          "忌|太阳"
+        ]
+      },
+      {
+        "stems": [
+          "甲",
+          "甲",
+          "乙"
+        ],
+        "duplicate": [
+          "禄|廉贞",
+          "权|破军",
+          "科|武曲",
+          "忌|太阳"
+        ]
+      },
+      {
+        "stems": [
+          "甲",
+          "甲",
+          "丙"
+        ],
+        "duplicate": [
+          "禄|廉贞",
+          "权|破军",
+          "科|武曲",
+          "忌|太阳"
+        ]
+      }
+    ],
+    "natal_unchanged": 1000,
+    "encoding": {
+      "typed": {
+        "keys": 1000,
+        "unique_inputs": 1000,
+        "max_exact": 1000,
+        "max_candidates": 1,
+        "first_ambiguous": null
+      },
+      "pooled_pairs": {
+        "keys": 175,
+        "unique_inputs": 10,
+        "max_exact": 175,
+        "max_candidates": 6,
+        "first_ambiguous": [
+          "甲甲乙",
+          "甲乙甲",
+          "甲乙乙",
+          "乙甲甲",
+          "乙甲乙",
+          "乙乙甲"
+        ]
+      },
+      "pooled_carriers": {
+        "keys": 166,
+        "unique_inputs": 10,
+        "max_exact": 166,
+        "max_candidates": 12,
+        "first_ambiguous": [
+          "甲甲乙",
+          "甲乙甲",
+          "甲乙乙",
+          "乙甲甲",
+          "乙甲乙",
+          "乙乙甲"
+        ]
+      }
+    }
+  },
+  "lean_status": "not_run"
+}
