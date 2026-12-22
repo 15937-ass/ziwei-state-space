@@ -1,0 +1,381 @@
+{
+  "experiment": "E037",
+  "stage": "A/H0/H2/H5",
+  "input_commit": "94e01405392a6498d4d46a6d8dd18fcae53216f9",
+  "source": {
+    "id": "SRC-ZZ-002",
+    "baseline_blob": "ebb1e332d897b5b72b951a3c7be7f1df93f7f984",
+    "E036_blob": "153186fb6e8a0cf084983681fc7de64f72e9958f",
+    "method": "reuse pinned #757 claims and E036 extracted text/sidecars, not fresh visual verification",
+    "pages": [
+      9,
+      19,
+      20
+    ]
+  },
+  "card": {
+    "question": "Can a conditional relation gate preserve necessary conditions and explicitly unresolved connective better than ungated or default-filled surrogates?",
+    "allowed": "only the local typed predicates in each rule; T/F/U supplied artificially, no chart generator or numeric threshold",
+    "primary": "false permits among reference F/U; retained permits among reference T; exact 3-state agreement, per rule and pooled as synthetic checks",
+    "controls": [
+      "ungated applicability always T",
+      "optimistic local OR and U->F",
+      "consensus of AND/OR alternatives with three-valued input",
+      "independent enumeration of binary completions and connective variants"
+    ],
+    "stop": "if gate cannot be resolved, record U; no prediction score or learned parameter",
+    "limits": "reference is researcher-authored structural contract, not independent gold. AND/OR are two tested hypotheses, not exhaustive linguistic meanings. Gate T means local necessary check only; no final event or valence."
+  },
+  "rules": [
+    {
+      "id": "ZZ-TY-009",
+      "fields": [
+        "sun_temple",
+        "excess_emitting_meet"
+      ],
+      "meaning": "太阳入庙且会合过多发射性星曜，局部风险检查；过多阈值未定义"
+    },
+    {
+      "id": "ZZ-TY-016",
+      "fields": [
+        "sun_excess"
+      ],
+      "meaning": "太阳过强，建议查收敛性调节；不等于具体星曜已有效"
+    },
+    {
+      "id": "ZZ-TY-017",
+      "fields": [
+        "sun_deficit"
+      ],
+      "meaning": "太阳光热不足，建议查发射性帮助；不由地支自动赋状态"
+    },
+    {
+      "id": "ZZ-TYI-005",
+      "fields": [
+        "moon_fallen",
+        "moon_ji",
+        "converging_meet"
+      ],
+      "meaning": "过度收敛的来源分支，内连接未决，外层或明确"
+    },
+    {
+      "id": "ZZ-TYI-006",
+      "fields": [
+        "moon_fallen",
+        "moon_ji",
+        "converging_meet",
+        "sun_temple",
+        "sun_lu",
+        "sun_moon_four"
+      ],
+      "meaning": "从005来源分支检查太阳补偿，太阳入庙或化禄且三方四正同会；不等于状态已改善"
+    },
+    {
+      "id": "ZZ-TYI-007",
+      "fields": [
+        "moon_temple",
+        "moon_auspicious_transform",
+        "moderate_convergence"
+      ],
+      "meaning": "适度内敛的局部支持条件"
+    },
+    {
+      "id": "ZZ-TYI-008",
+      "fields": [
+        "moon_temple",
+        "moon_auspicious_transform",
+        "listed_risk_meet"
+      ],
+      "meaning": "指定星曜相遇的风险分支，不倒推星曜方向"
+    },
+    {
+      "id": "ZZ-TYI-Y01",
+      "fields": [
+        "fire_bell_present",
+        "moon_state_known"
+      ],
+      "meaning": "若出现火铃须查当前敛射状态；资料未定义从状态到喜忌的映射，本检查仅表示可进入语义审查"
+    }
+  ],
+  "mutations": [
+    {
+      "id": "M01",
+      "rule": "ZZ-TY-009",
+      "facts": [
+        [
+          "sun_temple",
+          "T"
+        ]
+      ],
+      "extra": {
+        "raw_auxiliary_count": 9
+      },
+      "expected": "U",
+      "why": "没有数量阈值，不用星数替代过多"
+    },
+    {
+      "id": "M02",
+      "rule": "ZZ-TYI-006",
+      "facts": [
+        [
+          "converging_meet",
+          "T"
+        ],
+        [
+          "sun_temple",
+          "F"
+        ],
+        [
+          "moon_lu",
+          "T"
+        ],
+        [
+          "sun_moon_four",
+          "T"
+        ]
+      ],
+      "expected": "U",
+      "why": "太阴化禄不是太阳化禄；太阳化禄未知"
+    },
+    {
+      "id": "M03",
+      "rule": "ZZ-TYI-006",
+      "facts": [
+        [
+          "converging_meet",
+          "T"
+        ],
+        [
+          "sun_temple",
+          "F"
+        ],
+        [
+          "sun_lu",
+          "F"
+        ],
+        [
+          "moon_lu",
+          "T"
+        ],
+        [
+          "sun_moon_four",
+          "T"
+        ]
+      ],
+      "expected": "F",
+      "why": "太阳自身两条件均否，错误主体不能放行"
+    },
+    {
+      "id": "M04",
+      "rule": "ZZ-TYI-006",
+      "facts": [
+        [
+          "converging_meet",
+          "T"
+        ],
+        [
+          "sun_lu",
+          "T"
+        ]
+      ],
+      "expected": "U",
+      "why": "三方四正关系缺失"
+    },
+    {
+      "id": "M05",
+      "rule": "ZZ-TYI-006",
+      "facts": [
+        [
+          "converging_meet",
+          "T"
+        ],
+        [
+          "sun_lu",
+          "T"
+        ],
+        [
+          "sun_moon_four",
+          "F"
+        ],
+        [
+          "other_four",
+          "T"
+        ]
+      ],
+      "expected": "F",
+      "why": "别的星对会合不替代本关系"
+    },
+    {
+      "id": "M06",
+      "rule": "ZZ-TYI-005",
+      "facts": [
+        [
+          "moon_fallen",
+          "T"
+        ],
+        [
+          "moon_ji",
+          "F"
+        ],
+        [
+          "converging_meet",
+          "F"
+        ]
+      ],
+      "expected": "U",
+      "why": "内连接AND/OR两种解释不一致"
+    },
+    {
+      "id": "M07",
+      "rule": "ZZ-TYI-005",
+      "facts": [
+        [
+          "moon_fallen",
+          "T"
+        ],
+        [
+          "moon_ji",
+          "F"
+        ],
+        [
+          "converging_meet",
+          "T"
+        ]
+      ],
+      "expected": "T",
+      "why": "外层明确替代分支可判真，不全局冻结"
+    },
+    {
+      "id": "M08",
+      "rule": "ZZ-TYI-007",
+      "facts": [
+        [
+          "moon_temple",
+          "T"
+        ],
+        [
+          "moon_auspicious_transform",
+          "T"
+        ]
+      ],
+      "expected": "U",
+      "why": "适度不由入庙吉化自动获得"
+    },
+    {
+      "id": "M09",
+      "rule": "ZZ-TYI-008",
+      "facts": [
+        [
+          "moon_temple",
+          "T"
+        ],
+        [
+          "moon_auspicious_transform",
+          "T"
+        ],
+        [
+          "listed_risk_meet",
+          "U"
+        ]
+      ],
+      "expected": "U",
+      "why": "名单成员和实际相遇不能互换"
+    },
+    {
+      "id": "M10",
+      "rule": "ZZ-TYI-Y01",
+      "facts": [
+        [
+          "fire_bell_present",
+          "T"
+        ],
+        [
+          "moon_state_known",
+          "T"
+        ]
+      ],
+      "expected": "T",
+      "why": "可审查，仍不得给吉凶号"
+    },
+    {
+      "id": "M11",
+      "rule": "ZZ-TYI-Y01",
+      "facts": [
+        [
+          "fire_bell_present",
+          "T"
+        ]
+      ],
+      "expected": "U",
+      "why": "缺敛射状态"
+    },
+    {
+      "id": "M12",
+      "rule": "ZZ-TYI-006",
+      "facts": [
+        [
+          "converging_meet",
+          "T"
+        ],
+        [
+          "sun_temple",
+          "T"
+        ],
+        [
+          "sun_moon_four",
+          "T"
+        ],
+        [
+          "sun_moon_four",
+          "F"
+        ]
+      ],
+      "expected": "U",
+      "why": "冲突事实不静默覆盖；冲突标记保留"
+    },
+    {
+      "id": "M13",
+      "rule": "ZZ-TYI-006",
+      "facts": [
+        [
+          "converging_meet",
+          "T"
+        ],
+        [
+          "sun_lu",
+          "T"
+        ],
+        [
+          "sun_moon_four",
+          "T"
+        ]
+      ],
+      "expected": "T",
+      "why": "入庙未知不阻塞明确的化禄替代分支"
+    },
+    {
+      "id": "M14",
+      "rule": "ZZ-TYI-006",
+      "facts": [
+        [
+          "converging_meet",
+          "T"
+        ],
+        [
+          "sun_lu",
+          "T"
+        ],
+        [
+          "sun_moon_four",
+          "U"
+        ]
+      ],
+      "expected": "U",
+      "why": "从完全输入移除本星对关系后不得许可"
+    }
+  ],
+  "pending": [
+    "CA02-171",
+    "CA04-366"
+  ]
+}
