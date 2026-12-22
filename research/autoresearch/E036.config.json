@@ -1,0 +1,132 @@
+{
+  "experiment": "E036",
+  "input_commit": "8b5e8869abd5b675c0c97d9c6e9e9b2e188d0db1",
+  "baseline_path": "knowledge/core/14star-property-normalization/14STAR_PROPERTY_NORMALIZATION_BASELINE_v0.1.json",
+  "baseline_blob": "ebb1e332d897b5b72b951a3c7be7f1df93f7f984",
+  "stage": "A/H0/H1/H2/H5",
+  "card": {
+    "question": "Does the existing baseline contain a third supported main-star QI-01 direction, and can explicit auxiliary-star source lists be compressed into a single fixed direction without losing textual distinctions?",
+    "allowed": [
+      "candidate target_ref, role, disposition, PI affected candidates for census only",
+      "explicit source list membership, focal context and relation role"
+    ],
+    "forbidden": [
+      "convert unlisted to neutral",
+      "use L0 or metaphor as fixed direction",
+      "promote auxiliary list membership to intrinsic QI mapping",
+      "use list membership as independent outcome",
+      "numeric strength or legal-chart claims"
+    ],
+    "primary": "baseline census; minimum contradiction count in a two-category auxiliary-star dictionary over explicitly named memberships",
+    "controls": [
+      "exhaustive fixed binary assignments",
+      "conflict abstention",
+      "set-valued membership",
+      "context-indexed lookup (in-sample tautology)",
+      "third-star illustrative equal-rank partitions, not actual star labels"
+    ],
+    "stop": "no third supported main-star direction, no independent target: do not fit; preserve conflict and move to local conditions"
+  },
+  "source": {
+    "id": "SRC-ZZ-002",
+    "source_sha256_registered": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "method": "project attachment extracted text lines 238–266, 545–582, 323–335, plus pinned existing visual-review sidecars; no fresh visual or byte-hash check this round; bounded regex search pages 3–16; not exhaustive semantic source audit",
+    "solar_sidecar_blob": "4d1ab09ca84c07eb59e1266be3cfa9e881513f1a",
+    "lunar_sidecar_blob": "9549342b3ecfa1be1ebaec1bc0c3eec788a99d45"
+  },
+  "lists": [
+    {
+      "id": "S_EMIT",
+      "focal": "太阳",
+      "printed_page": 9,
+      "pdf_page": 5,
+      "rule": "ZZ-TY-009",
+      "source_lines": [
+        249,
+        251
+      ],
+      "role": "explicit_direction_list",
+      "direction": "E",
+      "gate": "入庙且会合过多；数量门槛未定",
+      "stars": [
+        "天马",
+        "铃星",
+        "火星",
+        "天伤",
+        "天使",
+        "孤辰",
+        "寡宿",
+        "蜚廉",
+        "破碎"
+      ]
+    },
+    {
+      "id": "M_CONVERGE",
+      "focal": "太阴",
+      "printed_page": 19,
+      "pdf_page": 10,
+      "rule": "ZZ-TYI-005",
+      "source_lines": [
+        552,
+        555
+      ],
+      "role": "explicit_direction_list",
+      "direction": "C",
+      "gate": "会合列表为过度收敛条件的外层替代分支；落陷、化忌组内连接未决",
+      "stars": [
+        "陀罗",
+        "铃星",
+        "天刑",
+        "咸池",
+        "大耗",
+        "天虚",
+        "阴煞"
+      ]
+    },
+    {
+      "id": "M_OPTIMAL_RISK",
+      "focal": "太阴",
+      "printed_page": 19,
+      "pdf_page": 10,
+      "rule": "ZZ-TYI-008",
+      "source_lines": [
+        556,
+        558
+      ],
+      "role": "conditional_outcome_list",
+      "direction": null,
+      "gate": "入庙吉化后遇列举星曜；不能把结果反推为单星方向",
+      "stars": [
+        "天马",
+        "火星",
+        "天伤",
+        "天使",
+        "孤辰",
+        "寡宿",
+        "蜚廉",
+        "破碎"
+      ]
+    }
+  ],
+  "other_relation": {
+    "rule_ids": [
+      "ZZ-WQ-020",
+      "ZZ-WQ-021"
+    ],
+    "printed_page": 11,
+    "pdf_page": 6,
+    "source_lines": [
+      329,
+      331
+    ],
+    "actor": "天府",
+    "target": "武曲",
+    "effect": "收敛刚烈、减少孤克",
+    "role": "conditional relational modifier, not QI-01 L1",
+    "candidate": "EXP-WQ-07"
+  },
+  "pending": [
+    "CA02-171",
+    "CA04-366"
+  ]
+}
