@@ -1,0 +1,53 @@
+// E073 S7 Tanlang source coverage; no fitted model.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+function run(hua,grade,career,edges,properties){
+ const M=x=>(x%12+12)%12,B=grade.branches,N=[...Array(12).keys()],lu=[2,3,5,6,5,6,8,9,11,0],check=(v,s)=>{if(!v)throw Error(s)},inc=(o,k)=>o[k]=(o[k]??0)+1;
+ const chart=z=>Object.fromEntries(grade.stars.map((s,i)=>[s,M(i<6?z+grade.geometry.zi_offsets[i]:grade.geometry.fu_anchor_constant-z+grade.geometry.fu_offsets[i-6])]));
+ const four=(p,q)=>[0,4,6,8].includes(M(q-p));
+ const source=career.trim().split("\n").map(JSON.parse).filter(r=>+r[0].slice(-3)>=623&&+r[0].slice(-3)<=662).map(r=>({id:r[0],page:r[1],condition:r[2],target:r[5],parents:Object.fromEntries(Object.entries(edges).map(([k,v])=>[k,v[r[0]]??null]))}));
+ const star=properties.stars.find(s=>s.name==="贪狼"),reviews=properties.mapping_review_records.filter(x=>x.review_record_id.startsWith("MR-TL-")),reviewCounts={};reviews.forEach(r=>inc(reviewCounts,r.mapping_disposition.value));
+ check(source.length===40&&star.source_claims.length===20&&reviews.length===20&&star.candidate_properties.length===20,"inventory");
+ const prev=source.filter(r=>r.condition.startsWith("前格")),inventory={claims:star.source_claims.map(x=>({id:x.claim_key,span:x.source_span_group,locator:x.source_locator})),span_groups:new Set(star.source_claims.map(x=>x.source_span_group)).size,candidates:star.candidate_properties.map(x=>({id:x.candidate_key,disposition:x.mapping_disposition})),reviews:reviewCounts,career_rows:source.length,explicit:source.filter(r=>r.condition.includes("贪狼")).length,previous:prev.length,previous_linked:prev.filter(r=>Object.values(r.parents).some(x=>x!==null)).length,source};
+ const scopes={},geometry=[];
+ for(const [role,offset] of [["命",0],["事业",8]]){
+ const total={},bySite=[],witness={};let n=0;
+ for(const p of N){
+ const c=chart(M(6-p)),ming=M(p+offset);check(c["贪狼"]===p,"anchor");
+ const partner=["紫微","武曲","廉贞"].filter(s=>[p,M(p+6)].includes(c[s]));check(partner.length===1,"family");
+ const family=partner[0],same=c[family]===p;check(family===["紫微","武曲","廉贞"][p%3]&&same===[1,3,5].includes(p%6),"family positions");
+ const geom={site:B[p],family,relation:same?"同度":"相对",grade:grade.raw_primary[grade.stars.indexOf("贪狼")][p],fourStars:Object.fromEntries([0,4,6,8].map(d=>[d,Object.keys(c).filter(s=>c[s]===M(p+d))]))};if(role==="命")geometry.push(geom);
+ const row={site:B[p],family,relation:geom.relation,n:0,counts:{},cross:{}};
+ for(const t of N){const m=M(ming-2+t),shen=M(m+2+t);check(M(m+2-t)===ming&&shen===M(ming+2*t),"role");
+ for(let y=0;y<60;y++){const g=y%10,b=y%12,a={"左辅":M(4+m),"右弼":M(10-m),"文昌":M(10-t),"文曲":M(4+t),"地空":M(11-t),"地劫":M(11+t),"天魁":[1,0,11,11,1,0,1,6,3,3][g],"天钺":[7,8,9,9,7,8,7,2,5,5][g],"禄存":lu[g],"擎羊":M(lu[g]+1),"陀罗":M(lu[g]-1),"天马":[2,11,8,5][b%4],"火星":M([2,3,1,9][b%4]+t),"铃星":M([10,10,3,10][b%4]+t),"天刑":M(9+m)};
+ const pos={...c,...a},[L,Q,K,J]=hua.rows[g],kind=L==="贪狼"?"禄":Q==="贪狼"?"权":J==="贪狼"?"忌":"无",ji=kind==="忌",pair=ss=>ss.every(s=>four(p,a[s])),any=ss=>ss.some(s=>four(p,a[s])),local=ss=>ss.some(s=>a[s]===p),bothLocal=ss=>ss.every(s=>a[s]===p);
+ const cq=pair(["文昌","文曲"]),cqAny=any(["文昌","文曲"]),cqSame=local(["文昌","文曲"]),cqBothSame=bothLocal(["文昌","文曲"]),fb=pair(["左辅","右弼"]),fbSame=local(["左辅","右弼"]),fbBothSame=bothLocal(["左辅","右弼"]),ky=pair(["天魁","天钺"]),assist=cqAny||any(["左辅","右弼","天魁","天钺"]);
+ const sha=["擎羊","陀罗","火星","铃星"],shaSame=local(sha),shaFour=any(sha),shaCount=sha.filter(s=>four(p,a[s])).length,yt=any(["擎羊","陀罗"]),ytSame=local(["擎羊","陀罗"]),fireSame=local(["火星","铃星"]),fireBoth=bothLocal(["火星","铃星"]),fireFour=any(["火星","铃星"]),emptySame=local(["地空","地劫"]),emptyFour=any(["地空","地劫"]),xingSame=a["天刑"]===p,xingFour=four(p,a["天刑"]),restraintSame=xingSame||emptySame,restraintFour=xingFour||emptyFour;
+ const storeSame=a["禄存"]===p,storeFour=four(p,a["禄存"]),luFour=four(p,pos[L]),resource=storeFour||luFour,goodHua=[L,Q,K].some(s=>four(p,pos[s])),threeGood=[L,Q,K].every(s=>four(p,pos[s]));
+ const zi=family==="紫微",wu=family==="武曲",lian=family==="廉贞",wang=[0,3,6,9].includes(p),mingScope=role==="命";
+ const wangLiteral=[[0,0],[2,6],[1,1],[3,3]].some(([rem,site])=>b%4===rem&&p===site),wangAlt=[[0,0],[2,6],[1,9],[3,3]].some(([rem,site])=>b%4===rem&&p===site);
+ const bodyKill=c["七杀"]===shen,bodyPo=c["破军"]===shen,bodyMixed=mingScope&&(bodyKill||bodyPo),bodySha=sha.some(s=>four(shen,a[s])),bodyShaSame=sha.some(s=>a[s]===shen),bodyRestraint=["天刑","地空","地劫"].some(s=>four(shen,a[s])),bodyCq=["文昌","文曲"].every(s=>four(shen,a[s]));
+ const wuOpp=wu&&!same,wuLuQuan=wuOpp&&L==="武曲"&&Q==="贪狼",noYtEmpty=!yt&&!emptyFour;
+ const gates={wang,wang_literal_raw:mingScope&&wangLiteral,wang_literal_in_wang:mingScope&&wang&&wangLiteral,wang_literal_outside:mingScope&&!wang&&wangLiteral,wang_alt:mingScope&&wang&&wangAlt,wang_literal_other:mingScope&&wang&&!wangLiteral,wang_alt_other:mingScope&&wang&&!wangAlt,zi_same:zi&&same,zi_opp:zi&&!same,zi_same_restraint:zi&&same&&restraintSame,zi_opp_restraint:zi&&!same&&restraintSame,zi_same_restraint_lu:zi&&same&&restraintSame&&kind==="禄",zi_same_restraint_material_lu:zi&&same&&restraintSame&&[L].some(s=>["贪狼","武曲","破军"].includes(s)&&four(p,pos[s])),wu_store_same:wu&&storeSame,wu_lu:wu&&kind==="禄",wu_lu_fire_same:wu&&kind==="禄"&&fireSame,wu_store_fire_same:wu&&storeSame&&fireSame,wu_yt_four:wu&&yt,lian_same:lian&&same,lian_same_yt:lian&&same&&yt,lian_same_fire:lian&&same&&fireSame,lian_same_restraint:lian&&same&&restraintSame,fireSame,fireBoth,fire_wu:fireSame&&wu,fire_zi:fireSame&&zi,fire_lian:fireSame&&lian,fire_wu_lu:fireSame&&wu&&kind==="禄",lu_fire:kind==="禄"&&fireSame,lu_fire_yt:kind==="禄"&&fireSame&&yt,lu_yt:kind==="禄"&&yt,lu_yt_empty_same:kind==="禄"&&ytSame&&emptySame,cq,cqAny,cqSame,cqBothSame,fbSame,fbBothSame,fb,emptySame,empty_cq_four:emptySame&&cq,empty_any_cq_four:emptySame&&cqAny,empty_no_cq_four:emptySame&&!cqAny,empty_cq_same:emptySame&&cqSame,empty_both_cq_same:emptySame&&cqBothSame,ji,ji_sha_same:ji&&shaSame,ji_empty_same:ji&&emptySame,ji_assist:ji&&assist,ji_empty_assist:ji&&emptySame&&assist,ji_sha_empty_same:ji&&shaSame&&emptySame,quan_sha_1:kind==="权"&&shaCount===1,quan_sha_1_or_2:kind==="权"&&shaCount>=1&&shaCount<=2,zi_opp_three_good_assist:zi&&!same&&threeGood&&assist,zi_opp_xing_same:zi&&!same&&xingSame,lian_opp_tuo_same:lian&&!same&&a["陀罗"]===p,lian_opp_sha:lian&&!same&&shaFour,wuOpp_lu_quan:wuLuQuan,wuOpp_lu_quan_no_yt_empty:wuLuQuan&&noYtEmpty,wuOpp_lu_quan_fire:wuLuQuan&&fireFour,wuOpp_lu_quan_union:wuLuQuan&&(noYtEmpty||fireFour),wuOpp_lu_quan_both:wuLuQuan&&noYtEmpty&&fireFour,wuOpp_wu_ji:wuOpp&&J==="武曲",wood_fire:p===6,wood_metal:p===8,water_peach:(p===0&&a["擎羊"]===p)||(p===11&&a["陀罗"]===p),staff_tuo:p===2&&a["陀罗"]===p,staff_xing_yang:p===2&&xingFour&&four(p,a["擎羊"]),bodyMixed,bodyKill:mingScope&&bodyKill,bodyPo:mingScope&&bodyPo,body_mixed_ming_sha:bodyMixed&&shaFour,body_mixed_both_sha:bodyMixed&&shaFour&&bodySha,body_mixed_both_same_sha:bodyMixed&&shaSame&&bodyShaSame,body_mixed_no_known_restraint_cq:bodyMixed&&shaFour&&bodySha&&!restraintFour&&!bodyRestraint&&cq,body_mixed_no_known_restraint_cq_both:bodyMixed&&shaFour&&bodySha&&!restraintFour&&!bodyRestraint&&cq&&bodyCq};
+ for(const [k,v] of Object.entries(gates)){check(typeof v==="boolean",k);total[k]??=0;row.counts[k]??=0;if(v){inc(total,k);inc(row.counts,k);witness[k]??={site:B[p],year:hua.stems[g]+B[b],month:m+1,hour:B[t],hua:hua.rows[g],ming:B[ming],shen:B[shen],aux:Object.fromEntries(Object.entries(a).map(([s,q])=>[s,B[q]]))}}}
+ inc(row.cross,[kind,Number(fireSame),Number(yt),Number(emptySame),Number(cqAny)].join("|"));row.n++;n++;
+ }}
+ check(row.n===720,"site");bySite.push(row);
+ }
+ check(n===8640&&total.ji===864&&total.fireSame===1440&&total.fireBoth===0,"denominator");
+ check(total.wang_literal_in_wang===(role==="命"?540:0)&&total.wang_literal_outside===(role==="命"?180:0)&&total.wang_alt===(role==="命"?720:0),"wang branches");
+ check(total.wuOpp_lu_quan===144&&total.fire_wu+total.fire_zi+total.fire_lian===total.fireSame,"groups");
+ check(total.empty_any_cq_four+total.empty_no_cq_four===total.emptySame,"partition");
+ const cross={};for(const k of ["禄","权","忌","无"]){cross[k]={sites_fire_yt_full_2x2:bySite.filter(r=>new Set(Object.keys(r.cross).filter(x=>x.startsWith(k+"|")).map(x=>x.split("|").slice(1,3).join(""))).size===4).length,sites_empty_cq_full_2x2:bySite.filter(r=>new Set(Object.keys(r.cross).filter(x=>x.startsWith(k+"|")).map(x=>x.split("|").slice(3,5).join(""))).size===4).length}}
+ scopes[role]={n,total,bySite,cross,witness};
+ }
+ return {experiment:"E073",n:17280,inventory,geometry,scopes,contrast:["甲","丙","戊","己","壬","癸"].map(s=>({stem:s,slots:hua.rows[hua.stems.indexOf(s)]})),limits:["抽象锚点未联动出生历法五行局；非真人样本","四旺年支原文丑保留，酉仅替代敏感性分析；桃花犯主/清白不作现实性行为或道德诊断","火铃同度、空刑、昌曲、三吉化均为局部代理，不判完整格局；少煞仅一颗/一至两颗宽窄计数","命身并会煞分命四正、命身各四正、命身各同度；无已核空刑不等于全集不存在","化权投机未由p184证实；时间层和杂曜未闭合；不训练不拟合不进S8，S6模型验收pending"]};
+}
+const paths={"hua":"research/autoresearch/E051_fixture.json","grade":"research/autoresearch/E053_fixture.json","career":"research/autoresearch/p09.jsonl","edges":"research/autoresearch/edges.json","properties":"knowledge/core/14star-property-normalization/14STAR_PROPERTY_NORMALIZATION_BASELINE_v0.1.json","aux":"research/autoresearch/e050.mjs","life":"research/autoresearch/E052_fixture.json","minor":"research/autoresearch/e054.mjs"},refs={"hua":"88154189cc2348e49ffdb7bce38751695e0957d7","grade":"3a92c45935eeb1593de708238cc4b2b3277b4ede","career":"91940748bf96ea519bfd1c58fe7a347e048cb48c","edges":"5ed145257cf428b3affbffbae1bbfe3ae96d0fb8","properties":"ebb1e332d897b5b72b951a3c7be7f1df93f7f984","aux":"f9765e2e87145938785b3691ed456b94b39dc1ab","life":"c7bf3653b064840ca4e88c8a6824afbb11aac6f3","minor":"6db49e1f944fb997688f6e183cb488e324f560f6"},H="03e38cef43b287fcd9d9df40ef24eccd16bb3dc8";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const read=k=>{const b=fs.readFileSync(path.join(root,paths[k]));const sha=crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(sha!==refs[k])throw Error('input blob changed '+k);return b.toString('utf8')};
+for(const k of Object.keys(paths))read(k);
+const r={...run(JSON.parse(read('hua')),JSON.parse(read('grade')),read('career'),JSON.parse(read('edges')),JSON.parse(read('properties'))),input_commit:H,input_blobs:refs};
+const out=JSON.stringify(r,null,2)+'\n';if(process.argv.includes('--check')){if(out!==fs.readFileSync(new URL('E073.json',import.meta.url),'utf8'))throw Error('mismatch');console.log('E073 OK')}else console.log(out);
