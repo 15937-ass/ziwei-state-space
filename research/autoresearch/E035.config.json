@@ -1,0 +1,261 @@
+{
+  "experiment": "E035",
+  "stage": "A exploratory local representation (H0/H1/H2/H5)",
+  "input_commit": "5aa03a9cf4fe7607aa63354a33d01cf7b48fe1da",
+  "source": {
+    "candidate": {
+      "id": "SRC-ZZ-002",
+      "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "blob": "ebb1e332d897b5b72b951a3c7be7f1df93f7f984",
+      "decision_blob": "c045db08332e813c51c2838a4c1ea4dc935cde9e",
+      "sidecar_blobs": [
+        "4d1ab09ca84c07eb59e1266be3cfa9e881513f1a",
+        "9549342b3ecfa1be1ebaec1bc0c3eec788a99d45"
+      ],
+      "rule_ids": [
+        "ZZ-TY-002",
+        "ZZ-TYI-002"
+      ],
+      "direction": {
+        "TY": "EMISSION",
+        "TYI": "CONVERGENCE"
+      },
+      "numeric_strength": false
+    },
+    "target": {
+      "id": "SRC-ZZ-003",
+      "sha256": "6bddb3cac2e4b4efcf265229cbda22904ab3394aeef832e338ee5939088e5c5c",
+      "visual_printed_pages": [
+        84,
+        85,
+        139,
+        140,
+        148
+      ],
+      "pdf_pages": [
+        42,
+        43,
+        70,
+        74
+      ],
+      "selection": "目标导向、有界原文摘查；非全章普查，非预封存，非独立专家标注；同作者不同卷，不主张统计独立。选结果语义不同于QI-01定义的财帛名财先后、事业内外务两类；不以发射/收敛原句作为目标。"
+    }
+  },
+  "card": {
+    "question": "固定两星方向候选是否比星名提供独立可识别信息；局部条件能否改变同一主体的来源结果",
+    "allowed": [
+      "focal star",
+      "relation/context",
+      "explicit transformation actor",
+      "palace"
+    ],
+    "forbidden": [
+      "source page or ID as predictor",
+      "target text or downstream claim as feature",
+      "inferred missing labels",
+      "numeric qi strength",
+      "illegal chart claims"
+    ],
+    "primary": "explicit documentary contrast coverage; rank of feature matrices and concatenation, no prediction score",
+    "controls": [
+      "star dummy",
+      "direction categorical coding +/-1 (coding only)",
+      "swapped direction",
+      "distinct random scalar per star, seeds 11/29/47",
+      "constant negative control"
+    ],
+    "stop": "no independent cross-factorial cells or two-star bijection: no training; preserve source contradictions",
+    "expected": "same-star opposite outcomes in changed context; rank equivalence of all injective two-star scalars with intercept, including interactions"
+  },
+  "rows": [
+    [
+      "W01",
+      "wealth",
+      "TY",
+      "general",
+      "none_stated",
+      "standing_first",
+      84,
+      "w84-general",
+      "太阳地位在先，财在后",
+      "eligible"
+    ],
+    [
+      "W02",
+      "wealth",
+      "TYI",
+      "general",
+      "none_stated",
+      "wealth_first",
+      84,
+      "w84-general",
+      "太阴财或财经成就在先，社会地位在后",
+      "eligible"
+    ],
+    [
+      "W03",
+      "wealth",
+      "TYI",
+      "chenxu_opposite_sun",
+      "TYI_lu",
+      "wealth_first",
+      84,
+      "w84-chenxu",
+      "辰戌太阴，太阴化禄时富而后贵",
+      "eligible"
+    ],
+    [
+      "W04",
+      "wealth",
+      "TYI",
+      "chenxu_opposite_sun",
+      "TY_lu",
+      "standing_first",
+      84,
+      "w84-chenxu",
+      "辰戌太阴，太阳化禄时贵而后富",
+      "eligible"
+    ],
+    [
+      "W05",
+      "wealth",
+      "TYI",
+      "sihai_opposite_tianji",
+      "even_if_TYI_lu",
+      "standing_first",
+      84,
+      "w84-85-sihai",
+      "亥太阴先地位名誉后财，得禄亦然；跨页承接，巳性质相同而较弱",
+      "eligible"
+    ],
+    [
+      "C01",
+      "career",
+      "TY+TYI",
+      "sun_moon_system",
+      "none_stated",
+      "internal",
+      139,
+      "c139-system",
+      "日月星系倾向内务，行政或财务计划",
+      "eligible"
+    ],
+    [
+      "C02",
+      "career",
+      "TY+JM",
+      "yinshen_same",
+      "none_stated",
+      "external",
+      140,
+      "c140-jumen",
+      "寅申阳巨同度为外务等，与日月组合性质相反",
+      "eligible"
+    ],
+    [
+      "C03",
+      "career",
+      "TY+JM",
+      "sihai_opposite",
+      "none_stated",
+      "external",
+      140,
+      "c140-jumen",
+      "巳亥太阳对巨门，外务性质更重",
+      "eligible"
+    ],
+    [
+      "C04",
+      "career",
+      "TYI",
+      "chenxu_opposite_sun",
+      "TY_ji",
+      "internal",
+      148,
+      "c148-chenxu",
+      "辰戌太阴，对太阳化忌，宜内务",
+      "eligible"
+    ],
+    [
+      "C05",
+      "career",
+      "TYI",
+      "chenxu_opposite_sun",
+      "TY_lu",
+      "external",
+      148,
+      "c148-chenxu",
+      "辰戌太阴，对太阳化禄，为外务人才",
+      "eligible"
+    ],
+    [
+      "C06",
+      "career",
+      "TY+TYI",
+      "sun_moon_system",
+      "ambiguous_repeated_TYI_ji",
+      null,
+      139,
+      "c139-ambiguous",
+      "相邻两个分支都写太阴化忌，不能确定主体及对照",
+      "excluded"
+    ]
+  ],
+  "pairs": [
+    {
+      "id": "P1",
+      "a": "W01",
+      "b": "W02",
+      "type": "same_general_different_star",
+      "prediction": "opposite outcomes",
+      "caveat": "same sentence; unspecified contexts not controlled chart"
+    },
+    {
+      "id": "P2",
+      "a": "W03",
+      "b": "W04",
+      "type": "same_focal_different_transformation_actor",
+      "prediction": "opposite outcomes",
+      "caveat": "different transformation actor; not matched legal charts"
+    },
+    {
+      "id": "P3",
+      "a": "W02",
+      "b": "W05",
+      "type": "same_focal_changed_context",
+      "prediction": "reversal",
+      "caveat": "general vs specific exception, not causal intervention"
+    },
+    {
+      "id": "P4",
+      "a": "C01",
+      "b": "C02",
+      "type": "shared_sun_different_system",
+      "prediction": "different outcomes",
+      "caveat": "system level and branch differ; not isolate partner effect"
+    },
+    {
+      "id": "P5",
+      "a": "C02",
+      "b": "C03",
+      "type": "same_system_different_relation",
+      "prediction": "same direction",
+      "caveat": "source says intensity differs; no numerical measurement"
+    },
+    {
+      "id": "P6",
+      "a": "C04",
+      "b": "C05",
+      "type": "same_focal_changed_other_star_transformation",
+      "prediction": "opposite outcomes",
+      "caveat": "condition changes, not real-world causality"
+    }
+  ],
+  "limits": [
+    "Not exhaustive; no blind/independent observer, no supervised target across both themes.",
+    "Same author; candidate definitions upper vol., outcomes lower vol.; textual distinction not independence of authorship or source tradition.",
+    "No lawful chart generation; algebra grid is synthetic design matrix only.",
+    "General vs special conditions not disjoint observations.",
+    "CA02-171 and CA04-366 remain pending; no policy learning."
+  ]
+}

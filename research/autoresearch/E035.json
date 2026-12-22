@@ -1,0 +1,319 @@
+{
+  "experiment": "E035",
+  "counts": {
+    "rows": 11,
+    "eligible": 10,
+    "excluded": 1,
+    "distinct_target_groups": 6,
+    "author_work_groups": 1,
+    "independent_expert_targets": 0,
+    "shared_target_families_across_themes": 0
+  },
+  "themes": {
+    "wealth": {
+      "eligible": 5,
+      "groups": 3,
+      "single_focal": 5,
+      "system_focal": 0,
+      "context_cells": 4,
+      "both_single_star_cells": [
+        "general|none_stated"
+      ],
+      "complete_two_star_two_context_rectangles": 0
+    },
+    "career": {
+      "eligible": 5,
+      "groups": 3,
+      "single_focal": 2,
+      "system_focal": 3,
+      "context_cells": 5,
+      "both_single_star_cells": [],
+      "complete_two_star_two_context_rectangles": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "W01",
+      "theme": "wealth",
+      "star": "TY",
+      "context": "general",
+      "condition": "none_stated",
+      "target": "standing_first",
+      "printed_page": 84,
+      "pdf_page": 42,
+      "group": "w84-general",
+      "claim": "太阳地位在先，财在后",
+      "status": "eligible"
+    },
+    {
+      "id": "W02",
+      "theme": "wealth",
+      "star": "TYI",
+      "context": "general",
+      "condition": "none_stated",
+      "target": "wealth_first",
+      "printed_page": 84,
+      "pdf_page": 42,
+      "group": "w84-general",
+      "claim": "太阴财或财经成就在先，社会地位在后",
+      "status": "eligible"
+    },
+    {
+      "id": "W03",
+      "theme": "wealth",
+      "star": "TYI",
+      "context": "chenxu_opposite_sun",
+      "condition": "TYI_lu",
+      "target": "wealth_first",
+      "printed_page": 84,
+      "pdf_page": 42,
+      "group": "w84-chenxu",
+      "claim": "辰戌太阴，太阴化禄时富而后贵",
+      "status": "eligible"
+    },
+    {
+      "id": "W04",
+      "theme": "wealth",
+      "star": "TYI",
+      "context": "chenxu_opposite_sun",
+      "condition": "TY_lu",
+      "target": "standing_first",
+      "printed_page": 84,
+      "pdf_page": 42,
+      "group": "w84-chenxu",
+      "claim": "辰戌太阴，太阳化禄时贵而后富",
+      "status": "eligible"
+    },
+    {
+      "id": "W05",
+      "theme": "wealth",
+      "star": "TYI",
+      "context": "sihai_opposite_tianji",
+      "condition": "even_if_TYI_lu",
+      "target": "standing_first",
+      "printed_page": 84,
+      "pdf_page": 42,
+      "group": "w84-85-sihai",
+      "claim": "亥太阴先地位名誉后财，得禄亦然；跨页承接，巳性质相同而较弱",
+      "status": "eligible"
+    },
+    {
+      "id": "C01",
+      "theme": "career",
+      "star": "TY+TYI",
+      "context": "sun_moon_system",
+      "condition": "none_stated",
+      "target": "internal",
+      "printed_page": 139,
+      "pdf_page": 70,
+      "group": "c139-system",
+      "claim": "日月星系倾向内务，行政或财务计划",
+      "status": "eligible"
+    },
+    {
+      "id": "C02",
+      "theme": "career",
+      "star": "TY+JM",
+      "context": "yinshen_same",
+      "condition": "none_stated",
+      "target": "external",
+      "printed_page": 140,
+      "pdf_page": 70,
+      "group": "c140-jumen",
+      "claim": "寅申阳巨同度为外务等，与日月组合性质相反",
+      "status": "eligible"
+    },
+    {
+      "id": "C03",
+      "theme": "career",
+      "star": "TY+JM",
+      "context": "sihai_opposite",
+      "condition": "none_stated",
+      "target": "external",
+      "printed_page": 140,
+      "pdf_page": 70,
+      "group": "c140-jumen",
+      "claim": "巳亥太阳对巨门，外务性质更重",
+      "status": "eligible"
+    },
+    {
+      "id": "C04",
+      "theme": "career",
+      "star": "TYI",
+      "context": "chenxu_opposite_sun",
+      "condition": "TY_ji",
+      "target": "internal",
+      "printed_page": 148,
+      "pdf_page": 74,
+      "group": "c148-chenxu",
+      "claim": "辰戌太阴，对太阳化忌，宜内务",
+      "status": "eligible"
+    },
+    {
+      "id": "C05",
+      "theme": "career",
+      "star": "TYI",
+      "context": "chenxu_opposite_sun",
+      "condition": "TY_lu",
+      "target": "external",
+      "printed_page": 148,
+      "pdf_page": 74,
+      "group": "c148-chenxu",
+      "claim": "辰戌太阴，对太阳化禄，为外务人才",
+      "status": "eligible"
+    },
+    {
+      "id": "C06",
+      "theme": "career",
+      "star": "TY+TYI",
+      "context": "sun_moon_system",
+      "condition": "ambiguous_repeated_TYI_ji",
+      "target": null,
+      "printed_page": 139,
+      "pdf_page": 70,
+      "group": "c139-ambiguous",
+      "claim": "相邻两个分支都写太阴化忌，不能确定主体及对照",
+      "status": "excluded"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "P1",
+      "a": "W01",
+      "b": "W02",
+      "type": "same_general_different_star",
+      "prediction": "opposite outcomes",
+      "caveat": "same sentence; unspecified contexts not controlled chart",
+      "observed": "different"
+    },
+    {
+      "id": "P2",
+      "a": "W03",
+      "b": "W04",
+      "type": "same_focal_different_transformation_actor",
+      "prediction": "opposite outcomes",
+      "caveat": "different transformation actor; not matched legal charts",
+      "observed": "different"
+    },
+    {
+      "id": "P3",
+      "a": "W02",
+      "b": "W05",
+      "type": "same_focal_changed_context",
+      "prediction": "reversal",
+      "caveat": "general vs specific exception, not causal intervention",
+      "observed": "different"
+    },
+    {
+      "id": "P4",
+      "a": "C01",
+      "b": "C02",
+      "type": "shared_sun_different_system",
+      "prediction": "different outcomes",
+      "caveat": "system level and branch differ; not isolate partner effect",
+      "observed": "different"
+    },
+    {
+      "id": "P5",
+      "a": "C02",
+      "b": "C03",
+      "type": "same_system_different_relation",
+      "prediction": "same direction",
+      "caveat": "source says intensity differs; no numerical measurement",
+      "observed": "same"
+    },
+    {
+      "id": "P6",
+      "a": "C04",
+      "b": "C05",
+      "type": "same_focal_changed_other_star_transformation",
+      "prediction": "opposite outcomes",
+      "caveat": "condition changes, not real-world causality",
+      "observed": "different"
+    }
+  ],
+  "ranks": [
+    {
+      "name": "star_dummy",
+      "values": [
+        0,
+        1
+      ],
+      "additive": 3,
+      "interaction": 4,
+      "joint_additive_with_star": 3,
+      "joint_interaction_with_star": 4
+    },
+    {
+      "name": "source_direction",
+      "values": [
+        1,
+        -1
+      ],
+      "additive": 3,
+      "interaction": 4,
+      "joint_additive_with_star": 3,
+      "joint_interaction_with_star": 4
+    },
+    {
+      "name": "shuffled_direction",
+      "values": [
+        -1,
+        1
+      ],
+      "additive": 3,
+      "interaction": 4,
+      "joint_additive_with_star": 3,
+      "joint_interaction_with_star": 4
+    },
+    {
+      "name": "random_11",
+      "values": [
+        0.2403310495428741,
+        0.2763083253521472
+      ],
+      "additive": 3,
+      "interaction": 4,
+      "joint_additive_with_star": 3,
+      "joint_interaction_with_star": 4
+    },
+    {
+      "name": "random_29",
+      "values": [
+        0.24730699323117733,
+        0.9089760982897133
+      ],
+      "additive": 3,
+      "interaction": 4,
+      "joint_additive_with_star": 3,
+      "joint_interaction_with_star": 4
+    },
+    {
+      "name": "random_47",
+      "values": [
+        0.25428293691948056,
+        0.5416438712272793
+      ],
+      "additive": 3,
+      "interaction": 4,
+      "joint_additive_with_star": 3,
+      "joint_interaction_with_star": 4
+    },
+    {
+      "name": "constant_control",
+      "values": [
+        1,
+        1
+      ],
+      "additive": 2,
+      "interaction": 2,
+      "joint_additive_with_star": 3,
+      "joint_interaction_with_star": 4
+    }
+  ],
+  "decision": "NO_TRAINING: two-star direction recoding is algebraically equivalent to star name under intercept and matched interaction capacity; no complete documented cross-pair rectangles or common target across themes; local textual condition dependence only.",
+  "validation": {
+    "reverse_input_invariant": true,
+    "rank_checks_pass": true
+  }
+}
