@@ -1,0 +1,104 @@
+{
+  "experiment": "E059",
+  "input_commit": "c0415422c1c0b37a5717440abb1cf72e56bcabda",
+  "smallWalk": {
+    "n": 2880,
+    "pass": 2880
+  },
+  "smallStep": {
+    "n": 2856,
+    "pass": 2856
+  },
+  "smallCycle": {
+    "n": 2592,
+    "pass": 2592
+  },
+  "hourGeometry": {
+    "n": 144,
+    "pass": 144
+  },
+  "hourStem": {
+    "n": 120,
+    "pass": 120
+  },
+  "sourceExamples": {
+    "n": 7,
+    "pass": 7
+  },
+  "unknown": {
+    "smallBirth": {
+      "n": 2880,
+      "pass": 2880
+    },
+    "smallSex": {
+      "n": 2880,
+      "pass": 2880
+    },
+    "smallAge": {
+      "n": 2880,
+      "pass": 2880
+    },
+    "hourBranch": {
+      "n": 144,
+      "pass": 144
+    },
+    "hourStem": {
+      "n": 120,
+      "pass": 120
+    }
+  },
+  "invalid": {
+    "n": 9,
+    "pass": 9
+  },
+  "policy": {
+    "n": 1440,
+    "pass": 1440
+  },
+  "negative": {
+    "small_vs_year": {
+      "n": 2880,
+      "equal": 240,
+      "different": 2640
+    },
+    "small_wrong_decade_direction": {
+      "n": 2880,
+      "equal": 1680,
+      "different": 1200
+    },
+    "small_vs_decade": {
+      "n": 168480,
+      "equal": 14040,
+      "different": 154440
+    },
+    "hour_relative_day": {
+      "n": 144,
+      "equal": 12,
+      "different": 132
+    },
+    "hour_reverse": {
+      "n": 144,
+      "equal": 24,
+      "different": 120
+    },
+    "minute_policy": {
+      "n": 1440,
+      "equal": 1380,
+      "different": 60
+    }
+  },
+  "small_inverse": {
+    "inputs": 288,
+    "observations": 96,
+    "candidates": {
+      "3": 96
+    }
+  },
+  "limitations": [
+    "no actual dates or official engine, minute policy is declarative contrast only",
+    "nominal age/year co-step conditional not date conversion",
+    "#981 open; v1.1 absent in pinned branch; active production not independently verified",
+    "intercalary month and childhood scope not resolved",
+    "no Lean compile"
+  ]
+}
