@@ -1,0 +1,147 @@
+{
+  "experiment": "E057",
+  "input_commit": "6f000bd26cd8de6f17c594ae76f85a2401b76e97",
+  "doujun": {
+    "n": 1728,
+    "pass": 1728
+  },
+  "natalIdentity": {
+    "n": 1728,
+    "pass": 1728
+  },
+  "yearStep": {
+    "n": 1728,
+    "pass": 1728
+  },
+  "monthStep": {
+    "n": 20736,
+    "pass": 20736
+  },
+  "dayStep": {
+    "n": 1223424,
+    "pass": 1223424
+  },
+  "monthAdvance": {
+    "n": 20736,
+    "pass": 20736
+  },
+  "withinDay": {
+    "n": 1181952,
+    "pass": 1181952
+  },
+  "boundary": {
+    "same_year": {
+      "29": {
+        "n": 19008,
+        "pass": 19008
+      },
+      "30": {
+        "n": 19008,
+        "pass": 19008
+      }
+    },
+    "new_year": {
+      "29": {
+        "n": 1728,
+        "pass": 1728
+      },
+      "30": {
+        "n": 1728,
+        "pass": 1728
+      }
+    }
+  },
+  "sourceExamples": {
+    "n": 8,
+    "pass": 8
+  },
+  "missing": {
+    "year": {
+      "n": 1728,
+      "pass": 1728
+    },
+    "month": {
+      "n": 1728,
+      "pass": 1728
+    },
+    "hour": {
+      "n": 1728,
+      "pass": 1728
+    },
+    "resolvedNatal": {
+      "n": 1728,
+      "pass": 1728
+    },
+    "contradictoryNatal": {
+      "n": 19008,
+      "pass": 19008
+    },
+    "targetMonth": {
+      "n": 20736,
+      "pass": 20736
+    },
+    "unknownMonthType": {
+      "n": 20736,
+      "pass": 20736
+    },
+    "targetDay": {
+      "n": 41472,
+      "pass": 41472
+    },
+    "monthLength": {
+      "n": 41472,
+      "pass": 41472
+    },
+    "nonordinary": {
+      "n": 41472,
+      "pass": 41472
+    },
+    "day30Invalid": {
+      "n": 20736,
+      "pass": 20736
+    }
+  },
+  "negative": {
+    "doujun_wrong_month_sign": 1440,
+    "doujun_wrong_hour_sign": 1440,
+    "doujun_off_by_one": 1728,
+    "month_wrong_direction": 17280,
+    "day_wrong_direction": 1016064,
+    "month_boundary_naive_plus_one": 0,
+    "year_boundary_naive_plus_one": 1728,
+    "day_boundary_naive_plus_one": 41472
+  },
+  "ambiguity": {
+    "given_year_and_doujun": {
+      "inputs": 1728,
+      "observations": 144,
+      "candidates": {
+        "12": 144
+      },
+      "natal_unique": 144
+    },
+    "given_month_origin_and_day_site_30": {
+      "inputs": 360,
+      "observations": 144,
+      "candidates": {
+        "2": 72,
+        "3": 72
+      }
+    },
+    "given_month_origin_and_day_site_29": {
+      "inputs": 348,
+      "observations": 144,
+      "candidates": {
+        "2": 84,
+        "3": 60
+      }
+    }
+  },
+  "limitations": [
+    "resolved ordinary month ordinals only",
+    "29/30 lengths crossed synthetically, no actual calendar",
+    "hour origin wording, leap month mapping, year/day boundaries and canonical engine unverified",
+    "stem and branch of calendar period not inferred from palace site",
+    "no Lean compile"
+  ]
+}
