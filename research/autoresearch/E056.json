@@ -1,0 +1,89 @@
+{
+  "experiment": "E056",
+  "input_commit": "735e0d1c97ba33c5933f72064d2bb3801f260489",
+  "groups": {
+    "n": 120,
+    "pass": 120
+  },
+  "interval": {
+    "n": 14880,
+    "pass": 14880
+  },
+  "status": {
+    "PRE_START": 360,
+    "ACTIVE": 14400,
+    "OUTSIDE_TEST_HORIZON": 120
+  },
+  "transitions": {
+    "year_only": {
+      "n": 155520,
+      "pass": 155520
+    },
+    "both": {
+      "n": 15840,
+      "pass": 15840
+    },
+    "pre_to_active": {
+      "n": 1440,
+      "pass": 1440
+    },
+    "pre_only": {
+      "n": 2880,
+      "pass": 2880
+    },
+    "outside_horizon": {
+      "n": 1440,
+      "pass": 1440
+    }
+  },
+  "missing": {
+    "natal": {
+      "n": 14400,
+      "pass": 14400
+    },
+    "bureau": {
+      "n": 14880,
+      "pass": 14880
+    },
+    "direction": {
+      "n": 14400,
+      "pass": 14400
+    },
+    "age": {
+      "n": 14880,
+      "pass": 14880
+    },
+    "year": {
+      "n": 178560,
+      "pass": 178560
+    }
+  },
+  "invalid": {
+    "n": 11,
+    "pass": 11
+  },
+  "examples": {
+    "n": 6,
+    "pass": 6
+  },
+  "negative": {
+    "n": 14400,
+    "wrong_direction_detectable": 12000,
+    "wrong_inclusive_boundary_detectable": 1440,
+    "wrong_first_palace_detectable": 14400,
+    "wrong_year_follows_decade_direction_detectable": 88560,
+    "wrong_year_follows_decade_direction_n": 177120
+  },
+  "collision": {
+    "n": 7200,
+    "unique_site_without_direction": 1200,
+    "ambiguous_site_without_direction": 6000
+  },
+  "limitations": [
+    "abstract integer ages, no actual calendar or engine run",
+    "pre-start is not a childhood palace assignment; beyond 12 periods out of scope",
+    "missing direction full record unknown even when candidate site invariant at k=0/6",
+    "no dynamic mutagen or flow star calculation",
+    "no Lean compilation"
+  ]
+}
