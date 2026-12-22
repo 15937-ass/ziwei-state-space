@@ -1,0 +1,3191 @@
+{
+  "cards": 14,
+  "career": 8,
+  "wealth": 6,
+  "ref": {
+    "T": 29,
+    "F": 57,
+    "U": 55
+  },
+  "stat": {
+    "typed": {
+      "exact": 141,
+      "false_permits": 0,
+      "permit_F": 0,
+      "permit_U": 0,
+      "retained_T": 29
+    },
+    "scope_drop": {
+      "exact": 113,
+      "false_permits": 28,
+      "permit_F": 14,
+      "permit_U": 14,
+      "retained_T": 29
+    },
+    "relation_coarse": {
+      "exact": 128,
+      "false_permits": 13,
+      "permit_F": 7,
+      "permit_U": 6,
+      "retained_T": 29
+    },
+    "actor_coarse": {
+      "exact": 127,
+      "false_permits": 14,
+      "permit_F": 7,
+      "permit_U": 7,
+      "retained_T": 29
+    },
+    "all_coarse": {
+      "exact": 86,
+      "false_permits": 55,
+      "permit_F": 28,
+      "permit_U": 27,
+      "retained_T": 29
+    }
+  },
+  "perCard": {
+    "C1": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    },
+    "C2": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    },
+    "C3": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    },
+    "C4": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    },
+    "C5": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    },
+    "C6": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    },
+    "C7": {
+      "T": 1,
+      "F": 3,
+      "U": 3
+    },
+    "C8": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    },
+    "W1": {
+      "T": 1,
+      "F": 3,
+      "U": 3
+    },
+    "W2": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    },
+    "W3": {
+      "T": 1,
+      "F": 6,
+      "U": 6
+    },
+    "W4": {
+      "T": 1,
+      "F": 5,
+      "U": 5
+    },
+    "W5": {
+      "T": 16,
+      "F": 4,
+      "U": 2
+    },
+    "W6": {
+      "T": 1,
+      "F": 4,
+      "U": 4
+    }
+  },
+  "tests": [
+    {
+      "id": "C1",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "absence:sha_ji_xing": "T",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C1",
+      "kind": "false",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "F",
+        "system:WQ_TF": "T",
+        "absence:sha_ji_xing": "T",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C1",
+      "kind": "unknown",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "U",
+        "system:WQ_TF": "T",
+        "absence:sha_ji_xing": "T",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C1",
+      "kind": "false",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "F",
+        "absence:sha_ji_xing": "T",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C1",
+      "kind": "unknown",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "U",
+        "absence:sha_ji_xing": "T",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C1",
+      "kind": "false",
+      "atom": "absence:sha_ji_xing",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "absence:sha_ji_xing": "F",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C1",
+      "kind": "unknown",
+      "atom": "absence:sha_ji_xing",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "absence:sha_ji_xing": "U",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C1",
+      "kind": "false",
+      "atom": "presence:lu",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "absence:sha_ji_xing": "T",
+        "presence:lu": "F",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C1",
+      "kind": "unknown",
+      "atom": "presence:lu",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "absence:sha_ji_xing": "T",
+        "presence:lu": "U",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_trine": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "false",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "F",
+        "system:WQ_TF": "T",
+        "rel:sha_trine": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "unknown",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "U",
+        "system:WQ_TF": "T",
+        "rel:sha_trine": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "false",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "F",
+        "rel:sha_trine": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "unknown",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "U",
+        "rel:sha_trine": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "false",
+      "atom": "rel:sha_trine",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_trine": "F",
+        "$true": "T",
+        "coarse:sha_presence": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:sha_trine",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_trine": "F",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "T",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "unknown",
+      "atom": "rel:sha_trine",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_trine": "U",
+        "$true": "T",
+        "coarse:sha_presence": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C2",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:sha_trine",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_trine": "U",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "T",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_same": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "false",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "F",
+        "system:WQ_TF": "T",
+        "rel:sha_same": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "unknown",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "U",
+        "system:WQ_TF": "T",
+        "rel:sha_same": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "false",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "F",
+        "rel:sha_same": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "unknown",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "U",
+        "rel:sha_same": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "false",
+      "atom": "rel:sha_same",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_same": "F",
+        "$true": "T",
+        "coarse:sha_presence": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:sha_same",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_same": "F",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "T",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "unknown",
+      "atom": "rel:sha_same",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_same": "U",
+        "$true": "T",
+        "coarse:sha_presence": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C3",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:sha_same",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "rel:sha_same": "U",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "T",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "false",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "F",
+        "system:WQ_TF": "T",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "unknown",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "U",
+        "system:WQ_TF": "T",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "false",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "F",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "unknown",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "U",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "false",
+      "atom": "hua:TF_ke",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "hua:TF_ke": "F",
+        "$true": "T",
+        "coarse:any_transform": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "coarse_distractor_F",
+      "atom": "hua:TF_ke",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "hua:TF_ke": "F",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "unknown",
+      "atom": "hua:TF_ke",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "hua:TF_ke": "U",
+        "$true": "T",
+        "coarse:any_transform": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C4",
+      "kind": "coarse_distractor_U",
+      "atom": "hua:TF_ke",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TF": "T",
+        "hua:TF_ke": "U",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:caiyin_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "false",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "F",
+        "system:WQ_TX": "T",
+        "rel:caiyin_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "unknown",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "U",
+        "system:WQ_TX": "T",
+        "rel:caiyin_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "false",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "F",
+        "rel:caiyin_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "unknown",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "U",
+        "rel:caiyin_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "false",
+      "atom": "rel:caiyin_clamp",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:caiyin_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:caiyin_clamp",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:caiyin_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "T",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "unknown",
+      "atom": "rel:caiyin_clamp",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:caiyin_clamp": "U",
+        "$true": "T",
+        "coarse:any_clamp": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C5",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:caiyin_clamp",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:caiyin_clamp": "U",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "T",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "false",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "F",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "unknown",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "U",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "false",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "F",
+        "rel:xingji_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "unknown",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "U",
+        "rel:xingji_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "false",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "T",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "unknown",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "U",
+        "$true": "T",
+        "coarse:any_clamp": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C6",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "U",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "T",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C7",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "presence:auspicious_hua": "T",
+        "$true": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C7",
+      "kind": "false",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "F",
+        "system:WQ_TX": "T",
+        "presence:auspicious_hua": "T",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C7",
+      "kind": "unknown",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "U",
+        "system:WQ_TX": "T",
+        "presence:auspicious_hua": "T",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C7",
+      "kind": "false",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "F",
+        "presence:auspicious_hua": "T",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C7",
+      "kind": "unknown",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "U",
+        "presence:auspicious_hua": "T",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C7",
+      "kind": "false",
+      "atom": "presence:auspicious_hua",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "presence:auspicious_hua": "F",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C7",
+      "kind": "unknown",
+      "atom": "presence:auspicious_hua",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "presence:auspicious_hua": "U",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "false",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "F",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "unknown",
+      "atom": "palace:career",
+      "x": {
+        "palace:career": "U",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "false",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "F",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "unknown",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "U",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "false",
+      "atom": "rel:sha_meet",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "F",
+        "$true": "T",
+        "coarse:sha_presence": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:sha_meet",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "F",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "T",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "unknown",
+      "atom": "rel:sha_meet",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "U",
+        "$true": "T",
+        "coarse:sha_presence": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "C8",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:sha_meet",
+      "x": {
+        "palace:career": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "U",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "T",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W1",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W1",
+      "kind": "false",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "F",
+        "system:WQ_TF": "T",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W1",
+      "kind": "unknown",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "U",
+        "system:WQ_TF": "T",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W1",
+      "kind": "false",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "F",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W1",
+      "kind": "unknown",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "U",
+        "presence:lu": "T",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W1",
+      "kind": "false",
+      "atom": "presence:lu",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "presence:lu": "F",
+        "$true": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W1",
+      "kind": "unknown",
+      "atom": "presence:lu",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "presence:lu": "U",
+        "$true": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "false",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "F",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "unknown",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "U",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "false",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "F",
+        "hua:WQ_ji": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "unknown",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "U",
+        "hua:WQ_ji": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "false",
+      "atom": "hua:WQ_ji",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "F",
+        "$true": "T",
+        "coarse:any_transform": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "coarse_distractor_F",
+      "atom": "hua:WQ_ji",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "F",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "unknown",
+      "atom": "hua:WQ_ji",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "U",
+        "$true": "T",
+        "coarse:any_transform": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W2",
+      "kind": "coarse_distractor_U",
+      "atom": "hua:WQ_ji",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "U",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "false",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "F",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "unknown",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "U",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "false",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "F",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "unknown",
+      "atom": "system:WQ_TF",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "U",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "false",
+      "atom": "hua:WQ_ji",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "F",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "coarse_distractor_F",
+      "atom": "hua:WQ_ji",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "F",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "unknown",
+      "atom": "hua:WQ_ji",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "U",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "coarse_distractor_U",
+      "atom": "hua:WQ_ji",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "U",
+        "hua:TF_ke": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "false",
+      "atom": "hua:TF_ke",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "F",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "coarse_distractor_F",
+      "atom": "hua:TF_ke",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "F",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "unknown",
+      "atom": "hua:TF_ke",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "U",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W3",
+      "kind": "coarse_distractor_U",
+      "atom": "hua:TF_ke",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TF": "T",
+        "hua:WQ_ji": "T",
+        "hua:TF_ke": "U",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "T",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "false",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "F",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "T",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "unknown",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "U",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "T",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "false",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "F",
+        "hua:WQ_ke": "T",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "unknown",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "U",
+        "hua:WQ_ke": "T",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "false",
+      "atom": "hua:WQ_ke",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "F",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "coarse_distractor_F",
+      "atom": "hua:WQ_ke",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "F",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "unknown",
+      "atom": "hua:WQ_ke",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "U",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "coarse_distractor_U",
+      "atom": "hua:WQ_ke",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "U",
+        "absence:sha_ji_kong_jie": "T",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "false",
+      "atom": "absence:sha_ji_kong_jie",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "T",
+        "absence:sha_ji_kong_jie": "F",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W4",
+      "kind": "unknown",
+      "atom": "absence:sha_ji_kong_jie",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "hua:WQ_ke": "T",
+        "absence:sha_ji_kong_jie": "U",
+        "$true": "T",
+        "coarse:any_transform": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "false",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "F",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "unknown",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "U",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "false",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "F",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "unknown",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "U",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "false",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "F",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "F",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "unknown",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "U",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "U",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "false",
+      "atom": "rel:yangtuo_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "F",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:yangtuo_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "F",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "unknown",
+      "atom": "rel:yangtuo_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "U",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:yangtuo_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "U",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "false",
+      "atom": "rel:firebell_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:firebell_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "unknown",
+      "atom": "rel:firebell_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "U",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:firebell_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "U",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "one_OR_branch",
+      "atom": "rel:xingji_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "T",
+        "rel:yangtuo_clamp": "F",
+        "rel:firebell_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "one_OR_branch",
+      "atom": "rel:yangtuo_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "F",
+        "rel:yangtuo_clamp": "T",
+        "rel:firebell_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "one_OR_branch",
+      "atom": "rel:firebell_clamp",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "F",
+        "rel:yangtuo_clamp": "F",
+        "rel:firebell_clamp": "T",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "all_OR_false",
+      "atom": null,
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "F",
+        "rel:yangtuo_clamp": "F",
+        "rel:firebell_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W5",
+      "kind": "unlisted_clamp",
+      "atom": null,
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:xingji_clamp": "F",
+        "rel:yangtuo_clamp": "F",
+        "rel:firebell_clamp": "F",
+        "$true": "T",
+        "coarse:any_clamp": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "T",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "all_true",
+      "atom": null,
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "T",
+      "pred": {
+        "typed": "T",
+        "scope_drop": "T",
+        "relation_coarse": "T",
+        "actor_coarse": "T",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "false",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "F",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "T",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "unknown",
+      "atom": "palace:wealth",
+      "x": {
+        "palace:wealth": "U",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "T",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "false",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "F",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "unknown",
+      "atom": "system:WQ_TX",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "U",
+        "rel:sha_meet": "T",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "false",
+      "atom": "rel:sha_meet",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "F",
+        "$true": "T",
+        "coarse:sha_presence": "F"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "F",
+        "actor_coarse": "F",
+        "all_coarse": "F"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "coarse_distractor_F",
+      "atom": "rel:sha_meet",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "F",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "F",
+      "pred": {
+        "typed": "F",
+        "scope_drop": "F",
+        "relation_coarse": "T",
+        "actor_coarse": "F",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "unknown",
+      "atom": "rel:sha_meet",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "U",
+        "$true": "T",
+        "coarse:sha_presence": "U"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "U",
+        "actor_coarse": "U",
+        "all_coarse": "U"
+      },
+      "final_outcome": null
+    },
+    {
+      "id": "W6",
+      "kind": "coarse_distractor_U",
+      "atom": "rel:sha_meet",
+      "x": {
+        "palace:wealth": "T",
+        "system:WQ_TX": "T",
+        "rel:sha_meet": "U",
+        "$true": "T",
+        "coarse:sha_presence": "T"
+      },
+      "expected": "U",
+      "pred": {
+        "typed": "U",
+        "scope_drop": "U",
+        "relation_coarse": "T",
+        "actor_coarse": "U",
+        "all_coarse": "T"
+      },
+      "final_outcome": null
+    }
+  ],
+  "exhaustive": {
+    "checks": 756,
+    "mismatch": 0
+  },
+  "pairs": [
+    {
+      "a": "C4",
+      "b": "W3",
+      "f": "TF_ke",
+      "common_independent_target": false
+    },
+    {
+      "a": "C6",
+      "b": "W5",
+      "f": "xingji_clamp",
+      "common_independent_target": false
+    },
+    {
+      "a": "C8",
+      "b": "W6",
+      "f": "sha_meet",
+      "common_independent_target": false
+    },
+    {
+      "a": "C1",
+      "b": "W1",
+      "f": "lu",
+      "common_independent_target": false
+    }
+  ],
+  "comparisons": [
+    {
+      "source": "p8/PDF4 lines258–260 vs p141/PDF71 lines5314–5315",
+      "system": "WQ_TF",
+      "claim": "命宫偏午、事业偏子；评价依据不同，非同一目标"
+    },
+    {
+      "source": "p14/PDF7 lines472–475",
+      "system": "WQ_TF",
+      "claim": "禄存财帛较命宫佳；武曲化禄命宫佳；主体不同"
+    },
+    {
+      "source": "p141 vs p78",
+      "claim": "天府化科在事业与财帛结果不同，财帛另有武曲化忌条件"
+    }
+  ],
+  "independent_expert_targets": 0,
+  "complete_cross_theme_target_pairs": 0,
+  "source_groups": 1,
+  "decision": "Logic operator reuse only; no independently evaluated predictive transfer, no training.",
+  "validation": {
+    "oracle_agreement": true,
+    "reverse_card_aggregate_invariant": true,
+    "p09_ids_verified": 8
+  }
+}
