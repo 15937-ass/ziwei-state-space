@@ -1,0 +1,169 @@
+{
+  "experiment": "E052",
+  "input_commit": "6fde3ddb744732b240f12c6b8c1a3b001c991dd2",
+  "scope": "abstract effective lunar month 1..12 and hour branch 0..11 only; not a natal snapshot",
+  "source": {
+    "book": "王亭之《中州派紫微斗数初级讲义》",
+    "pages": [
+      9,
+      15,
+      16
+    ],
+    "printed": "17,29–31",
+    "rule": "第1诀：寅起正月，月顺行，时逆安命顺安身；第2诀：命起十二宫逆行",
+    "example": {
+      "month": 3,
+      "hour": 5,
+      "ming": 11,
+      "shen": 9
+    },
+    "contract_blob": "58d50f9f2463033b9c2e5f1d3cbacf6b9385b669"
+  },
+  "branches": [
+    "子",
+    "丑",
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥"
+  ],
+  "roles": [
+    "命",
+    "兄弟",
+    "夫妻",
+    "子女",
+    "财帛",
+    "疾厄",
+    "迁移",
+    "交友",
+    "事业",
+    "田宅",
+    "福德",
+    "父母"
+  ],
+  "coverage": [
+    {
+      "family": "命身宫与宫职",
+      "inputs": [
+        "effective_month",
+        "hour_branch"
+      ],
+      "source": "PDF16 第1–2诀",
+      "status": "enumerated"
+    },
+    {
+      "family": "庙陷",
+      "inputs": [
+        "star_identity",
+        "absolute_branch",
+        "school/table_version"
+      ],
+      "source": "PDF15 印刷29–30 诸星庙陷总表",
+      "status": "table_seen_not_transcribed; no numeric grade inferred"
+    },
+    {
+      "family": "天官、天福、天厨",
+      "inputs": [
+        "year_stem"
+      ],
+      "source": "PDF21 第14–15诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "截空、旬空",
+      "inputs": [
+        "year_stem (截空)",
+        "year_stem+year_branch (旬空)",
+        "正傍分类"
+      ],
+      "source": "PDF22 第16–17诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "天哭天虚、红鸾天喜、孤辰寡宿、劫杀、大耗",
+      "inputs": [
+        "year_branch"
+      ],
+      "source": "PDF23 第19–23诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "龙池凤阁、天德年解",
+      "inputs": [
+        "year_branch"
+      ],
+      "source": "PDF25 第25、27诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "天才天寿",
+      "inputs": [
+        "year_branch",
+        "ming/shen anchor"
+      ],
+      "source": "PDF25 第26诀（身宫依赖据口诀，未执行）",
+      "status": "dependency_only"
+    },
+    {
+      "family": "台辅封诰",
+      "inputs": [
+        "hour_branch",
+        "文曲位置"
+      ],
+      "source": "PDF25 第28诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "刑姚、解神、天巫、天月、阴煞",
+      "inputs": [
+        "effective_month"
+      ],
+      "source": "PDF25–26 第29–32诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "伤使",
+      "inputs": [
+        "palace_role",
+        "year polarity",
+        "sex/direction"
+      ],
+      "source": "PDF26 第33诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "三台八座、恩光天贵",
+      "inputs": [
+        "lunar_day",
+        "辅弼/昌曲位置"
+      ],
+      "source": "PDF27 第34–35诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "长生十二神、博士十二神",
+      "inputs": [
+        "bureau or 禄存",
+        "direction"
+      ],
+      "source": "PDF27 第38、41诀",
+      "status": "dependency_only"
+    },
+    {
+      "family": "流曜",
+      "inputs": [
+        "time_layer",
+        "target_time",
+        "school/engine"
+      ],
+      "source": "PDF9 注二；正式排盘契约",
+      "status": "not_supported"
+    }
+  ]
+}
