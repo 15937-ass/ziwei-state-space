@@ -1,0 +1,41 @@
+{
+  "input_commit": "6a8a5fb93676790b2745f822d02fd9de8bb4834f",
+  "pdf_sha256": "5bd86e9409e6cc3a04942338ba74f0776bdb4918b30e5f02d573cec0608aed0e",
+  "pages": [21, 22],
+  "basis": "Manual coding of visible narrative order, not observed expert actions. Cases anonymized; no birth data, complete charts, names or exact years.",
+  "cases": [
+    {"id":"A","page":21,"selected_for_comparison":false,"events":[
+      ["A1","outcome","natal","Known occupational position stated before interpreting career palace"],
+      ["A2","expectation","natal","Author states expected principal star from known occupation"],
+      ["A3","chart","natal","Checks actual career star, transformations, supporting and adverse factors"],
+      ["A4","rule","natal","Cites general and more restrictive career-scene conditions"],
+      ["A5","interpretation","natal","Retrospectively relates career character to cited rule"],
+      ["A6","outcome","decade","Known later occupational responsibility and age period stated"],
+      ["A7","chart","decade","Checks decade palace and configurations"],
+      ["A8","interpretation","decade","Relates decade structure to known responsibility"]
+    ]},
+    {"id":"B","page":22,"selected_for_comparison":true,"compare_to":"A","events":[
+      ["B1","selection","natal","Explicitly selected for comparison with preceding case"],
+      ["B2","chart","natal","Identifies career star, transformation, trines and opposition"],
+      ["B3","comparison","natal","Separates shared favorable/adverse features from differences in auxiliaries and transformation"],
+      ["B4","interpretation","natal","Different career character described"],
+      ["B5","chart","decade","Checks adverse transformations across decade"],
+      ["B6","chart","year","Checks annual wealth palace and decade adverse relations"],
+      ["B7","outcome","year","Describes career failure"],
+      ["B8","chart","year","Checks another annual configuration"],
+      ["B9","outcome","year","Describes further career failure"],
+      ["B10","chart","decade","Revisits decade career palace and adverse relation"],
+      ["B11","interpretation","decade","Retrospective explanation and conditional advice"]
+    ]}
+  ],
+  "checkpoints": [
+    {"id":"A-natal","case":"A","query":"A3","target":"A1"},
+    {"id":"A-decade","case":"A","query":"A7","target":"A6"},
+    {"id":"B-natal","case":"B","query":"B2","target":"B4"},
+    {"id":"B-first-year","case":"B","query":"B6","target":"B7"},
+    {"id":"B-second-year","case":"B","query":"B8","target":"B9"}
+  ],
+  "rule_checks": [
+    {"id":"A-strict-absence","rule_condition":"No adverse categories in four directions","narrative_evidence":["文曲化忌","铃星"],"role":"Strict antecedent not established; no claim of logically necessary condition or contradiction of observed outcome"}
+  ]
+}
