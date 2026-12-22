@@ -1,4 +1,4 @@
-"""Verify the link to frozen E030 labels and check the Lean files. Standard library only."""
+"""Verify frozen E030 labels and check the Lean files, including chart geometry. Standard library only."""
 import argparse
 from collections import Counter
 import hashlib
@@ -58,6 +58,9 @@ TARGETS = {
         "Ziwei.required_positive", "Ziwei.unknown_preserved", "Ziwei.time_separation",
         "Ziwei.lost_information", "Ziwei.latent_nonunique",
     ),
+    "Structure.lean": tuple("Ziwei.Structure." + t for t in (
+        "opposite_twice", "trio", "role_roundtrip", "shen_witness", "cannot_decode",
+    )),
     "E030.lean": tuple("Ziwei.E030." + t for t in (
         "one_bound", "total_bound", "frozen_size", "frozen_valid", "frozen_cap",
         "exact_upper", "attainable",
