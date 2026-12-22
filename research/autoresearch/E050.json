@@ -1,0 +1,399 @@
+{
+  "experiment": "E050",
+  "input_commit": "b40aac5570e7f671d08b4b99fa56e8f98bd19995",
+  "scope": "abstract effective lunar month and birth hour/year tokens; natal only",
+  "source": {
+    "title": "王亭之《中州派紫微斗数初级讲义》",
+    "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+    "pdf_pages": [
+      19,
+      20,
+      21,
+      22,
+      29
+    ],
+    "printed_pages": "37–44,57–58"
+  },
+  "contract_blob": "58d50f9f2463033b9c2e5f1d3cbacf6b9385b669",
+  "rules": [
+    {
+      "star": "左辅",
+      "dependencies": [
+        "m"
+      ]
+    },
+    {
+      "star": "右弼",
+      "dependencies": [
+        "m"
+      ]
+    },
+    {
+      "star": "文昌",
+      "dependencies": [
+        "h"
+      ]
+    },
+    {
+      "star": "文曲",
+      "dependencies": [
+        "h"
+      ]
+    },
+    {
+      "star": "天魁",
+      "dependencies": [
+        "g"
+      ]
+    },
+    {
+      "star": "天钺",
+      "dependencies": [
+        "g"
+      ]
+    },
+    {
+      "star": "禄存",
+      "dependencies": [
+        "g"
+      ]
+    },
+    {
+      "star": "天马",
+      "dependencies": [
+        "b"
+      ]
+    },
+    {
+      "star": "擎羊",
+      "dependencies": [
+        "g"
+      ]
+    },
+    {
+      "star": "陀罗",
+      "dependencies": [
+        "g"
+      ]
+    },
+    {
+      "star": "火星",
+      "dependencies": [
+        "b",
+        "h"
+      ]
+    },
+    {
+      "star": "铃星",
+      "dependencies": [
+        "b",
+        "h"
+      ]
+    },
+    {
+      "star": "地空",
+      "dependencies": [
+        "h"
+      ]
+    },
+    {
+      "star": "地劫",
+      "dependencies": [
+        "h"
+      ]
+    }
+  ],
+  "input_count": 8640,
+  "year_pairs": {
+    "accepted": 60,
+    "rejected": 60
+  },
+  "controls": {
+    "month_pair": 8640,
+    "hour_pairs": 8640,
+    "lu_neighbors": 8640,
+    "horse_fire_bell_trine": 25920,
+    "all_in_range": 8640,
+    "oracle_matches": 8640,
+    "missing_fields": 34560,
+    "missing_unknown_outputs": 138240,
+    "missing_known_outputs": 345600,
+    "missing_mismatch": 0,
+    "invalid_values": 20
+  },
+  "stats": {
+    "all": {
+      "stars": [
+        "左辅",
+        "右弼",
+        "文昌",
+        "文曲",
+        "天魁",
+        "天钺",
+        "禄存",
+        "天马",
+        "擎羊",
+        "陀罗",
+        "火星",
+        "铃星",
+        "地空",
+        "地劫"
+      ],
+      "keys": 2880,
+      "histogram": {
+        "3": 2880
+      },
+      "unique_rows": {
+        "month": 8640,
+        "hour": 8640,
+        "stem": 8640,
+        "branch": 0,
+        "trine": 8640,
+        "all_inputs": 0
+      },
+      "max_exact": {
+        "month": 8640,
+        "hour": 8640,
+        "stem": 8640,
+        "branch": 2880,
+        "trine": 8640,
+        "all_inputs": 2880
+      }
+    },
+    "month": {
+      "stars": [
+        "左辅",
+        "右弼"
+      ],
+      "keys": 12,
+      "histogram": {
+        "720": 12
+      },
+      "unique_rows": {
+        "month": 8640,
+        "hour": 0,
+        "stem": 0,
+        "branch": 0,
+        "trine": 0,
+        "all_inputs": 0
+      },
+      "max_exact": {
+        "month": 8640,
+        "hour": 720,
+        "stem": 864,
+        "branch": 720,
+        "trine": 2160,
+        "all_inputs": 12
+      }
+    },
+    "hour": {
+      "stars": [
+        "文昌",
+        "文曲",
+        "地空",
+        "地劫"
+      ],
+      "keys": 12,
+      "histogram": {
+        "720": 12
+      },
+      "unique_rows": {
+        "month": 0,
+        "hour": 8640,
+        "stem": 0,
+        "branch": 0,
+        "trine": 0,
+        "all_inputs": 0
+      },
+      "max_exact": {
+        "month": 720,
+        "hour": 8640,
+        "stem": 864,
+        "branch": 720,
+        "trine": 2160,
+        "all_inputs": 12
+      }
+    },
+    "stem": {
+      "stars": [
+        "天魁",
+        "天钺",
+        "禄存",
+        "擎羊",
+        "陀罗"
+      ],
+      "keys": 10,
+      "histogram": {
+        "864": 10
+      },
+      "unique_rows": {
+        "month": 0,
+        "hour": 0,
+        "stem": 8640,
+        "branch": 0,
+        "trine": 0,
+        "all_inputs": 0
+      },
+      "max_exact": {
+        "month": 720,
+        "hour": 720,
+        "stem": 8640,
+        "branch": 1440,
+        "trine": 4320,
+        "all_inputs": 10
+      }
+    },
+    "branch_group": {
+      "stars": [
+        "天马",
+        "火星",
+        "铃星"
+      ],
+      "keys": 48,
+      "histogram": {
+        "180": 48
+      },
+      "unique_rows": {
+        "month": 0,
+        "hour": 8640,
+        "stem": 0,
+        "branch": 0,
+        "trine": 8640,
+        "all_inputs": 0
+      },
+      "max_exact": {
+        "month": 720,
+        "hour": 8640,
+        "stem": 1728,
+        "branch": 2880,
+        "trine": 8640,
+        "all_inputs": 48
+      }
+    },
+    "kui_yue": {
+      "stars": [
+        "天魁",
+        "天钺"
+      ],
+      "keys": 5,
+      "histogram": {
+        "864": 1,
+        "1728": 3,
+        "2592": 1
+      },
+      "unique_rows": {
+        "month": 0,
+        "hour": 0,
+        "stem": 864,
+        "branch": 0,
+        "trine": 0,
+        "all_inputs": 0
+      },
+      "max_exact": {
+        "month": 720,
+        "hour": 720,
+        "stem": 4320,
+        "branch": 1152,
+        "trine": 3456,
+        "all_inputs": 5
+      }
+    },
+    "lu": {
+      "stars": [
+        "禄存"
+      ],
+      "keys": 8,
+      "histogram": {
+        "864": 6,
+        "1728": 2
+      },
+      "unique_rows": {
+        "month": 0,
+        "hour": 0,
+        "stem": 5184,
+        "branch": 0,
+        "trine": 0,
+        "all_inputs": 0
+      },
+      "max_exact": {
+        "month": 720,
+        "hour": 720,
+        "stem": 6912,
+        "branch": 1440,
+        "trine": 4320,
+        "all_inputs": 8
+      }
+    }
+  },
+  "examples": {
+    "jia_year": {
+      "左辅": null,
+      "右弼": null,
+      "文昌": null,
+      "文曲": null,
+      "天魁": 1,
+      "天钺": 7,
+      "禄存": 2,
+      "天马": null,
+      "擎羊": 3,
+      "陀罗": 1,
+      "火星": null,
+      "铃星": null,
+      "地空": null,
+      "地劫": null
+    },
+    "ji_year": {
+      "左辅": null,
+      "右弼": null,
+      "文昌": null,
+      "文曲": null,
+      "天魁": 0,
+      "天钺": 8,
+      "禄存": 6,
+      "天马": null,
+      "擎羊": 7,
+      "陀罗": 5,
+      "火星": null,
+      "铃星": null,
+      "地空": null,
+      "地劫": null
+    },
+    "ren_chen_mao": {
+      "左辅": null,
+      "右弼": null,
+      "文昌": 7,
+      "文曲": 7,
+      "天魁": 3,
+      "天钺": 5,
+      "禄存": 11,
+      "天马": 2,
+      "擎羊": 0,
+      "陀罗": 10,
+      "火星": 5,
+      "铃星": 1,
+      "地空": 8,
+      "地劫": 2
+    },
+    "collision_years": [
+      "甲子",
+      "甲辰",
+      "甲申"
+    ],
+    "collision_vector": {
+      "左辅": "辰",
+      "右弼": "戌",
+      "文昌": "戌",
+      "文曲": "辰",
+      "天魁": "丑",
+      "天钺": "未",
+      "禄存": "寅",
+      "天马": "寅",
+      "擎羊": "卯",
+      "陀罗": "丑",
+      "火星": "寅",
+      "铃星": "戌",
+      "地空": "亥",
+      "地劫": "亥"
+    }
+  }
+}
