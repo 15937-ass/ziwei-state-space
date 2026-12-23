@@ -1,0 +1,126 @@
+{
+  "input_commit": "b8702d205e59fedb00c91f1c5fe6eb4aa4cd0018",
+  "input_blobs": {
+    "E058_fixture.json": "df498f3bbad2f7c3cad96a2b87935ad07c9bd219",
+    "E100.json": "14e8b82501f24052b44c9ee3cb5683a85a97aa01",
+    "E105_fixture.json": "1e170f634fa390bbfeb6295c7941e9a5be1709fa"
+  },
+  "source": [
+    {
+      "book": "中州派紫微斗数初级讲义",
+      "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+      "pdf": [
+        22,
+        28,
+        29,
+        49,
+        75,
+        80,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "printed": "43–44,55–58,97–98,149–150,159–160,215–224",
+      "notes": [
+        "18诀原局天马以年支三合长生对冲。",
+        "42–43诀五层七流曜及四化，不列流马。",
+        "97页丑→亥、戌→申大限例；后一例宫职叙述有混乱，不作完整盘依据。",
+        "149页夫妻宫原图确见月马，未释名称或安星。",
+        "215页大限宫支取流马，戊辰→寅。219页庚申流年迁移宫有流年天马（寅），为年支读法例证。",
+        "58及220页流月宫位与月干支分开。222页流日命宫丑而日干支壬戌，泛称找流曜，例举四化与禄存，未逐项列流马。224页流时干支例只明确四化和羊。"
+      ]
+    },
+    {
+      "book": "中州派紫微斗数深造讲义 上",
+      "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "pdf": [
+        86,
+        119,
+        120,
+        121
+      ],
+      "printed": "170–171,236–241",
+      "notes": [
+        "运限流马与原局天马叠会；238页列流马，主要大运/流年十二宫。",
+        "240页岁前小耗大耗仅流月流日，未给新安星锚。"
+      ]
+    }
+  ],
+  "horse": [
+    2,
+    11,
+    8,
+    5
+  ],
+  "examples": [
+    {
+      "layer": "DECADE",
+      "branch": 1,
+      "site": 11
+    },
+    {
+      "layer": "DECADE",
+      "branch": 10,
+      "site": 8
+    },
+    {
+      "layer": "DECADE",
+      "branch": 4,
+      "site": 2
+    },
+    {
+      "layer": "YEAR",
+      "branch": 8,
+      "site": 2
+    }
+  ],
+  "scopes": [
+    "MONTH",
+    "DAY",
+    "HOUR"
+  ],
+  "policies": [
+    "YEAR_BRANCH",
+    "CALENDAR_BRANCH",
+    "PALACE_BRANCH"
+  ],
+  "explicitApplication": [
+    {
+      "family": "岁前",
+      "name": "小耗",
+      "scope": "MONTH"
+    },
+    {
+      "family": "岁前",
+      "name": "小耗",
+      "scope": "DAY"
+    },
+    {
+      "family": "岁前",
+      "name": "大耗",
+      "scope": "MONTH"
+    },
+    {
+      "family": "岁前",
+      "name": "大耗",
+      "scope": "DAY"
+    }
+  ],
+  "search": {
+    "method": "pdftotext -layout whole two PDFs, finite literal regex 流[马馬]|流年天[马馬]|流月天[马馬]|流日天[马馬]|流时天[马馬]|月[马馬]|日[马馬]|时[马馬]; inspect hits and relevant sections; extraction errors/other names possible",
+    "basicHitPages": [
+      49,
+      75,
+      80,
+      108,
+      110
+    ],
+    "advancedHitPages": [
+      86,
+      120
+    ]
+  },
+  "decision": "Monthly/day/hour horse anchor unknown; E058 guard retained. Year-ring inheritance for month/day hao is a candidate, not a proven placement; no resolved advanced 岁前大耗 position."
+}

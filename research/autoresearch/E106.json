@@ -1,0 +1,205 @@
+{
+  "experiment": "E106",
+  "input_commit": "b8702d205e59fedb00c91f1c5fe6eb4aa4cd0018",
+  "examples": [
+    {
+      "layer": "DECADE",
+      "branch": 1,
+      "site": 11,
+      "computed": 11
+    },
+    {
+      "layer": "DECADE",
+      "branch": 10,
+      "site": 8,
+      "computed": 8
+    },
+    {
+      "layer": "DECADE",
+      "branch": 4,
+      "site": 2,
+      "computed": 2
+    },
+    {
+      "layer": "YEAR",
+      "branch": 8,
+      "site": 2,
+      "computed": 2
+    }
+  ],
+  "comparisons": [
+    {
+      "scope": "MONTH",
+      "n": 1728,
+      "distinct": {
+        "1": 108,
+        "2": 972,
+        "3": 648
+      },
+      "pairSame": [
+        432,
+        432,
+        432
+      ],
+      "unknown": 1728,
+      "forcedConsensusRejected": 108,
+      "firstDisagreement": {
+        "y": 0,
+        "b": 0,
+        "p": 1,
+        "sites": [
+          2,
+          2,
+          11
+        ]
+      },
+      "firstConsensus": {
+        "y": 0,
+        "b": 0,
+        "p": 0,
+        "sites": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "scope": "DAY",
+      "n": 1728,
+      "distinct": {
+        "1": 108,
+        "2": 972,
+        "3": 648
+      },
+      "pairSame": [
+        432,
+        432,
+        432
+      ],
+      "unknown": 1728,
+      "forcedConsensusRejected": 108,
+      "firstDisagreement": {
+        "y": 0,
+        "b": 0,
+        "p": 1,
+        "sites": [
+          2,
+          2,
+          11
+        ]
+      },
+      "firstConsensus": {
+        "y": 0,
+        "b": 0,
+        "p": 0,
+        "sites": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "scope": "HOUR",
+      "n": 1728,
+      "distinct": {
+        "1": 108,
+        "2": 972,
+        "3": 648
+      },
+      "pairSame": [
+        432,
+        432,
+        432
+      ],
+      "unknown": 1728,
+      "forcedConsensusRejected": 108,
+      "firstDisagreement": {
+        "y": 0,
+        "b": 0,
+        "p": 1,
+        "sites": [
+          2,
+          2,
+          11
+        ]
+      },
+      "firstConsensus": {
+        "y": 0,
+        "b": 0,
+        "p": 0,
+        "sites": [
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "hao": [
+    {
+      "family": "岁前",
+      "name": "小耗",
+      "scope": "MONTH",
+      "application": "EXPLICIT",
+      "placement": "UNKNOWN",
+      "yearRingInheritance": "UNVERIFIED_CANDIDATE",
+      "newAnchor": "UNKNOWN"
+    },
+    {
+      "family": "岁前",
+      "name": "小耗",
+      "scope": "DAY",
+      "application": "EXPLICIT",
+      "placement": "UNKNOWN",
+      "yearRingInheritance": "UNVERIFIED_CANDIDATE",
+      "newAnchor": "UNKNOWN"
+    },
+    {
+      "family": "岁前",
+      "name": "大耗",
+      "scope": "MONTH",
+      "application": "EXPLICIT",
+      "placement": "UNKNOWN",
+      "yearRingInheritance": "UNVERIFIED_CANDIDATE",
+      "newAnchor": "UNKNOWN"
+    },
+    {
+      "family": "岁前",
+      "name": "大耗",
+      "scope": "DAY",
+      "application": "EXPLICIT",
+      "placement": "UNKNOWN",
+      "yearRingInheritance": "UNVERIFIED_CANDIDATE",
+      "newAnchor": "UNKNOWN"
+    }
+  ],
+  "dayExample": {
+    "source": "初级印刷222图11",
+    "calendarBranch": 10,
+    "palaceBranch": 1,
+    "calendarHorseHypothesis": 8,
+    "palaceHorseHypothesis": 11,
+    "decision": "both hypothetical; source lists stem-derived examples, no explicit daily horse"
+  },
+  "sourceSearch": {
+    "method": "pdftotext -layout whole two PDFs, finite literal regex 流[马馬]|流年天[马馬]|流月天[马馬]|流日天[马馬]|流时天[马馬]|月[马馬]|日[马馬]|时[马馬]; inspect hits and relevant sections; extraction errors/other names possible",
+    "basicHitPages": [
+      49,
+      75,
+      80,
+      108,
+      110
+    ],
+    "advancedHitPages": [
+      86,
+      120
+    ]
+  },
+  "limits": [
+    "Three anchor branches independently varied; not actual dates, no claim candidate rules exhaustive or authorized.",
+    "Only four source example checks; YEAR branch interpretation example-supported not an explicit separate universal formula.",
+    "Scope closure is evidence inventory for two fixed PDFs and search terms, not proof absence elsewhere. No real calendar, engine, independent model/semantics, training or Lean."
+  ]
+}
