@@ -1,0 +1,243 @@
+{
+  "experiment": "E101",
+  "input_commit": "9562bf9ae5248d3cdd9e587de9605ac564aa4323",
+  "scope": "fixed E059–E099 code/results and reports041–081, seven support files, state separately; explicit references/known identifiers only",
+  "audit": {
+    "code_files": 41,
+    "result_files": 41,
+    "report_files": 41,
+    "support_files": 7,
+    "scanned_files": 130,
+    "code_hit_files": 6,
+    "result_hit_files": 0,
+    "report_hit_files": 5,
+    "support_hit_files": 0,
+    "computational_consumers_found": 0,
+    "hit_classifications": {
+      "e075.mjs": "原局文昌局部变量 chang，使用E050",
+      "e079.mjs": "冻结state，仅核last/completed/next",
+      "e080.mjs": "冻结state，仅核last/completed/next",
+      "e081.mjs": "冻结state，仅核last/completed/next",
+      "e082.mjs": "冻结state，仅核last/completed/next",
+      "e083.mjs": "冻结state，仅核last/completed/next",
+      "reports/041.md": "引用E058四化落位288000及去层420标记损失，不涉流昌曲",
+      "reports/054.md": "1140为fu_kill_sha统计",
+      "reports/058.md": "1140为career_zw_sha统计",
+      "reports/075.md": "第42诀年解来源，不是流昌曲",
+      "reports/081.md": "下一题E100计划"
+    },
+    "state": {
+      "blob": "4b19cb64f0689716e2163af75c0c3bfc1cc48656",
+      "classification": "仅进度及交接；移动文件单独检查"
+    },
+    "negative_scope": "No explicit computational consumers detected in scanned set; not a proof of absence of copied formulas, indirect semantic dependence, external branches or production code."
+  },
+  "replay": {
+    "historical_exact": true,
+    "table_only_error": "Error: regression",
+    "corrected_summary_identical": true,
+    "top_level_keys": 20,
+    "metric_keys": [
+      "stemSelect",
+      "marks",
+      "flowCheck",
+      "horseCheck",
+      "horseUnknown",
+      "hourStem",
+      "missingStem",
+      "missingSite",
+      "layerInvariant",
+      "explicitBinding",
+      "scopeOnly",
+      "wrongTarget",
+      "wrongLayer",
+      "conflictingBinding",
+      "examples",
+      "negative",
+      "overlay"
+    ],
+    "unchanged_metric_count": 17,
+    "changed_stems": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "changed_cells": 12,
+    "old_table_vs_source": {
+      "n": 20,
+      "pass": 8
+    },
+    "old_combined_row_test_vs_source": {
+      "n": 10,
+      "pass": 4
+    },
+    "corrected_table_vs_source": {
+      "n": 20,
+      "pass": 20
+    },
+    "pair": {
+      "n": 1000,
+      "oldRemoved": 1140,
+      "newRemoved": 1140,
+      "changedPairRemoved": 80,
+      "changedPairRecords": 840,
+      "changed_ordered_stem_pairs": [
+        {
+          "g": 0,
+          "h": 8,
+          "old": 2,
+          "new": 0
+        },
+        {
+          "g": 1,
+          "h": 9,
+          "old": 2,
+          "new": 0
+        },
+        {
+          "g": 2,
+          "h": 4,
+          "old": 3,
+          "new": 5
+        },
+        {
+          "g": 3,
+          "h": 5,
+          "old": 3,
+          "new": 5
+        },
+        {
+          "g": 4,
+          "h": 2,
+          "old": 3,
+          "new": 5
+        },
+        {
+          "g": 5,
+          "h": 3,
+          "old": 3,
+          "new": 5
+        },
+        {
+          "g": 8,
+          "h": 0,
+          "old": 2,
+          "new": 0
+        },
+        {
+          "g": 9,
+          "h": 1,
+          "old": 2,
+          "new": 0
+        }
+      ]
+    },
+    "source_support_withdrawn": [
+      "E058_fixture.json.chang/qu",
+      "E058 flowCheck 10/10 as independent source fidelity",
+      "reports/040.md seven-flow source validation as applied to Chang/Qu"
+    ],
+    "retained_with_scope": [
+      "other E058 metrics unchanged under isolated correction",
+      "overlay.pooled_flow_name_site 12860 aggregate only",
+      "wrong-stem seven-flow distinction 450/500 unchanged, does not verify sites",
+      "natal Chang/Qu, four-transform carriers, nobles, Lu neighbors, horse and layer gates not changed by this correction"
+    ],
+    "corrected_summary": {
+      "experiment": "E058",
+      "input_commit": "358cfdca5adecabb3b2c61a51fb0f358e383aeb5",
+      "stemSelect": {
+        "n": 500,
+        "pass": 500
+      },
+      "marks": {
+        "n": 288000,
+        "pass": 288000
+      },
+      "flowCheck": {
+        "n": 10,
+        "pass": 10
+      },
+      "horseCheck": {
+        "n": 24,
+        "pass": 24
+      },
+      "horseUnknown": {
+        "n": 36,
+        "pass": 36
+      },
+      "hourStem": {
+        "n": 120,
+        "pass": 120
+      },
+      "missingStem": {
+        "n": 500,
+        "pass": 500
+      },
+      "missingSite": {
+        "n": 288000,
+        "pass": 288000
+      },
+      "layerInvariant": {
+        "n": 72000,
+        "pass": 72000
+      },
+      "explicitBinding": {
+        "n": 2000,
+        "pass": 2000
+      },
+      "scopeOnly": {
+        "n": 2000,
+        "pass": 2000
+      },
+      "wrongTarget": {
+        "n": 2000,
+        "pass": 2000
+      },
+      "wrongLayer": {
+        "n": 2000,
+        "pass": 2000
+      },
+      "conflictingBinding": {
+        "n": 2000,
+        "pass": 2000
+      },
+      "examples": {
+        "n": 4,
+        "pass": 4
+      },
+      "negative": {
+        "n": 500,
+        "wrong_stem_changes_marks": 450,
+        "wrong_stem_changes_flow": 450,
+        "wrong_stem_same_marks": 50,
+        "wrong_stem_same_flow": 50
+      },
+      "overlay": {
+        "n": 1000,
+        "raw": 8000,
+        "dedup_without_layer": 7580,
+        "groups_with_loss": 120,
+        "multi_kind_same_carrier_groups": 640,
+        "distinct_flow_entities": 14000,
+        "pooled_flow_name_site": 12860
+      },
+      "limitations": [
+        "abstract resolved stems and branches only; no production engine",
+        "flow star tables transcribed from source rules; not independent engine diff",
+        "horse checked for decade/year only; smaller scopes unknown",
+        "observed binding separate from research calculation; no automatic production promotion",
+        "no temporal force or prediction semantics",
+        "no Lean compilation"
+      ]
+    }
+  },
+  "independent_check": "Local Python independently recomputed old/new seven-flow classes 10/10, 12 cell changes, 1140/1140 pooled deletions, 80 changed groups. JS original run function executed twice on frozen fixture and corrected table/validator; no Node wrapper or Lean run.",
+  "limits": [
+    "No full downstream execution, no official engine or real calendar; no source claim revalidation beyond E100; no training or semantic acceptance",
+    "A matching corrected aggregate result is not evidence of source fidelity. Frozen original output remains historical for affected fields."
+  ]
+}
