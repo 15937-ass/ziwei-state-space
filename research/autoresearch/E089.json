@@ -1,0 +1,288 @@
+{
+  "experiment": "E089",
+  "input_commit": "1d977f1a351514556fb16048beb249b9fc0d6af5",
+  "input_blobs": {
+    "E050.json": "cb36ebc39595476d86d310cc4289162fc43cbe98",
+    "E086.json": "b7a0f978360ba80a74f9acc308ba4372b8bdbee6",
+    "E088.json": "7d74ce9709bc6ae20e945229f50770f77231f79c"
+  },
+  "scope": "abstract natal placement only; no calendar or birth feasibility",
+  "source": {
+    "title": "王亭之《中州派紫微斗数初级讲义》",
+    "pdf_pages": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "printed_pages": "45–52",
+    "inspection": "project file text and page images inspected; sections 21,24,33; digest inherited from E050 not recomputed",
+    "sha256_inherited": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+    "classic": "《紫微斗数全书》卷二 安天伤天使诀, project TXT lines 922–924: fixed servant/illness; different policy, not merged",
+    "names": [
+      "天伤",
+      "天使",
+      "孤辰",
+      "寡宿",
+      "蜚廉",
+      "破碎"
+    ],
+    "dependencies": {
+      "天伤": [
+        "b parity",
+        "m",
+        "sex"
+      ],
+      "天使": [
+        "b parity",
+        "m",
+        "sex"
+      ],
+      "孤辰": [
+        "b direction group"
+      ],
+      "寡宿": [
+        "b direction group"
+      ],
+      "蜚廉": [
+        "b"
+      ],
+      "破碎": [
+        "b mod 3"
+      ]
+    }
+  },
+  "encoding": {
+    "b": "子=0…亥=11; parity consistent with legal sexagenary stem parity",
+    "m": "natal life branch, abstract independent",
+    "sex": "0 male, 1 female; source binary input; not inferred"
+  },
+  "stats": {
+    "rows": 288,
+    "oracle": 288,
+    "swap": 288,
+    "flank": 288,
+    "classicDiff": 144,
+    "negativeReject": 1728,
+    "missing_masks": 2304,
+    "missingKnown": 5184,
+    "missingUnknown": 8640,
+    "distinct_positions": {
+      "天伤": 12,
+      "天使": 12,
+      "孤辰": 4,
+      "寡宿": 4,
+      "蜚廉": 12,
+      "破碎": 3
+    },
+    "distinct_vectors": 288,
+    "vector_multiplicity": {
+      "1": 288
+    },
+    "local_views": 3456,
+    "counts": {
+      "same": [
+        2000,
+        1220,
+        204,
+        28,
+        4,
+        0,
+        0
+      ],
+      "four": [
+        384,
+        904,
+        1040,
+        704,
+        320,
+        88,
+        16
+      ],
+      "four_no_hit": 384,
+      "classic_label_diff": 576,
+      "classic_union_diff": 0
+    },
+    "witness": {
+      "yang_male": {
+        "b": 0,
+        "m": 0,
+        "sex": 0,
+        "positions": [
+          5,
+          7,
+          2,
+          10,
+          8,
+          5
+        ]
+      },
+      "yang_female": {
+        "b": 0,
+        "m": 0,
+        "sex": 1,
+        "positions": [
+          7,
+          5,
+          2,
+          10,
+          8,
+          5
+        ]
+      }
+    },
+    "year_lookup": [
+      {
+        "b": 0,
+        "positions": [
+          2,
+          10,
+          8,
+          5
+        ]
+      },
+      {
+        "b": 1,
+        "positions": [
+          2,
+          10,
+          9,
+          1
+        ]
+      },
+      {
+        "b": 2,
+        "positions": [
+          5,
+          1,
+          10,
+          9
+        ]
+      },
+      {
+        "b": 3,
+        "positions": [
+          5,
+          1,
+          5,
+          5
+        ]
+      },
+      {
+        "b": 4,
+        "positions": [
+          5,
+          1,
+          6,
+          1
+        ]
+      },
+      {
+        "b": 5,
+        "positions": [
+          8,
+          4,
+          7,
+          9
+        ]
+      },
+      {
+        "b": 6,
+        "positions": [
+          8,
+          4,
+          2,
+          5
+        ]
+      },
+      {
+        "b": 7,
+        "positions": [
+          8,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "b": 8,
+        "positions": [
+          11,
+          7,
+          4,
+          9
+        ]
+      },
+      {
+        "b": 9,
+        "positions": [
+          11,
+          7,
+          11,
+          5
+        ]
+      },
+      {
+        "b": 10,
+        "positions": [
+          11,
+          7,
+          0,
+          1
+        ]
+      },
+      {
+        "b": 11,
+        "positions": [
+          2,
+          10,
+          1,
+          9
+        ]
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "scope": "sun",
+      "listed": [
+        "天马",
+        "铃星",
+        "火星",
+        "天伤",
+        "天使",
+        "孤辰",
+        "寡宿",
+        "蜚廉",
+        "破碎"
+      ],
+      "before": 3,
+      "after": 9,
+      "total": 9
+    },
+    {
+      "scope": "moon",
+      "listed": [
+        "天马",
+        "火星",
+        "天伤",
+        "天使",
+        "孤辰",
+        "寡宿",
+        "蜚廉",
+        "破碎"
+      ],
+      "before": 2,
+      "after": 8,
+      "total": 8
+    }
+  ],
+  "limits": [
+    "same-author audit not independent validation",
+    "missing b conservatively unknown even if parity separately available; missing m/sex for injury pair unknown; no invalid input API claim",
+    "local count/any hit not encounter semantics or excess threshold; separate from E085 predicates; no joint full birth chart evaluation",
+    "S6 pending, S7 semantic accepted 0/182, S8 blocked; no training, real calendar or engine difference",
+    "蜚廉 year-branch star distinct from same-named 博士十二神 member; no dynamic placement inferred",
+    "CLI wrapper not independently run; JS run twice plus separate first probe"
+  ]
+}
