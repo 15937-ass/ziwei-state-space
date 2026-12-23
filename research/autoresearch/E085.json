@@ -1,0 +1,4234 @@
+{
+  "experiment": "E085",
+  "scope": "public abstract finite support only",
+  "summary": {
+    "abstract_views": 17280,
+    "unique_full_inputs": 3456,
+    "masks": 64,
+    "classes": 56040,
+    "predicate_checks": 392280,
+    "local_known": 253362,
+    "local_unknown": 138918,
+    "oracle_known": 351941,
+    "oracle_unknown": 40339,
+    "recovered": 98579,
+    "unsound": 0,
+    "target_classes": 84060,
+    "target_unknown": 4048,
+    "target_recovered": 19195
+  },
+  "min_query_counts": {
+    "太阳/temple_horse_fire_or_bell": {
+      "1": 1634,
+      "2": 251,
+      "3": 12
+    },
+    "太阴/temple_and_lu": {
+      "1": 984,
+      "2": 123
+    },
+    "太阴/temple_lu_horse_or_fire": {
+      "1": 724,
+      "2": 278,
+      "3": 40,
+      "4": 2
+    }
+  },
+  "stats": [
+    {
+      "visible": [],
+      "classes": 2,
+      "byStar": {
+        "太阳": {
+          "classes": 1,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "3": 1
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 7,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 1,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "2": 1
+              },
+              "ambiguous_weight": 8640
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "4": 1
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 7,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch"
+      ],
+      "classes": 24,
+      "byStar": {
+        "太阳": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 2,
+              "recovered": 10,
+              "min_query": {
+                "2": 2
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 42
+        },
+        "太阴": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 3,
+              "recovered": 9,
+              "min_query": {
+                "1": 3
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 3,
+              "recovered": 9,
+              "min_query": {
+                "1": 1,
+                "2": 1,
+                "3": 1
+              },
+              "ambiguous_weight": 2160
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 39
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade"
+      ],
+      "classes": 10,
+      "byStar": {
+        "太阳": {
+          "classes": 5,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 5,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "3": 1
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 35,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 5,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 5,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "1": 1
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 5,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "4": 1
+              },
+              "ambiguous_weight": 2160
+            }
+          },
+          "predicate_checks": 35,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade"
+      ],
+      "classes": 24,
+      "byStar": {
+        "太阳": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 12,
+              "local_unknown": 2,
+              "oracle_unknown": 2,
+              "recovered": 0,
+              "min_query": {
+                "2": 2
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 12,
+              "local_unknown": 3,
+              "oracle_unknown": 3,
+              "recovered": 0,
+              "min_query": {
+                "1": 3
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 12,
+              "local_unknown": 3,
+              "oracle_unknown": 3,
+              "recovered": 0,
+              "min_query": {
+                "1": 1,
+                "2": 1,
+                "3": 1
+              },
+              "ambiguous_weight": 2160
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "hua"
+      ],
+      "classes": 10,
+      "byStar": {
+        "太阳": {
+          "classes": 5,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 5,
+              "local_unknown": 5,
+              "oracle_unknown": 5,
+              "recovered": 0,
+              "min_query": {
+                "3": 5
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 35,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 5,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 5,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "1": 1
+              },
+              "ambiguous_weight": 864
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 5,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "3": 1
+              },
+              "ambiguous_weight": 864
+            }
+          },
+          "predicate_checks": 35,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "hua"
+      ],
+      "classes": 120,
+      "byStar": {
+        "太阳": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 60,
+              "local_unknown": 60,
+              "oracle_unknown": 10,
+              "recovered": 50,
+              "min_query": {
+                "2": 10
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 140
+        },
+        "太阴": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 0,
+              "recovered": 12,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 2,
+              "recovered": 10,
+              "min_query": {
+                "1": 1,
+                "2": 1
+              },
+              "ambiguous_weight": 144
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 138
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "hua"
+      ],
+      "classes": 50,
+      "byStar": {
+        "太阳": {
+          "classes": 25,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 25,
+              "local_unknown": 5,
+              "oracle_unknown": 5,
+              "recovered": 0,
+              "min_query": {
+                "3": 5
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 175,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 25,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 25,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 25,
+              "local_unknown": 1,
+              "oracle_unknown": 1,
+              "recovered": 0,
+              "min_query": {
+                "3": 1
+              },
+              "ambiguous_weight": 216
+            }
+          },
+          "predicate_checks": 175,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "hua"
+      ],
+      "classes": 120,
+      "byStar": {
+        "太阳": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 60,
+              "local_unknown": 10,
+              "oracle_unknown": 10,
+              "recovered": 0,
+              "min_query": {
+                "2": 10
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 8
+        },
+        "太阴": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 60,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 60,
+              "local_unknown": 3,
+              "oracle_unknown": 2,
+              "recovered": 1,
+              "min_query": {
+                "1": 1,
+                "2": 1
+              },
+              "ambiguous_weight": 144
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 12
+        }
+      }
+    },
+    {
+      "visible": [
+        "horse"
+      ],
+      "classes": 8,
+      "byStar": {
+        "太阳": {
+          "classes": 4,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 4,
+              "local_unknown": 4,
+              "oracle_unknown": 4,
+              "recovered": 0,
+              "min_query": {
+                "2": 4
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 28,
+          "recovered": 6
+        },
+        "太阴": {
+          "classes": 4,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 4,
+              "local_unknown": 4,
+              "oracle_unknown": 2,
+              "recovered": 2,
+              "min_query": {
+                "2": 2
+              },
+              "ambiguous_weight": 4320
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 4,
+              "local_unknown": 4,
+              "oracle_unknown": 2,
+              "recovered": 2,
+              "min_query": {
+                "3": 2
+              },
+              "ambiguous_weight": 4320
+            }
+          },
+          "predicate_checks": 28,
+          "recovered": 6
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "horse"
+      ],
+      "classes": 96,
+      "byStar": {
+        "太阳": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 6,
+              "recovered": 42,
+              "min_query": {
+                "1": 6
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 202
+        },
+        "太阴": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 6,
+              "recovered": 42,
+              "min_query": {
+                "1": 6
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 6,
+              "recovered": 42,
+              "min_query": {
+                "1": 3,
+                "2": 3
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 196
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "horse"
+      ],
+      "classes": 40,
+      "byStar": {
+        "太阳": {
+          "classes": 20,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 20,
+              "local_unknown": 4,
+              "oracle_unknown": 4,
+              "recovered": 0,
+              "min_query": {
+                "2": 4
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 140,
+          "recovered": 15
+        },
+        "太阴": {
+          "classes": 20,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 20,
+              "local_unknown": 4,
+              "oracle_unknown": 2,
+              "recovered": 2,
+              "min_query": {
+                "1": 2
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 20,
+              "local_unknown": 4,
+              "oracle_unknown": 2,
+              "recovered": 2,
+              "min_query": {
+                "3": 2
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 140,
+          "recovered": 15
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "horse"
+      ],
+      "classes": 96,
+      "byStar": {
+        "太阳": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 48,
+              "local_unknown": 6,
+              "oracle_unknown": 6,
+              "recovered": 0,
+              "min_query": {
+                "1": 6
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 32
+        },
+        "太阴": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 48,
+              "local_unknown": 12,
+              "oracle_unknown": 6,
+              "recovered": 6,
+              "min_query": {
+                "1": 6
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 48,
+              "local_unknown": 12,
+              "oracle_unknown": 6,
+              "recovered": 6,
+              "min_query": {
+                "1": 3,
+                "2": 3
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 36
+        }
+      }
+    },
+    {
+      "visible": [
+        "hua",
+        "horse"
+      ],
+      "classes": 24,
+      "byStar": {
+        "太阳": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 12
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 12,
+              "local_unknown": 2,
+              "oracle_unknown": 2,
+              "recovered": 0,
+              "min_query": {
+                "1": 2
+              },
+              "ambiguous_weight": 864
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 12,
+              "local_unknown": 2,
+              "oracle_unknown": 2,
+              "recovered": 0,
+              "min_query": {
+                "2": 2
+              },
+              "ambiguous_weight": 864
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "hua",
+        "horse"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 18,
+              "recovered": 126,
+              "min_query": {
+                "1": 18
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 315
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 0,
+              "recovered": 24,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 3,
+              "recovered": 21,
+              "min_query": {
+                "1": 3
+              },
+              "ambiguous_weight": 108
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 311
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "hua",
+        "horse"
+      ],
+      "classes": 120,
+      "byStar": {
+        "太阳": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 12
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 2
+        },
+        "太阴": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 60,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 60,
+              "local_unknown": 2,
+              "oracle_unknown": 2,
+              "recovered": 0,
+              "min_query": {
+                "2": 2
+              },
+              "ambiguous_weight": 216
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 2
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "hua",
+        "horse"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 18,
+              "oracle_unknown": 18,
+              "recovered": 0,
+              "min_query": {
+                "1": 18
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 3,
+              "oracle_unknown": 3,
+              "recovered": 0,
+              "min_query": {
+                "1": 3
+              },
+              "ambiguous_weight": 108
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "fire"
+      ],
+      "classes": 24,
+      "byStar": {
+        "太阳": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 12
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 12
+              },
+              "ambiguous_weight": 8640
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 4,
+                "3": 8
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "fire"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 16,
+              "recovered": 128,
+              "min_query": {
+                "1": 16
+              },
+              "ambiguous_weight": 960
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 520
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 36,
+              "recovered": 108,
+              "min_query": {
+                "1": 36
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 28,
+              "recovered": 116,
+              "min_query": {
+                "1": 20,
+                "2": 8
+              },
+              "ambiguous_weight": 1680
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 489
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "fire"
+      ],
+      "classes": 120,
+      "byStar": {
+        "太阳": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 12
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 4
+        },
+        "太阴": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "1": 12
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 4,
+                "3": 8
+              },
+              "ambiguous_weight": 2160
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 2
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "fire"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 16,
+              "oracle_unknown": 16,
+              "recovered": 0,
+              "min_query": {
+                "1": 16
+              },
+              "ambiguous_weight": 960
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 8
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 36,
+              "oracle_unknown": 36,
+              "recovered": 0,
+              "min_query": {
+                "1": 36
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 36,
+              "oracle_unknown": 28,
+              "recovered": 8,
+              "min_query": {
+                "1": 20,
+                "2": 8
+              },
+              "ambiguous_weight": 1680
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 9
+        }
+      }
+    },
+    {
+      "visible": [
+        "hua",
+        "fire"
+      ],
+      "classes": 120,
+      "byStar": {
+        "太阳": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 60,
+              "local_unknown": 60,
+              "oracle_unknown": 60,
+              "recovered": 0,
+              "min_query": {
+                "1": 23,
+                "2": 37
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "1": 12
+              },
+              "ambiguous_weight": 864
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "1": 4,
+                "2": 8
+              },
+              "ambiguous_weight": 864
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "hua",
+        "fire"
+      ],
+      "classes": 1440,
+      "byStar": {
+        "太阳": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 720,
+              "local_unknown": 720,
+              "oracle_unknown": 45,
+              "recovered": 675,
+              "min_query": {
+                "1": 45
+              },
+              "ambiguous_weight": 750
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 2315
+        },
+        "太阴": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 720,
+              "local_unknown": 144,
+              "oracle_unknown": 0,
+              "recovered": 144,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 720,
+              "local_unknown": 144,
+              "oracle_unknown": 8,
+              "recovered": 136,
+              "min_query": {
+                "1": 8
+              },
+              "ambiguous_weight": 48
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 2304
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "hua",
+        "fire"
+      ],
+      "classes": 600,
+      "byStar": {
+        "太阳": {
+          "classes": 300,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 300,
+              "local_unknown": 60,
+              "oracle_unknown": 56,
+              "recovered": 4,
+              "min_query": {
+                "1": 19,
+                "2": 37
+              },
+              "ambiguous_weight": 1392
+            }
+          },
+          "predicate_checks": 2100,
+          "recovered": 94
+        },
+        "太阴": {
+          "classes": 300,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 300,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 300,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "1": 4,
+                "2": 8
+              },
+              "ambiguous_weight": 216
+            }
+          },
+          "predicate_checks": 2100,
+          "recovered": 67
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "hua",
+        "fire"
+      ],
+      "classes": 1440,
+      "byStar": {
+        "太阳": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 720,
+              "local_unknown": 80,
+              "oracle_unknown": 45,
+              "recovered": 35,
+              "min_query": {
+                "1": 45
+              },
+              "ambiguous_weight": 750
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 683
+        },
+        "太阴": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 720,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 720,
+              "local_unknown": 24,
+              "oracle_unknown": 8,
+              "recovered": 16,
+              "min_query": {
+                "1": 8
+              },
+              "ambiguous_weight": 48
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 720
+        }
+      }
+    },
+    {
+      "visible": [
+        "horse",
+        "fire"
+      ],
+      "classes": 96,
+      "byStar": {
+        "太阳": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 47,
+              "recovered": 1,
+              "min_query": {
+                "1": 47
+              },
+              "ambiguous_weight": 8460
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 77
+        },
+        "太阴": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "2": 24
+              },
+              "ambiguous_weight": 4320
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "2": 24
+              },
+              "ambiguous_weight": 4320
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 73
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "horse",
+        "fire"
+      ],
+      "classes": 1152,
+      "byStar": {
+        "太阳": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 0,
+              "recovered": 576,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 2840
+        },
+        "太阴": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 72,
+              "recovered": 504,
+              "min_query": {
+                "1": 72
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 576,
+              "local_unknown": 320,
+              "oracle_unknown": 48,
+              "recovered": 272,
+              "min_query": {
+                "1": 48
+              },
+              "ambiguous_weight": 720
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 2792
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "horse",
+        "fire"
+      ],
+      "classes": 480,
+      "byStar": {
+        "太阳": {
+          "classes": 240,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 29,
+              "recovered": 19,
+              "min_query": {
+                "1": 29
+              },
+              "ambiguous_weight": 870
+            }
+          },
+          "predicate_checks": 1680,
+          "recovered": 369
+        },
+        "太阴": {
+          "classes": 240,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "1": 4,
+                "2": 20
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 1680,
+          "recovered": 348
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "horse",
+        "fire"
+      ],
+      "classes": 1152,
+      "byStar": {
+        "太阳": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 576,
+              "local_unknown": 48,
+              "oracle_unknown": 0,
+              "recovered": 48,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 984
+        },
+        "太阴": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 576,
+              "local_unknown": 144,
+              "oracle_unknown": 72,
+              "recovered": 72,
+              "min_query": {
+                "1": 72
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 576,
+              "local_unknown": 80,
+              "oracle_unknown": 48,
+              "recovered": 32,
+              "min_query": {
+                "1": 48
+              },
+              "ambiguous_weight": 720
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 1032
+        }
+      }
+    },
+    {
+      "visible": [
+        "hua",
+        "horse",
+        "fire"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 142,
+              "recovered": 2,
+              "min_query": {
+                "1": 142
+              },
+              "ambiguous_weight": 8460
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 6
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 24,
+              "recovered": 0,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 864
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 24,
+              "recovered": 0,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 864
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 2
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "hua",
+        "horse",
+        "fire"
+      ],
+      "classes": 3456,
+      "byStar": {
+        "太阳": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1728,
+              "local_unknown": 1728,
+              "oracle_unknown": 0,
+              "recovered": 1728,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 5632
+        },
+        "太阴": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1728,
+              "local_unknown": 288,
+              "oracle_unknown": 0,
+              "recovered": 288,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1728,
+              "local_unknown": 160,
+              "oracle_unknown": 0,
+              "recovered": 160,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 5632
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "hua",
+        "horse",
+        "fire"
+      ],
+      "classes": 1440,
+      "byStar": {
+        "太阳": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 720,
+              "local_unknown": 144,
+              "oracle_unknown": 96,
+              "recovered": 48,
+              "min_query": {
+                "1": 96
+              },
+              "ambiguous_weight": 870
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 588
+        },
+        "太阴": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 720,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 720,
+              "local_unknown": 24,
+              "oracle_unknown": 20,
+              "recovered": 4,
+              "min_query": {
+                "1": 20
+              },
+              "ambiguous_weight": 180
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 550
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "hua",
+        "horse",
+        "fire"
+      ],
+      "classes": 3456,
+      "byStar": {
+        "太阳": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1728,
+              "local_unknown": 144,
+              "oracle_unknown": 0,
+              "recovered": 144,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 1872
+        },
+        "太阴": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1728,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1728,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 1904
+        }
+      }
+    },
+    {
+      "visible": [
+        "bell"
+      ],
+      "classes": 24,
+      "byStar": {
+        "太阳": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 12
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 12,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 12
+              },
+              "ambiguous_weight": 8640
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 12,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 4,
+                "3": 8
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 84,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "bell"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 16,
+              "recovered": 128,
+              "min_query": {
+                "1": 16
+              },
+              "ambiguous_weight": 960
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 526
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 36,
+              "recovered": 108,
+              "min_query": {
+                "1": 36
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 30,
+              "recovered": 114,
+              "min_query": {
+                "1": 18,
+                "2": 12
+              },
+              "ambiguous_weight": 1800
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 495
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "bell"
+      ],
+      "classes": 120,
+      "byStar": {
+        "太阳": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 12
+              },
+              "ambiguous_weight": 1440
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 22
+        },
+        "太阴": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "1": 12
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "2": 4,
+                "3": 8
+              },
+              "ambiguous_weight": 2160
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 20
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "bell"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 16,
+              "oracle_unknown": 16,
+              "recovered": 0,
+              "min_query": {
+                "1": 16
+              },
+              "ambiguous_weight": 960
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 14
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 36,
+              "oracle_unknown": 36,
+              "recovered": 0,
+              "min_query": {
+                "1": 36
+              },
+              "ambiguous_weight": 2160
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 36,
+              "oracle_unknown": 30,
+              "recovered": 6,
+              "min_query": {
+                "1": 18,
+                "2": 12
+              },
+              "ambiguous_weight": 1800
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 15
+        }
+      }
+    },
+    {
+      "visible": [
+        "hua",
+        "bell"
+      ],
+      "classes": 120,
+      "byStar": {
+        "太阳": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 60,
+              "local_unknown": 60,
+              "oracle_unknown": 60,
+              "recovered": 0,
+              "min_query": {
+                "1": 23,
+                "2": 37
+              },
+              "ambiguous_weight": 8640
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 60,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "1": 12
+              },
+              "ambiguous_weight": 864
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 60,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "1": 4,
+                "2": 8
+              },
+              "ambiguous_weight": 864
+            }
+          },
+          "predicate_checks": 420,
+          "recovered": 0
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "hua",
+        "bell"
+      ],
+      "classes": 1440,
+      "byStar": {
+        "太阳": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 720,
+              "local_unknown": 720,
+              "oracle_unknown": 45,
+              "recovered": 675,
+              "min_query": {
+                "1": 45
+              },
+              "ambiguous_weight": 750
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 2031
+        },
+        "太阴": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 720,
+              "local_unknown": 144,
+              "oracle_unknown": 0,
+              "recovered": 144,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 720,
+              "local_unknown": 144,
+              "oracle_unknown": 12,
+              "recovered": 132,
+              "min_query": {
+                "1": 12
+              },
+              "ambiguous_weight": 72
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 2020
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "hua",
+        "bell"
+      ],
+      "classes": 600,
+      "byStar": {
+        "太阳": {
+          "classes": 300,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 300,
+              "local_unknown": 60,
+              "oracle_unknown": 57,
+              "recovered": 3,
+              "min_query": {
+                "1": 21,
+                "2": 36
+              },
+              "ambiguous_weight": 1404
+            }
+          },
+          "predicate_checks": 2100,
+          "recovered": 147
+        },
+        "太阴": {
+          "classes": 300,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 300,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 300,
+              "local_unknown": 12,
+              "oracle_unknown": 12,
+              "recovered": 0,
+              "min_query": {
+                "1": 4,
+                "2": 8
+              },
+              "ambiguous_weight": 216
+            }
+          },
+          "predicate_checks": 2100,
+          "recovered": 139
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "hua",
+        "bell"
+      ],
+      "classes": 1440,
+      "byStar": {
+        "太阳": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 720,
+              "local_unknown": 80,
+              "oracle_unknown": 45,
+              "recovered": 35,
+              "min_query": {
+                "1": 45
+              },
+              "ambiguous_weight": 750
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 407
+        },
+        "太阴": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 720,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 720,
+              "local_unknown": 36,
+              "oracle_unknown": 12,
+              "recovered": 24,
+              "min_query": {
+                "1": 12
+              },
+              "ambiguous_weight": 72
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 448
+        }
+      }
+    },
+    {
+      "visible": [
+        "horse",
+        "bell"
+      ],
+      "classes": 96,
+      "byStar": {
+        "太阳": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 47,
+              "recovered": 1,
+              "min_query": {
+                "1": 47
+              },
+              "ambiguous_weight": 8460
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 77
+        },
+        "太阴": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "2": 24
+              },
+              "ambiguous_weight": 4320
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "2": 24
+              },
+              "ambiguous_weight": 4320
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 73
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "horse",
+        "bell"
+      ],
+      "classes": 1152,
+      "byStar": {
+        "太阳": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 0,
+              "recovered": 576,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 2904
+        },
+        "太阴": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 72,
+              "recovered": 504,
+              "min_query": {
+                "1": 72
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 48,
+              "recovered": 528,
+              "min_query": {
+                "1": 48
+              },
+              "ambiguous_weight": 720
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 2856
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "horse",
+        "bell"
+      ],
+      "classes": 480,
+      "byStar": {
+        "太阳": {
+          "classes": 240,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 29,
+              "recovered": 19,
+              "min_query": {
+                "1": 29
+              },
+              "ambiguous_weight": 870
+            }
+          },
+          "predicate_checks": 1680,
+          "recovered": 369
+        },
+        "太阴": {
+          "classes": 240,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "1": 4,
+                "2": 20
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 1680,
+          "recovered": 348
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "horse",
+        "bell"
+      ],
+      "classes": 1152,
+      "byStar": {
+        "太阳": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 576,
+              "local_unknown": 48,
+              "oracle_unknown": 0,
+              "recovered": 48,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 840
+        },
+        "太阴": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 576,
+              "local_unknown": 144,
+              "oracle_unknown": 72,
+              "recovered": 72,
+              "min_query": {
+                "1": 72
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 576,
+              "local_unknown": 144,
+              "oracle_unknown": 48,
+              "recovered": 96,
+              "min_query": {
+                "1": 48
+              },
+              "ambiguous_weight": 720
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 904
+        }
+      }
+    },
+    {
+      "visible": [
+        "hua",
+        "horse",
+        "bell"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 142,
+              "recovered": 2,
+              "min_query": {
+                "1": 142
+              },
+              "ambiguous_weight": 8460
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 6
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 24,
+              "recovered": 0,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 864
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 24,
+              "recovered": 0,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 864
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 2
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "hua",
+        "horse",
+        "bell"
+      ],
+      "classes": 3456,
+      "byStar": {
+        "太阳": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1728,
+              "local_unknown": 1728,
+              "oracle_unknown": 0,
+              "recovered": 1728,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 5184
+        },
+        "太阴": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1728,
+              "local_unknown": 288,
+              "oracle_unknown": 0,
+              "recovered": 288,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1728,
+              "local_unknown": 288,
+              "oracle_unknown": 0,
+              "recovered": 288,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 5184
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "hua",
+        "horse",
+        "bell"
+      ],
+      "classes": 1440,
+      "byStar": {
+        "太阳": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 720,
+              "local_unknown": 144,
+              "oracle_unknown": 96,
+              "recovered": 48,
+              "min_query": {
+                "1": 96
+              },
+              "ambiguous_weight": 870
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 588
+        },
+        "太阴": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 720,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 720,
+              "local_unknown": 24,
+              "oracle_unknown": 20,
+              "recovered": 4,
+              "min_query": {
+                "1": 20
+              },
+              "ambiguous_weight": 180
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 550
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "hua",
+        "horse",
+        "bell"
+      ],
+      "classes": 3456,
+      "byStar": {
+        "太阳": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1728,
+              "local_unknown": 144,
+              "oracle_unknown": 0,
+              "recovered": 144,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 1332
+        },
+        "太阴": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1728,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1728,
+              "local_unknown": 36,
+              "oracle_unknown": 0,
+              "recovered": 36,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 1364
+        }
+      }
+    },
+    {
+      "visible": [
+        "fire",
+        "bell"
+      ],
+      "classes": 96,
+      "byStar": {
+        "太阳": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 47,
+              "recovered": 1,
+              "min_query": {
+                "1": 47
+              },
+              "ambiguous_weight": 8460
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 77
+        },
+        "太阴": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "2": 24
+              },
+              "ambiguous_weight": 4320
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "2": 24
+              },
+              "ambiguous_weight": 4320
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 73
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "fire",
+        "bell"
+      ],
+      "classes": 1152,
+      "byStar": {
+        "太阳": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 0,
+              "recovered": 576,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 2904
+        },
+        "太阴": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 72,
+              "recovered": 504,
+              "min_query": {
+                "1": 72
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 48,
+              "recovered": 528,
+              "min_query": {
+                "1": 48
+              },
+              "ambiguous_weight": 720
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 2856
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "fire",
+        "bell"
+      ],
+      "classes": 480,
+      "byStar": {
+        "太阳": {
+          "classes": 240,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 29,
+              "recovered": 19,
+              "min_query": {
+                "1": 29
+              },
+              "ambiguous_weight": 870
+            }
+          },
+          "predicate_checks": 1680,
+          "recovered": 369
+        },
+        "太阴": {
+          "classes": 240,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "1": 4,
+                "2": 20
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 1680,
+          "recovered": 348
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "fire",
+        "bell"
+      ],
+      "classes": 1152,
+      "byStar": {
+        "太阳": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 576,
+              "local_unknown": 42,
+              "oracle_unknown": 0,
+              "recovered": 42,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 834
+        },
+        "太阴": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 576,
+              "local_unknown": 144,
+              "oracle_unknown": 72,
+              "recovered": 72,
+              "min_query": {
+                "1": 72
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 576,
+              "local_unknown": 144,
+              "oracle_unknown": 48,
+              "recovered": 96,
+              "min_query": {
+                "1": 48
+              },
+              "ambiguous_weight": 720
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 903
+        }
+      }
+    },
+    {
+      "visible": [
+        "hua",
+        "fire",
+        "bell"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 142,
+              "recovered": 2,
+              "min_query": {
+                "1": 142
+              },
+              "ambiguous_weight": 8460
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 6
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 24,
+              "recovered": 0,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 864
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 24,
+              "recovered": 0,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 864
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 2
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "hua",
+        "fire",
+        "bell"
+      ],
+      "classes": 3456,
+      "byStar": {
+        "太阳": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1728,
+              "local_unknown": 1728,
+              "oracle_unknown": 0,
+              "recovered": 1728,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 5184
+        },
+        "太阴": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1728,
+              "local_unknown": 288,
+              "oracle_unknown": 0,
+              "recovered": 288,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1728,
+              "local_unknown": 288,
+              "oracle_unknown": 0,
+              "recovered": 288,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 5184
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "hua",
+        "fire",
+        "bell"
+      ],
+      "classes": 1440,
+      "byStar": {
+        "太阳": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 720,
+              "local_unknown": 144,
+              "oracle_unknown": 96,
+              "recovered": 48,
+              "min_query": {
+                "1": 96
+              },
+              "ambiguous_weight": 870
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 588
+        },
+        "太阴": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 720,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 720,
+              "local_unknown": 24,
+              "oracle_unknown": 20,
+              "recovered": 4,
+              "min_query": {
+                "1": 20
+              },
+              "ambiguous_weight": 180
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 550
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "hua",
+        "fire",
+        "bell"
+      ],
+      "classes": 3456,
+      "byStar": {
+        "太阳": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1728,
+              "local_unknown": 136,
+              "oracle_unknown": 0,
+              "recovered": 136,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 1320
+        },
+        "太阴": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1728,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1728,
+              "local_unknown": 48,
+              "oracle_unknown": 0,
+              "recovered": 48,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 1374
+        }
+      }
+    },
+    {
+      "visible": [
+        "horse",
+        "fire",
+        "bell"
+      ],
+      "classes": 96,
+      "byStar": {
+        "太阳": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 47,
+              "recovered": 1,
+              "min_query": {
+                "1": 47
+              },
+              "ambiguous_weight": 8460
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 77
+        },
+        "太阴": {
+          "classes": 48,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "2": 24
+              },
+              "ambiguous_weight": 4320
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 48,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "2": 24
+              },
+              "ambiguous_weight": 4320
+            }
+          },
+          "predicate_checks": 336,
+          "recovered": 73
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "horse",
+        "fire",
+        "bell"
+      ],
+      "classes": 1152,
+      "byStar": {
+        "太阳": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 576,
+              "local_unknown": 408,
+              "oracle_unknown": 0,
+              "recovered": 408,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 2096
+        },
+        "太阴": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 576,
+              "local_unknown": 576,
+              "oracle_unknown": 72,
+              "recovered": 504,
+              "min_query": {
+                "1": 72
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 576,
+              "local_unknown": 320,
+              "oracle_unknown": 48,
+              "recovered": 272,
+              "min_query": {
+                "1": 48
+              },
+              "ambiguous_weight": 720
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 2048
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "horse",
+        "fire",
+        "bell"
+      ],
+      "classes": 480,
+      "byStar": {
+        "太阳": {
+          "classes": 240,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 29,
+              "recovered": 19,
+              "min_query": {
+                "1": 29
+              },
+              "ambiguous_weight": 870
+            }
+          },
+          "predicate_checks": 1680,
+          "recovered": 369
+        },
+        "太阴": {
+          "classes": 240,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 240,
+              "local_unknown": 48,
+              "oracle_unknown": 24,
+              "recovered": 24,
+              "min_query": {
+                "1": 4,
+                "2": 20
+              },
+              "ambiguous_weight": 1080
+            }
+          },
+          "predicate_checks": 1680,
+          "recovered": 348
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "horse",
+        "fire",
+        "bell"
+      ],
+      "classes": 1152,
+      "byStar": {
+        "太阳": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 576,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 360
+        },
+        "太阴": {
+          "classes": 576,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 576,
+              "local_unknown": 144,
+              "oracle_unknown": 72,
+              "recovered": 72,
+              "min_query": {
+                "1": 72
+              },
+              "ambiguous_weight": 1080
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 576,
+              "local_unknown": 80,
+              "oracle_unknown": 48,
+              "recovered": 32,
+              "min_query": {
+                "1": 48
+              },
+              "ambiguous_weight": 720
+            }
+          },
+          "predicate_checks": 4032,
+          "recovered": 392
+        }
+      }
+    },
+    {
+      "visible": [
+        "hua",
+        "horse",
+        "fire",
+        "bell"
+      ],
+      "classes": 288,
+      "byStar": {
+        "太阳": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 144,
+              "local_unknown": 144,
+              "oracle_unknown": 142,
+              "recovered": 2,
+              "min_query": {
+                "1": 142
+              },
+              "ambiguous_weight": 8460
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 6
+        },
+        "太阴": {
+          "classes": 144,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 24,
+              "recovered": 0,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 864
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 144,
+              "local_unknown": 24,
+              "oracle_unknown": 24,
+              "recovered": 0,
+              "min_query": {
+                "1": 24
+              },
+              "ambiguous_weight": 864
+            }
+          },
+          "predicate_checks": 1008,
+          "recovered": 2
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "hua",
+        "horse",
+        "fire",
+        "bell"
+      ],
+      "classes": 3456,
+      "byStar": {
+        "太阳": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1728,
+              "local_unknown": 1184,
+              "oracle_unknown": 0,
+              "recovered": 1184,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 3360
+        },
+        "太阴": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1728,
+              "local_unknown": 288,
+              "oracle_unknown": 0,
+              "recovered": 288,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1728,
+              "local_unknown": 160,
+              "oracle_unknown": 0,
+              "recovered": 160,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 3440
+        }
+      }
+    },
+    {
+      "visible": [
+        "grade",
+        "hua",
+        "horse",
+        "fire",
+        "bell"
+      ],
+      "classes": 1440,
+      "byStar": {
+        "太阳": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 720,
+              "local_unknown": 144,
+              "oracle_unknown": 96,
+              "recovered": 48,
+              "min_query": {
+                "1": 96
+              },
+              "ambiguous_weight": 870
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 588
+        },
+        "太阴": {
+          "classes": 720,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 720,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 720,
+              "local_unknown": 24,
+              "oracle_unknown": 20,
+              "recovered": 4,
+              "min_query": {
+                "1": 20
+              },
+              "ambiguous_weight": 180
+            }
+          },
+          "predicate_checks": 5040,
+          "recovered": 550
+        }
+      }
+    },
+    {
+      "visible": [
+        "branch",
+        "grade",
+        "hua",
+        "horse",
+        "fire",
+        "bell"
+      ],
+      "classes": 3456,
+      "byStar": {
+        "太阳": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_horse_fire_or_bell": {
+              "classes": 1728,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 0
+        },
+        "太阴": {
+          "classes": 1728,
+          "weight": 8640,
+          "targets": {
+            "temple_and_lu": {
+              "classes": 1728,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            },
+            "temple_lu_horse_or_fire": {
+              "classes": 1728,
+              "local_unknown": 0,
+              "oracle_unknown": 0,
+              "recovered": 0,
+              "min_query": {},
+              "ambiguous_weight": 0
+            }
+          },
+          "predicate_checks": 12096,
+          "recovered": 0
+        }
+      }
+    }
+  ],
+  "examples": {
+    "太阳/temple_horse_fire_or_bell/cost3": {
+      "input": {
+        "star": "太阳",
+        "branch": null,
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "completions": 1728,
+      "weight": 8640,
+      "minimum": 3,
+      "all_minimum_sets": [
+        [
+          "branch",
+          "horse",
+          "fire"
+        ],
+        [
+          "branch",
+          "horse",
+          "bell"
+        ],
+        [
+          "branch",
+          "fire",
+          "bell"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": "闲",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阳",
+        "branch": "卯",
+        "grade": "庙",
+        "hua": "none",
+        "horse": "亥",
+        "fire": "卯",
+        "bell": "戌"
+      }
+    },
+    "太阴/temple_and_lu/cost2": {
+      "input": {
+        "star": "太阴",
+        "branch": null,
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "completions": 1728,
+      "weight": 8640,
+      "minimum": 2,
+      "all_minimum_sets": [
+        [
+          "branch",
+          "hua"
+        ],
+        [
+          "grade",
+          "hua"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阴",
+        "branch": "巳",
+        "grade": "陷",
+        "hua": "none",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "庙",
+        "hua": "禄",
+        "horse": "巳",
+        "fire": "酉",
+        "bell": "戌"
+      }
+    },
+    "太阴/temple_lu_horse_or_fire/cost4": {
+      "input": {
+        "star": "太阴",
+        "branch": null,
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "completions": 1728,
+      "weight": 8640,
+      "minimum": 4,
+      "all_minimum_sets": [
+        [
+          "branch",
+          "hua",
+          "horse",
+          "fire"
+        ],
+        [
+          "branch",
+          "hua",
+          "horse",
+          "bell"
+        ],
+        [
+          "branch",
+          "hua",
+          "fire",
+          "bell"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阴",
+        "branch": "巳",
+        "grade": "陷",
+        "hua": "none",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "庙",
+        "hua": "禄",
+        "horse": "巳",
+        "fire": "酉",
+        "bell": "戌"
+      }
+    },
+    "recovered/temple": {
+      "input": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "local": null,
+      "oracle": false,
+      "completions": 144,
+      "first": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": "闲",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      }
+    },
+    "recovered/temple_and_lu": {
+      "input": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "local": null,
+      "oracle": false,
+      "completions": 144,
+      "first": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": "闲",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      }
+    },
+    "recovered/temple_lu_horse_or_fire": {
+      "input": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "local": null,
+      "oracle": false,
+      "completions": 144,
+      "first": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": "闲",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      }
+    },
+    "recovered/temple_horse_fire_or_bell": {
+      "input": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "local": null,
+      "oracle": false,
+      "completions": 144,
+      "first": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": "闲",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      }
+    },
+    "太阴/temple_and_lu/cost1": {
+      "input": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "completions": 144,
+      "weight": 720,
+      "minimum": 1,
+      "all_minimum_sets": [
+        [
+          "hua"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "庙",
+        "hua": "none",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "庙",
+        "hua": "禄",
+        "horse": "巳",
+        "fire": "酉",
+        "bell": "戌"
+      }
+    },
+    "太阴/temple_lu_horse_or_fire/cost3": {
+      "input": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "completions": 144,
+      "weight": 720,
+      "minimum": 3,
+      "all_minimum_sets": [
+        [
+          "hua",
+          "horse",
+          "fire"
+        ],
+        [
+          "hua",
+          "horse",
+          "bell"
+        ],
+        [
+          "hua",
+          "fire",
+          "bell"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "庙",
+        "hua": "none",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "庙",
+        "hua": "禄",
+        "horse": "巳",
+        "fire": "酉",
+        "bell": "戌"
+      }
+    },
+    "太阴/temple_lu_horse_or_fire/cost2": {
+      "input": {
+        "star": "太阴",
+        "branch": "子",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "completions": 144,
+      "weight": 720,
+      "minimum": 2,
+      "all_minimum_sets": [
+        [
+          "hua",
+          "fire"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阴",
+        "branch": "子",
+        "grade": "庙",
+        "hua": "none",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阴",
+        "branch": "子",
+        "grade": "庙",
+        "hua": "禄",
+        "horse": "亥",
+        "fire": "辰",
+        "bell": "亥"
+      }
+    },
+    "太阳/temple_horse_fire_or_bell/cost2": {
+      "input": {
+        "star": "太阳",
+        "branch": "卯",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "completions": 144,
+      "weight": 720,
+      "minimum": 2,
+      "all_minimum_sets": [
+        [
+          "horse",
+          "fire"
+        ],
+        [
+          "horse",
+          "bell"
+        ],
+        [
+          "fire",
+          "bell"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阳",
+        "branch": "卯",
+        "grade": "庙",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阳",
+        "branch": "卯",
+        "grade": "庙",
+        "hua": "none",
+        "horse": "亥",
+        "fire": "卯",
+        "bell": "戌"
+      }
+    },
+    "太阴/temple_lu_horse_or_fire/cost1": {
+      "input": {
+        "star": "太阴",
+        "branch": "亥",
+        "grade": null,
+        "hua": null,
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "completions": 144,
+      "weight": 720,
+      "minimum": 1,
+      "all_minimum_sets": [
+        [
+          "hua"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阴",
+        "branch": "亥",
+        "grade": "庙",
+        "hua": "none",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阴",
+        "branch": "亥",
+        "grade": "庙",
+        "hua": "禄",
+        "horse": "巳",
+        "fire": "酉",
+        "bell": "戌"
+      }
+    },
+    "recovered/horse_or_fire_in_four": {
+      "input": {
+        "star": "太阴",
+        "branch": "巳",
+        "grade": null,
+        "hua": "忌",
+        "horse": null,
+        "fire": null,
+        "bell": null
+      },
+      "local": null,
+      "oracle": true,
+      "completions": 24,
+      "first": {
+        "star": "太阴",
+        "branch": "巳",
+        "grade": "陷",
+        "hua": "忌",
+        "horse": "亥",
+        "fire": "卯",
+        "bell": "戌"
+      }
+    },
+    "recovered/lu": {
+      "input": {
+        "star": "太阳",
+        "branch": null,
+        "grade": null,
+        "hua": null,
+        "horse": "亥",
+        "fire": null,
+        "bell": null
+      },
+      "local": null,
+      "oracle": false,
+      "completions": 288,
+      "first": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": "闲",
+        "hua": "none",
+        "horse": "亥",
+        "fire": "卯",
+        "bell": "戌"
+      }
+    },
+    "太阳/temple_horse_fire_or_bell/cost1": {
+      "input": {
+        "star": "太阳",
+        "branch": "卯",
+        "grade": null,
+        "hua": null,
+        "horse": "寅",
+        "fire": null,
+        "bell": null
+      },
+      "completions": 48,
+      "weight": 180,
+      "minimum": 1,
+      "all_minimum_sets": [
+        [
+          "fire"
+        ],
+        [
+          "bell"
+        ]
+      ],
+      "false_witness": {
+        "star": "太阳",
+        "branch": "卯",
+        "grade": "庙",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      },
+      "true_witness": {
+        "star": "太阳",
+        "branch": "卯",
+        "grade": "庙",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "卯",
+        "bell": "亥"
+      }
+    },
+    "recovered/bell_in_four": {
+      "input": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": null,
+        "hua": "忌",
+        "horse": null,
+        "fire": "寅",
+        "bell": null
+      },
+      "local": null,
+      "oracle": false,
+      "completions": 2,
+      "first": {
+        "star": "太阳",
+        "branch": "酉",
+        "grade": "闲",
+        "hua": "忌",
+        "horse": "寅",
+        "fire": "寅",
+        "bell": "戌"
+      }
+    }
+  },
+  "conflicts": [
+    {
+      "kind": "grade_conflict",
+      "input": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "陷",
+        "hua": "禄",
+        "horse": "巳",
+        "fire": "酉",
+        "bell": "戌"
+      },
+      "local": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "candidates": 0
+    },
+    {
+      "kind": "fire_bell_joint_impossible",
+      "input": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "庙",
+        "hua": "禄",
+        "horse": "巳",
+        "fire": "酉",
+        "bell": "酉"
+      },
+      "local": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "candidates": 0
+    },
+    {
+      "kind": "horse_unsupported_branch",
+      "input": {
+        "star": "太阴",
+        "branch": "丑",
+        "grade": "庙",
+        "hua": "禄",
+        "horse": "子",
+        "fire": "酉",
+        "bell": "戌"
+      },
+      "local": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "candidates": 0
+    }
+  ],
+  "sourceLookup": {
+    "sun": "发射候选",
+    "moon": "收敛候选",
+    "method": "constant lookup of source description from star; no independent label or transfer evidence"
+  },
+  "review_requirements": [
+    {
+      "keys": [
+        "PILOT-TY-01",
+        "PILOT-TYI-01"
+      ],
+      "status": "source lookup only",
+      "missing": "independent source/annotator and new task where direction is not simply star identity; cross-context invariance criterion"
+    },
+    {
+      "keys": [
+        "PILOT-TY-02"
+      ],
+      "status": "local only",
+      "missing": "source-specific complete emitter list, meeting relation, excess criterion, independent outcome judgement"
+    },
+    {
+      "keys": [
+        "PILOT-TYI-02"
+      ],
+      "status": "local only",
+      "missing": "吉化 scope, moderate convergence definition, independent judgement"
+    },
+    {
+      "keys": [
+        "PILOT-TYI-03"
+      ],
+      "status": "local only",
+      "missing": "complete emitter set and relationship, 吉化 scope, independent semantic criterion; E084 correction retained"
+    }
+  ],
+  "sealing_proposal": {
+    "status": "not authorized/not performed",
+    "steps": [
+      "PI approves scope and source independence before selection",
+      "independent reviewer defines claim-specific semantic labels and uncertainty without seeing public proxy answers",
+      "keep source/variant/half-turn/equivalent observation/full stem row connected groups intact; reject overlap or no independent groups",
+      "hold questions/answers and group manifests in approved private location; freeze hashes and protocol before any evaluation",
+      "report structural oracle separately from model and semantic judgement; no training until authorized"
+    ]
+  },
+  "limits": [
+    "counts over mask-specific observation classes, not independent samples; repeated masks share rows",
+    "candidate consensus only within E084 finite support under primary grade table and given abstract career center; no birth feasibility or alternative grade resolution",
+    "minimum query is nonadaptive worst-case fixed subset of missing raw fields; unit cost per field; not semantic minimum, not learned policy",
+    "zero candidates means conflict with this finite fixture, not impossible real birth",
+    "no independent semantic scoring, S6 or S8"
+  ],
+  "input_commit": "cbc15fb5fd1e9f420c192bbaaf18bd00fa3b6bd9",
+  "input_blobs": {
+    "E084.json": "ad1b69c17f748c507aee11a491c2f3e8447e7644",
+    "E051_fixture.json": "88154189cc2348e49ffdb7bce38751695e0957d7",
+    "E053_fixture.json": "3a92c45935eeb1593de708238cc4b2b3277b4ede"
+  }
+}
