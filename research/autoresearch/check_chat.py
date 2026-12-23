@@ -8,16 +8,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BRANCH = "research/ziwei-autoresearch-pilot"
 # Refresh only when deliberately revising CHAT.md or STRUCTURE.md. Ignore line endings at checkout.
-PROMPT_SHA256 = "986cf4b9b011fbbe6d5c23abb2742182132e3d4903a81e340eb3ad38ca79146a"
+PROMPT_SHA256 = "4ed76e2ebd8686b66f4e55a50bd05b0456a8be5f9ac4ec4436c5bae307478a21"
 STRUCTURE_SHA256 = "3f75b9a64030665222f84d56fd209ee93f8018d17baf4cd419edd05045525788"
 EXPERIMENT = re.compile(r"E[0-9]{3,}(?![0-9])")
+
+
+def check_lead(root, ids):
+    lead = (root / "LEAD.md").read_text(encoding="utf-8")
+    baseline = r"^审查基线 · (E[0-9]{3,}) · ([0-9a-f]{40})$"
+    keys = re.findall(baseline, lead, re.M)
+    links = re.findall(r"\[本次决策记录\]\((management/\d{4}-\d{2}-\d{2}_\d{4}\.md)\)", lead)
+    if len(keys) != 1 or keys[0][0] not in ids or not lead.rstrip().endswith("**科研组长指南完。**"):
+        raise ValueError("组长指南不完整或审查基线未指向已完成实验")
+    if len(links) != 1:
+        raise ValueError("组长指南须链接一份按北京时间命名的本次决策记录")
+    record = (root / links[0]).read_text(encoding="utf-8")
+    if re.findall(baseline, record, re.M) != keys or not record.rstrip().endswith("**管理记录完。**"):
+        raise ValueError("管理记录缺段或审查基线与组长指南不同")
+    if not (root / "CORRECTIONS.md").read_text(encoding="utf-8").strip():
+        raise ValueError("更正索引缺失")
 
 
 def check(root=ROOT, seen_last=None):
     plan = (root / "CHAT.md").read_text(encoding="utf-8")
     sections = re.findall(r"^## ([0-9]+)\s", plan, re.M)
     if sections != list("12345678") or not plan.rstrip().endswith(
-        "**聊天版 1.2 完｜第 1 至 8 节齐全。**"
+        "**聊天版 1.3 完｜第 1 至 8 节齐全。**"
     ):
         raise ValueError("提示词缺段、末行不全或版本变化，请重新核对全文")
     if hashlib.sha256(plan.rstrip().encode("utf-8")).hexdigest() != PROMPT_SHA256:
@@ -36,12 +52,14 @@ def check(root=ROOT, seen_last=None):
     last = state["last"]
     if len(set(ids)) != len(ids) or last != ids[-1]:
         raise ValueError("实验编号重复或 last 与清单末项不符")
+    # A review may precede the latest completed experiment.
+    check_lead(root, ids)
     todo = state["next"].strip()
     proposed = EXPERIMENT.match(todo)
     if not todo or (proposed and proposed.group() in ids):
         raise ValueError("下一步为空或开头编号已经完成，请核对是否为回放")
     if not re.match(r"^E[0-9]{3,}\s+S(?:10|[1-9])\s+\S", todo):
-        raise ValueError("下一题需写明未使用的实验号、S1 至 S10 步骤与任务")
+        raise ValueError("下一题用空格分隔新编号、单一主步骤 S1 至 S10、任务正文。跨阶段依赖写在正文")
     report_path = (root / state["latest_report"]).resolve()
     folder = root.resolve() / "reports"
     if not report_path.is_relative_to(folder) or report_path.suffix != ".md":
@@ -68,5 +86,5 @@ if __name__ == "__main__":
         last, report, todo = check(seen_last=args.seen_last)
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SystemExit(f"需要复核｜{exc}") from None
-    print(f"本地文件结构一致｜聊天版 1.2 · 结构版 1.0｜{last}｜{report}\n下一步｜{todo}")
+    print(f"本地文件结构一致｜聊天版 1.3 · 结构版 1.0｜{last}｜{report}\n下一步｜{todo}")
     print("还须人工或通过仓库工具核实远端提交、具体结果和结论边界。")
