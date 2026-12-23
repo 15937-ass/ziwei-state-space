@@ -1,0 +1,192 @@
+{
+  "experiment": "E107",
+  "input_commit": "8d070e1bee7a24f300632c4f64fb41179487c12a",
+  "input_blobs": {
+    "E059_fixture.json": "7a23a5579ff3842562e78961e4cbf39ad0cd4701",
+    "E099.json": "cf2bd02db7bc4cef2647d8d4d4ecf33d90cd3231",
+    "E100.json": "14e8b82501f24052b44c9ee3cb5683a85a97aa01",
+    "E104.json": "1d36b10099c2bc895095a07834214c523f872c3c",
+    "E105.json": "8107e84092308411186e4a41faaf440d5c6d4222",
+    "E106.json": "743964f69cfe79e126eb3f5ff928a9b28d7073e1",
+    "LEAD.md": "4738a132090d113541009051ac1a2aa3065a68cb",
+    "management/2026-12-24_0020.md": "08c2aab708710fb0d26baa2a268cee52c01b909a",
+    "state.json": "afa155d6dda7f0ab47471670f7d4f31559e3aff6"
+  },
+  "domain": {
+    "g": 10,
+    "b": 12,
+    "d": [
+      1,
+      -1
+    ],
+    "age": [
+      1,
+      12
+    ],
+    "constraint": "stem/branch same parity; age nominal co-step only"
+  },
+  "tables": {
+    "small": [
+      10,
+      7,
+      4,
+      1
+    ],
+    "jiang": [
+      0,
+      9,
+      6,
+      3
+    ],
+    "lu": [
+      2,
+      3,
+      5,
+      6,
+      5,
+      6,
+      8,
+      9,
+      11,
+      0
+    ],
+    "chang": [
+      5,
+      6,
+      8,
+      9,
+      8,
+      9,
+      11,
+      0,
+      2,
+      3
+    ],
+    "qu": [
+      9,
+      8,
+      6,
+      5,
+      6,
+      5,
+      3,
+      2,
+      0,
+      11
+    ]
+  },
+  "reference": {
+    "smallGroups": [
+      [
+        [
+          "申",
+          "子",
+          "辰"
+        ],
+        "戌"
+      ],
+      [
+        [
+          "巳",
+          "酉",
+          "丑"
+        ],
+        "未"
+      ],
+      [
+        [
+          "寅",
+          "午",
+          "戌"
+        ],
+        "辰"
+      ],
+      [
+        [
+          "亥",
+          "卯",
+          "未"
+        ],
+        "丑"
+      ]
+    ],
+    "jiangGroups": [
+      [
+        [
+          "申",
+          "子",
+          "辰"
+        ],
+        "子"
+      ],
+      [
+        [
+          "巳",
+          "酉",
+          "丑"
+        ],
+        "酉"
+      ],
+      [
+        [
+          "寅",
+          "午",
+          "戌"
+        ],
+        "午"
+      ],
+      [
+        [
+          "亥",
+          "卯",
+          "未"
+        ],
+        "卯"
+      ]
+    ],
+    "lu": "寅卯巳午巳午申酉亥子",
+    "chang": "巳午申酉申酉亥子寅卯",
+    "qu": "酉申午巳午巳卯寅子亥"
+  },
+  "dependencies": [
+    [
+      "E059",
+      "小限起点及性别顺逆、虚岁1起；条件步进，真实日期隔离"
+    ],
+    [
+      "E099",
+      "初级岁前/将前条件环及生年博士候选环；顺布释读、官府异文保留"
+    ],
+    [
+      "E100",
+      "CORR-001更正昌曲十干表，禁用E058旧表"
+    ],
+    [
+      "E104",
+      "小限触发/流年观察/年解分开；博士仅候选部署"
+    ],
+    [
+      "E105",
+      "岁破/岁前大耗不等同；月日应用非安星，岁前耗曜应用限制"
+    ],
+    [
+      "E106",
+      "月日时流马及岁前耗曜重安未知"
+    ]
+  ],
+  "policy": {
+    "allowedRoots": [
+      "g",
+      "b",
+      "d",
+      "age"
+    ],
+    "claimedFields": "not evidence for own verification",
+    "period": "nominal age token, not actual date",
+    "target": "full typed temporal record plus individual projected values",
+    "unsupported": [
+      "MONTH/DAY/HOUR horse placement",
+      "MONTH/DAY 岁前小耗/大耗 placement"
+    ]
+  }
+}

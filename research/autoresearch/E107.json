@@ -1,0 +1,2073 @@
+{
+  "experiment": "E107",
+  "input_commit": "8d070e1bee7a24f300632c4f64fb41179487c12a",
+  "checks": {
+    "full": 1440,
+    "same": 120,
+    "jieAtSmall": 240,
+    "jieAtYear": 240,
+    "jieBoth": 20,
+    "jieXor": 440,
+    "wrongSmallApplicable": 1320
+  },
+  "scenarios": {
+    "correct": {
+      "n": 1440,
+      "VERIFIED": 1440,
+      "CONFLICT": 0,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 1440,
+      "uniqueQuestions": 1440
+    },
+    "single_side_small_value": {
+      "n": 1440,
+      "VERIFIED": 0,
+      "CONFLICT": 1440,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 0,
+      "uniqueQuestions": 1440
+    },
+    "both_sides_small_value": {
+      "n": 1440,
+      "VERIFIED": 0,
+      "CONFLICT": 1440,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 1440,
+      "uniqueQuestions": 1440
+    },
+    "both_sides_coherent_alternative_age": {
+      "n": 1440,
+      "VERIFIED": 0,
+      "CONFLICT": 1440,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 1440,
+      "uniqueQuestions": 1440
+    },
+    "both_sides_same_site_wrong_origin": {
+      "n": 1440,
+      "VERIFIED": 0,
+      "CONFLICT": 1440,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 1440,
+      "uniqueQuestions": 1440
+    },
+    "missing_period": {
+      "n": 1440,
+      "VERIFIED": 0,
+      "CONFLICT": 0,
+      "MULTI": 0,
+      "INCOMPLETE": 1440,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 0,
+      "uniqueQuestions": 1440
+    },
+    "both_sides_observation_as_trigger": {
+      "n": 1320,
+      "VERIFIED": 0,
+      "CONFLICT": 1320,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 1320,
+      "uniqueQuestions": 1320
+    },
+    "unsupported_fine_horse": {
+      "n": 4320,
+      "VERIFIED": 0,
+      "CONFLICT": 0,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 4320,
+      "baselineAccept": 0,
+      "uniqueQuestions": 4320
+    },
+    "application_as_placement": {
+      "n": 5760,
+      "VERIFIED": 0,
+      "CONFLICT": 0,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 5760,
+      "baselineAccept": 0,
+      "uniqueQuestions": 5760
+    },
+    "missing_root_compatible": {
+      "n": 21600,
+      "VERIFIED": 0,
+      "CONFLICT": 0,
+      "MULTI": 21600,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 21600,
+      "uniqueQuestions": 21600
+    },
+    "missing_root_impossible": {
+      "n": 1797,
+      "VERIFIED": 0,
+      "CONFLICT": 1797,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 1797,
+      "uniqueQuestions": 1797
+    },
+    "invalid_root": {
+      "n": 4,
+      "VERIFIED": 0,
+      "CONFLICT": 4,
+      "MULTI": 0,
+      "INCOMPLETE": 0,
+      "UNSUPPORTED": 0,
+      "baselineAccept": 4,
+      "uniqueQuestions": 4
+    }
+  },
+  "masks": [
+    {
+      "mask": 0,
+      "visible": [],
+      "groups": 1,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 1,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 0,
+          "multi": 1,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        }
+      }
+    },
+    {
+      "mask": 1,
+      "visible": [
+        "g"
+      ],
+      "groups": 10,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 10,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 0,
+          "multi": 10,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        }
+      }
+    },
+    {
+      "mask": 2,
+      "visible": [
+        "b"
+      ],
+      "groups": 12,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 12,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        }
+      }
+    },
+    {
+      "mask": 3,
+      "visible": [
+        "g",
+        "b"
+      ],
+      "groups": 60,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 60,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 0,
+          "multi": 60,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        }
+      }
+    },
+    {
+      "mask": 4,
+      "visible": [
+        "d"
+      ],
+      "groups": 2,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 2,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 0,
+          "multi": 2,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        }
+      }
+    },
+    {
+      "mask": 5,
+      "visible": [
+        "g",
+        "d"
+      ],
+      "groups": 20,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 20,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 0,
+          "multi": 20,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        }
+      }
+    },
+    {
+      "mask": 6,
+      "visible": [
+        "b",
+        "d"
+      ],
+      "groups": 24,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 24,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 12,
+          "multi": 12,
+          "weightedUnique": 720,
+          "weightedMulti": 720
+        },
+        "jiang": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        }
+      }
+    },
+    {
+      "mask": 7,
+      "visible": [
+        "g",
+        "b",
+        "d"
+      ],
+      "groups": 120,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 120,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 60,
+          "multi": 60,
+          "weightedUnique": 720,
+          "weightedMulti": 720
+        },
+        "jiang": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        }
+      }
+    },
+    {
+      "mask": 8,
+      "visible": [
+        "age"
+      ],
+      "groups": 12,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 12,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 2,
+          "multi": 10,
+          "weightedUnique": 240,
+          "weightedMulti": 1200
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 12,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 12,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        }
+      }
+    },
+    {
+      "mask": 9,
+      "visible": [
+        "g",
+        "age"
+      ],
+      "groups": 120,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 120,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 120,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 20,
+          "multi": 100,
+          "weightedUnique": 240,
+          "weightedMulti": 1200
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 120,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 120,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "qu": {
+          "unique": 120,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "period": {
+          "unique": 120,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        }
+      }
+    },
+    {
+      "mask": 10,
+      "visible": [
+        "b",
+        "age"
+      ],
+      "groups": 144,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 144,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 144,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 144,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "small": {
+          "unique": 24,
+          "multi": 120,
+          "weightedUnique": 240,
+          "weightedMulti": 1200
+        },
+        "observation": {
+          "unique": 144,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "jie": {
+          "unique": 144,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "sui": {
+          "unique": 24,
+          "multi": 120,
+          "weightedUnique": 240,
+          "weightedMulti": 1200
+        },
+        "jiang": {
+          "unique": 24,
+          "multi": 120,
+          "weightedUnique": 240,
+          "weightedMulti": 1200
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 144,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 144,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 144,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 144,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        }
+      }
+    },
+    {
+      "mask": 11,
+      "visible": [
+        "g",
+        "b",
+        "age"
+      ],
+      "groups": 720,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 720,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 720,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "yearBranch": {
+          "unique": 720,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "small": {
+          "unique": 120,
+          "multi": 600,
+          "weightedUnique": 240,
+          "weightedMulti": 1200
+        },
+        "observation": {
+          "unique": 720,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "jie": {
+          "unique": 720,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "sui": {
+          "unique": 120,
+          "multi": 600,
+          "weightedUnique": 240,
+          "weightedMulti": 1200
+        },
+        "jiang": {
+          "unique": 120,
+          "multi": 600,
+          "weightedUnique": 240,
+          "weightedMulti": 1200
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 720,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 720,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "qu": {
+          "unique": 720,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "period": {
+          "unique": 720,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        }
+      }
+    },
+    {
+      "mask": 12,
+      "visible": [
+        "d",
+        "age"
+      ],
+      "groups": 24,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 24,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 24,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 24,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 24,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        }
+      }
+    },
+    {
+      "mask": 13,
+      "visible": [
+        "g",
+        "d",
+        "age"
+      ],
+      "groups": 240,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 240,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 240,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "yearBranch": {
+          "unique": 0,
+          "multi": 240,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "small": {
+          "unique": 0,
+          "multi": 240,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "observation": {
+          "unique": 0,
+          "multi": 240,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jie": {
+          "unique": 0,
+          "multi": 240,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "sui": {
+          "unique": 0,
+          "multi": 240,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "jiang": {
+          "unique": 240,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 240,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 240,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "qu": {
+          "unique": 240,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "period": {
+          "unique": 240,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        }
+      }
+    },
+    {
+      "mask": 14,
+      "visible": [
+        "b",
+        "d",
+        "age"
+      ],
+      "groups": 288,
+      "weighted": 1440,
+      "fullUnique": 0,
+      "fullMulti": 288,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 0,
+          "multi": 288,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "yearBranch": {
+          "unique": 288,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "small": {
+          "unique": 288,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "observation": {
+          "unique": 288,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "jie": {
+          "unique": 288,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "sui": {
+          "unique": 288,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "jiang": {
+          "unique": 288,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "doctor": {
+          "unique": 0,
+          "multi": 288,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "chang": {
+          "unique": 0,
+          "multi": 288,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "qu": {
+          "unique": 0,
+          "multi": 288,
+          "weightedUnique": 0,
+          "weightedMulti": 1440
+        },
+        "period": {
+          "unique": 288,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        }
+      }
+    },
+    {
+      "mask": 15,
+      "visible": [
+        "g",
+        "b",
+        "d",
+        "age"
+      ],
+      "groups": 1440,
+      "weighted": 1440,
+      "fullUnique": 1440,
+      "fullMulti": 0,
+      "candidateDisagree": 0,
+      "projections": {
+        "yearStem": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "yearBranch": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "small": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "observation": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "jie": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "sui": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "jiang": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "doctor": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "chang": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "qu": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        },
+        "period": {
+          "unique": 1440,
+          "multi": 0,
+          "weightedUnique": 1440,
+          "weightedMulti": 0
+        }
+      }
+    }
+  ],
+  "witnesses": {
+    "correct": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 10,
+          "observation": 0,
+          "jie": 10,
+          "sui": 10,
+          "jiang": 10,
+          "doctor": 8,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 10,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 8,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "VERIFIED",
+      "candidates": 1
+    },
+    "single_side_small_value": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 11,
+          "observation": 0,
+          "jie": 10,
+          "sui": 10,
+          "jiang": 10,
+          "doctor": 8,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 10,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 8,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "CONFLICT",
+      "candidates": 1
+    },
+    "both_sides_small_value": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 11,
+          "observation": 0,
+          "jie": 10,
+          "sui": 10,
+          "jiang": 10,
+          "doctor": 8,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 11,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 8,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "CONFLICT",
+      "candidates": 1
+    },
+    "both_sides_coherent_alternative_age": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 1,
+          "yearBranch": 1,
+          "small": 11,
+          "observation": 1,
+          "jie": 9,
+          "sui": 10,
+          "jiang": 2,
+          "doctor": 9,
+          "chang": 6,
+          "qu": 8,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 1,
+        "yearBranch": 1,
+        "small": 11,
+        "observation": 1,
+        "jie": 9,
+        "sui": 10,
+        "jiang": 2,
+        "doctor": 9,
+        "chang": 6,
+        "qu": 8,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "CONFLICT",
+      "candidates": 1
+    },
+    "both_sides_same_site_wrong_origin": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 10,
+          "observation": 0,
+          "jie": 10,
+          "sui": 10,
+          "jiang": 10,
+          "doctor": 8,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "OTHER_SAME_VALUE_SOURCE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 10,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 8,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "OTHER_SAME_VALUE_SOURCE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "CONFLICT",
+      "candidates": 1
+    },
+    "missing_period": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": null,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 10,
+          "observation": 0,
+          "jie": 10,
+          "sui": 10,
+          "jiang": 10,
+          "doctor": 8,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": null,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 10,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 8,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "INCOMPLETE",
+      "candidates": 1
+    },
+    "both_sides_observation_as_trigger": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 0,
+          "observation": 0,
+          "jie": 10,
+          "sui": 0,
+          "jiang": 0,
+          "doctor": 10,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 0,
+        "observation": 0,
+        "jie": 10,
+        "sui": 0,
+        "jiang": 0,
+        "doctor": 10,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "CONFLICT",
+      "candidates": 1
+    },
+    "unsupported_fine_horse": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "fineHorse",
+        "scope": "MONTH",
+        "site": 2
+      },
+      "left": null,
+      "verdict": "UNSUPPORTED",
+      "candidates": 1
+    },
+    "application_as_placement": {
+      "visible": {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "haoPlacement",
+        "scope": "MONTH",
+        "name": "小耗",
+        "site": 2
+      },
+      "left": null,
+      "verdict": "UNSUPPORTED",
+      "candidates": 1
+    },
+    "missing_root_compatible": {
+      "visible": {},
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 10,
+          "observation": 0,
+          "jie": 10,
+          "sui": 10,
+          "jiang": 10,
+          "doctor": 4,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 10,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 4,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "MULTI",
+      "candidates": 1440
+    },
+    "missing_root_impossible": {
+      "visible": {},
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 12,
+          "observation": 0,
+          "jie": 10,
+          "sui": 10,
+          "jiang": 10,
+          "doctor": 8,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 12,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 8,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "CONFLICT",
+      "candidates": 1440
+    },
+    "invalid_root": {
+      "visible": {
+        "g": 0,
+        "b": 1,
+        "d": 1,
+        "age": 1
+      },
+      "claim": {
+        "kind": "temporal",
+        "value": {
+          "period": 1,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "small": 10,
+          "observation": 0,
+          "jie": 10,
+          "sui": 10,
+          "jiang": 10,
+          "doctor": 8,
+          "chang": 5,
+          "qu": 9,
+          "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+          "yearOrigin": "BIRTH_GANZHI_AGE",
+          "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+          "triggerLayer": "SMALL_LIMIT",
+          "observationLayer": "YEAR",
+          "jieOrigin": "TARGET_YEAR_BRANCH",
+          "flowOrigin": "TARGET_YEAR_STEM",
+          "ringEdition": "BASIC_CONDITIONAL"
+        }
+      },
+      "left": {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 10,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 8,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      "verdict": "CONFLICT",
+      "candidates": 0
+    }
+  },
+  "ambiguityWitness": {
+    "visible": {
+      "g": 0,
+      "b": 0,
+      "d": 1
+    },
+    "roots": [
+      {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 1
+      },
+      {
+        "g": 0,
+        "b": 0,
+        "d": 1,
+        "age": 2
+      }
+    ],
+    "records": [
+      {
+        "period": 1,
+        "yearStem": 0,
+        "yearBranch": 0,
+        "small": 10,
+        "observation": 0,
+        "jie": 10,
+        "sui": 10,
+        "jiang": 10,
+        "doctor": 8,
+        "chang": 5,
+        "qu": 9,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      },
+      {
+        "period": 2,
+        "yearStem": 1,
+        "yearBranch": 1,
+        "small": 11,
+        "observation": 1,
+        "jie": 9,
+        "sui": 10,
+        "jiang": 2,
+        "doctor": 9,
+        "chang": 6,
+        "qu": 8,
+        "smallOrigin": "BIRTH_BRANCH_DIRECTION_AGE",
+        "yearOrigin": "BIRTH_GANZHI_AGE",
+        "doctorOrigin": "BIRTH_STEM_YINYANG_DIRECTION",
+        "triggerLayer": "SMALL_LIMIT",
+        "observationLayer": "YEAR",
+        "jieOrigin": "TARGET_YEAR_BRANCH",
+        "flowOrigin": "TARGET_YEAR_STEM",
+        "ringEdition": "BASIC_CONDITIONAL"
+      }
+    ],
+    "candidateCount": 12
+  },
+  "partialUniqueWitness": null,
+  "projectionWitness": {
+    "visible": {
+      "b": 0,
+      "d": 1
+    },
+    "target": "sui",
+    "answer": 10,
+    "records": 60
+  },
+  "limits": [
+    "Public synthetic structural development, no isolated model; two implementations share inherited source interpretation.",
+    "Age 1–12 and sexagenary co-step, not true calendar. Claims are not trusted root evidence; if roots absent, hidden truth cannot disambiguate.",
+    "Source types/period are a defined toy contract; original source variants and advanced scope restrictions remain unresolved. No predictive or independent semantic assessment.",
+    "Fixed ordered JSON schema; not general schema or arbitrary assertion verifier. Both implementations execute in same JS isolate, separation by input/function, not process."
+  ]
+}
