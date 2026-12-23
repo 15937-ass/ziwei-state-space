@@ -1,0 +1,895 @@
+{
+  "experiment": "E097",
+  "input_commit": "53a8267532543b24d82269d61e5664e0cbae0b70",
+  "source": {
+    "book": "王亭之《中州派紫微斗数初级讲义》",
+    "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+    "pages": [
+      27
+    ],
+    "printed": "53–54",
+    "sections": [
+      34,
+      35
+    ],
+    "inspection": "本地PDF SHA256已重算，150dpi渲染原页，右页两表明确初一、顺逆及退一步；沿用E050四锚点（E050第9诀）",
+    "notes": [
+      "恩光天贵表明示初一，排除将生日直接当步数；初一退一宫允许跨地支环。",
+      "仅抽象有效月份及1..30日，不联动闰月、月长、实际出生时间或紫微安星。",
+      "日余数碰撞并不代表完整命盘碰撞。"
+    ]
+  },
+  "domain": {
+    "m": "1..12",
+    "h": "0..11",
+    "d": "1..30 abstract day",
+    "n": 4320
+  },
+  "names": [
+    "三台",
+    "八座",
+    "恩光",
+    "天贵"
+  ],
+  "anchors": [
+    "左辅",
+    "右弼",
+    "文昌",
+    "文曲"
+  ],
+  "formula": {
+    "a": [
+      "m+3",
+      "11-m",
+      "10-h",
+      "4+h"
+    ],
+    "p": [
+      "a0+d-1",
+      "a1-d+1",
+      "a2+d-2",
+      "a3+d-2"
+    ],
+    "modulus": 12
+  },
+  "controls": {
+    "forward": 17280,
+    "relations": 8640,
+    "reverse": 17280,
+    "wrongDay": 4320,
+    "wrongBack": 4320,
+    "wrongReverse": 3600,
+    "periodChecks": 2592,
+    "maskChecks": 69120,
+    "maskGroups": 3589,
+    "maskCandidateHist": {
+      "5": 12960,
+      "30": 25920,
+      "60": 4320,
+      "360": 21600,
+      "4320": 4320
+    },
+    "shiftSingle": 17280,
+    "shiftFull": 17280,
+    "inverseAll": 864
+  },
+  "groups": {
+    "三台": {
+      "classes": 12,
+      "hist": {
+        "360": 12
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          13
+        ],
+        [
+          1,
+          1,
+          25
+        ]
+      ]
+    },
+    "八座": {
+      "classes": 12,
+      "hist": {
+        "360": 12
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          13
+        ],
+        [
+          1,
+          1,
+          25
+        ]
+      ]
+    },
+    "恩光": {
+      "classes": 12,
+      "hist": {
+        "360": 12
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          14
+        ],
+        [
+          1,
+          1,
+          26
+        ]
+      ]
+    },
+    "天贵": {
+      "classes": 12,
+      "hist": {
+        "360": 12
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          1,
+          1,
+          24
+        ],
+        [
+          1,
+          2,
+          11
+        ]
+      ]
+    },
+    "tai_zuo": {
+      "classes": 12,
+      "hist": {
+        "360": 12
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          13
+        ],
+        [
+          1,
+          1,
+          25
+        ]
+      ]
+    },
+    "en_gui": {
+      "classes": 72,
+      "hist": {
+        "60": 72
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          1,
+          6,
+          19
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ]
+    },
+    "all": {
+      "classes": 864,
+      "hist": {
+        "5": 864
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ],
+        [
+          7,
+          6,
+          7
+        ],
+        [
+          7,
+          6,
+          19
+        ]
+      ]
+    },
+    "all_plus_month": {
+      "classes": 1728,
+      "hist": {
+        "2": 864,
+        "3": 864
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ]
+      ]
+    },
+    "all_plus_hour": {
+      "classes": 1728,
+      "hist": {
+        "2": 864,
+        "3": 864
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ]
+      ]
+    },
+    "all_plus_day": {
+      "classes": 4320,
+      "hist": {
+        "1": 4320
+      },
+      "unique_inputs": 4320,
+      "example_collision": []
+    },
+    "all_plus_day_residue": {
+      "classes": 1728,
+      "hist": {
+        "2": 864,
+        "3": 864
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ]
+      ]
+    },
+    "all_plus_anchors": {
+      "classes": 1728,
+      "hist": {
+        "2": 864,
+        "3": 864
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          13
+        ],
+        [
+          1,
+          0,
+          25
+        ]
+      ]
+    },
+    "anchors_only": {
+      "classes": 144,
+      "hist": {
+        "30": 144
+      },
+      "unique_inputs": 0,
+      "example_collision": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          4
+        ],
+        [
+          1,
+          0,
+          5
+        ],
+        [
+          1,
+          0,
+          6
+        ]
+      ]
+    }
+  },
+  "masks": [
+    {
+      "mask": 0,
+      "fields": [],
+      "classes": 1,
+      "hist": {
+        "4320": 1
+      }
+    },
+    {
+      "mask": 1,
+      "fields": [
+        "三台"
+      ],
+      "classes": 12,
+      "hist": {
+        "360": 12
+      }
+    },
+    {
+      "mask": 2,
+      "fields": [
+        "八座"
+      ],
+      "classes": 12,
+      "hist": {
+        "360": 12
+      }
+    },
+    {
+      "mask": 3,
+      "fields": [
+        "三台",
+        "八座"
+      ],
+      "classes": 12,
+      "hist": {
+        "360": 12
+      }
+    },
+    {
+      "mask": 4,
+      "fields": [
+        "恩光"
+      ],
+      "classes": 12,
+      "hist": {
+        "360": 12
+      }
+    },
+    {
+      "mask": 5,
+      "fields": [
+        "三台",
+        "恩光"
+      ],
+      "classes": 144,
+      "hist": {
+        "30": 144
+      }
+    },
+    {
+      "mask": 6,
+      "fields": [
+        "八座",
+        "恩光"
+      ],
+      "classes": 144,
+      "hist": {
+        "30": 144
+      }
+    },
+    {
+      "mask": 7,
+      "fields": [
+        "三台",
+        "八座",
+        "恩光"
+      ],
+      "classes": 144,
+      "hist": {
+        "30": 144
+      }
+    },
+    {
+      "mask": 8,
+      "fields": [
+        "天贵"
+      ],
+      "classes": 12,
+      "hist": {
+        "360": 12
+      }
+    },
+    {
+      "mask": 9,
+      "fields": [
+        "三台",
+        "天贵"
+      ],
+      "classes": 144,
+      "hist": {
+        "30": 144
+      }
+    },
+    {
+      "mask": 10,
+      "fields": [
+        "八座",
+        "天贵"
+      ],
+      "classes": 144,
+      "hist": {
+        "30": 144
+      }
+    },
+    {
+      "mask": 11,
+      "fields": [
+        "三台",
+        "八座",
+        "天贵"
+      ],
+      "classes": 144,
+      "hist": {
+        "30": 144
+      }
+    },
+    {
+      "mask": 12,
+      "fields": [
+        "恩光",
+        "天贵"
+      ],
+      "classes": 72,
+      "hist": {
+        "60": 72
+      }
+    },
+    {
+      "mask": 13,
+      "fields": [
+        "三台",
+        "恩光",
+        "天贵"
+      ],
+      "classes": 864,
+      "hist": {
+        "5": 864
+      }
+    },
+    {
+      "mask": 14,
+      "fields": [
+        "八座",
+        "恩光",
+        "天贵"
+      ],
+      "classes": 864,
+      "hist": {
+        "5": 864
+      }
+    },
+    {
+      "mask": 15,
+      "fields": [
+        "三台",
+        "八座",
+        "恩光",
+        "天贵"
+      ],
+      "classes": 864,
+      "hist": {
+        "5": 864
+      }
+    }
+  ],
+  "missing": {
+    "m": {
+      "classes": 360,
+      "candidate_hist": {
+        "12": 360
+      },
+      "certain_outputs": [
+        [
+          "三台",
+          0
+        ],
+        [
+          "八座",
+          0
+        ],
+        [
+          "恩光",
+          360
+        ],
+        [
+          "天贵",
+          360
+        ]
+      ]
+    },
+    "h": {
+      "classes": 360,
+      "candidate_hist": {
+        "12": 360
+      },
+      "certain_outputs": [
+        [
+          "三台",
+          360
+        ],
+        [
+          "八座",
+          360
+        ],
+        [
+          "恩光",
+          0
+        ],
+        [
+          "天贵",
+          0
+        ]
+      ]
+    },
+    "d": {
+      "classes": 144,
+      "candidate_hist": {
+        "30": 144
+      },
+      "certain_outputs": [
+        [
+          "三台",
+          0
+        ],
+        [
+          "八座",
+          0
+        ],
+        [
+          "恩光",
+          0
+        ],
+        [
+          "天贵",
+          0
+        ]
+      ]
+    }
+  },
+  "day_residue": [
+    {
+      "residue": 0,
+      "days": [
+        12,
+        24
+      ]
+    },
+    {
+      "residue": 1,
+      "days": [
+        1,
+        13,
+        25
+      ]
+    },
+    {
+      "residue": 2,
+      "days": [
+        2,
+        14,
+        26
+      ]
+    },
+    {
+      "residue": 3,
+      "days": [
+        3,
+        15,
+        27
+      ]
+    },
+    {
+      "residue": 4,
+      "days": [
+        4,
+        16,
+        28
+      ]
+    },
+    {
+      "residue": 5,
+      "days": [
+        5,
+        17,
+        29
+      ]
+    },
+    {
+      "residue": 6,
+      "days": [
+        6,
+        18,
+        30
+      ]
+    },
+    {
+      "residue": 7,
+      "days": [
+        7,
+        19
+      ]
+    },
+    {
+      "residue": 8,
+      "days": [
+        8,
+        20
+      ]
+    },
+    {
+      "residue": 9,
+      "days": [
+        9,
+        21
+      ]
+    },
+    {
+      "residue": 10,
+      "days": [
+        10,
+        22
+      ]
+    },
+    {
+      "residue": 11,
+      "days": [
+        11,
+        23
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "m": 1,
+      "h": 0,
+      "d": 1,
+      "a": [
+        4,
+        10,
+        10,
+        4
+      ],
+      "p": [
+        4,
+        10,
+        9,
+        3
+      ]
+    },
+    {
+      "m": 1,
+      "h": 0,
+      "d": 2,
+      "a": [
+        4,
+        10,
+        10,
+        4
+      ],
+      "p": [
+        5,
+        9,
+        10,
+        4
+      ]
+    },
+    {
+      "m": 1,
+      "h": 0,
+      "d": 13,
+      "a": [
+        4,
+        10,
+        10,
+        4
+      ],
+      "p": [
+        4,
+        10,
+        9,
+        3
+      ]
+    }
+  ],
+  "negative_development": "首次代数反查错误 m=mod(T-d-2)+1，把1基月份再次加1；断言失败，修正为mod(T-d-3)+1后重跑。首次失败不计通过。",
+  "limits": [
+    "same-source algorithmic controls; no semantic inference",
+    "JS twice and independent local Python class and fixed-other-shift calculations; Node CLI wrapper not independently run",
+    "S6 independent model unrun; S7 independent 0/182; S8 blocked"
+  ]
+}
