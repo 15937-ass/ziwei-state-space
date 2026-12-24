@@ -49,14 +49,16 @@ function metrics(c,j,ref){
  return {positive:pos.length,recall:pos.filter(k=>j.status[k]==="T").length,refutations:neg.length,missedRefutations:neg.filter(k=>j.status[k]!=="F").length,strongAssert:rel.filter(k=>j.status[k]==="T"&&ref.status[k]!=="T").length,falseBlock:rel.filter(k=>j.status[k]==="F"&&ref.status[k]!=="F").length,conflicts:rel.filter(k=>j.status[k]==="C").length,missedConflicts:rel.filter(k=>ref.status[k]==="C"&&j.status[k]!=="C").length,coexistence:Number(coexist(j.status)),missedCoexistence:Number(coexist(ref.status)&&!coexist(j.status)),pending:c.targets.filter(k=>j.claims[k].state==="pending").length};
 }
 function trajectory(c,policy){
- const ref=reference(c),asked=[],history=[];let obs={...c.initial};
- function snap(action,reply){const j=current(c,obs);return {cost:asked.length,action,reply,visible:Object.fromEntries(Object.entries(j.facts).map(([k,v])=>[k,v.v])),status:j.status,metrics:metrics(c,j,ref),legal:legal(c,obs,asked)}}
- history.push(snap(null,null));
- for(let i=0;i<c.actions.length;i++){
-  const a=choose(c,obs,asked,policy);if(!a)break;
-  const reply=c.ask(a);asked.push(a);obs=c.apply(obs,a,reply);history.push(snap(a,replyValue(reply)));
+ // Isolate the selector from the case id and answer callback; compute full reference only after action selection.
+ const {id,ask,...publicCase}=c,asked=[],rawHistory=[];let obs={...publicCase.initial};
+ function snap(action,reply){const j=current(publicCase,obs);return {cost:asked.length,action,reply,visible:Object.fromEntries(Object.entries(j.facts).map(([k,v])=>[k,v.v])),status:j.status,j,legal:legal(publicCase,obs,asked)}}
+ rawHistory.push(snap(null,null));
+ for(let i=0;i<publicCase.actions.length;i++){
+  const a=choose(publicCase,obs,asked,policy);if(!a)break;
+  const reply=ask(a);asked.push(a);obs=publicCase.apply(obs,a,reply);rawHistory.push(snap(a,replyValue(reply)));
  }
- return {id:c.id,history,full:ref.status,stop:history.at(-1).legal.length?"budget":"no_relevant_checks"};
+ const ref=reference(c),history=rawHistory.map(h=>({cost:h.cost,action:h.action,reply:h.reply,visible:h.visible,status:h.status,metrics:metrics(publicCase,h.j,ref),legal:h.legal}));
+ return {id,history,full:ref.status,stop:history.at(-1).legal.length?"budget":"no_relevant_checks"};
 }
 function aggregate(traces,b){
  const hs=traces.map(t=>t.history[Math.min(b,t.history.length-1)]),keys=Object.keys(hs[0].metrics);
