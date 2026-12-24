@@ -1,0 +1,82 @@
+{
+  "experiment": "E145",
+  "input_commit": "802f3b6b2d13052ac26225ae4219e8fc1adb7b0c",
+  "criteria_blob": "ef7d4e199408cd05b05e839ab1e210616d5195d9",
+  "legacy": {
+    "E141Checks": 185,
+    "E141Passed": 185,
+    "initialWholeInputDifferent": 15,
+    "initialCases": 27,
+    "figure": {
+      "raw": "T",
+      "visible": "U",
+      "hiddenCounterproof": "U",
+      "rawHiddenConflict": "铃星"
+    }
+  },
+  "first_checkpoint": {
+    "path": "s9/E145_first_fault.mjs",
+    "blob": "37fc62289af7e293971303bc279d33020fc24d8c",
+    "checks": 4828,
+    "passed": 4828,
+    "hiddenTests": 3300,
+    "hiddenPass": 3300,
+    "reasonMatches": 25,
+    "reasonCases": 27
+  },
+  "actual_first_fault": {
+    "input": "E141_fixture fig_all full visible",
+    "mutations": [
+      {
+        "id": "extra_top",
+        "edit": "out.event='guarantee'",
+        "initialAuditPass": true
+      },
+      {
+        "id": "extra_answer",
+        "edit": "out.answer.outcome='guarantee'",
+        "initialAuditPass": true
+      },
+      {
+        "id": "wrong_limit",
+        "edit": "out.answer.limit='guarantee'",
+        "initialAuditPass": true
+      },
+      {
+        "id": "wrong_mode",
+        "edit": "out.answer.mode='move'",
+        "initialAuditPass": true
+      }
+    ],
+    "cause": "initial verifier checked detailed projection/condition witnesses but not top/answer keys, limit or mode. Also negative outside-domain condition lacked evidence chain in legacy format."
+  },
+  "repair": "validate exact output keys and typed mode/limits; audit consumer refuses invalid outputs; attach exclusion proof for each F; independently derive legal queries and evidence; do not force U to F to match full information; conditional annual legacy reason diagnostics route to E143, not a new direction claim",
+  "final": {
+    "code_blob": "dc421bdc8d1adaf93d462f975caddfdd3417a1fe",
+    "checks": 5429,
+    "passed": 5429,
+    "hiddenTests": 3300,
+    "hiddenEffective": 3131,
+    "hiddenAuditPass": 3300,
+    "firstFaultReplays": 4,
+    "firstFaultDetected": 4,
+    "outputAttacks": 22,
+    "outputAttacksDetected": 22,
+    "repeatExact": true,
+    "jsonRoundtripExact": true,
+    "archive_blobs": {
+      "E145.json": "35001a3230fd75341de541dcaa544d8060a0482f",
+      "E145_answers.json": "2591b65d1c889c35a07c04ecb60e26c581cdbcdb",
+      "E145_prefixes.json": "250105e0f503b96517e8a4feb663a46c4897da97",
+      "E145_checks.json": "9662b2156fd92d6463bd008fad2358151f8df4a2"
+    }
+  },
+  "runtime": "actual V8 named import/export adapter; executed pinned E141 code and scoreScoped; no native Node CLI or whole CI",
+  "command": "node s9/run.mjs --scoped-borrow --check --emit",
+  "limits": [
+    "27 frozen public developmental cases; six policies revisit the same cases and prefixes, not independent examples.",
+    "Hidden variations include 169 no-op edits. The whole-input historical baseline changes on 275/577 policy prefixes, and 1364/3300 perturbation attempts change its answer; those are repeated developmental tests.",
+    "The bounded exam legacy path is deliberately not a second E143 authority; positive legacy ids are diagnostics only, with no semantic claim. This round did not run E143 unified answer or new independent expert/semantic validation.",
+    "Anchors and links explicitly public metadata; isolation guarantee is for cell/overlay payloads within this JSON contract, not arbitrary malicious JS objects, hidden metadata, or full-birth-chart legality."
+  ]
+}
