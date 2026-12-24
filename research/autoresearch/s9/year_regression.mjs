@@ -82,6 +82,34 @@ export function scoreYears(f,timebook,book,table){
  check("unbounded wrongly carries remote",get("ck_remote").metrics.unbounded.extra===1);
  check("ji and wu no prior license",get("ji_previous").metrics.unbounded.extra===1&&get("wu_previous").metrics.unbounded.extra===1);
  check("same-year independent on link retraction",same(get("yl_prior_unrelated").modes.typed,get("yl_prior_retracted").modes.typed)&&same(get("ck_same_extra_unrelated").modes.typed,get("ck_same_extra_retracted").modes.typed));
+ // Additional interface controls are separate from the pre-frozen 52 scored cases.
+ const prior=get("ck_reverse_link").inputs,malformed={...prior,links:prior.links.map(l=>({...l,delta:String(l.delta)}))};
+ const run=x=>answerAcrossYears({...x,rulebook:book,timebook,table});
+ const rel=x=>yearRelation({...x,from:x.from,to:x.to});
+ check("malformed reverse numeric string refused",rel(malformed).relation==="conflict"&&run(malformed).claims.length===0);
+ const invalidValue={...prior,links:prior.links.map(l=>({...l,value:"U"}))};
+ check("malformed link value refused",rel(invalidValue).relation==="conflict"&&run(invalidValue).claims.length===0);
+ const duplicateAnchor={...prior,annuals:[...prior.annuals,{...prior.annuals.find(x=>x.period===prior.from),root:8,source:"contradictory"}]};
+ check("conflicting epoch evidence not used",rel(duplicateAnchor).relation==="unknown"&&run(duplicateAnchor).claims.length===0);
+ const wb=get("wu_previous").inputs,alteredWu={...wb,rows:wb.rows.map(x=>({...x,name:x.name==="武曲"?"文昌":x.name==="武曲化科"?"文昌化科":x.name}))};
+ const alteredBook={...book,carrier:{...book.carrier,ke:book.carrier.ke.map((n,i)=>i===0?"文昌":n)}};
+ const mismatch=answerAcrossYears({...alteredWu,rulebook:alteredBook,timebook,table});
+ check("mismatched Ke/Ji tables refuse mixed provenance",mismatch.claims.length===0&&mismatch.stop.includes("carrier tables inconsistent"));
+ const rollover={chart:"A",from:"a",to:"b",annuals:[{chart:"A",layer:"Y",period:"a",cycle:59,stem:"癸",branch:"亥",root:11,source:"a"},{chart:"A",layer:"Y",period:"b",cycle:0,stem:"甲",branch:"子",root:0,source:"b"}],links:[{chart:"A",from:"a",to:"b",delta:1,active:true,source:"relative"}]};
+ check("cycle wrap and wrong direction",yearRelation(rollover).relation==="previous"&&yearRelation({...rollover,from:"b",to:"a"}).relation==="other");
+ const validPrior=get("ck_previous").answer.claims[0];
+ check("prior role not moved into target role",validPrior.sourceAnchor.root===0&&validPrior.targetAnchor.root===1&&validPrior.evidence.some(x=>x.layer==="Y"&&x.period==="S"&&x.site===0)&&validPrior.evidence.every(x=>x.period!=="T"));
+ // Independent source-year witness comparison uses manual case facts and explicit expected scope, not the solver's proof.
+ for(const c of f.cases){
+  const x=get(c.id);
+  const expected=selected(c.expected.support,c.expected.limits);
+  const ok=[...x.answer.claims,...x.answer.limits].every(z=>{
+   if(z.id==="C_K_PREP")return z.factPeriod===x.inputs.from&&z.appliesPeriod===x.inputs.to&&z.sourceAnchor.stem==="丙"&&z.evidence.some(r=>r.name==="文昌化科"&&r.period===x.inputs.from)&&z.strength==="bounded_tendency";
+   if(z.id==="C_J_WARN")return z.factPeriod===x.inputs.to&&z.sourceAnchor.stem==="辛"&&z.evidence.some(r=>r.name==="文昌化忌"&&r.period===x.inputs.to)&&z.strength==="caution_only";
+   return z.factPeriod===x.inputs.to&&z.appliesPeriod===x.inputs.to&&z.sourceAnchor.period===x.inputs.to;
+  });
+  check("independent fact/target scope "+c.id,ok&&same(x.modes.typed,expected));
+ }
  const summary=Object.fromEntries(["typed","strict","unbounded","independent"].map(m=>{const a=runs.map(x=>x.metrics[m]),sum=k=>a.reduce((n,x)=>n+x[k],0);return [m,{correct:a.filter(x=>x.correct).length,total:a.length,required:sum("required"),hit:sum("hit"),miss:sum("miss"),extra:sum("extra")}]}));
  return {experiment:"E138",input_commit:f.input_commit,summary,runs,pairs,trajectory,checks,decision:{method:"direct recompute with rule-specific time scope",sourceScope:"previous-year Wen Chang Ke only for important exam; bounded preparation support",civilCalendar:"not reconstructed; sexagenary congruence plus explicit relative proof only",outcome:"U"}};
 }

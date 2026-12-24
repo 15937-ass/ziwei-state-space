@@ -1,0 +1,281 @@
+{
+  "experiment": "E138",
+  "input_commit": "be9e049d075898e98792fdb9dbae52f1e5620323",
+  "freeze": "f6f5824fb0a93e6608356160e639f872fbdcc56c",
+  "initial": "9952a65a56b274f35737c0e9037695eeeaa0f718",
+  "source": {
+    "file": "中州派-紫微斗数深造讲义(上册).pdf",
+    "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "pdf": [
+      105,
+      106,
+      115
+    ],
+    "printed": [
+      208,
+      210,
+      211,
+      229
+    ],
+    "group": 1
+  },
+  "sourceReview": "local SHA256 and pdftoppm 160 dpi, visual inspection PDF105/106/115 printed 208,210–211,229. Prior-year language exists; prep support is conservative interpretation, not score or result.",
+  "execution": "actual V8 evaluation of full fetched named ESM modules with mechanical import/export binding, repeat and E137 full-result comparison in preceding execution (E137 exact true, 328/328); native Node CLI/full clone not executed. First final write call exceeded tool call limit; branch verified unchanged, reduced fetch count, reran new tests.",
+  "counts": {
+    "checks": 392,
+    "passed": 392,
+    "pairs": 14,
+    "repeat": true,
+    "E137Exact": true,
+    "E137Checks": 328
+  },
+  "summary": {
+    "typed": {
+      "correct": 52,
+      "total": 52,
+      "required": 19,
+      "hit": 19,
+      "miss": 0,
+      "extra": 0
+    },
+    "strict": {
+      "correct": 46,
+      "total": 52,
+      "required": 19,
+      "hit": 13,
+      "miss": 6,
+      "extra": 0
+    },
+    "unbounded": {
+      "correct": 38,
+      "total": 52,
+      "required": 19,
+      "hit": 19,
+      "miss": 0,
+      "extra": 14
+    },
+    "independent": {
+      "correct": 52,
+      "total": 52,
+      "required": 19,
+      "hit": 19,
+      "miss": 0,
+      "extra": 0
+    }
+  },
+  "first": {
+    "initialCommit": "9952a65a56b274f35737c0e9037695eeeaa0f718",
+    "malformedReverse": {
+      "input": {
+        "question": {
+          "goal": "exam",
+          "important": true,
+          "period": "T",
+          "layer": "Y",
+          "role": "life"
+        },
+        "chart": "A",
+        "annuals": [
+          {
+            "period": "S",
+            "cycle": 12,
+            "stem": "丙",
+            "branch": "子",
+            "root": 0,
+            "source": "source-year",
+            "chart": "A",
+            "layer": "Y"
+          },
+          {
+            "period": "T",
+            "cycle": 13,
+            "stem": "丁",
+            "branch": "丑",
+            "root": 1,
+            "source": "target-year",
+            "chart": "A",
+            "layer": "Y"
+          }
+        ],
+        "links": [
+          {
+            "from": "T",
+            "to": "S",
+            "delta": "-1",
+            "source": "order",
+            "active": true,
+            "value": "T",
+            "chart": "A"
+          }
+        ],
+        "rows": [
+          {
+            "layer": "P",
+            "period": "fixed",
+            "name": "文昌",
+            "site": 0,
+            "source": "fixed-文昌",
+            "chart": "A",
+            "value": "T"
+          },
+          {
+            "layer": "Y",
+            "period": "S",
+            "name": "文昌化科",
+            "site": 0,
+            "source": "overlay",
+            "chart": "A",
+            "value": "T"
+          }
+        ],
+        "from": "S",
+        "to": "T"
+      },
+      "before": {
+        "relation": {
+          "relation": "previous",
+          "delta": 1,
+          "evidence": [
+            {
+              "from": "S",
+              "to": "T",
+              "delta": 1,
+              "source": "order",
+              "value": "T"
+            }
+          ],
+          "reason": "explicit verified relative-year link"
+        },
+        "claims": [
+          "C_K_PREP"
+        ]
+      },
+      "after": {
+        "relation": {
+          "relation": "conflict",
+          "delta": null,
+          "evidence": [
+            {
+              "from": "T",
+              "to": "S",
+              "delta": "-1",
+              "source": "order",
+              "active": true,
+              "value": "T",
+              "chart": "A"
+            }
+          ],
+          "reason": "malformed relative-year proof; no numeric coercion"
+        },
+        "claims": []
+      }
+    },
+    "carrierMismatch": {
+      "input": {
+        "question": {
+          "goal": "exam",
+          "important": true,
+          "period": "T",
+          "layer": "Y",
+          "role": "life"
+        },
+        "chart": "A",
+        "annuals": [
+          {
+            "period": "S",
+            "cycle": 10,
+            "stem": "甲",
+            "branch": "戌",
+            "root": 10,
+            "source": "source-year",
+            "chart": "A",
+            "layer": "Y"
+          },
+          {
+            "period": "T",
+            "cycle": 11,
+            "stem": "乙",
+            "branch": "亥",
+            "root": 11,
+            "source": "target-year",
+            "chart": "A",
+            "layer": "Y"
+          }
+        ],
+        "links": [
+          {
+            "from": "S",
+            "to": "T",
+            "delta": 1,
+            "source": "order",
+            "active": true,
+            "value": "T",
+            "chart": "A"
+          }
+        ],
+        "rows": [
+          {
+            "layer": "P",
+            "period": "fixed",
+            "name": "文昌",
+            "site": 10,
+            "source": "fixed-武曲",
+            "chart": "A",
+            "value": "T"
+          },
+          {
+            "layer": "Y",
+            "period": "S",
+            "name": "文昌化科",
+            "site": 10,
+            "source": "overlay",
+            "chart": "A",
+            "value": "T"
+          }
+        ],
+        "from": "S",
+        "to": "T"
+      },
+      "alteredKe": [
+        "文昌",
+        "紫微",
+        "文昌",
+        "天机",
+        "太阳",
+        "天梁",
+        "天府",
+        "文曲",
+        "天府",
+        "太阴"
+      ],
+      "before": [
+        "C_K_PREP"
+      ],
+      "after": {
+        "claims": [],
+        "stop": "carrier tables inconsistent; refuse untrusted rule/table mix"
+      }
+    }
+  },
+  "decision": {
+    "method": "direct recompute with rule-specific time scope",
+    "sourceScope": "previous-year Wen Chang Ke only for important exam; bounded preparation support",
+    "civilCalendar": "not reconstructed; sexagenary congruence plus explicit relative proof only",
+    "outcome": "U"
+  },
+  "table": {
+    "carrier": "0858b8edd7f50db238f6b915a914343edcc59434",
+    "flow": "14e8b82501f24052b44c9ee3cb5683a85a97aa01",
+    "keJiCoherence": true
+  },
+  "limits": [
+    "one same-author source group; partial logical cases, not independent actual charts",
+    "period identity and relative order require trusted input proof; modulo 60 only validates congruence, not elapsed civil time",
+    "annual life root=branch within tested convention, not full calendar reconstruction",
+    "E137 conservative center subset preserved; simultaneous prior C_K and current Y_L not constructed by moving fixed 文昌 or pretending adjacent 丙年. Independent same-year retention tested with unrelated prior link and Lu removal.",
+    "unbounded diagnostic retains local carrier check, ablates time, no arbitrary star copying",
+    "explicit previous year important exam supports limited preparation; no result claim",
+    "E134 compiler only for Ji; E137 Ke verification reused; shared modules unchanged",
+    "E137 exact full regression, no unrelated history repeated"
+  ]
+}

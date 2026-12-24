@@ -15,7 +15,9 @@ export function yearRelation({from,to,annuals=[],links=[],chart}){
  const a=epoch(annuals,from,chart),b=epoch(annuals,to,chart);
  if(!a||!b)return {relation:"unknown",delta:null,evidence:[],reason:"missing or inconsistent annual anchors"};
  if(from===to)return {relation:"same",delta:0,evidence:[],reason:"same verified epoch identity"};
- const active=links.filter(l=>l.chart===chart&&nonempty(l.source)&&l.active===true&&((l.from===from&&l.to===to)||(l.from===to&&l.to===from))).map(l=>({from,to,delta:l.from===from?l.delta:-l.delta,source:l.source,value:l.value??"T"}));
+ const relevant=links.filter(l=>l.chart===chart&&nonempty(l.source)&&l.active===true&&((l.from===from&&l.to===to)||(l.from===to&&l.to===from)));
+ if(relevant.some(l=>!Number.isSafeInteger(l.delta)||!["T","F"].includes(l.value??"T")))return {relation:"conflict",delta:null,evidence:relevant,reason:"malformed relative-year proof; no numeric coercion"};
+ const active=relevant.map(l=>({from,to,delta:l.from===from?l.delta:-l.delta,source:l.source,value:l.value??"T"}));
  const evidence=[...new Map(active.map(l=>[JSON.stringify(l),l])).values()].sort((x,y)=>JSON.stringify(x).localeCompare(JSON.stringify(y)));
  const ds=[...new Set(evidence.filter(x=>x.value==="T").map(x=>x.delta))];
  if(!ds.length)return {relation:"unknown",delta:null,evidence,reason:"no active positive relative-year proof"};
@@ -39,6 +41,9 @@ function uniqClaims(xs){return [...new Map(xs.map(x=>[claimKey(x),x])).values()]
 /** Applicable-year reasoning wraps E137 without modifying or moving observed rows. */
 export function answerAcrossYears({question={},chart,annuals=[],links=[],rows=[],rulebook,timebook,table,mode="typed"}){
  const target=epoch(annuals,question.period,chart),baseGoal=question.goal==="preparation"?null:question.goal;
+ // The same canonical table must authorize both E137 Ke and E134 Ji.
+ const coherent=table?.stems===stems&&rulebook?.carrier?.stems===stems&&Array.isArray(table.mutagen)&&table.mutagen.length===10&&table.mutagen.every(r=>Array.isArray(r)&&r.length===4)&&same(rulebook.carrier.ke,table.mutagen.map(r=>r[2]));
+ if(!coherent)return {claims:[],limits:[],paths:[],globalConclusion:"U",next:null,stop:"carrier tables inconsistent; refuse untrusted rule/table mix"};
  const all=localRows(rows,chart),claims=[],limits=[],paths=[];
  const baseCall=(a,goal)=>answerQuestion({question:{goal,layer:"Y",role:question.role,period:a.period},anchors:{annual:a},rows:all,chart,rulebook,budget:0});
  const annotate=(c,period,rel)=>({...c,factPeriod:period,appliesPeriod:question.period,relation:rel.relation,yearProof:rel.evidence,sourceAnchor:epoch(annuals,period,chart),targetAnchor:target});
@@ -51,7 +56,8 @@ export function answerAcrossYears({question={},chart,annuals=[],links=[],rows=[]
  }
  const periods=[...new Set(annuals.filter(a=>a.chart===chart).map(a=>a.period))].sort();
  for(const period of periods){
-  const a=epoch(annuals,period,chart);if(!a)continue;
+  const a=epoch(annuals,period,chart);
+  if(!a){paths.push({period,relation:{relation:"unknown",delta:null,evidence:[],reason:"missing or inconsistent source annual anchor"},stop:"cannot establish source fact period"});continue}
   const rel=yearRelation({from:period,to:target.period,annuals,links,chart}),sameYear=period===target.period;
   const mayUse=mode==="unbounded"||sameYear||mode!=="strict"&&rel.relation==="previous";
   if(!mayUse){paths.push({period,relation:rel,stop:"time relation not sufficient for this reason"});continue}
