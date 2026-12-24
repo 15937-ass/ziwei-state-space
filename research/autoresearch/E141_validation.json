@@ -1,0 +1,256 @@
+{
+  "experiment": "E141",
+  "input_commit": "7bf529029fe15eb73bd58ebf9658f9eb79b9922f",
+  "initialFreeze": "c80412d5eef6342c404e5c2983e19a9928fd8d1d",
+  "clarifiedOpening": "c4132d17795de82c6bbd553cb5def3d3435a001d",
+  "initialSolver": "26c25997c175c1385d14b0175f63828e82cb8525",
+  "sourceCorrection": "79685161ef6b55d0bebff17e8138285e20b59bfd",
+  "negativeFix": "3b2458b17b0f3021cab7c08e10f7ef9ea6ad81d4",
+  "finalSolver": "9888e5aeb012ff5fa8d0244ea20ef24d639cbffa",
+  "sourceReview": {
+    "figure": [
+      {
+        "title": "中州派紫微斗数初级讲义",
+        "pdf_sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+        "pdf_pages": [
+          30,
+          32
+        ],
+        "printed_pages": [
+          59,
+          60,
+          63,
+          64
+        ]
+      },
+      {
+        "title": "王亭之-安星法与推断实例",
+        "pdf_sha256": "5bd86e9409e6cc3a04942338ba74f0776bdb4918b30e5f02d573cec0608aed0e",
+        "pdf_pages": [
+          5
+        ]
+      }
+    ],
+    "upper": {
+      "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "pdf": [
+        25,
+        26
+      ],
+      "printed": [
+        48,
+        49,
+        50
+      ]
+    },
+    "variant": "《安星法与推断实例》PDF 5 图五午宫写铃星、擎羊，正文借入列表写火星、擎羊；结论列四煞。初级讲义PDF32正文为铃星、擎羊。按初级讲义例题和图五可见列表编码，另一文字保留冲突。",
+    "review": "actual local SHA256 and 150dpi visual review intro PDF32, 安星法 PDF5, upper PDF25 (printed48–49); PDF26 rendered but not independently used; E049/E119 source identity; E125 anchors via E139"
+  },
+  "execution": "Actual V8 calls using full fetched source modules with mechanically bound named imports, full repeated result strictly equal. Not native Node CLI or full repository CI. E140 derive reused for its bounded source/annual-life reason, not whole historical regression. Compact result deterministic; --full reproduces nested check details.",
+  "first": {
+    "initialSummary": {
+      "cases": 26,
+      "checks": 173,
+      "passed": 173,
+      "typed": 26,
+      "move": 6,
+      "none": 6,
+      "adaptive": 34,
+      "static": 39,
+      "staticStop": 35,
+      "full": 226
+    },
+    "firstEscape": {
+      "input": {
+        "chart": "F",
+        "layer": "P",
+        "period": "fixed",
+        "site": 6,
+        "name": "铃星",
+        "source": "synthetic explicit counterproof",
+        "value": "F",
+        "marks": []
+      },
+      "before": {
+        "status": "T",
+        "claims": 1
+      },
+      "after": {
+        "status": "T",
+        "claims": 1,
+        "borrowed": [
+          "天同",
+          "太阴",
+          "擎羊",
+          "铃星"
+        ]
+      },
+      "cause": "initial own accepted only T, silently ignored F",
+      "fixed": {
+        "after": "U",
+        "gap": "conflict",
+        "restored": "T"
+      }
+    },
+    "sourceReadCorrection": {
+      "stage": "after initial 26-case run, before this added case implementation or scoring",
+      "original": "E139 masked raw subset had no 亥 row; first freeze preserved this subset and conditional E045 completion.",
+      "observation": "150dpi crop of upper printed49 explicitly gives 天机在亥安坐财帛宫时 and 辛卯大限. PDF26 printed50 continuation reviewed; outcome and later topic excluded.",
+      "decision": "original 26 expectations unchanged; add direct-page 亥天机 as separate 27th probe, same expected scope exclusion as conditional completion; no longer describe missing 亥 as source limitation, only E139 transcription/observation subset."
+    },
+    "scoringCorrection": "initial typed exact count compared to itself; original per-case manual and independent checks did pass. Final exact score compares sites, borrow pairs, physical/display placement tuples, unique IDs and independently frozen status. No original 26 expected changed."
+  },
+  "summary": {
+    "cases": 27,
+    "totals": {
+      "typed": {
+        "correct": 27,
+        "slots": 96,
+        "slotCorrect": 96,
+        "extra": 0,
+        "missing": 0
+      },
+      "move": {
+        "correct": 6,
+        "slots": 96,
+        "slotCorrect": 44,
+        "extra": 46,
+        "missing": 139
+      },
+      "none": {
+        "correct": 6,
+        "slots": 96,
+        "slotCorrect": 66,
+        "extra": 0,
+        "missing": 96
+      }
+    },
+    "policies": {
+      "adaptive": {
+        "correct": 27,
+        "cost": 35,
+        "rows": 31,
+        "calls": 62,
+        "returnedCells": 32
+      },
+      "static": {
+        "correct": 27,
+        "cost": 40,
+        "rows": 42,
+        "calls": 67,
+        "returnedCells": 37
+      },
+      "staticStop": {
+        "correct": 27,
+        "cost": 36,
+        "rows": 31,
+        "calls": 63,
+        "returnedCells": 33
+      },
+      "full": {
+        "correct": 27,
+        "cost": 234,
+        "rows": 129,
+        "calls": 261,
+        "returnedCells": 109
+      }
+    },
+    "checks": 185,
+    "passed": 185
+  },
+  "openings": {
+    "figure": {
+      "sameOpening": true,
+      "occupied": [
+        0
+      ],
+      "empty": [
+        0,
+        6
+      ],
+      "staticOccupied": [
+        0,
+        6
+      ],
+      "staticEmpty": [
+        0,
+        6
+      ],
+      "sameInputs": true
+    },
+    "layouts": {
+      "sameOpening": true,
+      "z3": [
+        4,
+        8,
+        2,
+        0,
+        10
+      ],
+      "z11": [
+        4,
+        10,
+        8,
+        0,
+        6
+      ],
+      "staticZ3": [
+        4,
+        8,
+        0,
+        10,
+        2,
+        6
+      ],
+      "staticZ11": [
+        4,
+        8,
+        0,
+        10,
+        2,
+        6
+      ],
+      "stopZ3": [
+        4,
+        8,
+        0,
+        10,
+        2
+      ],
+      "stopZ11": [
+        4,
+        8,
+        0,
+        10,
+        2,
+        6
+      ],
+      "sameInputs": true,
+      "bestStaticLowerBound": {
+        "orders": 720,
+        "minCost": 11,
+        "oneOrder": [
+          4,
+          8,
+          2,
+          0,
+          10,
+          6
+        ],
+        "adaptiveCost": 10,
+        "scope": "hindsight optimal common fixed permutation with early stop; required physical read sets for two displayed-domain probes only"
+      }
+    }
+  },
+  "repeat": true,
+  "limitations": [
+    "all source materials same author/school and publicly developed examples, not independent expert data; synthetic conditional layouts are not full valid birth charts",
+    "A raw is deliberately limited E139 transcription, missing Hai Tianji, not proof source lacks it; direct-page probe and conditional layout agree; no claim that E139 narrow source answer was target-domain answer",
+    "target-view structural conjunction not identical to native natal formation or annual exam rule; no new general semantic clause or source-domain transfer",
+    "only fixed P rows projected; observed D/Y marks remain physical with original periods; E049 marks unknown source layer remain unknown; no general transformation borrowing policy",
+    "unknown donor/occupancy never asserted empty, partial payload remains partial; F means specified structural requirement excluded by observed unique physical location and permitted domain, not global fortune or event",
+    "strict early-stop static benchmark same inputs, same budget; cost one physical cell bundle, rows counted separately; all cases 35 vs36, two controlled layouts 10 vs11; 720 fixed permutations computed from required sets (not full solver runs); no learned or expert ordering claim",
+    "preserve E049 figure 火/铃 text/diagram discrepancy, do not resolve version by final outcome",
+    "#981, CORR-001/E100/E101, E114, E128 source doubts, S6 independent gate, S7 0/182, S8 paused and all Human Gates preserved"
+  ]
+}
