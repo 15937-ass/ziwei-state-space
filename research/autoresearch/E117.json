@@ -1,0 +1,970 @@
+{
+  "experiment": "E117",
+  "input_commit": "dbd0ff0cb5d1a9f227d64976053743976d636b82",
+  "baseRegression": {
+    "A": 1,
+    "B": 12
+  },
+  "checks": 35,
+  "B": {
+    "subsets": [
+      {
+        "mask": 0,
+        "ids": [],
+        "jointCount": 144,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 1,
+        "ids": [
+          "L"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 2,
+        "ids": [
+          "R"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 3,
+        "ids": [
+          "L",
+          "R"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 4,
+        "ids": [
+          "C"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 5,
+        "ids": [
+          "L",
+          "C"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 6,
+        "ids": [
+          "R",
+          "C"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 7,
+        "ids": [
+          "L",
+          "R",
+          "C"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 8,
+        "ids": [
+          "Q"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 9,
+        "ids": [
+          "L",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 10,
+        "ids": [
+          "R",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 11,
+        "ids": [
+          "L",
+          "R",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 12,
+        "ids": [
+          "C",
+          "Q"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 13,
+        "ids": [
+          "L",
+          "C",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 14,
+        "ids": [
+          "R",
+          "C",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 15,
+        "ids": [
+          "L",
+          "R",
+          "C",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      }
+    ],
+    "minimalSupports": [
+      {
+        "ids": [
+          "L",
+          "C"
+        ],
+        "target": 4,
+        "deletions": [
+          {
+            "removed": "L",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "removed": "C",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "ids": [
+          "R",
+          "C"
+        ],
+        "target": 4,
+        "deletions": [
+          {
+            "removed": "R",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "removed": "C",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "ids": [
+          "L",
+          "Q"
+        ],
+        "target": 4,
+        "deletions": [
+          {
+            "removed": "L",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "removed": "Q",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "ids": [
+          "R",
+          "Q"
+        ],
+        "target": 4,
+        "deletions": [
+          {
+            "removed": "R",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "removed": "Q",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "base_no_aux",
+        "jointCount": 144,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple",
+        "scope": "E116 twelve natal candidates, no layer inference"
+      },
+      {
+        "id": "confirmed_natal_month_pair_only",
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "id": "confirmed_natal_hour_pair_only",
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "id": "conditional_all_natal",
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "id": "open_layer_unresolved",
+        "jointCount": 144,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple",
+        "scope": "not a closed alternative domain; no natal constraint asserted"
+      },
+      {
+        "id": "duplicate_conditional",
+        "jointCount": 1,
+        "targets": [
+          4
+        ],
+        "status": "unique"
+      },
+      {
+        "id": "wrong_star_shift",
+        "jointCount": 0,
+        "targets": [],
+        "status": "conflict"
+      }
+    ],
+    "flow": [
+      {
+        "id": "C",
+        "layer": "D",
+        "observed": 8,
+        "predicted": 3,
+        "compatible": false
+      },
+      {
+        "id": "C",
+        "layer": "Y",
+        "observed": 8,
+        "predicted": 5,
+        "compatible": false
+      },
+      {
+        "id": "Q",
+        "layer": "D",
+        "observed": 6,
+        "predicted": 11,
+        "compatible": false
+      },
+      {
+        "id": "Q",
+        "layer": "Y",
+        "observed": 6,
+        "predicted": 9,
+        "compatible": false
+      }
+    ],
+    "forcedFlowCases": [
+      {
+        "ass": {
+          "C": "N",
+          "Q": "N"
+        },
+        "flowCompatible": true,
+        "result": {
+          "jointCount": 1,
+          "targets": [
+            4
+          ],
+          "status": "unique"
+        }
+      },
+      {
+        "ass": {
+          "C": "N",
+          "Q": "D"
+        },
+        "flowCompatible": false,
+        "result": {
+          "status": "conflict",
+          "targets": [],
+          "jointCount": 0
+        }
+      },
+      {
+        "ass": {
+          "C": "N",
+          "Q": "Y"
+        },
+        "flowCompatible": false,
+        "result": {
+          "status": "conflict",
+          "targets": [],
+          "jointCount": 0
+        }
+      },
+      {
+        "ass": {
+          "C": "D",
+          "Q": "N"
+        },
+        "flowCompatible": false,
+        "result": {
+          "status": "conflict",
+          "targets": [],
+          "jointCount": 0
+        }
+      },
+      {
+        "ass": {
+          "C": "D",
+          "Q": "D"
+        },
+        "flowCompatible": false,
+        "result": {
+          "status": "conflict",
+          "targets": [],
+          "jointCount": 0
+        }
+      },
+      {
+        "ass": {
+          "C": "D",
+          "Q": "Y"
+        },
+        "flowCompatible": false,
+        "result": {
+          "status": "conflict",
+          "targets": [],
+          "jointCount": 0
+        }
+      },
+      {
+        "ass": {
+          "C": "Y",
+          "Q": "N"
+        },
+        "flowCompatible": false,
+        "result": {
+          "status": "conflict",
+          "targets": [],
+          "jointCount": 0
+        }
+      },
+      {
+        "ass": {
+          "C": "Y",
+          "Q": "D"
+        },
+        "flowCompatible": false,
+        "result": {
+          "status": "conflict",
+          "targets": [],
+          "jointCount": 0
+        }
+      },
+      {
+        "ass": {
+          "C": "Y",
+          "Q": "Y"
+        },
+        "flowCompatible": false,
+        "result": {
+          "status": "conflict",
+          "targets": [],
+          "jointCount": 0
+        }
+      }
+    ],
+    "closedDomainNote": "assume natal L/R, C/Q in natal or E100 D/Y only; closed domain is conditional, not proof of origin",
+    "openDomainNote": "unsupported other sources remain unknown; cannot infer natal identity from matching arithmetic"
+  },
+  "figure5": {
+    "subsets": [
+      {
+        "mask": 0,
+        "ids": [],
+        "jointCount": 144,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 1,
+        "ids": [
+          "L"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 2,
+        "ids": [
+          "R"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 3,
+        "ids": [
+          "L",
+          "R"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 4,
+        "ids": [
+          "Q"
+        ],
+        "jointCount": 12,
+        "targets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "status": "multiple"
+      },
+      {
+        "mask": 5,
+        "ids": [
+          "L",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          6
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 6,
+        "ids": [
+          "R",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          6
+        ],
+        "status": "unique"
+      },
+      {
+        "mask": 7,
+        "ids": [
+          "L",
+          "R",
+          "Q"
+        ],
+        "jointCount": 1,
+        "targets": [
+          6
+        ],
+        "status": "unique"
+      }
+    ],
+    "minimalSupports": [
+      {
+        "ids": [
+          "L",
+          "Q"
+        ],
+        "target": 6,
+        "deletions": [
+          {
+            "removed": "L",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "removed": "Q",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "ids": [
+          "R",
+          "Q"
+        ],
+        "target": 6,
+        "deletions": [
+          {
+            "removed": "R",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "removed": "Q",
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      }
+    ],
+    "holdout": {
+      "predictedSpouse": [
+        4
+      ],
+      "expected": 4,
+      "pass": true
+    },
+    "borrow": {
+      "proper": {
+        "jointCount": 1,
+        "targets": [
+          6
+        ],
+        "status": "unique"
+      },
+      "wrong": {
+        "jointCount": 1,
+        "targets": [
+          0
+        ],
+        "status": "unique"
+      },
+      "wrongAll": {
+        "jointCount": 0,
+        "targets": [],
+        "status": "conflict"
+      },
+      "donor": 10,
+      "view": 4
+    }
+  },
+  "privacy": "Only candidate natal palace projections and abstract cardinalities; no inferred month/hour, personal birth information or event narrative."
+}
