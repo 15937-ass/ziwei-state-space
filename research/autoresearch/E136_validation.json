@@ -1,0 +1,224 @@
+{
+  "experiment": "E136",
+  "input_commit": "0d381f0581354ddb7b8b1eafe0d5ab326c2929a2",
+  "frozen": "38a9a2c14d166f8aacd55e88af990739e50657ac",
+  "correctedFreeze": "d61359a29a2255f26a2434f313e9fa448ed52422",
+  "implementationCheckpoint": "5cb122fe19ca6cd2061c91f2ee5fce36e086f51a",
+  "source": {
+    "file": "王亭之-安星法与推断实例.pdf",
+    "sha256": "5bd86e9409e6cc3a04942338ba74f0776bdb4918b30e5f02d573cec0608aed0e",
+    "pages": [
+      3,
+      5,
+      6
+    ],
+    "scope": "p3 general method only; p5 Fig6 raw chart and preceding principle; p6 general pair list and strength, no example conclusion or outcome as input"
+  },
+  "sourceVerification": "Local project file hash matches E116. pdftotext pages5–6 empty (image PDF); pdftoppm 155dpi pages3,5,6 visually inspected. p3 only general method; p5–6 local chart and general pair principle; no private identifying/date/outcome fields in raw observations.",
+  "executed": "Full fetched core and new modules executed via mechanical named import/export adaptation in V8; first run, indexed rerun twice, and exact re-execution from saved checkpoint. No native Node CLI or full repository clone.",
+  "counts": {
+    "checks": 480,
+    "passed": 480,
+    "runs": 90,
+    "snapshots": 105,
+    "rawRows": 22,
+    "variants": 15,
+    "typedOrderPairs": 15,
+    "mainSlots": [
+      7,
+      8,
+      12
+    ]
+  },
+  "summary": {
+    "typed": {
+      "runs": 30,
+      "correct": 360,
+      "total": 360,
+      "miss": 0,
+      "strong": 0,
+      "semanticUnknown": 30
+    },
+    "mixed": {
+      "runs": 30,
+      "correct": 336,
+      "total": 360,
+      "miss": 0,
+      "strong": 24,
+      "semanticUnknown": 30
+    },
+    "initial_only": {
+      "runs": 30,
+      "correct": 250,
+      "total": 360,
+      "miss": 110,
+      "strong": 0,
+      "semanticUnknown": 30
+    }
+  },
+  "first": {
+    "experiment": "E136",
+    "input": "d61359a29a2255f26a2434f313e9fa448ed52422",
+    "firstExecution": {
+      "checks": 390,
+      "passed": 390,
+      "typed": "360/360",
+      "mixed": "336/360",
+      "initial_only": "250/360",
+      "repeat": true,
+      "serializedCharacters": 4255464,
+      "commitSucceeded": false,
+      "error": "h2 protocol error: error reading a body from connection",
+      "verifiedBranchUnchanged": "d61359a29a2255f26a2434f313e9fa448ed52422"
+    },
+    "repack": {
+      "reason": "replace recursive proof copies with snapshot table and row indices; add 90 index checks",
+      "summary": {
+        "summary": {
+          "typed": {
+            "runs": 30,
+            "correct": 360,
+            "total": 360,
+            "miss": 0,
+            "strong": 0,
+            "semanticUnknown": 30
+          },
+          "mixed": {
+            "runs": 30,
+            "correct": 336,
+            "total": 360,
+            "miss": 0,
+            "strong": 24,
+            "semanticUnknown": 30
+          },
+          "initial_only": {
+            "runs": 30,
+            "correct": 250,
+            "total": 360,
+            "miss": 110,
+            "strong": 0,
+            "semanticUnknown": 30
+          }
+        },
+        "checks": 480,
+        "passed": 480,
+        "failures": [],
+        "trace": [
+          {
+            "states": {
+              "life_main": "T",
+              "life_ke": "T",
+              "life_lu": "T",
+              "life_wen": "T",
+              "life_fu": "T",
+              "life_pattern": "T",
+              "life_pair": "U",
+              "fortune_main": "U",
+              "fortune_ji": "U",
+              "fortune_lu": "U",
+              "fortune_pair": "U",
+              "fortune_wenfu": "T"
+            },
+            "legal": [
+              "life",
+              "fortune"
+            ],
+            "next": "life",
+            "semantic": {
+              "generalPerformance": "U",
+              "occasionInterference": "U",
+              "outcome": "U"
+            },
+            "stop": null
+          },
+          {
+            "states": {
+              "life_main": "T",
+              "life_ke": "T",
+              "life_lu": "T",
+              "life_wen": "T",
+              "life_fu": "T",
+              "life_pattern": "T",
+              "life_pair": "T",
+              "fortune_main": "U",
+              "fortune_ji": "U",
+              "fortune_lu": "U",
+              "fortune_pair": "U",
+              "fortune_wenfu": "T"
+            },
+            "legal": [
+              "fortune"
+            ],
+            "next": "fortune",
+            "semantic": {
+              "generalPerformance": "U",
+              "occasionInterference": "U",
+              "outcome": "U"
+            },
+            "stop": null
+          },
+          {
+            "states": {
+              "life_main": "T",
+              "life_ke": "T",
+              "life_lu": "T",
+              "life_wen": "T",
+              "life_fu": "T",
+              "life_pattern": "T",
+              "life_pair": "T",
+              "fortune_main": "T",
+              "fortune_ji": "T",
+              "fortune_lu": "T",
+              "fortune_pair": "T",
+              "fortune_wenfu": "T"
+            },
+            "legal": [],
+            "next": null,
+            "semantic": {
+              "generalPerformance": "U",
+              "occasionInterference": "U",
+              "outcome": "U"
+            },
+            "stop": "available local observations exhausted; missing general semantic bridge"
+          }
+        ],
+        "repeat": true,
+        "snapshots": 105,
+        "bytes": 676208
+      }
+    },
+    "oracleCorrection": {
+      "fromCommit": "38a9a2c14d166f8aacd55e88af990739e50657ac",
+      "reason": "Known 午6、申8 raw companion rows are in both area(0) and area(2). Before any solver execution correct initial, after-life, and hide-fortune oracle: fortune_wenfu already T. Do not hide known shared evidence or inflate observation gain. Added actual layer retag and missing anchors controls before running."
+    }
+  },
+  "decision": {
+    "structuralReplay": "conditional local process only",
+    "generalNext": "co-view rule supports fortune query but not unique trigger/order",
+    "firstGap": "initial structural package -> general academic performance lacks independent general semantic bridge",
+    "secondGap": "paired life signal and fortune structure -> occasion-specific disturbance lacks independent general semantic bridge",
+    "outcome": "U",
+    "method": "simple direct recompute; no learned or case-specific semantic rule",
+    "next": "return to manager; no new experiment authorized"
+  },
+  "proofIndex": {
+    "file": "E136_evidence.json",
+    "trace": "E136.json runs[].trace and mainTrace contain snapshot indices; each snapshot raw is a normalized visible-row array; evidence rows and requires rows/conflicts index its own raw array; no forward observations."
+  },
+  "blobChecks": {
+    "sharedCore": "2cd5a00cd8b943e83c70dd655e19546ebe35d83f",
+    "sharedAnswer": "d3b8105bc2b1fed6de2026b4c21ed80c253c97ad",
+    "sharedTemporal": "ff56ee2eb2e5931b8ec56d60ebdcc118662856e9",
+    "previousUnchanged": true
+  },
+  "limits": [
+    "one known source case; 15 derived perturbations not independent cases",
+    "structural targets selected from source chart audit, not general inference from unrestricted task",
+    "role observation menu constructed from general co-view method; initial partial disclosure and tie policy are engineering design, not validated expert preference",
+    "unknown semantic fields deliberately abstain because no authorized independent rule; 30/30 unknown checks per mode are not semantic accuracy or coverage",
+    "annual/decade annotations observed, not independently derived from birth calendar",
+    "no exact author decision or empirical exam outcome is input, scoring target or inference",
+    "source example explains pair effect locally; not independent general bridge; no outcome forecast",
+    "no rerun of historical E131–135; shared modules untouched"
+  ]
+}
