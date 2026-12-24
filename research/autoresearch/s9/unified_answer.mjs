@@ -35,7 +35,7 @@ function finish(gate,items,issue){
 }
 function render(id,from,to,proof,links,book){
  const m=book.claims[id];if(!m)throw Error("missing implementation wording "+id);
- return {id,...m,factPeriod:from.period,appliesPeriod:to.period,sourceAnchor:from,targetAnchor:to,evidence:rowList(proof),yearProof:unique(links)};
+ return {id,...m,factPeriod:from.period,appliesPeriod:to.period,sourceAnchor:from,targetAnchor:to,evidence:rowList(proof),yearProof:unique(links.map(l=>({...l,chart:from.chart})))};
 }
 function support(i,p){return i.rows.filter(r=>p.evidence.includes(rowkey(r)))}
 function readLocal(i,a,n,transform,stem){
@@ -110,7 +110,7 @@ function auditRaw(input){
  function combine(xs){return xs.some(x=>x.state==="F")?"F":xs.some(x=>x.state==="C")?"C":xs.every(x=>x.state==="T")?"T":"U"}
  const addIssue=s=>{if(s==="C")v.issue="C";else if(s==="U"&&v.issue!=="C")v.issue="U"};
  const trueFlag=()=>({state:"T",rows:[]});
- function proof(id,a,b,req,ys=[]){proofs.push({id,factPeriod:a.period,appliesPeriod:b.period,sourceAnchor:a,targetAnchor:b,req,yearProof:unique(ys)})}
+ function proof(id,a,b,req,ys=[]){proofs.push({id,factPeriod:a.period,appliesPeriod:b.period,sourceAnchor:a,targetAnchor:b,req,yearProof:unique(ys.map(l=>({...l,chart:a.chart})))})}
  function rel(a,b){
   if(a.period===b.period)return {state:"same",evidence:[]};
   const rows=i.links.filter(l=>l.chart===i.chart&&l.active===true&&l.source&&((l.from===a.period&&l.to===b.period)||(l.to===a.period&&l.from===b.period)));
@@ -190,9 +190,11 @@ export function verifyUnified(input,answer,criteria){
   if(seen.has(k))bad.push("duplicate item");seen.add(k);
   if(!g)bad.push("unsupported item");else{
    const normalized={...c};
-   if(criteria.aliases?.[c.id]?.includes(c.meaning))normalized.meaning=g.meaning;
+   const aliases=criteria.aliases?.[c.id];
+   if(Array.isArray(aliases)&&aliases[0]===g.meaning&&aliases.includes(c.meaning))normalized.meaning=g.meaning;
    // Exact row duplicates are harmless; explicit cross-chart IDs are not normalized away.
-   normalized.evidence=unique(c.evidence??[]);normalized.yearProof=unique(c.yearProof??[]);
+   if(Array.isArray(c.evidence))normalized.evidence=unique(c.evidence);else bad.push("missing or malformed evidence field");
+   if(Array.isArray(c.yearProof))normalized.yearProof=unique(c.yearProof);else bad.push("missing or malformed yearProof field");
    if(!eq(normalized,g))for(const f of new Set([...Object.keys(normalized),...Object.keys(g)]))if(!eq(normalized[f],g[f]))bad.push(f);
   }
   if(bad.length){rejected.push({key:k,errors:bad});errors.push(...bad.map(b=>k+":"+b))}else accepted.push(c);
