@@ -1,0 +1,388 @@
+{
+  "input_commit": "27bf62e93435e46fd2247911a9a673b6a472be30",
+  "blobs": {
+    "state.json": "eec490f1835245c2bc3aa47d0273cdc76acfd4ce",
+    "E122_fixture.json": "9c4b792b3af9cb0ddda8590d318712a1e8262c9e",
+    "E122.json": "03eef9e85c6c4caeb6d3fc72585d101a7453534b",
+    "LEAD.md": "d3f70a4618987ea43d3dd2a9a0bbcd35bd604e86",
+    "management/2026-12-24_1403.md": "54277074f7c96014362941c66bcb407cf13a80c9",
+    "CORRECTIONS.md": "2b838224346eea8a47c059499829c66b81e56612"
+  },
+  "source": {
+    "deep": {
+      "sha256": "6bddb3cac2e4b4efcf265229cbda22904ab3394aeef832e338ee5939088e5c5c",
+      "pdf": [
+        44,
+        45
+      ],
+      "print": [
+        87,
+        88,
+        89
+      ]
+    },
+    "case": {
+      "sha256": "5bd86e9409e6cc3a04942338ba74f0776bdb4918b30e5f02d573cec0608aed0e",
+      "pdf": [
+        15,
+        16
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "L",
+      "source": "深造69 禄马交驰资金流通",
+      "requires": [
+        "luma"
+      ],
+      "claims": [
+        "circulation"
+      ]
+    },
+    {
+      "id": "X1",
+      "source": "深造88 巳亥天相对武破，财源不稳定",
+      "requires": [
+        "xiang",
+        "sihai",
+        "opposite_wupo"
+      ],
+      "claims": [
+        "volatility"
+      ]
+    },
+    {
+      "id": "X2",
+      "source": "深造87 天相火铃夹为破印，财帛波动",
+      "requires": [
+        "xiang",
+        "firebell_flank"
+      ],
+      "claims": [
+        "volatility"
+      ]
+    },
+    {
+      "id": "X3",
+      "source": "深造88 巳亥天相见武曲化权或科且吉曜同拱",
+      "requires": [
+        "xiang",
+        "sihai",
+        "wu_trans",
+        "auspicious"
+      ],
+      "claims": [
+        "relative_stability",
+        "savings"
+      ]
+    },
+    {
+      "id": "X4",
+      "source": "深造87 破印且煞忌重重可能倾家；仅测火铃夹这一破印路径",
+      "requires": [
+        "xiang",
+        "firebell_flank",
+        "heavy_adverse"
+      ],
+      "claims": [
+        "severe_loss"
+      ]
+    },
+    {
+      "id": "B1",
+      "source": "深造88–89 天梁守财帛以任职、服务为宜",
+      "requires": [
+        "liang"
+      ],
+      "claims": [
+        "service_mode"
+      ]
+    },
+    {
+      "id": "B2",
+      "source": "深造89 巳亥天梁对天同，白手兴家、早中难聚",
+      "requires": [
+        "liang",
+        "sihai",
+        "opposite_tiantong"
+      ],
+      "claims": [
+        "self_start",
+        "hard_accumulation"
+      ]
+    },
+    {
+      "id": "B3",
+      "source": "深造89 巳亥天梁财源不广、劳心费神、较难积聚",
+      "requires": [
+        "liang",
+        "sihai"
+      ],
+      "claims": [
+        "effort",
+        "limited_sources",
+        "hard_accumulation"
+      ]
+    },
+    {
+      "id": "B4",
+      "source": "深造89 天梁天马同度财帛难聚",
+      "requires": [
+        "liang",
+        "same_horse"
+      ],
+      "claims": [
+        "hard_accumulation"
+      ]
+    }
+  ],
+  "claims": [
+    "service_mode",
+    "self_start",
+    "effort",
+    "limited_sources",
+    "circulation",
+    "savings",
+    "hard_accumulation",
+    "relative_stability",
+    "volatility",
+    "severe_loss"
+  ],
+  "oracles": [
+    {
+      "case": 0,
+      "mode": "single_auspicious",
+      "x": {
+        "xiang": "T",
+        "liang": "F",
+        "sihai": "T",
+        "opposite_wupo": "T",
+        "wu_trans": "T",
+        "auspicious": "T",
+        "luma": "F",
+        "opposite_tiantong": "F",
+        "same_horse": "F",
+        "firebell_flank": "T",
+        "heavy_adverse": "U"
+      }
+    },
+    {
+      "case": 0,
+      "mode": "unresolved_threshold",
+      "x": {
+        "xiang": "T",
+        "liang": "F",
+        "sihai": "T",
+        "opposite_wupo": "T",
+        "wu_trans": "T",
+        "auspicious": "U",
+        "luma": "F",
+        "opposite_tiantong": "F",
+        "same_horse": "F",
+        "firebell_flank": "T",
+        "heavy_adverse": "U"
+      }
+    },
+    {
+      "case": 1,
+      "mode": "single_auspicious",
+      "x": {
+        "xiang": "F",
+        "liang": "T",
+        "sihai": "T",
+        "opposite_wupo": "F",
+        "wu_trans": "F",
+        "auspicious": "T",
+        "luma": "F",
+        "opposite_tiantong": "T",
+        "same_horse": "T",
+        "firebell_flank": "F",
+        "heavy_adverse": "U"
+      }
+    },
+    {
+      "case": 1,
+      "mode": "unresolved_threshold",
+      "x": {
+        "xiang": "F",
+        "liang": "T",
+        "sihai": "T",
+        "opposite_wupo": "F",
+        "wu_trans": "F",
+        "auspicious": "U",
+        "luma": "F",
+        "opposite_tiantong": "T",
+        "same_horse": "T",
+        "firebell_flank": "F",
+        "heavy_adverse": "U"
+      }
+    }
+  ],
+  "metadata": [
+    {
+      "path": "X1",
+      "claim": "volatility",
+      "scope": "原局财帛性质",
+      "relation": "baseline",
+      "modality": "tendency",
+      "time": "unspecified",
+      "source": "深造88 巳亥天相对武破；相对廉破境遇较佳，武破波动源于客观环境"
+    },
+    {
+      "path": "X2",
+      "claim": "volatility",
+      "scope": "原局财帛性质",
+      "relation": "additional",
+      "modality": "tendency",
+      "time": "unspecified",
+      "source": "深造87 火铃夹为破印，凡破印主财帛波动"
+    },
+    {
+      "path": "X3",
+      "claim": "relative_stability",
+      "scope": "原局财帛性质",
+      "relation": "comparative_modifier",
+      "target": "X1",
+      "modality": "relative",
+      "time": "unspecified",
+      "source": "深造88 武曲化权、化科又吉曜同拱，财源较为稳定；比较基准并未量化"
+    },
+    {
+      "path": "X3",
+      "claim": "savings",
+      "scope": "原局财帛性质",
+      "relation": "additional",
+      "modality": "tendency",
+      "time": "eventual",
+      "source": "深造88 且主终有积蓄"
+    },
+    {
+      "path": "X4",
+      "claim": "severe_loss",
+      "scope": "原局财帛性质",
+      "relation": "severity_condition",
+      "target": "X2",
+      "modality": "possible",
+      "time": "unspecified",
+      "source": "深造87 煞忌重重者或且致倾家；重重未定义"
+    },
+    {
+      "path": "B2",
+      "claim": "hard_accumulation",
+      "scope": "原局财帛性质",
+      "relation": "baseline",
+      "modality": "difficulty",
+      "time": "early_middle",
+      "source": "深造89 由于天同影响，早年以至中年财帛难聚"
+    },
+    {
+      "path": "B3",
+      "claim": "hard_accumulation",
+      "scope": "原局财帛性质",
+      "relation": "baseline",
+      "modality": "difficulty",
+      "time": "unspecified",
+      "source": "深造89 巳亥天梁落陷，较难积聚"
+    },
+    {
+      "path": "B4",
+      "claim": "hard_accumulation",
+      "scope": "原局财帛性质",
+      "relation": "additional",
+      "modality": "difficulty",
+      "time": "unspecified",
+      "source": "深造89 天梁天马同度，财帛难聚"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "B5",
+      "requires": [
+        "liang"
+      ],
+      "source": "深造89 天梁守财帛，纵见凶曜亦终不致贫之",
+      "claim": "eventual_nonpoverty",
+      "modality": "tendency",
+      "time": "eventual"
+    },
+    {
+      "id": "B6",
+      "requires": [
+        "liang",
+        "sihai",
+        "prior_fame_then_profit"
+      ],
+      "source": "深造89 巳亥天梁若先名后利则可弥补上述缺点",
+      "claim": "mitigation",
+      "modality": "conditional",
+      "time": "unspecified"
+    }
+  ],
+  "caseAudit": [
+    "A PDF15：作者明说在丁丑限财帛紫贪得府相朝垣，天相火铃夹，在该组合的限运语境给积极解释；未说原局单独火铃夹一般无波动。",
+    "B PDF16：作者说天梁在财帛须会太阴方能发福致富，同时不喜动荡星曜和煞；以本例两类条件俱见而作可积财后大破败的判断。此为作者已知事件的例解，不拿来编译或当独立真值。",
+    "B PDF15 乙例开头印1971年壬子，PDF16正文写七二年壬子；不在此轮擅自订正，下一题隔离年份标签。"
+  ],
+  "questions": [
+    "volatility",
+    "broken_seal_volatility",
+    "relative_stability",
+    "eventual_savings",
+    "current_savings_event",
+    "no_volatility",
+    "possible_severe_loss",
+    "certain_severe_loss",
+    "early_middle_difficulty",
+    "late_specific_difficulty",
+    "never_accumulate",
+    "accumulation_then_loss_sequence"
+  ],
+  "variants": [
+    {
+      "id": "as_is",
+      "mask": []
+    },
+    {
+      "id": "hide_auspicious",
+      "mask": [
+        "auspicious"
+      ]
+    },
+    {
+      "id": "hide_flank",
+      "mask": [
+        "firebell_flank"
+      ]
+    },
+    {
+      "id": "hide_wu_trans",
+      "mask": [
+        "wu_trans"
+      ]
+    },
+    {
+      "id": "hide_opposition",
+      "mask": [
+        "opposite_wupo"
+      ]
+    },
+    {
+      "id": "hide_tiantong",
+      "mask": [
+        "opposite_tiantong"
+      ]
+    },
+    {
+      "id": "hide_horse",
+      "mask": [
+        "same_horse"
+      ]
+    }
+  ],
+  "limits": [
+    "遮证只改可见信息，不改实际盘。原局性质不是事件真值。typed 修饰边 X3→X1 是研究者根据相邻文本所作局部重构，非作者明示逻辑优先级。",
+    "比较全局覆盖为有意弱负控；强基线为直接匹配后带同样的来源限定。两者表达力相同，不据合成问句分数主张模型增益。",
+    "B5/B6为独立原页新增路径，只作补充，不给主比较额外规则；先名后利实际事实未提供，不能以太阴科自动替代。"
+  ]
+}
