@@ -1,0 +1,260 @@
+{
+  "experiment": "E132",
+  "input_commit": "35c0df9a6b4b9488a4f96ca5ea11706014c6beea",
+  "first_checkpoint": "0b31081ffa44ff6946ad585165f184239afc928c",
+  "validated_checkpoint": "01ea7533de11b8a5e29da4bc1dc040b0690bf237",
+  "cli": {
+    "node": "v22.16.0",
+    "python": "3.13.5",
+    "commands": [
+      "python project_e132.py",
+      "node s9/run_lifecycle.mjs --emit > e132-node-result.json",
+      "git hash-object e132-node-result.json",
+      "node s9/run_lifecycle.mjs --check",
+      "node s9/run.mjs --check",
+      "node s9/run.mjs --lifecycle --check",
+      "node s9/run.mjs --lifecycle --emit > e132-common-entry-result.json",
+      "cmp e132-node-result.json e132-common-entry-result.json"
+    ],
+    "checkedBlobs": {
+      "E132.json": "efd9df297a8bf70937198b4d46d5b3da716aad7b",
+      "E132_fixture.json": "7877710f99e80a9825164bd237162e03b31f54c4",
+      "s9/lifecycle.mjs": "eac38792978b033af5663630df29939bb2831fbc",
+      "s9/lifecycle_regression.mjs": "bc3d6d72c3bfc764c77d52a4ede427bbce51496a",
+      "s9/run_lifecycle.mjs": "94bc8f234087fc9a92bdb73b3a2ec60e2ee08b27",
+      "s9/core.mjs": "2cd5a00cd8b943e83c70dd655e19546ebe35d83f",
+      "s9/adapters.mjs": "117596e83ff0750521cee62abf957bac54147481",
+      "s9/regression.mjs": "199dad39f2a8d1d6b903f690bf75b88c790fd71c",
+      "s9/E131_working.json": "45ba33cd6de1284695754d7d08e83942d0abd411",
+      "s9/run.mjs": "8637ddb8aa81862effaed44d0d49b9b019911b5e"
+    },
+    "resultBytes": 1418399,
+    "allChecksPassed": true,
+    "inputTransfer": "沿用E131已验证的本地投影副本，新增三个源码与E132 fixture逐字重建并核Git blob；E123只投影buildConfig读取的三条metadata（原文对象字段与顺序保持）。Node全输出与远端E132.json blob一致，再用经验证输出执行--check。不是完整仓库clone。"
+  },
+  "scenarios": 6,
+  "eventSteps": 63,
+  "stats": {
+    "recompute": {
+      "n": 557,
+      "correct": 557,
+      "byKind": {
+        "path": {
+          "n": 119,
+          "correct": 119
+        },
+        "claim": {
+          "n": 117,
+          "correct": 117
+        },
+        "retain_path": {
+          "n": 65,
+          "correct": 65
+        },
+        "withdraw_path": {
+          "n": 21,
+          "correct": 21
+        },
+        "withdraw_claim": {
+          "n": 26,
+          "correct": 26
+        },
+        "retain_claim": {
+          "n": 66,
+          "correct": 66
+        },
+        "unknown_path": {
+          "n": 35,
+          "correct": 35
+        },
+        "unknown_claim": {
+          "n": 53,
+          "correct": 53
+        },
+        "conflict_path": {
+          "n": 4,
+          "correct": 4
+        },
+        "conflict_claim": {
+          "n": 10,
+          "correct": 10
+        },
+        "restore_path": {
+          "n": 19,
+          "correct": 19
+        },
+        "restore_claim": {
+          "n": 22,
+          "correct": 22
+        }
+      }
+    },
+    "append_only": {
+      "n": 557,
+      "correct": 399,
+      "byKind": {
+        "path": {
+          "n": 119,
+          "correct": 108
+        },
+        "claim": {
+          "n": 117,
+          "correct": 83
+        },
+        "retain_path": {
+          "n": 65,
+          "correct": 60
+        },
+        "withdraw_path": {
+          "n": 21,
+          "correct": 0
+        },
+        "withdraw_claim": {
+          "n": 26,
+          "correct": 0
+        },
+        "retain_claim": {
+          "n": 66,
+          "correct": 41
+        },
+        "unknown_path": {
+          "n": 35,
+          "correct": 27
+        },
+        "unknown_claim": {
+          "n": 53,
+          "correct": 37
+        },
+        "conflict_path": {
+          "n": 4,
+          "correct": 4
+        },
+        "conflict_claim": {
+          "n": 10,
+          "correct": 10
+        },
+        "restore_path": {
+          "n": 19,
+          "correct": 16
+        },
+        "restore_claim": {
+          "n": 22,
+          "correct": 13
+        }
+      }
+    },
+    "clear_group": {
+      "n": 557,
+      "correct": 407,
+      "byKind": {
+        "path": {
+          "n": 119,
+          "correct": 110
+        },
+        "claim": {
+          "n": 117,
+          "correct": 107
+        },
+        "retain_path": {
+          "n": 65,
+          "correct": 0
+        },
+        "withdraw_path": {
+          "n": 21,
+          "correct": 21
+        },
+        "withdraw_claim": {
+          "n": 26,
+          "correct": 26
+        },
+        "retain_claim": {
+          "n": 66,
+          "correct": 0
+        },
+        "unknown_path": {
+          "n": 35,
+          "correct": 35
+        },
+        "unknown_claim": {
+          "n": 53,
+          "correct": 53
+        },
+        "conflict_path": {
+          "n": 4,
+          "correct": 4
+        },
+        "conflict_claim": {
+          "n": 10,
+          "correct": 10
+        },
+        "restore_path": {
+          "n": 19,
+          "correct": 19
+        },
+        "restore_claim": {
+          "n": 22,
+          "correct": 22
+        }
+      }
+    }
+  },
+  "controlCategories": {
+    "order": 63,
+    "provenance": 63,
+    "duplicate": 5,
+    "wrong_scope": 2,
+    "recover": 21,
+    "independent": 1,
+    "conflict": 2,
+    "inactive_reissue_no_resurrection": 1,
+    "reject_unknown_tampered_cross_scope": 1
+  },
+  "retainErrors": {
+    "recompute": {
+      "wrongSupportSet": 0,
+      "missingSupport": 0
+    },
+    "append_only": {
+      "wrongSupportSet": 14,
+      "missingSupport": 11
+    },
+    "clear_group": {
+      "wrongSupportSet": 0,
+      "missingSupport": 66
+    }
+  },
+  "legacy": {
+    "exact": true,
+    "stats": {
+      "stage120": {
+        "snapshots": 16,
+        "total": 112,
+        "match": 112,
+        "diffs": []
+      },
+      "replay121": {
+        "snapshots": 163,
+        "total": 846,
+        "match": 846,
+        "diffs": []
+      },
+      "replay122": {
+        "snapshots": 179,
+        "total": 1286,
+        "match": 1286,
+        "diffs": []
+      }
+    },
+    "controls": 24,
+    "temporal": 14
+  },
+  "limits": [
+    "公开同作者四例，六条工程序列；不是独立样本或真实人生验证",
+    "模拟第二来源及正反观察不是独立专家或真实另盘",
+    "直接重算为保留机制，不比较增量缓存性能或策略最优",
+    "闭合依赖是显式提供的范围合同，不由一颗星自动证明全部转录完备；撤证后依赖失效",
+    "roots为当前检查相关证据集合，非最小充分因果证明；限定词仅沿用已审E123",
+    "本轮未重读全部原页，沿用E122/123和管理记录已核定位；没有新增命理规则或阈值",
+    "未运行Lean、全仓库CI或check_chat.py；保留所有Human Gate"
+  ]
+}
