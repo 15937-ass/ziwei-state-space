@@ -1,0 +1,102 @@
+{
+  "experiment": "E139",
+  "input_commit": "4512f1b03b6f0afe115466a650756d5be0367de4",
+  "freeze": "978f3dd0e1f51b9ee3ebdc0e40f6e0cb45544959",
+  "initial": "1dabcf9357d3649d357743c0395b53a013d1da30",
+  "strongFixed": "564bf6ca62a7d618d8a1967c4c86ca6eed4b25e7",
+  "finalSolver": "e64ae5f3c0e91e35558d3f1097d6df8745935249",
+  "execution": "Actual V8 runs of full fetched core/question/supplement modules via mechanical import/export binding, repeated full result equality; separate E137 and E138 complete V8 regression runs exact against stored objects; Node native CLI not executed. Compact persisted trace derived deterministically from actual result.",
+  "counts": {
+    "checks": 207,
+    "pass": 207,
+    "repeat": true,
+    "E137Exact": true,
+    "E137Checks": 328,
+    "E138Exact": true,
+    "E138Checks": 392
+  },
+  "summary": {
+    "adaptive": {
+      "correct": 24,
+      "cost": 28,
+      "rows": 33,
+      "solverCalls": 52
+    },
+    "fixed": {
+      "correct": 23,
+      "cost": 82,
+      "rows": 85,
+      "solverCalls": 106
+    },
+    "fixedBorrow": {
+      "correct": 24,
+      "cost": 83,
+      "rows": 89,
+      "solverCalls": 107
+    },
+    "nameOnly": {
+      "correct": 14,
+      "extra": 12
+    },
+    "exhaustive": {
+      "correct": 24,
+      "cost": 7,
+      "solverCalls": 137
+    }
+  },
+  "metrics": {
+    "positiveOrLimit": 9,
+    "minimumDefined": 16,
+    "minimumPositiveCost": 7,
+    "adaptivePositiveCost": 15,
+    "semanticStops": 4,
+    "factGaps": 8,
+    "requiredMinSetDeletions": 7,
+    "rowDeletionChecks": 122,
+    "firstMismatch": "A_year_fin"
+  },
+  "first": {
+    "preFreezeRuntime": "structuredClone unavailable in V8, replaced with JSON copy before first write",
+    "initialBaselineMiss": "A_year_fin; fixed physical view omits site 5; adaptive 24/24 and fixed 23/24, initial 168/169 checks; preserved miss and added stronger fixedBorrow with same borrowed source and site budget",
+    "initialSummary": {
+      "adaptive": {
+        "correct": 24,
+        "cost": 28,
+        "rows": 33,
+        "solverCalls": 52
+      },
+      "fixed": {
+        "correct": 23,
+        "cost": 82,
+        "rows": 85,
+        "solverCalls": 106
+      },
+      "nameOnly": {
+        "correct": 14,
+        "extra": 12
+      },
+      "exhaustive": {
+        "correct": 24,
+        "cost": 7,
+        "solverCalls": 137
+      }
+    },
+    "firstMismatchFinal": {
+      "ids": [],
+      "stop": "fact_gap"
+    }
+  },
+  "limitations": [
+    "one conservative source group; 24 public development questions including synthetic partial condition cases, no independent semantic or expert supervision",
+    "local structural projection of frozen Q_L/Y_CL conditions does not confer a new semantic clause; only valid explicit scope-specific borrow proof used, not a general empty-palace verifier",
+    "same-year E137 reused directly, E138 unchanged and regressed; E139 no newly asserted interyear condition",
+    "name-only full-visibility diagnostic is IDs only, not a fair cost baseline; actual source labels never passed",
+    "site bundle counts one observation and row count separately; no per-star cost claim",
+    "exhaustive oracle uses hidden scoring rows, not an implementable policy; minimum defined on 16 cases, 9 positive/limit, 8 unanswerable or unresolved have no positive minimum; 137 subset scorer calls, not user observations",
+    "adaptive 15 reads on positive/limit cases vs oracle 7; no optimal search claim",
+    "upper215 outside frozen sufficient subset; no universal denial, no post-hoc rule",
+    "E125 A derives fixed 禄存 site from original career and natal anchor; same chart identity assumed from source; no full legal chart reconstruction",
+    "#981, CORR-001, E100/E101, E114, E128 source uncertainty, S6 independent gate, S7 0/182, S8 paused, all Human Gates preserved"
+  ],
+  "boundary": "Printed upper215 describes a separate Zi/Wu 天梁化科 configuration where exam/competition benefit may remain even without 成格; frozen rule subset reports no applicable path, not no benefit. No new condition added."
+}
