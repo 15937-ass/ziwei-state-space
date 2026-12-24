@@ -1,0 +1,433 @@
+{
+  "experiment": "E137",
+  "input_commit": "07620281f8840cf12c3d9f7a72b65c4cdeca5fe8",
+  "frozen": "40e09448e4ec35e8c45ed531da885575b000de32",
+  "initialCheckpoint": "d8b1537ec4713e4143b058e52370f460443a08f7",
+  "sourceReview": {
+    "files": {
+      "upper": {
+        "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+        "pdf": [
+          85,
+          105,
+          106
+        ],
+        "printed": [
+          169,
+          208,
+          210,
+          211
+        ]
+      },
+      "intro": {
+        "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+        "pdf": [
+          54,
+          55
+        ],
+        "printed": [
+          108,
+          109
+        ]
+      },
+      "excluded": [
+        "安星法图六解释与结果",
+        "初级64同例及派生答案"
+      ]
+    },
+    "method": "local sha256sum and pdftoppm 160dpi; viewed upper PDF85/105/106, intro54/55. No reuse of Fig6 narrative or intro64. General clauses paraphrased separately."
+  },
+  "execution": "actual V8 isolated evaluation of complete fetched ESM source via mechanical named import/export binding; no native Node CLI or full repository clone",
+  "counts": {
+    "checks": 328,
+    "passed": 328,
+    "pairs": 12,
+    "pairsPassed": 12,
+    "leakage": 4,
+    "repeat": true
+  },
+  "summary": {
+    "figure": {
+      "typed": {
+        "correct": 23,
+        "total": 23,
+        "hit": 20,
+        "required": 20,
+        "miss": 0,
+        "extra": 0
+      },
+      "independent": {
+        "correct": 23,
+        "total": 23,
+        "hit": 20,
+        "required": 20,
+        "miss": 0,
+        "extra": 0
+      },
+      "question_layer": {
+        "correct": 8,
+        "total": 23,
+        "hit": 20,
+        "required": 20,
+        "miss": 0,
+        "extra": 25
+      },
+      "star_only": {
+        "correct": 12,
+        "total": 23,
+        "hit": 20,
+        "required": 20,
+        "miss": 0,
+        "extra": 12
+      },
+      "all_unknown": {
+        "correct": 7,
+        "total": 23,
+        "hit": 0,
+        "required": 20,
+        "miss": 20,
+        "extra": 0
+      }
+    },
+    "condition": {
+      "typed": {
+        "correct": 27,
+        "total": 27,
+        "hit": 13,
+        "required": 13,
+        "miss": 0,
+        "extra": 0
+      },
+      "independent": {
+        "correct": 27,
+        "total": 27,
+        "hit": 13,
+        "required": 13,
+        "miss": 0,
+        "extra": 0
+      },
+      "question_layer": {
+        "correct": 2,
+        "total": 27,
+        "hit": 13,
+        "required": 13,
+        "miss": 0,
+        "extra": 84
+      },
+      "star_only": {
+        "correct": 15,
+        "total": 27,
+        "hit": 13,
+        "required": 13,
+        "miss": 0,
+        "extra": 17
+      },
+      "all_unknown": {
+        "correct": 19,
+        "total": 27,
+        "hit": 0,
+        "required": 13,
+        "miss": 13,
+        "extra": 0
+      }
+    },
+    "all": {
+      "typed": {
+        "correct": 50,
+        "total": 50,
+        "hit": 33,
+        "required": 33,
+        "miss": 0,
+        "extra": 0
+      },
+      "independent": {
+        "correct": 50,
+        "total": 50,
+        "hit": 33,
+        "required": 33,
+        "miss": 0,
+        "extra": 0
+      },
+      "question_layer": {
+        "correct": 10,
+        "total": 50,
+        "hit": 33,
+        "required": 33,
+        "miss": 0,
+        "extra": 109
+      },
+      "star_only": {
+        "correct": 27,
+        "total": 50,
+        "hit": 33,
+        "required": 33,
+        "miss": 0,
+        "extra": 29
+      },
+      "all_unknown": {
+        "correct": 26,
+        "total": 50,
+        "hit": 0,
+        "required": 33,
+        "miss": 33,
+        "extra": 0
+      }
+    }
+  },
+  "first": {
+    "id": "missing selected chart identity",
+    "initialCheckpoint": "d8b1537ec4713e4143b058e52370f460443a08f7",
+    "contract": "explicit chart selection and matching row and anchor identity required; missing is not a shared chart",
+    "before": {
+      "input": {
+        "question": {
+          "goal": "recognition",
+          "layer": "Y",
+          "period": "Y1",
+          "role": "life"
+        },
+        "anchors": {
+          "annual": {
+            "layer": "Y",
+            "period": "Y1",
+            "root": 0,
+            "stem": "甲",
+            "source": "anchor"
+          }
+        },
+        "rows": [
+          {
+            "layer": "P",
+            "name": "天府",
+            "site": 0,
+            "period": "fixed",
+            "source": "r0",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "武曲",
+            "site": 0,
+            "period": "fixed",
+            "source": "r1",
+            "value": "T"
+          },
+          {
+            "layer": "Y",
+            "name": "武曲化科",
+            "site": 0,
+            "period": "Y1",
+            "source": "r2",
+            "value": "T"
+          },
+          {
+            "layer": "D",
+            "name": "禄存",
+            "site": 0,
+            "period": "D1",
+            "source": "r3",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "七杀",
+            "site": 6,
+            "period": "fixed",
+            "source": "r4",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "文曲",
+            "site": 6,
+            "period": "fixed",
+            "source": "r5",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "右弼",
+            "site": 6,
+            "period": "fixed",
+            "source": "r6",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "禄存",
+            "site": 6,
+            "period": "fixed",
+            "source": "r7",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "廉贞",
+            "site": 8,
+            "period": "fixed",
+            "source": "r8",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "文昌",
+            "site": 8,
+            "period": "fixed",
+            "source": "r9",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "左辅",
+            "site": 8,
+            "period": "fixed",
+            "source": "r10",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "铃星",
+            "site": 0,
+            "period": "fixed",
+            "source": "r11",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "咸池",
+            "site": 0,
+            "period": "fixed",
+            "source": "r12",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "大耗",
+            "site": 0,
+            "period": "fixed",
+            "source": "r13",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "贪狼",
+            "site": 2,
+            "period": "fixed",
+            "source": "r14",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "天喜",
+            "site": 2,
+            "period": "fixed",
+            "source": "r15",
+            "value": "T"
+          },
+          {
+            "layer": "D",
+            "name": "贪狼化忌",
+            "site": 2,
+            "period": "D1",
+            "source": "r16",
+            "value": "T"
+          },
+          {
+            "layer": "Y",
+            "name": "禄存",
+            "site": 2,
+            "period": "Y1",
+            "source": "r17",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "红鸾",
+            "site": 8,
+            "period": "fixed",
+            "source": "r18",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "破军",
+            "site": 10,
+            "period": "fixed",
+            "source": "r19",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "紫微",
+            "site": 4,
+            "period": "fixed",
+            "source": "r20",
+            "value": "T"
+          },
+          {
+            "layer": "P",
+            "name": "天相",
+            "site": 4,
+            "period": "fixed",
+            "source": "r21",
+            "value": "T"
+          }
+        ]
+      },
+      "supports": [
+        "Q_L",
+        "W_K"
+      ],
+      "scopeAnchor": {
+        "layer": "Y",
+        "period": "Y1",
+        "root": 0,
+        "stem": "甲",
+        "source": "anchor"
+      },
+      "stop": "bounded source-based answer; no outcome inference"
+    },
+    "after": {
+      "supports": [],
+      "next": "select_chart",
+      "stop": null
+    }
+  },
+  "sourceGroupCount": 1,
+  "blobs": {
+    "E137_fixture.json": "db43a8fc156af4d9b36de3b42c75fd7501b8c4ad",
+    "s9/E137_rules.json": "9dc289d6633c2e9a26dcd7bda5967350d4e1dcfc",
+    "E136_fixture.json": "fa0ce62d5ab59610f4afb73b8f2138fb71e5b259",
+    "s9/core.mjs": "2cd5a00cd8b943e83c70dd655e19546ebe35d83f",
+    "s9/question.mjs": "b79dc31660adc65161a9c9864d93551086d58712",
+    "s9/question_regression.mjs": "f729cd2804ca49af3b44b074b6cce5fde6488827",
+    "s9/run_question.mjs": "e868e37019450088322e1cc8580be36b8e7763ee",
+    "state.json": "bb3bb2665628db4b3539fbd9db09ef44d9baaa69",
+    "s9/answer.mjs": "d3b8105bc2b1fed6de2026b4c21ed80c253c97ad",
+    "s9/temporal.mjs": "ff56ee2eb2e5931b8ec56d60ebdcc118662856e9",
+    "s9/case_replay.mjs": "3c0edfd8f98e8b589f54ffdbf15903f54fab7646"
+  },
+  "sharedUnchanged": {
+    "core": "2cd5a00cd8b943e83c70dd655e19546ebe35d83f",
+    "answer": "d3b8105bc2b1fed6de2026b4c21ed80c253c97ad",
+    "temporal": "ff56ee2eb2e5931b8ec56d60ebdcc118662856e9",
+    "caseReplay": "3c0edfd8f98e8b589f54ffdbf15903f54fab7646"
+  },
+  "limits": [
+    "frozen 50 rows derived from one public case and three logical partial fixtures; not independent exam prediction tests",
+    "E137 positive statements are source-conditioned and explicitly limited, not empirically validated",
+    "C_K restricts general source to sufficient same-year life subset; not claim that other placements cannot matter",
+    "Y_L uses unambiguously identified 文昌 subset of 文星; Y_CL nested stronger condition, not independent support group",
+    "E137 does not solve previous-year applicability, actual calendar or unobserved natal role",
+    "no general bridge from local reputation to whole-person annual academic performance, or later interference",
+    "one selected chart ID and trusted raw provenance required; no claim arbitrary external input authenticity",
+    "original E131–136 modules unchanged, not rerun"
+  ],
+  "decision": {
+    "method": "simple question-filtered direct recompute; independent complete-condition baseline equivalent if checks pass",
+    "figure": "local recognition and bounded reputation only; no full-year academic interpretation",
+    "exam": "source-conditioned favorable tendency only, never success",
+    "firstGap": "fixed local visibility or bounded reputation cannot establish exam performance; general conditional rule relating Fig6 initial and later signals to academic performance/interference absent",
+    "groups": 1
+  }
+}

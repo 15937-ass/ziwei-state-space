@@ -27,27 +27,32 @@ function starOnly(inp,book){
  return idAnswer(selection(book,inp.question.goal).filter(r=>r.conditions.every(pass)));
 }
 // Independent straightforward condition evaluation, no shared geometry/inspect/answerQuestion.
-function independent(inp,book){
+function independentProof(inp,book){
  const {question:q,anchors:{annual:a},chart}=inp;
- if(!q.goal||q.role!=="life"||q.layer!=="Y"||a?.layer!==q.layer||a.period!==q.period||a.chart!==chart||!a.source)return idAnswer([]);
+ if(!q.goal||typeof chart!=="string"||!chart.trim()||q.role!=="life"||q.layer!=="Y"||a?.layer!==q.layer||a.period!==q.period||a.chart!==chart||!a.source)return {answer:idAnswer([]),proofs:{}};
  const view=[a.root,(a.root+4)%12,(a.root+6)%12,(a.root+8)%12];
  const has=(layer,period,name,s)=>{
   const matching=inp.rows.filter(r=>r.chart===chart&&r.layer===layer&&r.period===period&&r.name===name);
   const ps=[...new Set(matching.filter(r=>r.value==="T"&&r.site!==null).map(r=>r.site))];
-  return ps.length===1&&s.includes(ps[0])&&!matching.some(r=>r.value==="F"&&r.site===ps[0]);
+  return ps.length===1&&s.includes(ps[0])&&!matching.some(r=>r.value==="F"&&r.site===ps[0])?matching.filter(r=>r.value==="T"&&r.site===ps[0]):null;
  };
  const hit=(name,s)=>has("P","fixed",name,s);
  const ok=c=>{
   const sites=c.where==="center"?[a.root]:view;
   switch(c.op){
-   case "pair":return sites.some(s=>c.names.every(n=>hit(n,[s])));
-   case "centerPair":return c.sites.includes(a.root)&&c.names.every(n=>hit(n,[a.root]));
+   case "pair":{const sets=sites.map(s=>c.names.map(n=>hit(n,[s]))).filter(xs=>xs.every(Boolean));return sets.length?sets.flat(2):null;}
+   case "centerPair":{const xs=c.names.map(n=>hit(n,[a.root]));return c.sites.includes(a.root)&&xs.every(Boolean)?xs.flat():null;}
    case "star":return hit(c.name,sites);
-   case "carrier":return book.carrier.ke[book.carrier.stems.indexOf(a.stem)]===c.name&&hit(c.name,sites)&&has("Y",q.period,c.name+"化科",sites);
+   case "carrier":{const xs=[hit(c.name,sites),has("Y",q.period,c.name+"化科",sites)];return book.carrier.ke[book.carrier.stems.indexOf(a.stem)]===c.name&&xs.every(Boolean)?xs.flat():null;}
    default:throw Error("unknown condition");
   }
  };
- return idAnswer(book.rules.filter(r=>r.goals.includes(q.goal)&&r.conditions.every(ok)));
+ const rr=[],proofs={};
+ for(const r of book.rules.filter(r=>r.goals.includes(q.goal))){
+  const xs=r.conditions.map(ok);if(!xs.every(Boolean))continue;
+  rr.push(r);proofs[r.id]={scope:r.scope,source:r.source,strength:r.strength??"reason_limit_only",claim:r.claim,rows:[...new Set(xs.flat().map(x=>x.source))].sort()};
+ }
+ return {answer:idAnswer(rr),proofs};
 }
 function measure(got,expected){
  const g=[...got.supports,...got.limits],e=[...expected.supports,...expected.limits];
@@ -58,9 +63,13 @@ export function scoreQuestion(f,book,old){
  const check=(id,pass,detail=null)=>checks.push({id,pass:!!pass,...(detail?{detail}:{})});
  for(const c of f.cases){
   const inp=input(f,old,c),a=answerQuestion({...inp,rulebook:book}),actual=summary(a);
-  const alternatives={typed:actual,independent:independent(inp,book),question_layer:idAnswer(selection(book,inp.question.goal).filter(()=>inp.question.layer==="Y")),star_only:starOnly(inp,book),all_unknown:idAnswer([])};
+  const independent=independentProof(inp,book);
+  const alternatives={typed:actual,independent:independent.answer,question_layer:idAnswer(selection(book,inp.question.goal).filter(()=>inp.question.layer==="Y")),star_only:starOnly(inp,book),all_unknown:idAnswer([])};
   const metrics=Object.fromEntries(Object.entries(alternatives).map(([k,v])=>[k,measure(v,c.expected)]));
-  runs.push({id:c.id,group:c.group,question:inp.question,inputs:inp,expected:c.expected,answer:a,alternatives,metrics});
+  const sourceMap=Object.fromEntries(inp.rows.map(r=>[r.source,c.base==="figure"&&/^r\d+$/.test(r.source)?old.rows[Number(r.source.slice(1))]?.source??"unknown":"logical condition / perturbation"]));
+  const actualProofs=Object.fromEntries([...a.claims,...a.limits].map(x=>[x.id,{scope:x.scope,source:x.source,strength:x.strength,claim:x.claim,rows:[...new Set(x.evidence.map(r=>r.source))].sort()}]));
+  runs.push({id:c.id,group:c.group,question:inp.question,inputs:inp,sourceMap,expected:c.expected,answer:a,alternatives,independentProofs:independent.proofs,metrics});
+  check("independent exact supported evidence and scope "+c.id,same(actualProofs,independent.proofs),{actual:actualProofs,expected:independent.proofs});
   check("manual answer "+c.id,metrics.typed.correct,{got:actual,expected:c.expected});
   check("independent recompute "+c.id,metrics.independent.correct);
   check("no unsupported global inference "+c.id,a.globalConclusion==="U"&&a.claims.every(x=>x.strength!=="certain"));
@@ -81,6 +90,20 @@ export function scoreQuestion(f,book,old){
  check("explicit denial distinct from missing",get("fig_explicit_no_lu").answer.evaluated.find(x=>x.id==="Q_L").v==="F"&&get("fig_del_lu").answer.evaluated.find(x=>x.id==="Q_L").v==="U");
  check("contradiction not support",get("fig_conflict_lu").answer.evaluated.find(x=>x.id==="Q_L").v==="C");
  check("scope boundary not negative",get("fig_credential").answer.claims.length===0&&get("fig_credential").answer.limits.length===1&&get("fig_credential").answer.globalConclusion==="U");
+ const fullInput=full.inputs;
+ const noChart={...fullInput,chart:undefined,rows:fullInput.rows.map(({chart,...r})=>r),anchors:{annual:((({chart,...r})=>r)(fullInput.anchors.annual))}};
+ const absent=answerQuestion({...noChart,rulebook:book});
+ check("missing chart never joins untagged rows and anchor",!absent.claims.length&&absent.next==="select_chart");
+ const foreignAnchor=answerQuestion({...fullInput,anchors:{annual:{...fullInput.anchors.annual,chart:"B"}},rulebook:book});
+ check("foreign anchor cannot join chart",!foreignAnchor.claims.length&&foreignAnchor.scopeAnchor===null);
+ const noStem=answerQuestion({...fullInput,anchors:{annual:{...fullInput.anchors.annual,stem:undefined}},rulebook:book});
+ check("missing stem keeps fixed pair but not Ke",same(summary(noStem),{supports:["Q_L"],limits:[]}));
+ const wrongTarget=answerQuestion({...get("fig_wrong_role").inputs,budget:2,rulebook:book});
+ check("wrong role does not invent fact query",wrongTarget.next===null);
+ const noRule=answerQuestion({...get("fig_outcome").inputs,budget:2,rulebook:book});
+ check("outcome no rule stops despite budget",noRule.next===null&&noRule.stop.includes("no authorized"));
+ const missing=answerQuestion({...get("ck_no_ke").inputs,budget:1,rulebook:book});
+ check("missing fact offers bounded observation",missing.next?.request==="resolve_or_observe"&&missing.next.conditions.some(x=>x.reason.includes("文昌化科")));
  const leakage=[];
  for(const [a,b] of [["fig_recognition","fig_no_basis"],["ck","ck_no_ke"],["yl","yl_no_wen"],["dual","dual_no_wen"]]){
   const x=get(a),y=get(b);

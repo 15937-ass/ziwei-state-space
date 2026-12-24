@@ -6,6 +6,7 @@ const positive=rows=>rows.filter(x=>x.value==="T");
 const unique=x=>[...new Set(x)];
 function rootContext(q,a,chart){
  if(!q.goal)return {error:"missing_question_target"};
+ if(typeof chart!=="string"||!chart.trim())return {error:"missing selected chart identity"};
  if(q.layer!=="Y"||q.role!=="life")return {error:"requested layer/role outside this rule subset"};
  const y=a.annual;
  if(!y||y.layer!==q.layer||y.period!==q.period||y.chart!==chart||!y.source||!Number.isInteger(y.root)||y.root<0||y.root>11)return {error:"missing matching annual life anchor"};
@@ -48,7 +49,7 @@ function conciseClaim(r,x){
 }
 /** Query is neutral target/role/layer/period; no example id, expected answer, future observation, or outcome. */
 export function answerQuestion({question={},anchors={},rows=[],chart,rulebook,budget=0}){
- const raw=normalize(rows.filter(r=>r.chart===chart).map(({chart,...r})=>r));
+ const raw=typeof chart==="string"&&chart.trim()?normalize(rows.filter(r=>r.chart===chart).map(({chart,...r})=>r)):[];
  const ctx=rootContext(question,anchors,chart);
  const candidates=rulebook.rules.filter(r=>r.goals.includes(question.goal));
  const evaluated=candidates.map(r=>{
@@ -59,8 +60,9 @@ export function answerQuestion({question={},anchors={},rows=[],chart,rulebook,bu
  const lookup=id=>candidates.find(r=>r.id===id);
  const supported=evaluated.filter(x=>x.v==="T"&&lookup(x.id).kind!=="limit").map(x=>conciseClaim(lookup(x.id),x));
  const limits=evaluated.filter(x=>x.v==="T"&&lookup(x.id).kind==="limit").map(x=>conciseClaim(lookup(x.id),x));
- const missing=evaluated.filter(x=>["U","C"].includes(x.v)).map(x=>({id:x.id,reason:x.reason,conditions:x.conditions.filter(c=>c.v!=="T").map(c=>({v:c.v,reason:c.reason}))}));
- const next=ctx.error==="missing_question_target"?"clarify_target":budget>0&&ctx.error==="missing matching annual life anchor"?"annual_anchor":budget>0&&missing.length?{request:"resolve_or_observe",...missing[0]}:null;
+ const unresolved=c=>c.v==="T"||c.v==="F"?[]:c.parts?.length?c.parts.flatMap(unresolved):[{v:c.v,reason:c.reason}];
+ const missing=evaluated.filter(x=>["U","C"].includes(x.v)).map(x=>({id:x.id,reason:x.reason,conditions:x.conditions.flatMap(unresolved)}));
+ const next=ctx.error==="missing_question_target"?"clarify_target":ctx.error==="missing selected chart identity"?"select_chart":budget>0&&ctx.error==="missing matching annual life anchor"?"annual_anchor":budget>0&&!ctx.error&&missing.length?{request:"resolve_or_observe",...missing[0]}:null;
  const stop=next?null:!candidates.length?"no authorized general clause for target; semantic bridge missing":ctx.error?ctx.error:supported.length?"bounded source-based answer; no outcome inference":limits.length?"reason boundary only; no positive answer to target":"no complete applicable source condition";
  return {target:question.goal??null,claims:supported,limits,evaluated,missing,next,stop,globalConclusion:"U",scopeAnchor:ctx.error?null:ctx.annual,rawCount:raw.length};
 }
