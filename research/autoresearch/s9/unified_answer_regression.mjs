@@ -1,4 +1,4 @@
-import {unifiedAnswer,independentAnswer,verifyUnified,verifyNativePartial} from './unified_answer.mjs';
+import {unifiedAnswer,independentAnswer,verifyUnified,verifyNativePartial,auditedUnified} from './unified_answer.mjs';
 import {answerPartial,materializePartial} from './partial_judgment.mjs';
 import {answerAcrossYears} from './year_applicability.mjs';
 import {checkAnswer,strictRecordEqual} from './answer_audit.mjs';
@@ -33,7 +33,8 @@ export function scoreUnified({fixture,old,criteria,book,rulebook,timebook,table,
  const all=[],nativeRuns=[],oldComparisons=[],baselines={unionExact:0,unionCases:0,unionExtra:0,unionMissing:0,refuseExact:0,refuseCases:0,refuseMiss:0};
  const legacy=i=>answerAcrossYears({...oldInput(i),rulebook,timebook,table});
  const add=(id,group,input,manual=null,compareOld=false,compareNative=false)=>{
-  const a=unifiedAnswer(input,book),v=verifyUnified(input,a,criteria),ref=independentAnswer(input,criteria);
+  const a=unifiedAnswer(input,book),v=verifyUnified(input,a,criteria),ref=independentAnswer(input,criteria),consumer=auditedUnified(input,book,criteria);
+  check(id+":checked consumer output",consumer.audit.pass&&eq(consumer.answer,a));
   check(id+":independent complete answer",v.pass,{errors:v.errors});
   if(manual!==null)check(id+":frozen manual ids",eq(ids(a),sort(manual)),{actual:ids(a),expected:sort(manual)});
   const record={id,group,input,answer:a,reference:ref,verified:v.pass};
@@ -130,6 +131,8 @@ export function scoreUnified({fixture,old,criteria,book,rulebook,timebook,table,
  }
  const a=copy(multi.a);a.items=a.items.map(x=>x.id==="TL_WEAK"?{...x,meaning:"guaranteed success"}:x);
  const selective=verifyUnified(multi.input,a,criteria);check("one wrong item does not reject independent reason",!selective.pass&&eq(selective.accepted.map(x=>x.id),["TL_GENERAL"])&&selective.rejected.length===1);
+ const badBook=copy(book);badBook.claims.TL_WEAK.meaning="guaranteed success";
+ const consumer=auditedUnified(multi.input,badBook,criteria);check("consumer only emits verified independent reason",!consumer.audit.pass&&eq(ids(consumer.answer),["TL_GENERAL"])&&consumer.answer.stop==="audit_failed"&&eq(consumer.answer.next,["review_rejected_claims"]));
  const dupe=copy(ck.a);dupe.items.push(copy(dupe.items[0]));check("duplicate item rejected",!verifyUnified(ck.input,dupe,criteria).pass);
  const probes=[];
  const probe=(id,input,expected)=>{
@@ -156,5 +159,5 @@ export function scoreUnified({fixture,old,criteria,book,rulebook,timebook,table,
  const legacyDiff=oldComparisons.filter(x=>x.old.includes("C_K")&&x.now.includes("WEN_FALL_SCOPE")).map(x=>x.id);
  const priorDiff=oldComparisons.filter(x=>x.old.includes("C_K_PREP")&&x.now.includes("WEN_FALL_SCOPE")).map(x=>x.id);
  const aggregate=Object.fromEntries([...new Set(mutations.map(x=>x.category))].map(k=>{const a=mutations.filter(x=>x.category===k);return [k,{n:a.length,detected:a.filter(x=>x.detected).length,changed:a.filter(x=>x.actualChanged).length,idOnlyDetected:a.filter(x=>x.idOnlyDetected).length,metadataOnlyDetected:a.filter(x=>x.metadataOnlyDetected).length}]}));
- return {experiment:"E143",input_commit:criteria.input_commit,summary:{cases:all.length,groups:Object.fromEntries(["E142","E138","prior"].map(k=>[k,all.filter(x=>x.group===k).length])),nonempty,positiveCases,items:all.reduce((n,x)=>n+x.a.items.length,0),textUnresolved:all.filter(x=>x.a.stop==="text_unresolved").length,yearLinkPending:all.filter(x=>x.a.items.some(y=>y.id==="YEAR_LINK_PENDING")).length,contextConflict:all.filter(x=>x.a.gate==="C").length,localConflict:all.filter(x=>x.a.next.includes("resolve_conflicting_evidence")).length,oldComparisons:oldComparisons.length,oldAuditPassed:oldComparisons.filter(x=>x.oldAudit).length,nativeActualItems:nativeRuns.reduce((n,x)=>n+x.part.claims.length,0),nativeMutations:nativeMutations.length,nativeDetected:nativeMutations.filter(x=>x.detected).length,mutation:aggregate,controls:control.length,controlsPassed:control.filter(x=>x.pass).length,checks:checks.length,passed:checks.filter(x=>x.pass).length,baselines,legacyDiff,priorDiff},runs,oldComparisons,mutations,nativeMutations,control,top,selective:{accepted:selective.accepted.map(c=>c.id),rejected:selective.rejected},probes,checks,decision:"keep source-scoped common facts and both readings; no directional Wen Chang Ke claim from fall source in same or next year; direct simple computation and separate audit; no old result rewrite"};
+ return {experiment:"E143",input_commit:criteria.input_commit,summary:{cases:all.length,groups:Object.fromEntries(["E142","E138","prior"].map(k=>[k,all.filter(x=>x.group===k).length])),nonempty,positiveCases,items:all.reduce((n,x)=>n+x.a.items.length,0),textUnresolved:all.filter(x=>x.a.stop==="text_unresolved").length,yearLinkPending:all.filter(x=>x.a.items.some(y=>y.id==="YEAR_LINK_PENDING")).length,contextConflict:all.filter(x=>x.a.gate==="C").length,localConflict:all.filter(x=>x.a.next.includes("resolve_conflicting_evidence")).length,oldComparisons:oldComparisons.length,oldAuditPassed:oldComparisons.filter(x=>x.oldAudit).length,nativeActualItems:nativeRuns.reduce((n,x)=>n+x.part.claims.length,0),nativeMutations:nativeMutations.length,nativeDetected:nativeMutations.filter(x=>x.detected).length,mutation:aggregate,controls:control.length,controlsPassed:control.filter(x=>x.pass).length,checks:checks.length,passed:checks.filter(x=>x.pass).length,baselines,legacyDiff,priorDiff},runs,oldComparisons,mutations,nativeMutations,control,top,selective:{accepted:selective.accepted.map(c=>c.id),rejected:selective.rejected,consumer},probes,checks,decision:"keep source-scoped common facts and both readings; no directional Wen Chang Ke claim from fall source in same or next year; direct simple computation and separate audit; no old result rewrite"};
 }

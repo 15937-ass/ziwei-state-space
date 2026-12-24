@@ -222,3 +222,11 @@ export function verifyNativePartial(input,answer,criteria){
  if(answer.globalConclusion!=="U")bad.push({errors:["event"]});
  return {pass:bad.length===0,bad,accepted};
 }
+
+/** Consumer-facing gate: only independently checked items leave this boundary. */
+export function auditedUnified(input,book,criteria){
+ const draft=unifiedAnswer(input,book),audit=verifyUnified(input,draft,criteria);
+ if(audit.pass)return {answer:draft,audit:{pass:true,errors:[],rejected:[]}};
+ // Do not trust old or unverified stopping fields; never invent missing claims to get a pass.
+ return {answer:{gate:"audit_failed",items:ordered(audit.accepted),stop:"audit_failed",next:["review_rejected_claims"],globalConclusion:"U"},audit:{pass:false,errors:audit.errors,rejected:audit.rejected}};
+}
