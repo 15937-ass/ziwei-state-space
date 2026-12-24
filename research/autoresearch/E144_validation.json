@@ -47,7 +47,7 @@
     "detected": 17
   },
   "final": {
-    "code_blob": "43eceb0597e69a1fe130ff6eabe9478837014e69",
+    "code_blob": "620049c44a98d61e8c66b5daa2e0807b17112c79",
     "result_blob": "4a5796888335b413d4422f97678c075434d14b9c",
     "checks": 917,
     "passed": 917,
@@ -62,5 +62,29 @@
   "limits": [
     "E143 result archive and report checked; separate attempted full E143 V8 replay hit connector per-call limit and was not completed. E142 actual replay 143/143. E143 code unchanged.",
     "No real birth date, no real-life outcomes, no independent semantic or expert labels."
-  ]
+  ],
+  "readback_repair": {
+    "first_commit": "53f253892ad75c8b944fd81447d224749037a5b7",
+    "first_readback_assertions": "917/917",
+    "strict_archive_equal_before": false,
+    "differences": [
+      "probes[23].answer.physical",
+      "probes[23].answer.stop",
+      "probes[24].answer.physical",
+      "probes[24].answer.stop",
+      "probes[25].answer.physical",
+      "probes[25].answer.stop"
+    ],
+    "cause": "compactShared created six own undefined fields for out-of-scope/invalid identity answers; JSON omitted them. Raw values and serialized result unchanged.",
+    "fix": "explicitly omit only those optional properties when absent from original answer",
+    "old_code_blob": "43eceb0597e69a1fe130ff6eabe9478837014e69",
+    "new_code_blob": "620049c44a98d61e8c66b5daa2e0807b17112c79",
+    "after_local_adapted_replay": {
+      "checks": 917,
+      "passed": 917,
+      "strict_archive_equal": true,
+      "json_archive_unchanged": true
+    },
+    "note": "No change to case data, scoring, historical archive or state. Separate same-E144 repair; no new experiment."
+  }
 }
