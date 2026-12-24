@@ -1,0 +1,2108 @@
+{
+  "experiment": "E127",
+  "input_commit": "d98f883fac783308b1d8a1276300843beec15ece",
+  "stats": {
+    "sourceCaseCount": 1,
+    "sourceHypotheticalNatureContrast": 1,
+    "sourceGroups": 1,
+    "probes": 7,
+    "visibilityRows": 49,
+    "ruleQueries": 245,
+    "structureChecks": 11,
+    "structureTotal": 11,
+    "manualPass": 11,
+    "manualTotal": 11,
+    "wrongGlobal": 2,
+    "missFour": 3,
+    "duplicates": 7,
+    "retainedIndependent": 2,
+    "withdrawnZi": "pending",
+    "dynamicRows": 8,
+    "dynamicPending": 6
+  },
+  "geometry": {
+    "natalFriend": 4,
+    "decadeFriend": 1,
+    "ziSite": 6,
+    "natalZiRole": 5,
+    "natalLu": 0,
+    "natalYang": 1,
+    "decadeYang": 9,
+    "decadeTuo": 7,
+    "natalJi": "贪狼",
+    "natalLuCarrier": "破军",
+    "decadeJi": "天同"
+  },
+  "checks": [
+    {
+      "id": "actual",
+      "rule": "G",
+      "expect": "supported",
+      "actual": "supported"
+    },
+    {
+      "id": "actual",
+      "rule": "P",
+      "expect": "supported",
+      "actual": "supported"
+    },
+    {
+      "id": "actual",
+      "rule": "ZI",
+      "expect": "not_applicable",
+      "actual": "not_applicable"
+    },
+    {
+      "id": "ming_court",
+      "rule": "ZI",
+      "expect": "supported",
+      "actual": "supported"
+    },
+    {
+      "id": "ming_wild",
+      "rule": "ZF",
+      "expect": "supported",
+      "actual": "supported"
+    },
+    {
+      "id": "friend_court",
+      "rule": "ZI",
+      "expect": "not_applicable",
+      "actual": "not_applicable"
+    },
+    {
+      "id": "friend_wild",
+      "rule": "ZF",
+      "expect": "not_applicable",
+      "actual": "not_applicable"
+    },
+    {
+      "id": "ming_independent",
+      "rule": "G",
+      "expect": "supported",
+      "actual": "supported"
+    },
+    {
+      "id": "ming_independent",
+      "rule": "P",
+      "expect": "supported",
+      "actual": "supported"
+    },
+    {
+      "id": "ming_independent",
+      "rule": "ZI",
+      "expect": "supported",
+      "actual": "supported"
+    },
+    {
+      "id": "friend_ideal",
+      "rule": "L",
+      "expect": "supported",
+      "actual": "supported"
+    }
+  ],
+  "wrongGlobal": [
+    {
+      "id": "friend_court",
+      "rule": "ZI"
+    },
+    {
+      "id": "friend_wild",
+      "rule": "ZF"
+    }
+  ],
+  "missFour": [
+    {
+      "id": "ming_court",
+      "rule": "ZI"
+    },
+    {
+      "id": "ming_wild",
+      "rule": "ZF"
+    },
+    {
+      "id": "ming_independent",
+      "rule": "ZI"
+    }
+  ],
+  "rows": [
+    {
+      "id": "actual",
+      "variant": "as_is",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "actual",
+      "variant": "hide_role",
+      "role": null,
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "actual",
+      "variant": "hide_zi",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "actual",
+      "variant": "hide_zi_adverse",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "actual",
+      "variant": "hide_greed",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "actual",
+      "variant": "hide_po",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "actual",
+      "variant": "duplicate",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "ming_court",
+      "variant": "as_is",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_court",
+      "variant": "hide_role",
+      "role": null,
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "ming_court",
+      "variant": "hide_zi",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "ming_court",
+      "variant": "hide_zi_adverse",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "U",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_court",
+      "variant": "hide_greed",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_court",
+      "variant": "hide_po",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_court",
+      "variant": "duplicate",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_wild",
+      "variant": "as_is",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        }
+      }
+    },
+    {
+      "id": "ming_wild",
+      "variant": "hide_role",
+      "role": null,
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "ming_wild",
+      "variant": "hide_zi",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "ming_wild",
+      "variant": "hide_zi_adverse",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        }
+      }
+    },
+    {
+      "id": "ming_wild",
+      "variant": "hide_greed",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        }
+      }
+    },
+    {
+      "id": "ming_wild",
+      "variant": "hide_po",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        }
+      }
+    },
+    {
+      "id": "ming_wild",
+      "variant": "duplicate",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        }
+      }
+    },
+    {
+      "id": "friend_court",
+      "variant": "as_is",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_court",
+      "variant": "hide_role",
+      "role": null,
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "friend_court",
+      "variant": "hide_zi",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_court",
+      "variant": "hide_zi_adverse",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "U",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_court",
+      "variant": "hide_greed",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_court",
+      "variant": "hide_po",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_court",
+      "variant": "duplicate",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_wild",
+      "variant": "as_is",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_wild",
+      "variant": "hide_role",
+      "role": null,
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "friend_wild",
+      "variant": "hide_zi",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_wild",
+      "variant": "hide_zi_adverse",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_wild",
+      "variant": "hide_greed",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_wild",
+      "variant": "hide_po",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_wild",
+      "variant": "duplicate",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "blocked",
+          "ZF": "supported"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "ming_independent",
+      "variant": "as_is",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_independent",
+      "variant": "hide_role",
+      "role": null,
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "ming_independent",
+      "variant": "hide_zi",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "ming_independent",
+      "variant": "hide_zi_adverse",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "U",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "pending",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_independent",
+      "variant": "hide_greed",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_independent",
+      "variant": "hide_po",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "pending",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ming_independent",
+      "variant": "duplicate",
+      "role": "ming",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      },
+      "result": {
+        "four_directions": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        },
+        "scoped": {
+          "G": "supported",
+          "P": "supported",
+          "L": "pending",
+          "ZI": "supported",
+          "ZF": "blocked"
+        }
+      }
+    },
+    {
+      "id": "friend_ideal",
+      "variant": "as_is",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "T",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_ideal",
+      "variant": "hide_role",
+      "role": null,
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "T",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "pending",
+          "ZF": "pending"
+        }
+      }
+    },
+    {
+      "id": "friend_ideal",
+      "variant": "hide_zi",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "T",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_ideal",
+      "variant": "hide_zi_adverse",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "T",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_ideal",
+      "variant": "hide_greed",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "T",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_ideal",
+      "variant": "hide_po",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "T",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "friend_ideal",
+      "variant": "duplicate",
+      "role": "friend",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "T",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      },
+      "result": {
+        "four_directions": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_observed",
+          "ZF": "not_observed"
+        },
+        "global": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "pending",
+          "ZF": "pending"
+        },
+        "scoped": {
+          "G": "pending",
+          "P": "pending",
+          "L": "supported",
+          "ZI": "not_applicable",
+          "ZF": "not_applicable"
+        }
+      }
+    }
+  ],
+  "dynamic": [
+    {
+      "sourceNature": "偏现实仍空想",
+      "variant": "as_is",
+      "visible": {
+        "nature": "偏现实仍空想",
+        "env": "庚申交友同巨忌及羊陀"
+      },
+      "typed": {
+        "status": "source_contract",
+        "claims": [
+          "情感挫折",
+          "得力下属离去",
+          "缺乏助力"
+        ]
+      },
+      "environmentOnly": {
+        "possible": [
+          "情感挫折",
+          "得力下属离去",
+          "缺乏助力",
+          "共同苦拼",
+          "共同创造理想目标",
+          "事业争论"
+        ]
+      }
+    },
+    {
+      "sourceNature": "偏现实仍空想",
+      "variant": "hide_nature",
+      "visible": {
+        "nature": null,
+        "env": "庚申交友同巨忌及羊陀"
+      },
+      "typed": {
+        "status": "pending",
+        "claims": []
+      },
+      "environmentOnly": {
+        "possible": [
+          "情感挫折",
+          "得力下属离去",
+          "缺乏助力",
+          "共同苦拼",
+          "共同创造理想目标",
+          "事业争论"
+        ]
+      }
+    },
+    {
+      "sourceNature": "偏现实仍空想",
+      "variant": "hide_env",
+      "visible": {
+        "nature": "偏现实仍空想",
+        "env": null
+      },
+      "typed": {
+        "status": "pending",
+        "claims": []
+      },
+      "environmentOnly": {
+        "possible": []
+      }
+    },
+    {
+      "sourceNature": "偏现实仍空想",
+      "variant": "hide_both",
+      "visible": {
+        "nature": null,
+        "env": null
+      },
+      "typed": {
+        "status": "pending",
+        "claims": []
+      },
+      "environmentOnly": {
+        "possible": []
+      }
+    },
+    {
+      "sourceNature": "理想本质",
+      "variant": "as_is",
+      "visible": {
+        "nature": "理想本质",
+        "env": "庚申交友同巨忌及羊陀"
+      },
+      "typed": {
+        "status": "source_contract",
+        "claims": [
+          "共同苦拼",
+          "共同创造理想目标",
+          "事业争论"
+        ]
+      },
+      "environmentOnly": {
+        "possible": [
+          "情感挫折",
+          "得力下属离去",
+          "缺乏助力",
+          "共同苦拼",
+          "共同创造理想目标",
+          "事业争论"
+        ]
+      }
+    },
+    {
+      "sourceNature": "理想本质",
+      "variant": "hide_nature",
+      "visible": {
+        "nature": null,
+        "env": "庚申交友同巨忌及羊陀"
+      },
+      "typed": {
+        "status": "pending",
+        "claims": []
+      },
+      "environmentOnly": {
+        "possible": [
+          "情感挫折",
+          "得力下属离去",
+          "缺乏助力",
+          "共同苦拼",
+          "共同创造理想目标",
+          "事业争论"
+        ]
+      }
+    },
+    {
+      "sourceNature": "理想本质",
+      "variant": "hide_env",
+      "visible": {
+        "nature": "理想本质",
+        "env": null
+      },
+      "typed": {
+        "status": "pending",
+        "claims": []
+      },
+      "environmentOnly": {
+        "possible": []
+      }
+    },
+    {
+      "sourceNature": "理想本质",
+      "variant": "hide_both",
+      "visible": {
+        "nature": null,
+        "env": null
+      },
+      "typed": {
+        "status": "pending",
+        "claims": []
+      },
+      "environmentOnly": {
+        "possible": []
+      }
+    }
+  ],
+  "limits": [
+    "one published case plus author hypothetical, no independent gold",
+    "scope tests not legal alternative birth charts",
+    "no automatic inference of ideal versus fantasy overall; no universal priority/weight",
+    "friendship outcome only source-contract replay given nature, not predicted",
+    "scope restriction for specific Ziwei path, not a global ban on any Ziwei effect"
+  ]
+}

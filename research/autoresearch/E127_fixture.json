@@ -1,0 +1,435 @@
+{
+  "input_commit": "d98f883fac783308b1d8a1276300843beec15ece",
+  "blobs": {
+    "state.json": "660e869ba8c909f801935622ccfe226ab7b6bbef",
+    "LEAD.md": "d3f70a4618987ea43d3dd2a9a0bbcd35bd604e86",
+    "CORRECTIONS.md": "2b838224346eea8a47c059499829c66b81e56612",
+    "CHAT.md": "a5df62e5cf62d2f5380c9f12582ad7ed36d83f8a",
+    "STRUCTURE.md": "7ce3bb8a43a510f02d0c8caba80135c4ae8a3c93",
+    "README.md": "8fb2e2d0c26f4bfbe32a57e704c3359286189f5f",
+    "management/2026-12-24_1403.md": "54277074f7c96014362941c66bcb407cf13a80c9",
+    "E126.json": "7e413edc52b21e24acbbd23199fe5142fd0d1a91",
+    "E100.json": "14e8b82501f24052b44c9ee3cb5683a85a97aa01",
+    "E051_fixture.json": "88154189cc2348e49ffdb7bce38751695e0957d7"
+  },
+  "source": {
+    "book": "中州派紫微斗数深造讲义上册",
+    "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "pdf": [
+      26,
+      27
+    ],
+    "printed": [
+      50,
+      51,
+      52
+    ],
+    "notes": "50页贪忌及破禄两分句、廉府优雅/煞忌与福德紫微条件；51页末明确命宫以外十一宫不采用该紫微路径；52页交友书例及作者假设理想本质对照。保留可能/倾向，非现实事件。"
+  },
+  "actual": {
+    "id": "friend",
+    "natalRoot": 11,
+    "decadeRoot": 8,
+    "natalStem": "癸",
+    "decadeStem": "庚",
+    "sevenSite": 4,
+    "role": 7,
+    "group": "七杀辰戌",
+    "natalNature": "偏现实仍空想",
+    "env": "庚申交友同巨忌及羊陀",
+    "sites": {
+      "破军": 8,
+      "贪狼": 0,
+      "天同": 1,
+      "擎羊": 1
+    },
+    "siteNote": "原书明示交友辰七杀、命亥、限交友同巨，贪狼与禄存同度。贪狼子由癸禄子及同度推出，破军申由三合另一支推出；天同丑由限命申减交友7及同巨推出；原羊丑由癸禄羊表及同度叙述核对。未重建全盘。"
+  },
+  "stems": "甲乙丙丁戊己庚辛壬癸",
+  "mutagen": [
+    [
+      "廉贞",
+      "破军",
+      "武曲",
+      "太阳"
+    ],
+    [
+      "天机",
+      "天梁",
+      "紫微",
+      "太阴"
+    ],
+    [
+      "天同",
+      "天机",
+      "文昌",
+      "廉贞"
+    ],
+    [
+      "太阴",
+      "天同",
+      "天机",
+      "巨门"
+    ],
+    [
+      "贪狼",
+      "太阴",
+      "太阳",
+      "天机"
+    ],
+    [
+      "武曲",
+      "贪狼",
+      "天梁",
+      "文曲"
+    ],
+    [
+      "太阳",
+      "武曲",
+      "天府",
+      "天同"
+    ],
+    [
+      "巨门",
+      "太阳",
+      "文曲",
+      "文昌"
+    ],
+    [
+      "天梁",
+      "紫微",
+      "天府",
+      "武曲"
+    ],
+    [
+      "破军",
+      "巨门",
+      "太阴",
+      "贪狼"
+    ]
+  ],
+  "flow": [
+    [
+      1,
+      7,
+      2,
+      3,
+      1,
+      5,
+      9
+    ],
+    [
+      0,
+      8,
+      3,
+      4,
+      2,
+      6,
+      8
+    ],
+    [
+      11,
+      9,
+      5,
+      6,
+      4,
+      8,
+      6
+    ],
+    [
+      11,
+      9,
+      6,
+      7,
+      5,
+      9,
+      5
+    ],
+    [
+      1,
+      7,
+      5,
+      6,
+      4,
+      8,
+      6
+    ],
+    [
+      0,
+      8,
+      6,
+      7,
+      5,
+      9,
+      5
+    ],
+    [
+      1,
+      7,
+      8,
+      9,
+      7,
+      11,
+      3
+    ],
+    [
+      6,
+      2,
+      9,
+      10,
+      8,
+      0,
+      2
+    ],
+    [
+      3,
+      5,
+      11,
+      0,
+      10,
+      2,
+      0
+    ],
+    [
+      3,
+      5,
+      0,
+      1,
+      11,
+      3,
+      11
+    ]
+  ],
+  "rules": [
+    {
+      "id": "G",
+      "scope": "any",
+      "requires": [
+        "seven",
+        "greedJi"
+      ],
+      "claim": "空想倾向",
+      "source": "p50 贪狼化忌"
+    },
+    {
+      "id": "P",
+      "scope": "any",
+      "requires": [
+        "seven",
+        "greedJi",
+        "poLu"
+      ],
+      "claim": "仍肯面对现实",
+      "source": "p50 破军同时化禄"
+    },
+    {
+      "id": "L",
+      "scope": "any",
+      "requires": [
+        "seven",
+        "lianElegant"
+      ],
+      "claim": "易生理想",
+      "source": "p50 廉府优雅"
+    },
+    {
+      "id": "ZI",
+      "scope": "ming",
+      "requires": [
+        "seven",
+        "ziCourt",
+        "ziNoAdverse"
+      ],
+      "claim": "可因之成为理想",
+      "source": "p50 福德紫微百官无煞忌刑；p51范围"
+    },
+    {
+      "id": "ZF",
+      "scope": "ming",
+      "requires": [
+        "seven",
+        "ziWild"
+      ],
+      "claim": "空想本质路径",
+      "source": "p50 在野孤君；p51范围"
+    }
+  ],
+  "probes": [
+    {
+      "id": "actual",
+      "role": "friend",
+      "kind": "case",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      }
+    },
+    {
+      "id": "ming_court",
+      "role": "ming",
+      "kind": "clause",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      }
+    },
+    {
+      "id": "ming_wild",
+      "role": "ming",
+      "kind": "clause",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      }
+    },
+    {
+      "id": "friend_court",
+      "role": "friend",
+      "kind": "scope_negative",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      }
+    },
+    {
+      "id": "friend_wild",
+      "role": "friend",
+      "kind": "scope_negative",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "U",
+        "ziCourt": "F",
+        "ziNoAdverse": "U",
+        "ziWild": "T"
+      }
+    },
+    {
+      "id": "ming_independent",
+      "role": "ming",
+      "kind": "clause",
+      "x": {
+        "seven": "T",
+        "greedJi": "T",
+        "poLu": "T",
+        "lianElegant": "U",
+        "ziCourt": "T",
+        "ziNoAdverse": "T",
+        "ziWild": "F"
+      }
+    },
+    {
+      "id": "friend_ideal",
+      "role": "friend",
+      "kind": "clause",
+      "x": {
+        "seven": "T",
+        "greedJi": "U",
+        "poLu": "U",
+        "lianElegant": "T",
+        "ziCourt": "U",
+        "ziNoAdverse": "U",
+        "ziWild": "U"
+      }
+    }
+  ],
+  "dynamicContract": [
+    {
+      "nature": "偏现实仍空想",
+      "env": "庚申交友同巨忌及羊陀",
+      "claims": [
+        "情感挫折",
+        "得力下属离去",
+        "缺乏助力"
+      ]
+    },
+    {
+      "nature": "理想本质",
+      "env": "庚申交友同巨忌及羊陀",
+      "claims": [
+        "共同苦拼",
+        "共同创造理想目标",
+        "事业争论"
+      ]
+    }
+  ],
+  "manual": [
+    [
+      "actual",
+      "G",
+      "supported"
+    ],
+    [
+      "actual",
+      "P",
+      "supported"
+    ],
+    [
+      "actual",
+      "ZI",
+      "not_applicable"
+    ],
+    [
+      "ming_court",
+      "ZI",
+      "supported"
+    ],
+    [
+      "ming_wild",
+      "ZF",
+      "supported"
+    ],
+    [
+      "friend_court",
+      "ZI",
+      "not_applicable"
+    ],
+    [
+      "friend_wild",
+      "ZF",
+      "not_applicable"
+    ],
+    [
+      "ming_independent",
+      "G",
+      "supported"
+    ],
+    [
+      "ming_independent",
+      "P",
+      "supported"
+    ],
+    [
+      "ming_independent",
+      "ZI",
+      "supported"
+    ],
+    [
+      "friend_ideal",
+      "L",
+      "supported"
+    ]
+  ],
+  "note": "手工源合同回放，不独立评审。friend_court/wild为宫职适用性反例，不是假装改造真实命盘。原局现实/空想到交友具体态度的机制只保留作者解说，不由单条星性推导。"
+}
