@@ -1,0 +1,66 @@
+{
+  "experiment": "E144",
+  "input_commit": "4dac6fdc65f2d17c1c03b3d46c774eb075d33726",
+  "criteria_blob": "6a62426869d6d830579001aca897e56ad848cc97",
+  "checkpoint": "s9/E144_first_fault.mjs",
+  "initial_blob": "f76afa5cd38ea55097b6d571dd2d2a1fe4453663",
+  "first_run": {
+    "checks": 888,
+    "passed": 888,
+    "legacy": 143
+  },
+  "actual_first_fault": {
+    "input": "E142_fixture.json bases.ziWeak (complete observed rows)",
+    "edits": [
+      {
+        "id": "meaning",
+        "edit": "TL_WEAK.meaning='保证通过'",
+        "actualChanged": true,
+        "initialAuditPass": true
+      },
+      {
+        "id": "star_sites",
+        "edit": "physical.stars[0].sites=[0]",
+        "actualChanged": true,
+        "initialAuditPass": true
+      },
+      {
+        "id": "next",
+        "edit": "nextClaim=[{type:'fixed_star_placement',name:'文曲'}]",
+        "actualChanged": true,
+        "initialAuditPass": true
+      },
+      {
+        "id": "general_evidence",
+        "edit": "TL_GENERAL.evidence=evidence.slice(0,1)",
+        "actualChanged": true,
+        "initialAuditPass": true
+      }
+    ],
+    "cause": "初版仅核对理由编号集合、候选时支与域内状态；未核文案、精确位置及后续动作，未逐证核独立一般理由。"
+  },
+  "first_patch": {
+    "blob": "ed33b999cfcb97dfd0c3c4c7c0308f8521a7f5d8",
+    "checks": 907,
+    "passed": 907,
+    "attacks": 17,
+    "detected": 17
+  },
+  "final": {
+    "code_blob": "43eceb0597e69a1fe130ff6eabe9478837014e69",
+    "result_blob": "4a5796888335b413d4422f97678c075434d14b9c",
+    "checks": 917,
+    "passed": 917,
+    "attacks": 23,
+    "detected": 23,
+    "exactFirstFaultReplays": 4,
+    "detectedFirstFaultReplays": 4,
+    "repeatEqual": true
+  },
+  "runtime": "Code Mode V8 actual evaluation of pinned answer_audit.mjs, partial_judgment.mjs and shared_hour.mjs with named import/export adaptation; no native Node CLI or whole repository CI executed",
+  "command": "node s9/run.mjs --shared-hour --check --emit",
+  "limits": [
+    "E143 result archive and report checked; separate attempted full E143 V8 replay hit connector per-call limit and was not completed. E142 actual replay 143/143. E143 code unchanged.",
+    "No real birth date, no real-life outcomes, no independent semantic or expert labels."
+  ]
+}
