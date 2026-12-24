@@ -38,7 +38,7 @@ export function applyEvent(ledger,event){
 }
 
 export function activeEvidence(ledger,scope){
- const active=new Map(ledger.entries.filter(e=>e.active).map(e=>[e.record.id,e.record]));
+ const active=new Map(ledger.entries.filter(e=>e.active).map(e=>[e.record.id,e.record]).sort(([a],[b])=>a<b?-1:a>b?1:0));
  const rowRecords=[...active.values()].filter(r=>r.type==="row"&&r.row.layer===scope.layer&&r.row.period===scope.period);
  const closureRecords=[...active.values()].filter(r=>r.type==="closure"&&r.layer===scope.layer&&r.period===scope.period&&r.dependsOn.every(id=>active.has(id)));
  return {rowRecords,closureRecords,rows:rowRecords.map(r=>r.row),closed:[...new Set(closureRecords.map(r=>r.key))]};
