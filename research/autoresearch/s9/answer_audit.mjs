@@ -119,12 +119,14 @@ function matchMeta(c,criteria){
 }
 export function checkAnswer(inp,answer,criteria){
  const p=derive(inp),errors=[],detail=[];
- const expected=p.proofs,actual=all(answer);
+ const expected=p.proofs,actual=all(answer),seen=new Set();
  if(answer.globalConclusion!=="U")errors.push("globalConclusion");
  const wanted=sort(expected.map(x=>x.id)),got=sort(actual.map(x=>x.id));
  if(!eq(wanted,got))errors.push("complete reasons");
  for(const c of actual){
   const e=expected.find(x=>x.id===c.id&&(!inp.annuals||x.factPeriod===c.factPeriod)),bad=matchMeta(c,criteria);
+  const identity=c.id+"|"+(c.factPeriod??"");
+  if(seen.has(identity))bad.push("duplicate reason");seen.add(identity);
   if(!e)bad.push("unsupported reason");
   else {
    if(!eq(keys(c.evidence??[]),e.evidence))bad.push("support rows");
@@ -145,9 +147,13 @@ export function checkAnswer(inp,answer,criteria){
 /** Proposed wrapper: no new claim, only correct scope diagnosis in the new interface. */
 export function auditedAnswer(inp,answer,criteria){
  const verify=checkAnswer(inp,answer,criteria),{gap}=verify;
- const observed=inp.observedSites??[],noAction=gap==="scope_inapplicable"||gap==="semantic_missing"||gap==="missing_target";
+ const observed=inp.observedSites??[],observedComplete=ring.every(s=>observed.includes(s));
+ const noAction=observedComplete||gap==="scope_inapplicable"||gap==="semantic_missing"||gap==="missing_target";
  const next=noAction?null:answer.next??null;
- return {claims:verify.pass?answer.claims:[],limits:verify.pass?answer.limits:[],globalConclusion:"U",gap,observedComplete:observed.length===12,next,verify};
+ // Reject individual unsupported reasons, never erase another valid reason because one is wrong.
+ const actual=all(answer),accepted=new Set(actual.filter((_,i)=>verify.detail[i].errors.length===0));
+ const rejected=verify.detail.filter(x=>x.errors.length);
+ return {claims:answer.claims.filter(c=>accepted.has(c)),limits:answer.limits.filter(c=>accepted.has(c)),rejected,globalConclusion:"U",gap,observedComplete,next,verify};
 }
 export function supplementInputs(f,c){
  const b=copy(f.bases[c.base]),e=c.edit;
@@ -207,7 +213,7 @@ export function strictRecordEqual(a,b){
  if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
  const k=sort(Object.keys(a)),l=sort(Object.keys(b));return k.length===l.length&&k.every((x,i)=>x===l[i]&&strictRecordEqual(a[x],b[x]));
 }
-export function scoreAudit({old137,old138,old139,raw137,raw138,raw139,fixture,criteria,solveQuestion,solveYears,solveSupplement,book,timebook,table,replayEvidence}){
+export function scoreAudit({old137,old138,old139,raw137,raw138,raw139,fixture,criteria,solveQuestion,solveYears,solveSupplement,book,timebook,table}){
  const checks=[],check=(id,p,detail)=>checks.push({id,pass:!!p,...(detail===undefined?{}:{detail})});
  const records=[],badBase=[],samples=[],allAnswers=[];
  for(const [set,rows] of [["E137",raw137.runs],["E138",raw138.runs]]){
@@ -269,6 +275,28 @@ export function scoreAudit({old137,old138,old139,raw137,raw138,raw139,fixture,cr
   const answer=solveYears({...inp,rulebook:book,timebook:t,table});
   real.push({set:"E138",field,received:all(answer).find(x=>x.id==="C_K_PREP")?.[field],detected:!checkAnswer(inp,answer,criteria).pass});
  }
+ // Exercise real E139 rule-table source mutation on an observed source projection.
+ {
+  const inp=supplementInputs(fixture,fixture.cases.find(c=>c.id==="A_year_fin")),b=copy(book);
+  b.rules.find(x=>x.id==="Y_CL").source="wrong_source";
+  const answer=solveSupplement({...inp,observedSites:ring,rulebook:b});
+  real.push({set:"E139",field:"source",received:all(answer).find(x=>x.id==="Y_CL_STRUCTURE")?.source,detected:!checkAnswer({...inp,observedSites:ring},answer,criteria).pass});
+ }
+ const fig=raw137.runs.find(x=>x.id==="fig_recognition").inputs;
+ const good=solveQuestion({...fig,rulebook:book}),bad=copy(good);
+ bad.claims.find(c=>c.id==="Q_L").source="wrong_page";
+ const clean=auditedAnswer(fig,good,criteria),filtered=auditedAnswer(fig,bad,criteria);
+ const removed={...fig,rows:fig.rows.filter(r=>!(r.layer==="P"&&r.name==="禄存"&&r.site===6))};
+ const after=auditedAnswer(removed,solveQuestion({...removed,rulebook:book}),criteria);
+ const restore=auditedAnswer(fig,solveQuestion({...fig,rulebook:book}),criteria);
+ const conflict={...fig,rows:fig.rows.concat({chart:fig.chart,layer:"P",period:"fixed",site:6,name:"禄存",source:"synthetic contrary proof",value:"F"})};
+ const contradicted=auditedAnswer(conflict,solveQuestion({...conflict,rulebook:book}),criteria);
+ const duplicated=copy(good);duplicated.claims.push(copy(duplicated.claims[0]));
+ const duplicateCheck=auditedAnswer(fig,duplicated,criteria);
+ const selective={before:clean.claims.map(c=>c.id),corrupt:filtered.claims.map(c=>c.id),rejected:filtered.rejected,after:after.claims.map(c=>c.id),restored:restore.claims.map(c=>c.id),conflict:contradicted.claims.map(c=>c.id),conflictGap:contradicted.gap,duplicate:duplicateCheck.claims.map(c=>c.id),duplicateRejected:duplicateCheck.rejected};
+ check("individual bad reason does not erase valid other",eq(selective.corrupt,["W_K"])&&selective.rejected.some(x=>x.id==="Q_L"),selective);
+ check("raw fact withdrawal, conflict and restoration",eq(selective.after,["W_K"])&&eq(selective.conflict,["W_K"])&&selective.conflictGap==="conflict"&&eq(selective.before,selective.restored)&&after.verify.pass&&contradicted.verify.pass,selective);
+ check("duplicate reasons do not multiply support",eq(selective.duplicate,selective.before)&&selective.duplicateRejected.some(x=>x.errors.includes("duplicate reason")),selective.duplicateRejected);
  const base=supplementInputs(fixture,fixture.cases.find(c=>c.id==="A_year_fin")),whole={...base,observedSites:ring,question:{...base.question,goal:"exam",role:"life"}};
  const testScope=role=>{
   const inp={...whole,question:{...whole.question,role}};
@@ -283,20 +311,22 @@ export function scoreAudit({old137,old138,old139,raw137,raw138,raw139,fixture,cr
  const minMatches=minimum.cases.map((x,i)=>({id:x.id,pass:x.minimum===fixture.cases[i].expected.min&&eq(x.full,old139.runs[i].adaptive.final)&&eq(x.minimal,old139.runs[i].minimal)&&eq(x.deletion,old139.runs[i].deletion)&&eq(x.rowDeletion,old139.runs[i].rowDeletion)}));
  check("minimum independent from expected",minInvariance.every(x=>x.pass),minInvariance);
  check("minimum and deletions vs historical",minMatches.every(x=>x.pass),minMatches.filter(x=>!x.pass));
- const native=replayEvidence??[];
- if(!replayEvidence)for(const [id,raw,old] of [["E137",raw137,old137],["E138",raw138,old138]]){
-  const test=(name,f)=>{let pass=false;try{pass=f()}catch{pass=false}native.push({id,name,pass})};
-  test("exact scoped record",()=>strictRecordEqual(replayRecord(raw,id),old));
-  test("wrong value rejected",()=>{const x=replayRecord(raw,id);x.runs[0].id="wrong";return !strictRecordEqual(x,old)});
-  test("wrong key removed rejected",()=>{const x=replayRecord(raw,id);delete x.runs[0].id;return !strictRecordEqual(x,old)});
-  test("extra undefined rejected",()=>{const x={...raw,unexpected:undefined};try{replayRecord(x,id);return false}catch{return true}});
-  test("wrong-path undefined rejected",()=>{const x={...raw,runs:[...raw.runs]};x.runs[0]={...x.runs[0],unexpected:undefined};try{replayRecord(x,id);return false}catch{return true}});
-  test("expected own missing rejected",()=>{const x={...raw,runs:[...raw.runs]},i=id==="E137"?19:35;x.runs[i]={...x.runs[i]};if(id==="E137"){x.runs[i].question={...x.runs[i].question};delete x.runs[i].question.goal}else{x.runs[i].inputs={...x.runs[i].inputs};delete x.runs[i].inputs.chart}try{replayRecord(x,id);return false}catch{return true}});
- }
- check("scoped replay contracts",native.every(x=>x.pass),native.filter(x=>!x.pass));
  check("all baseline claims independently verified",badBase.length===0,badBase);
  check("mutations detected",mutations.every(x=>x.changed&&x.detected),mutations.filter(x=>!x.detected||!x.changed));
  check("controls preserved",controls.every(x=>x.pass),controls.filter(x=>!x.pass));
  check("real rulebook mutation received and detected",real.every(x=>x.received==="wrong_"+x.field&&x.detected),real);
- return {experiment:"E140",summary:{baseline:records.length,baselinePass:records.filter(x=>x.pass).length,nonempty:pos.length,claimItems:pos.reduce((n,x)=>n+all(x.answer).length,0),uniqueClaims:samples.length,mutations:mutations.length,detected:mutations.filter(x=>x.detected).length,idOnly:mutations.filter(x=>x.oldIdDetect).length,metadataOnly:mutations.filter(x=>x.metadataOnlyDetect).length,controls:controls.length,controlsPass:controls.filter(x=>x.pass).length,actualRuleMutations:real.length,actualRuleDetected:real.filter(x=>x.detected).length,minima:{subsets:minimum.subsets,defined:minimum.defined,minCost:minimum.minCost,deletions:minimum.deletions,rowDeletions:minimum.rowDeletions,rowChanged:minimum.rowChanged}},records,badBase,mutations,controls,real,minimum,minInvariance,minMatches,native,rolePair,checks};
+ return {experiment:"E140",summary:{baseline:records.length,baselinePass:records.filter(x=>x.pass).length,nonempty:pos.length,claimItems:pos.reduce((n,x)=>n+all(x.answer).length,0),uniqueClaims:samples.length,mutations:mutations.length,detected:mutations.filter(x=>x.detected).length,idOnly:mutations.filter(x=>x.oldIdDetect).length,metadataOnly:mutations.filter(x=>x.metadataOnlyDetect).length,controls:controls.length,controlsPass:controls.filter(x=>x.pass).length,actualRuleMutations:real.length,actualRuleDetected:real.filter(x=>x.detected).length,minima:{subsets:minimum.subsets,defined:minimum.defined,minCost:minimum.minCost,deletions:minimum.deletions,rowDeletions:minimum.rowDeletions,rowChanged:minimum.rowChanged}},records,badBase,mutations,controls,real,minimum,minInvariance,minMatches,rolePair,selective,checks};
+}
+
+/** Recompute each old raw record exception, without an injectable evidence parameter. */
+export function auditReplay(id,raw,old){
+ const checks=[],test=(name,f)=>{let pass=false;try{pass=f()}catch{pass=false}checks.push({name,pass})};
+ test("old_raw_not_strict_equal",()=>!strictRecordEqual(raw,old));
+ test("exact scoped record",()=>strictRecordEqual(replayRecord(raw,id),old));
+ test("wrong value",()=>{const x=replayRecord(raw,id);x.runs[0].id="wrong";return !strictRecordEqual(x,old)});
+ test("wrong key removed",()=>{const x=replayRecord(raw,id);delete x.runs[0].id;return !strictRecordEqual(x,old)});
+ test("extra undefined",()=>{try{replayRecord({...raw,unexpected:undefined},id);return false}catch{return true}});
+ test("wrong path undefined",()=>{const x={...raw,runs:[...raw.runs]};x.runs[0]={...x.runs[0],unexpected:undefined};try{replayRecord(x,id);return false}catch{return true}});
+ test("expected own missing",()=>{const x={...raw,runs:[...raw.runs]},i=id==="E137"?19:35;x.runs[i]={...x.runs[i]};if(id==="E137"){x.runs[i].question={...x.runs[i].question};delete x.runs[i].question.goal}else{x.runs[i].inputs={...x.runs[i].inputs};delete x.runs[i].inputs.chart}try{replayRecord(x,id);return false}catch{return true}});
+ return {experiment:id,checks,oldChecks:raw.checks.length,oldPassed:raw.checks.filter(x=>x.pass).length};
 }
