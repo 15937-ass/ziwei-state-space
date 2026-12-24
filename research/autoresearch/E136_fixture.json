@@ -317,7 +317,7 @@
       "fortune_ji": "U",
       "fortune_lu": "U",
       "fortune_pair": "U",
-      "fortune_wenfu": "U"
+      "fortune_wenfu": "T"
     },
     "life": {
       "life_main": "T",
@@ -331,7 +331,7 @@
       "fortune_ji": "U",
       "fortune_lu": "U",
       "fortune_pair": "U",
-      "fortune_wenfu": "U"
+      "fortune_wenfu": "T"
     },
     "full": {
       "life_main": "T",
@@ -429,7 +429,7 @@
           "fortune_ji": "U",
           "fortune_lu": "U",
           "fortune_pair": "U",
-          "fortune_wenfu": "U"
+          "fortune_wenfu": "T"
         }
       },
       {
@@ -601,8 +601,139 @@
           "fortune_pair": "T",
           "fortune_wenfu": "T"
         }
+      },
+      {
+        "id": "wrong_layer_ji",
+        "omit": [],
+        "retag": [
+          {
+            "name": "贪狼化忌",
+            "layer": "Y",
+            "period": "Y1"
+          }
+        ],
+        "final": {
+          "life_main": "T",
+          "life_ke": "T",
+          "life_lu": "T",
+          "life_wen": "T",
+          "life_fu": "T",
+          "life_pattern": "T",
+          "life_pair": "T",
+          "fortune_main": "T",
+          "fortune_ji": "U",
+          "fortune_lu": "T",
+          "fortune_pair": "T",
+          "fortune_wenfu": "T"
+        }
+      },
+      {
+        "id": "wrong_layer_ke",
+        "omit": [],
+        "retag": [
+          {
+            "name": "武曲化科",
+            "layer": "D",
+            "period": "D1"
+          }
+        ],
+        "final": {
+          "life_main": "T",
+          "life_ke": "U",
+          "life_lu": "T",
+          "life_wen": "T",
+          "life_fu": "T",
+          "life_pattern": "U",
+          "life_pair": "T",
+          "fortune_main": "T",
+          "fortune_ji": "T",
+          "fortune_lu": "T",
+          "fortune_pair": "T",
+          "fortune_wenfu": "T"
+        }
+      },
+      {
+        "id": "missing_active_link",
+        "omit": [],
+        "retag": [],
+        "hideAnchor": "activeDecade",
+        "final": {
+          "life_main": "T",
+          "life_ke": "T",
+          "life_lu": "U",
+          "life_wen": "T",
+          "life_fu": "T",
+          "life_pattern": "U",
+          "life_pair": "T",
+          "fortune_main": "T",
+          "fortune_ji": "U",
+          "fortune_lu": "T",
+          "fortune_pair": "T",
+          "fortune_wenfu": "T"
+        }
+      },
+      {
+        "id": "missing_annual_root",
+        "omit": [],
+        "retag": [],
+        "hideAnchor": "annual",
+        "final": {
+          "life_main": "U",
+          "life_ke": "U",
+          "life_lu": "U",
+          "life_wen": "U",
+          "life_fu": "U",
+          "life_pattern": "U",
+          "life_pair": "U",
+          "fortune_main": "U",
+          "fortune_ji": "U",
+          "fortune_lu": "U",
+          "fortune_pair": "U",
+          "fortune_wenfu": "U"
+        },
+        "noRoot": true
+      },
+      {
+        "id": "wrong_annual_anchor_period",
+        "omit": [],
+        "retag": [],
+        "anchorPatch": {
+          "annual": {
+            "period": "Y2"
+          }
+        },
+        "final": {
+          "life_main": "U",
+          "life_ke": "U",
+          "life_lu": "U",
+          "life_wen": "U",
+          "life_fu": "U",
+          "life_pattern": "U",
+          "life_pair": "U",
+          "fortune_main": "U",
+          "fortune_ji": "U",
+          "fortune_lu": "U",
+          "fortune_pair": "U",
+          "fortune_wenfu": "U"
+        },
+        "noRoot": true
       }
-    ]
+    ],
+    "afterFortuneState": {
+      "life_main": "T",
+      "life_ke": "T",
+      "life_lu": "T",
+      "life_wen": "T",
+      "life_fu": "T",
+      "life_pattern": "T",
+      "life_pair": "U",
+      "fortune_main": "T",
+      "fortune_ji": "T",
+      "fortune_lu": "T",
+      "fortune_pair": "T",
+      "fortune_wenfu": "T"
+    },
+    "noRootNext": "annual_root"
   },
   "limits": [
     "P=fixed chart placement with unknown natal palace identity; D and Y transformations explicitly tagged",
@@ -610,5 +741,9 @@
     "no author event, predicted result, actual result, or case answer in public inputs",
     "unknown is not false; general ability and occasion-specific interference need independently sourced semantic bridge",
     "same source and known case; no expert or outcome evaluation"
-  ]
+  ],
+  "preimplementationCorrection": {
+    "fromCommit": "38a9a2c14d166f8aacd55e88af990739e50657ac",
+    "reason": "Known 午6、申8 raw companion rows are in both area(0) and area(2). Before any solver execution correct initial, after-life, and hide-fortune oracle: fortune_wenfu already T. Do not hide known shared evidence or inflate observation gain. Added actual layer retag and missing anchors controls before running."
+  }
 }
