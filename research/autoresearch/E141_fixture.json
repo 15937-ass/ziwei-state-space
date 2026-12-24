@@ -1284,6 +1284,219 @@
         }
       },
       "links": []
+    },
+    "direct": {
+      "chart": "A",
+      "anchors": {
+        "natal": {
+          "layer": "N",
+          "period": "N1",
+          "root": 1,
+          "stem": "丙",
+          "chart": "A",
+          "source": "upper49 natal root"
+        },
+        "decade": {
+          "layer": "D",
+          "period": "D1",
+          "root": 3,
+          "stem": "辛",
+          "chart": "A",
+          "source": "upper49 辛卯"
+        },
+        "annual": {
+          "layer": "Y",
+          "period": "Y1",
+          "root": 7,
+          "stem": "己",
+          "chart": "A",
+          "source": "upper49 己未"
+        }
+      },
+      "links": [
+        {
+          "layer": "Y",
+          "period": "Y1",
+          "role": "finance",
+          "view": 3,
+          "sourceSite": 9,
+          "source": "upper49 借入原始位置+E125 anchor",
+          "chart": "A"
+        }
+      ],
+      "cells": {
+        "1": {
+          "site": 1,
+          "chart": "A",
+          "occupancy": "empty",
+          "occupancySource": "upper49 丑命无正曜",
+          "payload": "partial",
+          "rows": []
+        },
+        "3": {
+          "site": 3,
+          "chart": "A",
+          "occupancy": "empty",
+          "occupancySource": "upper49 己未年财借入阳梁（明确借入的前提）",
+          "payload": "partial",
+          "rows": []
+        },
+        "5": {
+          "site": 5,
+          "chart": "A",
+          "occupancy": "occupied",
+          "occupancySource": "upper49 raw positive major",
+          "payload": "partial",
+          "rows": [
+            {
+              "layer": "P",
+              "period": "fixed",
+              "name": "文昌",
+              "site": 5,
+              "source": "p49 raw 文昌",
+              "value": "T",
+              "chart": "A",
+              "marks": []
+            },
+            {
+              "layer": "P",
+              "period": "fixed",
+              "name": "禄存",
+              "site": 5,
+              "source": "upper49 原局事业宫+N1 anchor",
+              "value": "T",
+              "chart": "A",
+              "marks": []
+            },
+            {
+              "layer": "P",
+              "period": "fixed",
+              "name": "太阴",
+              "site": 5,
+              "source": "p49 raw 太阴",
+              "value": "T",
+              "chart": "A",
+              "marks": []
+            }
+          ]
+        },
+        "7": {
+          "site": 7,
+          "chart": "A",
+          "occupancy": "occupied",
+          "occupancySource": "upper49 raw positive major",
+          "payload": "partial",
+          "rows": [
+            {
+              "layer": "P",
+              "period": "fixed",
+              "name": "天同",
+              "site": 7,
+              "source": "p49 raw 天同",
+              "value": "T",
+              "chart": "A",
+              "marks": []
+            },
+            {
+              "layer": "P",
+              "period": "fixed",
+              "name": "巨门",
+              "site": 7,
+              "source": "p49 raw 巨门",
+              "value": "T",
+              "chart": "A",
+              "marks": []
+            }
+          ]
+        },
+        "9": {
+          "site": 9,
+          "chart": "A",
+          "occupancy": "occupied",
+          "occupancySource": "upper49 raw positive major",
+          "payload": "partial",
+          "rows": [
+            {
+              "layer": "P",
+              "period": "fixed",
+              "name": "太阳",
+              "site": 9,
+              "source": "p49 raw 太阳",
+              "value": "T",
+              "chart": "A",
+              "marks": []
+            },
+            {
+              "layer": "P",
+              "period": "fixed",
+              "name": "天梁",
+              "site": 9,
+              "source": "p49 raw 天梁",
+              "value": "T",
+              "chart": "A",
+              "marks": []
+            },
+            {
+              "layer": "P",
+              "period": "fixed",
+              "name": "文曲",
+              "site": 9,
+              "source": "p49 raw 文曲",
+              "value": "T",
+              "chart": "A",
+              "marks": []
+            }
+          ]
+        },
+        "11": {
+          "site": 11,
+          "chart": "A",
+          "occupancy": "occupied",
+          "occupancySource": "upper49 directly states 天机在亥安坐财帛宫 (辛卯大限)",
+          "payload": "partial",
+          "rows": [
+            {
+              "chart": "A",
+              "layer": "P",
+              "period": "fixed",
+              "site": 11,
+              "name": "天机",
+              "source": "upper49 direct 天机在亥",
+              "value": "T",
+              "marks": []
+            }
+          ]
+        }
+      },
+      "overlays": [
+        {
+          "layer": "D",
+          "period": "D1",
+          "name": "文昌化忌",
+          "site": 5,
+          "source": "upper49 辛卯文昌忌",
+          "value": "T",
+          "chart": "A"
+        },
+        {
+          "layer": "Y",
+          "period": "Y1",
+          "name": "文曲化忌",
+          "site": 9,
+          "source": "upper49 己未文曲忌",
+          "value": "T",
+          "chart": "A"
+        },
+        {
+          "layer": "Y",
+          "period": "Y1",
+          "name": "流昌",
+          "site": 9,
+          "source": "upper49 同度流昌",
+          "value": "T",
+          "chart": "A"
+        }
+      ]
     }
   },
   "cases": [
@@ -2179,7 +2392,47 @@
         "status": "T",
         "unique": null
       }
+    },
+    {
+      "id": "A_year_direct_page",
+      "base": "direct",
+      "question": {
+        "goal": "target",
+        "layer": "Y",
+        "role": "finance",
+        "period": "Y1",
+        "topic": "sunbeam_chang_lu"
+      },
+      "visible": [
+        9,
+        7,
+        3,
+        5
+      ],
+      "edit": {},
+      "expected": {
+        "sites": [
+          3,
+          7,
+          11,
+          9
+        ],
+        "borrow": [
+          [
+            3,
+            9
+          ]
+        ],
+        "status": "F",
+        "unique": 6
+      }
     }
   ],
-  "preimplementationClarification": "Initial visible fixed 文昌/禄存 source site 巳 supplied equally for annual-finance scope comparison, so negative permitted-position claim can be verified without using hidden rows. This is a pre-implementation clarification, not a change of expected answers. Missing/withdrawn facts remain unknown. The occupied-vs-empty figure variant is a local logical contrast (not a generated whole chart)."
+  "preimplementationClarification": "Initial visible fixed 文昌/禄存 source site 巳 supplied equally for annual-finance scope comparison, so negative permitted-position claim can be verified without using hidden rows. This is a pre-implementation clarification, not a change of expected answers. Missing/withdrawn facts remain unknown. The occupied-vs-empty figure variant is a local logical contrast (not a generated whole chart).",
+  "sourceCorrection": {
+    "stage": "after initial 26-case run, before this added case implementation or scoring",
+    "original": "E139 masked raw subset had no 亥 row; first freeze preserved this subset and conditional E045 completion.",
+    "observation": "150dpi crop of upper printed49 explicitly gives 天机在亥安坐财帛宫时 and 辛卯大限. PDF26 printed50 continuation reviewed; outcome and later topic excluded.",
+    "decision": "original 26 expectations unchanged; add direct-page 亥天机 as separate 27th probe, same expected scope exclusion as conditional completion; no longer describe missing 亥 as source limitation, only E139 transcription/observation subset."
+  }
 }
