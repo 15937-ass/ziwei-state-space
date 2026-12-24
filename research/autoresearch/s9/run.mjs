@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--temporal')) {
+if(process.argv.includes('--answer')) {
+ await import('./run_answer.mjs');
+} else if(process.argv.includes('--temporal')) {
  await import('./run_temporal.mjs');
 } else if(process.argv.includes('--strategy')) {
  await import('./run_strategy.mjs');
