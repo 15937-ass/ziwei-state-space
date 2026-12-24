@@ -1,0 +1,1411 @@
+{
+  "experiment": "E133",
+  "input_commit": "f150eaa8f1c7c9b2dbe55d348b10378a09513541",
+  "validated_checkpoint": "5d9d2ccee493aeb586c68d876548d3abd0172edd",
+  "first_checkpoint": "916450f944b215b8dc20e13bba5e34c4f58b713f",
+  "cli": {
+    "node": "v22.16.0",
+    "commands": [
+      "node s9/run_strategy.mjs --emit > e133-node-result.json",
+      "git hash-object e133-node-result.json",
+      "node s9/run_strategy.mjs --check",
+      "node s9/run.mjs --check",
+      "node s9/run.mjs --lifecycle --check",
+      "node s9/run.mjs --strategy --check",
+      "node s9/run.mjs --strategy --emit > e133-common-result.json",
+      "cmp e133-common-result.json E133.json"
+    ],
+    "checkedBlobs": {
+      "E133.json": "9c8fcf988d4d462eadb4e61367218ba87248aa85",
+      "s9/strategy.mjs": "82cf335e7ae5f3555e13bbae0f9bb864455957ad",
+      "s9/run_strategy.mjs": "efeaca5d127655aa6e8eb3c0fa7d41ded2a86b28",
+      "s9/run.mjs": "94e1049d1dcf57c6b454bc98b8901dd6c82c466b",
+      "s9/core.mjs": "2cd5a00cd8b943e83c70dd655e19546ebe35d83f",
+      "s9/adapters.mjs": "117596e83ff0750521cee62abf957bac54147481",
+      "s9/lifecycle.mjs": "eac38792978b033af5663630df29939bb2831fbc",
+      "E132.json": "efd9df297a8bf70937198b4d46d5b3da716aad7b"
+    },
+    "resultBytes": 206429,
+    "allChecksPassed": true,
+    "transport": "沿用E131/E132经验证投影副本；E128输入按连接器原rules/actions/probes字段和旧summary四字段投影。首次本地运行因旧投影缺E121/E122 orders报TypeError，补原字段后复跑。两个新增模块逐字Git blob核验，实际Node生成的完整结果与远端E133.json blob完全相同；以经核验输出作check比较对象。不是完整仓库克隆。"
+  },
+  "groups": {
+    "total": 17,
+    "eligible": 1,
+    "excluded": [
+      {
+        "topic": "career",
+        "mode": "full",
+        "goal": "all",
+        "ids": [
+          "career_0_full_all"
+        ],
+        "visible": {
+          "primary": "T",
+          "ziwu": "T",
+          "purpleGate": "U",
+          "good": "U",
+          "aux": "U",
+          "pairs": "U",
+          "wu": "U",
+          "clean": "U",
+          "purple": "U",
+          "malefic": "U",
+          "tanJi": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "career",
+        "mode": "full",
+        "goal": "narrow",
+        "ids": [
+          "career_0_full_narrow"
+        ],
+        "visible": {
+          "primary": "T",
+          "ziwu": "T",
+          "purpleGate": "U",
+          "good": "U",
+          "aux": "U",
+          "pairs": "U",
+          "wu": "U",
+          "clean": "U",
+          "purple": "U",
+          "malefic": "U",
+          "tanJi": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "career",
+        "mode": "partial",
+        "goal": "all",
+        "ids": [
+          "career_0_partial_all"
+        ],
+        "visible": {
+          "primary": "T",
+          "ziwu": "T",
+          "purpleGate": "T",
+          "good": "U",
+          "aux": "U",
+          "pairs": "U",
+          "wu": "U",
+          "clean": "U",
+          "purple": "U",
+          "malefic": "U",
+          "tanJi": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "career",
+        "mode": "partial",
+        "goal": "narrow",
+        "ids": [
+          "career_0_partial_narrow"
+        ],
+        "visible": {
+          "primary": "T",
+          "ziwu": "T",
+          "purpleGate": "T",
+          "good": "U",
+          "aux": "U",
+          "pairs": "U",
+          "wu": "U",
+          "clean": "U",
+          "purple": "U",
+          "malefic": "U",
+          "tanJi": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "career",
+        "mode": "full",
+        "goal": "all",
+        "ids": [
+          "career_1_full_all"
+        ],
+        "visible": {
+          "primary": "T",
+          "ziwu": "F",
+          "purpleGate": "U",
+          "good": "U",
+          "aux": "U",
+          "pairs": "U",
+          "wu": "U",
+          "clean": "U",
+          "purple": "U",
+          "malefic": "U",
+          "tanJi": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "career",
+        "mode": "full",
+        "goal": "narrow",
+        "ids": [
+          "career_1_full_narrow"
+        ],
+        "visible": {
+          "primary": "T",
+          "ziwu": "F",
+          "purpleGate": "U",
+          "good": "U",
+          "aux": "U",
+          "pairs": "U",
+          "wu": "U",
+          "clean": "U",
+          "purple": "U",
+          "malefic": "U",
+          "tanJi": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "career",
+        "mode": "partial",
+        "goal": "all",
+        "ids": [
+          "career_1_partial_all"
+        ],
+        "visible": {
+          "primary": "T",
+          "ziwu": "F",
+          "purpleGate": "T",
+          "good": "U",
+          "aux": "U",
+          "pairs": "U",
+          "wu": "U",
+          "clean": "U",
+          "purple": "U",
+          "malefic": "U",
+          "tanJi": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "career",
+        "mode": "partial",
+        "goal": "narrow",
+        "ids": [
+          "career_1_partial_narrow"
+        ],
+        "visible": {
+          "primary": "T",
+          "ziwu": "F",
+          "purpleGate": "T",
+          "good": "U",
+          "aux": "U",
+          "pairs": "U",
+          "wu": "U",
+          "clean": "U",
+          "purple": "U",
+          "malefic": "U",
+          "tanJi": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "finance",
+        "mode": "single_auspicious",
+        "goal": "all",
+        "ids": [
+          "finance_0_single_auspicious_all"
+        ],
+        "visible": {
+          "xiang": "T",
+          "liang": "F",
+          "sihai": "T",
+          "opposite_wupo": "U",
+          "wu_trans": "U",
+          "auspicious": "U",
+          "luma": "U",
+          "opposite_tiantong": "U",
+          "same_horse": "U",
+          "firebell_flank": "U",
+          "heavy_adverse": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "finance",
+        "mode": "single_auspicious",
+        "goal": "accumulation",
+        "ids": [
+          "finance_0_single_auspicious_accumulation"
+        ],
+        "visible": {
+          "xiang": "T",
+          "liang": "F",
+          "sihai": "T",
+          "opposite_wupo": "U",
+          "wu_trans": "U",
+          "auspicious": "U",
+          "luma": "U",
+          "opposite_tiantong": "U",
+          "same_horse": "U",
+          "firebell_flank": "U",
+          "heavy_adverse": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "finance",
+        "mode": "unresolved_threshold",
+        "goal": "all",
+        "ids": [
+          "finance_0_unresolved_threshold_all"
+        ],
+        "visible": {
+          "xiang": "T",
+          "liang": "F",
+          "sihai": "T",
+          "opposite_wupo": "U",
+          "wu_trans": "U",
+          "auspicious": "U",
+          "luma": "U",
+          "opposite_tiantong": "U",
+          "same_horse": "U",
+          "firebell_flank": "U",
+          "heavy_adverse": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "finance",
+        "mode": "unresolved_threshold",
+        "goal": "accumulation",
+        "ids": [
+          "finance_0_unresolved_threshold_accumulation"
+        ],
+        "visible": {
+          "xiang": "T",
+          "liang": "F",
+          "sihai": "T",
+          "opposite_wupo": "U",
+          "wu_trans": "U",
+          "auspicious": "U",
+          "luma": "U",
+          "opposite_tiantong": "U",
+          "same_horse": "U",
+          "firebell_flank": "U",
+          "heavy_adverse": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "finance",
+        "mode": "single_auspicious",
+        "goal": "all",
+        "ids": [
+          "finance_1_single_auspicious_all"
+        ],
+        "visible": {
+          "xiang": "F",
+          "liang": "T",
+          "sihai": "T",
+          "opposite_wupo": "U",
+          "wu_trans": "U",
+          "auspicious": "U",
+          "luma": "U",
+          "opposite_tiantong": "U",
+          "same_horse": "U",
+          "firebell_flank": "U",
+          "heavy_adverse": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "finance",
+        "mode": "single_auspicious",
+        "goal": "accumulation",
+        "ids": [
+          "finance_1_single_auspicious_accumulation"
+        ],
+        "visible": {
+          "xiang": "F",
+          "liang": "T",
+          "sihai": "T",
+          "opposite_wupo": "U",
+          "wu_trans": "U",
+          "auspicious": "U",
+          "luma": "U",
+          "opposite_tiantong": "U",
+          "same_horse": "U",
+          "firebell_flank": "U",
+          "heavy_adverse": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "finance",
+        "mode": "unresolved_threshold",
+        "goal": "all",
+        "ids": [
+          "finance_1_unresolved_threshold_all"
+        ],
+        "visible": {
+          "xiang": "F",
+          "liang": "T",
+          "sihai": "T",
+          "opposite_wupo": "U",
+          "wu_trans": "U",
+          "auspicious": "U",
+          "luma": "U",
+          "opposite_tiantong": "U",
+          "same_horse": "U",
+          "firebell_flank": "U",
+          "heavy_adverse": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      },
+      {
+        "topic": "finance",
+        "mode": "unresolved_threshold",
+        "goal": "accumulation",
+        "ids": [
+          "finance_1_unresolved_threshold_accumulation"
+        ],
+        "visible": {
+          "xiang": "F",
+          "liang": "T",
+          "sihai": "T",
+          "opposite_wupo": "U",
+          "wu_trans": "U",
+          "auspicious": "U",
+          "luma": "U",
+          "opposite_tiantong": "U",
+          "same_horse": "U",
+          "firebell_flank": "U",
+          "heavy_adverse": "U"
+        },
+        "reason": "no matched initial group",
+        "differing": []
+      }
+    ]
+  },
+  "summary": {
+    "named": [
+      {
+        "id": "author",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 7,
+            "refutations": 23,
+            "missedRefutations": 12,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 45,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.3684210526315789
+          },
+          {
+            "positive": 19,
+            "recall": 15,
+            "refutations": 23,
+            "missedRefutations": 4,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 29,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.7894736842105263
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "global_fixed",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 7,
+            "refutations": 23,
+            "missedRefutations": 12,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 45,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.3684210526315789
+          },
+          {
+            "positive": 19,
+            "recall": 11,
+            "refutations": 23,
+            "missedRefutations": 8,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 37,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.5789473684210527
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "refute_first",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 4,
+            "refutations": 23,
+            "missedRefutations": 13,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 49,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.21052631578947367
+          },
+          {
+            "positive": 19,
+            "recall": 15,
+            "refutations": 23,
+            "missedRefutations": 4,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 29,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.7894736842105263
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "original",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 7,
+            "refutations": 23,
+            "missedRefutations": 12,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 45,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.3684210526315789
+          },
+          {
+            "positive": 19,
+            "recall": 15,
+            "refutations": 23,
+            "missedRefutations": 4,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 29,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.7894736842105263
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "candidate",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 7,
+            "refutations": 23,
+            "missedRefutations": 12,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 45,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.3684210526315789
+          },
+          {
+            "positive": 19,
+            "recall": 15,
+            "refutations": 23,
+            "missedRefutations": 4,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 29,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.7894736842105263
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "id": "C,S,M",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 7,
+            "refutations": 23,
+            "missedRefutations": 12,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 45,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.3684210526315789
+          },
+          {
+            "positive": 19,
+            "recall": 15,
+            "refutations": 23,
+            "missedRefutations": 4,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 29,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.7894736842105263
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "C,M,S",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 7,
+            "refutations": 23,
+            "missedRefutations": 12,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 45,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.3684210526315789
+          },
+          {
+            "positive": 19,
+            "recall": 11,
+            "refutations": 23,
+            "missedRefutations": 8,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 37,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.5789473684210527
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "S,C,M",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 4,
+            "refutations": 23,
+            "missedRefutations": 13,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 49,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.21052631578947367
+          },
+          {
+            "positive": 19,
+            "recall": 15,
+            "refutations": 23,
+            "missedRefutations": 4,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 29,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.7894736842105263
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "S,M,C",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 4,
+            "refutations": 23,
+            "missedRefutations": 13,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 49,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.21052631578947367
+          },
+          {
+            "positive": 19,
+            "recall": 8,
+            "refutations": 23,
+            "missedRefutations": 9,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 1,
+            "missedCoexistence": 1,
+            "pending": 41,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.42105263157894735
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "M,C,S",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 4,
+            "refutations": 23,
+            "missedRefutations": 19,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 55,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.21052631578947367
+          },
+          {
+            "positive": 19,
+            "recall": 11,
+            "refutations": 23,
+            "missedRefutations": 8,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 37,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.5789473684210527
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      },
+      {
+        "id": "M,S,C",
+        "budgets": [
+          {
+            "positive": 19,
+            "recall": 0,
+            "refutations": 23,
+            "missedRefutations": 23,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 63,
+            "cost": 0,
+            "zeroPositive": 0,
+            "ratio": 0
+          },
+          {
+            "positive": 19,
+            "recall": 4,
+            "refutations": 23,
+            "missedRefutations": 19,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 0,
+            "missedCoexistence": 2,
+            "pending": 55,
+            "cost": 9,
+            "zeroPositive": 0,
+            "ratio": 0.21052631578947367
+          },
+          {
+            "positive": 19,
+            "recall": 8,
+            "refutations": 23,
+            "missedRefutations": 9,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 1,
+            "missedCoexistence": 1,
+            "pending": 41,
+            "cost": 18,
+            "zeroPositive": 0,
+            "ratio": 0.42105263157894735
+          },
+          {
+            "positive": 19,
+            "recall": 19,
+            "refutations": 23,
+            "missedRefutations": 0,
+            "strongAssert": 0,
+            "falseBlock": 0,
+            "conflicts": 0,
+            "missedConflicts": 0,
+            "coexistence": 2,
+            "missedCoexistence": 0,
+            "pending": 21,
+            "cost": 27,
+            "zeroPositive": 0,
+            "ratio": 1
+          }
+        ]
+      }
+    ],
+    "best": "C,S,M",
+    "bestSameFirst": "C,S,M",
+    "fork": {
+      "a": "bright_harmony",
+      "b": "dark_harmony",
+      "first": "C",
+      "replies": [
+        "bright",
+        "dark"
+      ],
+      "second": [
+        "M",
+        "S"
+      ],
+      "cost2": [
+        {
+          "positive": 2,
+          "recall": 1,
+          "refutations": 3,
+          "missedRefutations": 0,
+          "strongAssert": 0,
+          "falseBlock": 0,
+          "conflicts": 0,
+          "missedConflicts": 0,
+          "coexistence": 0,
+          "missedCoexistence": 0,
+          "pending": 3
+        },
+        {
+          "positive": 3,
+          "recall": 3,
+          "refutations": 2,
+          "missedRefutations": 0,
+          "strongAssert": 0,
+          "falseBlock": 0,
+          "conflicts": 0,
+          "missedConflicts": 0,
+          "coexistence": 0,
+          "missedCoexistence": 0,
+          "pending": 2
+        }
+      ]
+    },
+    "upper": {
+      "byFirst": [
+        {
+          "first": "C",
+          "branches": [
+            {
+              "reply": "bright",
+              "ids": [
+                "bright_harmony",
+                "bright_isolated_moon"
+              ],
+              "bestRecall": 3,
+              "bestOrders": [
+                [
+                  "C",
+                  "M",
+                  "S"
+                ],
+                [
+                  "C",
+                  "S",
+                  "M"
+                ]
+              ]
+            },
+            {
+              "reply": "dark",
+              "ids": [
+                "dark_harmony",
+                "dark_isolated",
+                "dark_harmony_moon",
+                "dark_isolated_goodmoon",
+                "dark_unknown_s"
+              ],
+              "bestRecall": 11,
+              "bestOrders": [
+                [
+                  "C",
+                  "S",
+                  "M"
+                ]
+              ]
+            },
+            {
+              "reply": "U",
+              "ids": [
+                "unknown_c_harmony",
+                "moon_only"
+              ],
+              "bestRecall": 1,
+              "bestOrders": [
+                [
+                  "C",
+                  "M",
+                  "S"
+                ],
+                [
+                  "C",
+                  "S",
+                  "M"
+                ]
+              ]
+            }
+          ],
+          "recall": 15
+        },
+        {
+          "first": "S",
+          "branches": [
+            {
+              "reply": "harmonious",
+              "ids": [
+                "bright_harmony",
+                "dark_harmony",
+                "dark_harmony_moon",
+                "unknown_c_harmony"
+              ],
+              "bestRecall": 9,
+              "bestOrders": [
+                [
+                  "S",
+                  "C",
+                  "M"
+                ]
+              ]
+            },
+            {
+              "reply": "isolated",
+              "ids": [
+                "dark_isolated",
+                "bright_isolated_moon",
+                "dark_isolated_goodmoon"
+              ],
+              "bestRecall": 5,
+              "bestOrders": [
+                [
+                  "S",
+                  "C",
+                  "M"
+                ]
+              ]
+            },
+            {
+              "reply": "U",
+              "ids": [
+                "dark_unknown_s",
+                "moon_only"
+              ],
+              "bestRecall": 1,
+              "bestOrders": [
+                [
+                  "S",
+                  "C",
+                  "M"
+                ],
+                [
+                  "S",
+                  "M",
+                  "C"
+                ]
+              ]
+            }
+          ],
+          "recall": 15
+        },
+        {
+          "first": "M",
+          "branches": [
+            {
+              "reply": "U",
+              "ids": [
+                "bright_harmony",
+                "dark_harmony",
+                "dark_isolated",
+                "unknown_c_harmony",
+                "dark_unknown_s"
+              ],
+              "bestRecall": 4,
+              "bestOrders": [
+                [
+                  "M",
+                  "C",
+                  "S"
+                ]
+              ]
+            },
+            {
+              "reply": "fallen_ji",
+              "ids": [
+                "bright_isolated_moon",
+                "dark_harmony_moon",
+                "moon_only"
+              ],
+              "bestRecall": 5,
+              "bestOrders": [
+                [
+                  "M",
+                  "C",
+                  "S"
+                ]
+              ]
+            },
+            {
+              "reply": "auspicious",
+              "ids": [
+                "dark_isolated_goodmoon"
+              ],
+              "bestRecall": 2,
+              "bestOrders": [
+                [
+                  "M",
+                  "C",
+                  "S"
+                ]
+              ]
+            }
+          ],
+          "recall": 11
+        }
+      ],
+      "max": 15
+    },
+    "decision": "stop_sorting"
+  },
+  "controls": {
+    "total": 129,
+    "pass": 129,
+    "oldBudgetChecks": 28,
+    "fullAndSafety": 99,
+    "visibleChoice": 2
+  },
+  "limits": [
+    "仅一个可比较开发组，25项派生任务非独立样本；官禄财帛16组单例不计正负效果",
+    "两查指标为抽象复合谓词查询，非实际检索成本",
+    "事后分支上界适用于本组固定回复和菜单，非通用数学上界",
+    "E128性质标签给定，未从原始星位计算；未裁决陀罗异文",
+    "未重读原页、未取得独立监督；未运行Lean、完整CI/check_chat.py"
+  ]
+}

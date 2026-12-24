@@ -22,3 +22,7 @@ openTopic 为历史匿名局部例的适配器，config 只含可见初态、规
 ## E132 证据生命周期（乙）
 
 统一入口保留甲的 `node s9/run.mjs --check`，新增 `node s9/run.mjs --lifecycle --check`（等价 `node s9/run_lifecycle.mjs --check`）；完整结果 `../E132.json`，人工合同 `../E132_fixture.json`，实际运行与哈希 `../E132_validation.json`。旧甲模块未改。应用时从 `lifecycle.mjs` 导入 `rowEntry`、`closureEntry`、`createLedger`、`applyEvent`、`evaluateLedger`、`buildConfig`，以可见位置、规则和读法建配置，逐条传入已观察证据事件。`add` 接 records，`invalidate` 与 `restore` 接 ids；失效记录重发不复活。查询和评分用例的名称、未揭示证据及人工预期不进入核心。闭合为显式范围合同，须提供真实依赖，不得因单个星位推知完备。冲突保留，未知不当否，根是相关证据集合而非最小充分证明。乙验收只表示局部工程修订通过，未有独立命理验证。
+
+## E133 观察策略（丙）
+
+`node s9/run.mjs --strategy --check`（等价 `node s9/run_strategy.mjs --check`）运行同开局分叉、全部固定排列和事后分层上界；结果 `../E133.json`、验证 `../E133_validation.json`。E128复合性质给定，不用此入口自动分类星位。官禄财帛16个单例起点排除；唯一合格组为9探针。候选确实改道但两查仍15/19，事后上界同为15/19，丙裁决停止排序。丁使用固定相关检查。甲、乙冻结模块与旧结果未改。三条统一入口均实际运行通过。

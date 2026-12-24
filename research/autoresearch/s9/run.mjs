@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--lifecycle')) {
+if(process.argv.includes('--strategy')) {
+ await import('./run_strategy.mjs');
+} else if(process.argv.includes('--lifecycle')) {
  await import('./run_lifecycle.mjs');
 } else {
 const names=["E120_fixture.json","E121_fixture.json","E122_fixture.json","E124_fixture.json","E120.json","E121.json","E122.json"];
