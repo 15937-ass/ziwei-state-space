@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {scoreQuestion} from './question_regression.mjs';
+import {scoreYears} from './year_regression.mjs';
+import {scoreSupplement,answerSupplement} from './supplement.mjs';
+import {compactSupplement} from './supplement_report.mjs';
+import {answerQuestion} from './question.mjs';
+import {answerAcrossYears} from './year_applicability.mjs';
+import {scoreAudit,auditReplay,replayRecord,strictRecordEqual} from './answer_audit.mjs';
+const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const criteria=read('E140_criteria.json'),fixture=read('E139_fixture.json'),book=read('s9/E137_rules.json'),timebook=read('s9/E138_time_rules.json'),t=read('E128_fixture.json'),e=read('E100.json');
+const table={stems:t.stems,mutagen:t.mutagen,mutagenSource:'E128 carrier table',flow:e.flowRows,flowSource:'E100 CORR-001'};
+const old137=read('E137.json'),old138=read('E138.json'),old139=read('E139.json');
+const raw137=scoreQuestion(read('E137_fixture.json'),book,read('E136_fixture.json'));
+const raw138=scoreYears(read('E138_fixture.json'),timebook,book,table);
+const raw139=scoreSupplement(fixture,book);
+const replay137=auditReplay('E137',raw137,old137),replay138=auditReplay('E138',raw138,old138);
+const r137=replayRecord(raw137,'E137'),r138=replayRecord(raw138,'E138');
+const result=scoreAudit({old137,old138,old139,raw137:r137,raw138:r138,raw139,fixture,criteria,solveQuestion:answerQuestion,solveYears:answerAcrossYears,solveSupplement:answerSupplement,book,timebook,table});
+if(process.argv.includes('--check')){
+ assert(replay137.checks.every(x=>x.pass)&&replay138.checks.every(x=>x.pass));
+ assert(replay137.oldPassed===328&&replay138.oldPassed===392);
+ assert(strictRecordEqual(replay137,read('E140_replay137.json')));
+ assert(strictRecordEqual(replay138,read('E140_replay138.json')));
+ assert(raw139.checks.every(x=>x.pass)&&raw139.checks.length===207);
+ assert.deepEqual(compactSupplement(raw139),old139);
+ assert(result.checks.every(x=>x.pass));
+ assert(strictRecordEqual(result,read('E140.json')));
+}
+if(process.argv.includes('--emit'))process.stdout.write(JSON.stringify(result)+'\n');
+else console.log(JSON.stringify({summary:result.summary,checks:result.checks,replay137,replay138},null,2));
