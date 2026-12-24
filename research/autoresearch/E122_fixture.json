@@ -1,0 +1,412 @@
+{
+  "input_commit": "b5f3986af48775914c8d97d07bca6932453e37c2",
+  "blobs": {
+    "state.json": "3b2349cb83da20ca4938e50af2c0432849343bab",
+    "E121.json": "8f699526c0ebc487a12cf879e7643a9fa22a526b",
+    "e121.mjs": "4196bb9d083f956d021a856f5a7430040fc4253f",
+    "E120_fixture.json": "d5a31deb930e7c2935434fea76d9c6804586ef18",
+    "LEAD.md": "d3f70a4618987ea43d3dd2a9a0bbcd35bd604e86",
+    "management/2026-12-24_1403.md": "54277074f7c96014362941c66bcb407cf13a80c9"
+  },
+  "sources": {
+    "case": {
+      "sha256": "5bd86e9409e6cc3a04942338ba74f0776bdb4918b30e5f02d573cec0608aed0e",
+      "pages": [
+        14,
+        15,
+        16
+      ]
+    },
+    "deep": {
+      "sha256": "6bddb3cac2e4b4efcf265229cbda22904ab3394aeef832e338ee5939088e5c5c",
+      "pages": [
+        35,
+        44,
+        45
+      ],
+      "printed": [
+        69,
+        70,
+        87,
+        88,
+        89,
+        90
+      ]
+    }
+  },
+  "claims": [
+    "service_mode",
+    "self_start",
+    "effort",
+    "limited_sources",
+    "circulation",
+    "savings",
+    "hard_accumulation",
+    "relative_stability",
+    "volatility",
+    "severe_loss"
+  ],
+  "axes": {
+    "mode": [
+      "service_mode",
+      "self_start"
+    ],
+    "difficulty": [
+      "effort",
+      "limited_sources",
+      "circulation",
+      "relative_stability",
+      "volatility",
+      "severe_loss"
+    ],
+    "accumulation": [
+      "savings",
+      "hard_accumulation"
+    ]
+  },
+  "rules": [
+    {
+      "id": "L",
+      "source": "深造69 禄马交驰资金流通",
+      "requires": [
+        "luma"
+      ],
+      "claims": [
+        "circulation"
+      ]
+    },
+    {
+      "id": "X1",
+      "source": "深造88 巳亥天相对武破，财源不稳定",
+      "requires": [
+        "xiang",
+        "sihai",
+        "opposite_wupo"
+      ],
+      "claims": [
+        "volatility"
+      ]
+    },
+    {
+      "id": "X2",
+      "source": "深造87 天相火铃夹为破印，财帛波动",
+      "requires": [
+        "xiang",
+        "firebell_flank"
+      ],
+      "claims": [
+        "volatility"
+      ]
+    },
+    {
+      "id": "X3",
+      "source": "深造88 巳亥天相见武曲化权或科且吉曜同拱",
+      "requires": [
+        "xiang",
+        "sihai",
+        "wu_trans",
+        "auspicious"
+      ],
+      "claims": [
+        "relative_stability",
+        "savings"
+      ]
+    },
+    {
+      "id": "X4",
+      "source": "深造87 破印且煞忌重重可能倾家；仅测火铃夹这一破印路径",
+      "requires": [
+        "xiang",
+        "firebell_flank",
+        "heavy_adverse"
+      ],
+      "claims": [
+        "severe_loss"
+      ]
+    },
+    {
+      "id": "B1",
+      "source": "深造88–89 天梁守财帛以任职、服务为宜",
+      "requires": [
+        "liang"
+      ],
+      "claims": [
+        "service_mode"
+      ]
+    },
+    {
+      "id": "B2",
+      "source": "深造89 巳亥天梁对天同，白手兴家、早中难聚",
+      "requires": [
+        "liang",
+        "sihai",
+        "opposite_tiantong"
+      ],
+      "claims": [
+        "self_start",
+        "hard_accumulation"
+      ]
+    },
+    {
+      "id": "B3",
+      "source": "深造89 巳亥天梁财源不广、劳心费神、较难积聚",
+      "requires": [
+        "liang",
+        "sihai"
+      ],
+      "claims": [
+        "effort",
+        "limited_sources",
+        "hard_accumulation"
+      ]
+    },
+    {
+      "id": "B4",
+      "source": "深造89 天梁天马同度财帛难聚",
+      "requires": [
+        "liang",
+        "same_horse"
+      ],
+      "claims": [
+        "hard_accumulation"
+      ]
+    }
+  ],
+  "actions": [
+    "opposite_wupo",
+    "wu_trans",
+    "auspicious",
+    "luma",
+    "opposite_tiantong",
+    "same_horse",
+    "firebell_flank",
+    "heavy_adverse"
+  ],
+  "orders": {
+    "fixed": [
+      "opposite_wupo",
+      "wu_trans",
+      "auspicious",
+      "luma",
+      "opposite_tiantong",
+      "same_horse",
+      "firebell_flank",
+      "heavy_adverse"
+    ],
+    "adverse_first": [
+      "firebell_flank",
+      "heavy_adverse",
+      "opposite_tiantong",
+      "same_horse",
+      "opposite_wupo",
+      "wu_trans",
+      "auspicious",
+      "luma"
+    ]
+  },
+  "modes": [
+    "single_auspicious",
+    "unresolved_threshold"
+  ],
+  "targets": {
+    "all": [
+      "service_mode",
+      "self_start",
+      "effort",
+      "limited_sources",
+      "circulation",
+      "savings",
+      "hard_accumulation",
+      "relative_stability",
+      "volatility",
+      "severe_loss"
+    ],
+    "accumulation": [
+      "savings",
+      "hard_accumulation"
+    ]
+  },
+  "budgets": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "cases": [
+    {
+      "center": 5,
+      "main": "天相",
+      "rows": [
+        [
+          "天相",
+          5
+        ],
+        [
+          "火星",
+          4
+        ],
+        [
+          "铃星",
+          6
+        ],
+        [
+          "武曲科",
+          11
+        ],
+        [
+          "破军权",
+          11
+        ],
+        [
+          "天府",
+          1
+        ],
+        [
+          "天魁",
+          1
+        ],
+        [
+          "陀罗",
+          1
+        ],
+        [
+          "天钺",
+          7
+        ],
+        [
+          "禄存",
+          2
+        ],
+        [
+          "天马",
+          8
+        ],
+        [
+          "紫微",
+          3
+        ],
+        [
+          "贪狼",
+          3
+        ],
+        [
+          "擎羊",
+          3
+        ],
+        [
+          "太阳忌",
+          0
+        ],
+        [
+          "廉贞禄",
+          7
+        ]
+      ],
+      "knownEmptyMajor": [
+        9
+      ]
+    },
+    {
+      "center": 5,
+      "main": "天梁",
+      "rows": [
+        [
+          "天梁",
+          5
+        ],
+        [
+          "天马",
+          5
+        ],
+        [
+          "天钺",
+          5
+        ],
+        [
+          "天同",
+          11
+        ],
+        [
+          "陀罗",
+          11
+        ],
+        [
+          "太阳",
+          1
+        ],
+        [
+          "太阴科",
+          1
+        ],
+        [
+          "擎羊",
+          1
+        ],
+        [
+          "铃星",
+          1
+        ],
+        [
+          "天机",
+          3
+        ],
+        [
+          "巨门权",
+          3
+        ],
+        [
+          "天魁",
+          3
+        ],
+        [
+          "天府",
+          0
+        ],
+        [
+          "武曲",
+          0
+        ],
+        [
+          "禄存",
+          0
+        ],
+        [
+          "火星",
+          0
+        ],
+        [
+          "紫微",
+          4
+        ],
+        [
+          "天相",
+          4
+        ],
+        [
+          "七杀",
+          6
+        ],
+        [
+          "贪狼忌",
+          2
+        ],
+        [
+          "破军禄",
+          10
+        ]
+      ],
+      "knownEmptyMajor": [
+        9
+      ]
+    }
+  ],
+  "notes": [
+    "仅原图与当前问题相关的匿名局部落点，不含生年、日期、姓名、职业、结局或作者解释。两例同书有意对举为一开发组。",
+    "单吉曜读法以原始三方四正中魁钺之一支持吉曜前件；阈值未定读法保持U，不自行补量词。重煞忌无定义为U。规则X3把权/科读作任选其一；此为候选编译。",
+    "巳亥天相相对武破与火铃夹产生波动；较稳定是相对修饰而非无波动，两者允许并存但需提示粒度差别。",
+    "B 的作者原局解释含积财后破败，本轮保留为回读对照，不输入求解器；深造89难聚不等于从不能积财。",
+    "A 的积财叙述主要针对限运，不用来评分原局；A原局巳与另一个抽象观察中心申仅作禄马位置对照。",
+    "E121策略冻结：三值合取、支持路径、假想等权回复选择未决主张及路径，同分按动作表。不作权重训练。"
+  ]
+}
