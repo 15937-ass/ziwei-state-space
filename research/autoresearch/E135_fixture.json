@@ -1,0 +1,308 @@
+{
+  "experiment": "E135",
+  "input_commit": "41ffd9c18c970c2a82082e9fefa845832e198826",
+  "protocol": "Known public developer contracts, not independent expert labels. Each probe counts once; each paired order includes all prefixes. Score both endpoints and change reason; do not assert global direction or lifetime/late-specific hardship. A change of single observed direction to mixed restricts the answer's scope, not the validity of prior source path. No true unconditional claim narrowing is assumed.",
+  "sourceGroups": 2,
+  "conservativeAuthorGroups": 1,
+  "source": {
+    "upper": {
+      "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "pdf": 27,
+      "printed": 52
+    },
+    "lower": {
+      "sha256": "6bddb3cac2e4b4efcf265229cbda22904ab3394aeef832e338ee5939088e5c5c",
+      "pdf": 45,
+      "printed": 89
+    }
+  },
+  "orders": [
+    [
+      "C",
+      "S",
+      "M"
+    ],
+    [
+      "M",
+      "S",
+      "C"
+    ]
+  ],
+  "semanticExpected": [
+    [
+      "bright_harmony",
+      [
+        "",
+        "B",
+        "BS",
+        "BS"
+      ],
+      [
+        "",
+        "",
+        "S",
+        "BS"
+      ]
+    ],
+    [
+      "dark_harmony",
+      [
+        "",
+        "D",
+        "DRS",
+        "DRS"
+      ],
+      [
+        "",
+        "",
+        "S",
+        "DRS"
+      ]
+    ],
+    [
+      "dark_isolated",
+      [
+        "",
+        "D",
+        "DT",
+        "DT"
+      ],
+      [
+        "",
+        "",
+        "",
+        "DT"
+      ]
+    ],
+    [
+      "bright_isolated_moon",
+      [
+        "",
+        "B",
+        "B",
+        "BM"
+      ],
+      [
+        "",
+        "M",
+        "M",
+        "BM"
+      ]
+    ],
+    [
+      "dark_harmony_moon",
+      [
+        "",
+        "D",
+        "DRS",
+        "DMRS"
+      ],
+      [
+        "",
+        "M",
+        "MS",
+        "DMRS"
+      ]
+    ],
+    [
+      "dark_isolated_goodmoon",
+      [
+        "",
+        "D",
+        "DT",
+        "ADT"
+      ],
+      [
+        "",
+        "A",
+        "A",
+        "ADT"
+      ]
+    ],
+    [
+      "unknown_c_harmony",
+      [
+        "",
+        "",
+        "S",
+        "S"
+      ],
+      [
+        "",
+        "",
+        "S",
+        "S"
+      ]
+    ],
+    [
+      "dark_unknown_s",
+      [
+        "",
+        "D",
+        "D",
+        "D"
+      ],
+      [
+        "",
+        "",
+        "",
+        "D"
+      ]
+    ],
+    [
+      "moon_only",
+      [
+        "",
+        "",
+        "",
+        "M"
+      ],
+      [
+        "",
+        "M",
+        "M",
+        "M"
+      ]
+    ]
+  ],
+  "directions": {
+    "favorable": [
+      "R",
+      "S",
+      "A"
+    ],
+    "adverse": [
+      "T",
+      "M"
+    ],
+    "base": [
+      "B",
+      "D"
+    ]
+  },
+  "scopeWitnesses": [
+    {
+      "probe": "dark_harmony_moon",
+      "order": 0,
+      "from": 2,
+      "to": 3,
+      "old": "favorable_only_observed",
+      "new": "mixed",
+      "retain": [
+        "D",
+        "R",
+        "S"
+      ],
+      "added": [
+        "M"
+      ]
+    },
+    {
+      "probe": "dark_isolated_goodmoon",
+      "order": 0,
+      "from": 2,
+      "to": 3,
+      "old": "adverse_only_observed",
+      "new": "mixed",
+      "retain": [
+        "D",
+        "T"
+      ],
+      "added": [
+        "A"
+      ]
+    },
+    {
+      "probe": "dark_harmony_moon",
+      "order": 1,
+      "from": 1,
+      "to": 2,
+      "old": "adverse_only_observed",
+      "new": "mixed",
+      "retain": [
+        "M"
+      ],
+      "added": [
+        "S"
+      ]
+    }
+  ],
+  "finance": {
+    "source": "E122 B raw positions; E123 B2/B3/B4 metadata; E132 early_middle_difficulty",
+    "orders": [
+      [
+        "opposite_tiantong",
+        "same_horse"
+      ],
+      [
+        "same_horse",
+        "opposite_tiantong"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "both_visible",
+        "mask": [],
+        "expected": [
+          [
+            "B3",
+            "B2 B3",
+            "B2 B3 B4"
+          ],
+          [
+            "B3",
+            "B3 B4",
+            "B2 B3 B4"
+          ]
+        ]
+      },
+      {
+        "id": "tong_unavailable",
+        "mask": [
+          "天同"
+        ],
+        "expected": [
+          [
+            "B3",
+            "B3",
+            "B3 B4"
+          ],
+          [
+            "B3",
+            "B3 B4",
+            "B3 B4"
+          ]
+        ]
+      },
+      {
+        "id": "horse_unavailable",
+        "mask": [
+          "天马"
+        ],
+        "expected": [
+          [
+            "B3",
+            "B2 B3",
+            "B2 B3"
+          ],
+          [
+            "B3",
+            "B3",
+            "B2 B3"
+          ]
+        ]
+      }
+    ],
+    "generalPaths": [
+      "B3",
+      "B4"
+    ],
+    "earlyPaths": [
+      "B2"
+    ],
+    "lateSpecific": "U",
+    "neverAccumulate": "U",
+    "interpretation": "B2 adds bounded support and self_start, not replacement of B3/B4, no late-specific or lifelong inference."
+  },
+  "scoreContract": "For each adjacent pair require correct endpoint supports, scoped answer, preservation and exact change category/reason (new positive paths and retained old paths); report 54 semantic + 12 finance pairs separately, 72 + 18 prefixes, same-information order invariance; compare paths-only, last-direction coverage, all pending, full recompute and affected-rule cache, same input/renderer. Single-observed-direction is not global conclusion. No new labels count as semantic discovery. Missing independent genuine unconditional semantic narrowing => report unidentifiable and go to 己 per LEAD."
+}
