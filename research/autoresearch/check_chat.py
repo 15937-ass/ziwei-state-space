@@ -8,8 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BRANCH = "research/ziwei-autoresearch-pilot"
 # Refresh only when deliberately revising CHAT.md or STRUCTURE.md. Ignore line endings at checkout.
-PROMPT_SHA256 = "4ed76e2ebd8686b66f4e55a50bd05b0456a8be5f9ac4ec4436c5bae307478a21"
-STRUCTURE_SHA256 = "3f75b9a64030665222f84d56fd209ee93f8018d17baf4cd419edd05045525788"
+PROMPT_SHA256 = "f6b72b11e850844eef3807de9176cb7b11738aecf94bdbc5d994e6853483bf91"
+STRUCTURE_SHA256 = "c57b084bdb032a9f56992d246c3f7bf427a8b949836bf01238152ca7856f712e"
 EXPERIMENT = re.compile(r"E[0-9]{3,}(?![0-9])")
 
 
@@ -33,13 +33,13 @@ def check(root=ROOT, seen_last=None):
     plan = (root / "CHAT.md").read_text(encoding="utf-8")
     sections = re.findall(r"^## ([0-9]+)\s", plan, re.M)
     if sections != list("12345678") or not plan.rstrip().endswith(
-        "**聊天版 1.3 完｜第 1 至 8 节齐全。**"
+        "**聊天版 1.4 完｜第 1 至 8 节齐全。**"
     ):
         raise ValueError("提示词缺段、末行不全或版本变化，请重新核对全文")
     if hashlib.sha256(plan.rstrip().encode("utf-8")).hexdigest() != PROMPT_SHA256:
         raise ValueError("提示词正文与本版记录不一致，请对照远端版本")
     structure = (root / "STRUCTURE.md").read_text(encoding="utf-8")
-    if not structure.rstrip().endswith("**结构版 1.0 完｜四节齐全。**") or (
+    if not structure.rstrip().endswith("**结构版 1.1 完｜四节齐全。**") or (
         hashlib.sha256(structure.rstrip().encode("utf-8")).hexdigest() != STRUCTURE_SHA256
     ):
         raise ValueError("结构研究方案缺段或版本变化，请核对 STRUCTURE.md 全文")
@@ -86,5 +86,5 @@ if __name__ == "__main__":
         last, report, todo = check(seen_last=args.seen_last)
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SystemExit(f"需要复核｜{exc}") from None
-    print(f"本地文件结构一致｜聊天版 1.3 · 结构版 1.0｜{last}｜{report}\n下一步｜{todo}")
+    print(f"本地文件结构一致｜聊天版 1.4 · 结构版 1.1｜{last}｜{report}\n下一步｜{todo}")
     print("还须人工或通过仓库工具核实远端提交、具体结果和结论边界。")
