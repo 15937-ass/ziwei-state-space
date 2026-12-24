@@ -1,0 +1,4092 @@
+{
+  "experiment": "E129",
+  "input_commit": "29a1969a7e078c99da3fe61c3afc6d733f10aab2",
+  "stats": {
+    "sourceGroups": 1,
+    "probes": 11,
+    "masks": 98,
+    "claimStateMatches": 1274,
+    "claimStateDenominator": 1274,
+    "unsupportedPositivePaths": 0,
+    "duplicateInvariant": 98,
+    "manualPass": 19,
+    "manualTotal": 19,
+    "geometryPass": 15,
+    "geometryTotal": 15,
+    "shadowPass": 5,
+    "shadowTotal": 5
+  },
+  "rules": [
+    [
+      "materialEase",
+      "material",
+      "A",
+      [
+        "wg"
+      ]
+    ],
+    [
+      "materialBurden",
+      "material",
+      "D",
+      [
+        "wb"
+      ]
+    ],
+    [
+      "spiritVoid",
+      "spirit",
+      "D",
+      [
+        "lj"
+      ]
+    ],
+    [
+      "apparentStable",
+      "surface",
+      "A",
+      [
+        "ll"
+      ]
+    ],
+    [
+      "actualUnsettled",
+      "actual",
+      "D",
+      [
+        "ll"
+      ]
+    ],
+    [
+      "balancedSupport",
+      "actual",
+      "A",
+      [
+        "bal"
+      ]
+    ],
+    [
+      "spilloverMaterial",
+      "material",
+      "D",
+      [
+        "peach"
+      ]
+    ],
+    [
+      "giantTrouble",
+      "dynamic",
+      "D",
+      [
+        "gj"
+      ]
+    ],
+    [
+      "emotionalTrouble",
+      "dynamic_spirit",
+      "D",
+      [
+        "gj",
+        "lb"
+      ]
+    ],
+    [
+      "interestConflict",
+      "dynamic_material",
+      "D",
+      [
+        "gj",
+        "wbad"
+      ]
+    ],
+    [
+      "caseChildAdversePath",
+      "case_child",
+      null,
+      [
+        "child",
+        "giant"
+      ]
+    ],
+    [
+      "caseSpiritDeficit",
+      "case_spirit",
+      null,
+      [
+        "decL"
+      ]
+    ],
+    [
+      "caseSupportPath",
+      "case_support",
+      null,
+      [
+        "decLu"
+      ]
+    ]
+  ],
+  "manual": [
+    {
+      "id": "material",
+      "k": "interestConflict",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "material",
+      "k": "emotionalTrouble",
+      "want": "F",
+      "actual": "F"
+    },
+    {
+      "id": "spirit",
+      "k": "emotionalTrouble",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "spirit",
+      "k": "interestConflict",
+      "want": "F",
+      "actual": "F"
+    },
+    {
+      "id": "mixed",
+      "k": "materialEase",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "mixed",
+      "k": "spiritVoid",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "surface",
+      "k": "apparentStable",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "surface",
+      "k": "actualUnsettled",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "surface",
+      "k": "balancedSupport",
+      "want": "F",
+      "actual": "F"
+    },
+    {
+      "id": "balanced",
+      "k": "actualUnsettled",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "balanced",
+      "k": "balancedSupport",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "spillover",
+      "k": "spilloverMaterial",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "unknown_giant",
+      "k": "emotionalTrouble",
+      "want": "U",
+      "actual": "U"
+    },
+    {
+      "id": "blocked_giant",
+      "k": "interestConflict",
+      "want": "F",
+      "actual": "F"
+    },
+    {
+      "id": "both_giant",
+      "k": "emotionalTrouble",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "both_giant",
+      "k": "interestConflict",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "p56_case",
+      "k": "caseChildAdversePath",
+      "want": "T",
+      "actual": "T"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "k": "caseChildAdversePath",
+      "want": "F",
+      "actual": "F"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "k": "caseSupportPath",
+      "want": "T",
+      "actual": "T"
+    }
+  ],
+  "geometry": [
+    {
+      "id": "natal_child",
+      "actual": "未",
+      "want": "未"
+    },
+    {
+      "id": "decade_child",
+      "actual": "子",
+      "want": "子"
+    },
+    {
+      "id": "紫破",
+      "actual": true,
+      "want": true
+    },
+    {
+      "id": "太阴",
+      "actual": true,
+      "want": true
+    },
+    {
+      "id": "巨门",
+      "actual": true,
+      "want": true
+    },
+    {
+      "id": "武杀",
+      "actual": true,
+      "want": true
+    },
+    {
+      "id": "natal巨忌",
+      "actual": "巨门",
+      "want": "巨门"
+    },
+    {
+      "id": "decade巨权",
+      "actual": "巨门",
+      "want": "巨门"
+    },
+    {
+      "id": "decade贪忌",
+      "actual": "贪狼",
+      "want": "贪狼"
+    },
+    {
+      "id": "decade破禄",
+      "actual": "破军",
+      "want": "破军"
+    },
+    {
+      "id": "natal羊",
+      "actual": "未",
+      "want": "未"
+    },
+    {
+      "id": "decade羊",
+      "actual": "丑",
+      "want": "丑"
+    },
+    {
+      "id": "decade陀",
+      "actual": "亥",
+      "want": "亥"
+    },
+    {
+      "id": "破禄会命",
+      "actual": 4,
+      "want": 4
+    },
+    {
+      "id": "廉贪会限命",
+      "actual": 8,
+      "want": 8
+    }
+  ],
+  "collision": {
+    "sameTotal": true,
+    "first": "material",
+    "second": "spirit",
+    "total": "D",
+    "firstClaims": [
+      "F",
+      "T"
+    ],
+    "secondClaims": [
+      "T",
+      "F"
+    ],
+    "singleDecoderMaxExact": 1,
+    "denominator": 2
+  },
+  "shadows": [
+    {
+      "id": "mixed",
+      "visible": [
+        "wg"
+      ],
+      "keep": "materialEase",
+      "unknown": "spiritVoid",
+      "actual": [
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "mixed",
+      "visible": [
+        "lj"
+      ],
+      "keep": "spiritVoid",
+      "unknown": "materialEase",
+      "actual": [
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "p56_case",
+      "visible": [
+        "decL",
+        "decLu",
+        "giant"
+      ],
+      "keep": "caseSupportPath",
+      "unknown": "caseChildAdversePath",
+      "actual": [
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "p56_case",
+      "visible": [
+        "child",
+        "decL",
+        "giant"
+      ],
+      "keep": "caseChildAdversePath",
+      "unknown": "caseSupportPath",
+      "actual": [
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "both_giant",
+      "visible": [
+        "gj",
+        "lb"
+      ],
+      "keep": "emotionalTrouble",
+      "unknown": "interestConflict",
+      "actual": [
+        "T",
+        "U"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "material",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wb": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wb": true,
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wb": true,
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wbad": true,
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wb": true,
+        "wbad": true,
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "lb": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wb": true,
+        "lb": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wbad": true,
+        "lb": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wb": true,
+        "wbad": true,
+        "lb": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "gj": true,
+        "lb": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wb": true,
+        "gj": true,
+        "lb": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "F",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wbad": true,
+        "gj": true,
+        "lb": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "F",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "F",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "material",
+      "visible": {
+        "wb": true,
+        "wbad": true,
+        "gj": true,
+        "lb": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "F",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "T",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "F",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lb": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lj": true,
+        "lb": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lj": true,
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lb": true,
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lj": true,
+        "lb": true,
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "wbad": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lj": true,
+        "wbad": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lb": true,
+        "wbad": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lj": true,
+        "lb": true,
+        "wbad": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "gj": true,
+        "wbad": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lj": true,
+        "gj": true,
+        "wbad": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lb": true,
+        "gj": true,
+        "wbad": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spirit",
+      "visible": {
+        "lj": true,
+        "lb": true,
+        "gj": true,
+        "wbad": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "mixed",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "mixed",
+      "visible": {
+        "wg": true
+      },
+      "flat": {
+        "materialEase": "T",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "T",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "A"
+    },
+    {
+      "id": "mixed",
+      "visible": {
+        "lj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "mixed",
+      "visible": {
+        "wg": true,
+        "lj": true
+      },
+      "flat": {
+        "materialEase": "T",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "T",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "A+D"
+    },
+    {
+      "id": "surface",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "surface",
+      "visible": {
+        "ll": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "T",
+        "actualUnsettled": "T",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "T",
+        "actualUnsettled": "T",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "A+D"
+    },
+    {
+      "id": "surface",
+      "visible": {
+        "bal": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "F",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "F",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "surface",
+      "visible": {
+        "ll": true,
+        "bal": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "T",
+        "actualUnsettled": "T",
+        "balancedSupport": "F",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "T",
+        "actualUnsettled": "T",
+        "balancedSupport": "F",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "A+D"
+    },
+    {
+      "id": "balanced",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "balanced",
+      "visible": {
+        "bal": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "T",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "T",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "A"
+    },
+    {
+      "id": "balanced",
+      "visible": {
+        "ll": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "T",
+        "actualUnsettled": "T",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "T",
+        "actualUnsettled": "T",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "A+D"
+    },
+    {
+      "id": "balanced",
+      "visible": {
+        "bal": true,
+        "ll": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "T",
+        "actualUnsettled": "T",
+        "balancedSupport": "T",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "T",
+        "actualUnsettled": "T",
+        "balancedSupport": "T",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "A+D"
+    },
+    {
+      "id": "spillover",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "spillover",
+      "visible": {
+        "peach": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "T",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "T",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spillover",
+      "visible": {
+        "lj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "spillover",
+      "visible": {
+        "peach": true,
+        "lj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "T",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "T",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "T",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "both_giant",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "both_giant",
+      "visible": {
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "both_giant",
+      "visible": {
+        "lb": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "both_giant",
+      "visible": {
+        "gj": true,
+        "lb": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "both_giant",
+      "visible": {
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "both_giant",
+      "visible": {
+        "gj": true,
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "both_giant",
+      "visible": {
+        "lb": true,
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "both_giant",
+      "visible": {
+        "gj": true,
+        "lb": true,
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "T",
+        "interestConflict": "T",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "unknown_giant",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "unknown_giant",
+      "visible": {
+        "gj": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "T",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "D"
+    },
+    {
+      "id": "blocked_giant",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "blocked_giant",
+      "visible": {
+        "gj": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "F",
+        "emotionalTrouble": "F",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "F",
+        "emotionalTrouble": "F",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "blocked_giant",
+      "visible": {
+        "lb": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "blocked_giant",
+      "visible": {
+        "gj": false,
+        "lb": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "F",
+        "emotionalTrouble": "F",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "F",
+        "emotionalTrouble": "F",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "blocked_giant",
+      "visible": {
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "blocked_giant",
+      "visible": {
+        "gj": false,
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "F",
+        "emotionalTrouble": "F",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "F",
+        "emotionalTrouble": "F",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "blocked_giant",
+      "visible": {
+        "lb": true,
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "blocked_giant",
+      "visible": {
+        "gj": false,
+        "lb": true,
+        "wbad": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "F",
+        "emotionalTrouble": "F",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "F",
+        "emotionalTrouble": "F",
+        "interestConflict": "F",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "child": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "giant": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "child": true,
+        "giant": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "T",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "T",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "decL": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "child": true,
+        "decL": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "giant": true,
+        "decL": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "child": true,
+        "giant": true,
+        "decL": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "T",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "T",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "child": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "giant": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "child": true,
+        "giant": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "T",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "T",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "decL": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "child": true,
+        "decL": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "giant": true,
+        "decL": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_case",
+      "visible": {
+        "child": true,
+        "giant": true,
+        "decL": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "T",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "T",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {},
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "child": false
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "giant": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "child": false,
+        "giant": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "decL": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "child": false,
+        "decL": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "giant": true,
+        "decL": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "child": false,
+        "giant": true,
+        "decL": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "U"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "child": false,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "giant": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "child": false,
+        "giant": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "U",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "decL": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "child": false,
+        "decL": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "giant": true,
+        "decL": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "U",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "visible": {
+        "child": false,
+        "giant": true,
+        "decL": true,
+        "decLu": true
+      },
+      "flat": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "axes": {
+        "materialEase": "U",
+        "materialBurden": "U",
+        "spiritVoid": "U",
+        "apparentStable": "U",
+        "actualUnsettled": "U",
+        "balancedSupport": "U",
+        "spilloverMaterial": "U",
+        "giantTrouble": "U",
+        "emotionalTrouble": "U",
+        "interestConflict": "U",
+        "caseChildAdversePath": "F",
+        "caseSpiritDeficit": "T",
+        "caseSupportPath": "T"
+      },
+      "total": "U"
+    }
+  ]
+}

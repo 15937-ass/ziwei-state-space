@@ -1,0 +1,182 @@
+{
+  "experiment": "E129",
+  "input_commit": "29a1969a7e078c99da3fe61c3afc6d733f10aab2",
+  "source": {
+    "book": "王亭之《中州派紫微斗数深造讲义》上册",
+    "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "pdf_pages": [
+      28,
+      29
+    ],
+    "printed": "54–56",
+    "inspection": "local sha256sum, pdftotext -layout, pdftoppm 125 dpi, visually inspected both spreads"
+  },
+  "scope": "public source clause probes, NOT full charts; one dependent chapter group; source-specific paths, not event truth",
+  "conditions": {
+    "wg": "武杀武曲禄权科（p55）",
+    "wb": "武曲忌且擎羊同度（p55）",
+    "lj": "廉贪化忌（p55）",
+    "ll": "廉贪化禄（p55）",
+    "bal": "廉贪吉曜会合且性质中和（p55）",
+    "peach": "廉贪桃花遍集且虚耗（p55）",
+    "gj": "经行巨门化忌（p56）",
+    "lb": "原局廉贪不吉（p56，未定义通用分类器）",
+    "wbad": "原局武杀不吉（p56，同前）",
+    "child": "原局未宫子女紫破带羊（p56例）",
+    "giant": "癸卯限子女子原巨忌再权且限羊陀夹（p56例）",
+    "decL": "癸卯限命武杀会廉贪忌（p56例）",
+    "decLu": "癸卯限破军禄会命（p56例）"
+  },
+  "probes": [
+    {
+      "id": "material",
+      "obs": {
+        "wb": true,
+        "wbad": true,
+        "gj": true,
+        "lb": false
+      }
+    },
+    {
+      "id": "spirit",
+      "obs": {
+        "lj": true,
+        "lb": true,
+        "gj": true,
+        "wbad": false
+      }
+    },
+    {
+      "id": "mixed",
+      "obs": {
+        "wg": true,
+        "lj": true
+      }
+    },
+    {
+      "id": "surface",
+      "obs": {
+        "ll": true,
+        "bal": false
+      }
+    },
+    {
+      "id": "balanced",
+      "obs": {
+        "bal": true,
+        "ll": true
+      }
+    },
+    {
+      "id": "spillover",
+      "obs": {
+        "peach": true,
+        "lj": true
+      }
+    },
+    {
+      "id": "both_giant",
+      "obs": {
+        "gj": true,
+        "lb": true,
+        "wbad": true
+      }
+    },
+    {
+      "id": "unknown_giant",
+      "obs": {
+        "gj": true
+      }
+    },
+    {
+      "id": "blocked_giant",
+      "obs": {
+        "gj": false,
+        "lb": true,
+        "wbad": true
+      }
+    },
+    {
+      "id": "p56_case",
+      "obs": {
+        "child": true,
+        "giant": true,
+        "decL": true,
+        "decLu": true
+      }
+    },
+    {
+      "id": "p56_author_counter_clause",
+      "obs": {
+        "child": false,
+        "giant": true,
+        "decL": true,
+        "decLu": true
+      }
+    }
+  ],
+  "prior": {
+    "E051_blob": "88154189cc2348e49ffdb7bce38751695e0957d7",
+    "E100_blob": "14e8b82501f24052b44c9ee3cb5683a85a97aa01",
+    "E045_blob": "a78c99a5822e19e93f7e7a28a6e03d5a4fced1ad",
+    "stems": "甲乙丙丁戊己庚辛壬癸",
+    "kinds": [
+      "禄",
+      "权",
+      "科",
+      "忌"
+    ],
+    "rows": [
+      [
+        "太阴",
+        "天同",
+        "天机",
+        "巨门"
+      ],
+      [
+        "破军",
+        "巨门",
+        "太阴",
+        "贪狼"
+      ]
+    ],
+    "flowRows": [
+      [
+        11,
+        9,
+        6,
+        7,
+        5,
+        9,
+        5
+      ],
+      [
+        3,
+        5,
+        0,
+        1,
+        11,
+        3,
+        11
+      ]
+    ],
+    "systemSlots": {
+      "11": [
+        "丑丑",
+        "未未"
+      ],
+      "13": [
+        "丑辰",
+        "未戌"
+      ],
+      "15": [
+        "丑午",
+        "未子"
+      ],
+      "18": [
+        "丑酉",
+        "未卯"
+      ]
+    }
+  }
+}
