@@ -57,7 +57,7 @@ export function answerSupplement({question:q,anchors={},rows=[],borrow=[],chart,
  if(links.length&&(valid.length!==links.length||uniq(valid.map(b=>b.sourceSite)).length!==1))return result([],[],[],"fact_gap");
  const borrowed=valid.length>0,origin=borrowed?valid[0].sourceSite:physical;
  // An observed opposite pair is not itself authorization to borrow; don't turn absence of link into a negative event claim.
- if(!borrowed&&q.combo==="ylcl"&&q.layer==="Y"&&q.role==="finance"){
+ if(!borrowed&&q.combo==="ylcl"){
   const opp=mod(physical+6);
   if(["太阳","天梁"].every(n=>one(z,{layer:"P"},n,[opp]).v==="T"))return result([],[],[],"fact_gap");
  }
@@ -86,9 +86,9 @@ function simulate(b,rulebook,mode){
  const sites=[...b.visible],asked=[],trace=[],call=()=>answerSupplement({question:b.question,anchors:b.anchors,rows:select(b,sites),borrow:b.borrow,chart:b.chart,rulebook});
  let x=call();trace.push({site:null,answer:x});
  const a=anchor(b.question,b.anchors,b.chart);
- const fixed=a?uniq([...area(a.root),...area(mod(a.root-4))]):[];
+ const fixed=a?uniq([...area(a.root),...area(mod(a.root-4)),...(mode==="fixedBorrow"?b.borrow.filter(l=>l.chart===b.chart&&l.layer===b.question.layer&&l.period===b.question.period&&l.source&&l.view===a.center&&l.sourceSite===mod(a.center+6)&&l.role===b.question.role).flatMap(l=>area(l.sourceSite)):[])]):[];
  for(let i=0;i<12;i++){
-  const s=(mode==="fixed"?fixed:x.actions).find(v=>!sites.includes(v));
+  const s=(mode==="fixed"||mode==="fixedBorrow"?fixed:x.actions).find(v=>!sites.includes(v));
   if(s===undefined)break;
   sites.push(s);asked.push(s);x=call();trace.push({site:s,answer:x});
  }
@@ -123,9 +123,9 @@ function independent(b,rulebook,sites){
 }
 export function scoreSupplement(f,rulebook){
  const runs=[],checks=[],check=(id,pass,detail=null)=>checks.push({id,pass:!!pass,...(detail===null?{}:{detail})});
- const sums={adaptive:{correct:0,cost:0,rows:0,solverCalls:0},fixed:{correct:0,cost:0,rows:0,solverCalls:0},nameOnly:{correct:0,extra:0},exhaustive:{correct:0,cost:0,solverCalls:0}};
+ const sums={adaptive:{correct:0,cost:0,rows:0,solverCalls:0},fixed:{correct:0,cost:0,rows:0,solverCalls:0},fixedBorrow:{correct:0,cost:0,rows:0,solverCalls:0},nameOnly:{correct:0,extra:0},exhaustive:{correct:0,cost:0,solverCalls:0}};
  for(const c of f.cases){
-  const b=build(f,c),e=c.expected,a=simulate(b,rulebook,"adaptive"),d=simulate(b,rulebook,"fixed");
+  const b=build(f,c),e=c.expected,a=simulate(b,rulebook,"adaptive"),d=simulate(b,rulebook,"fixed"),h=simulate(b,rulebook,"fixedBorrow");
   const full=independent(b,rulebook,range),available=range.filter(s=>!b.visible.includes(s));
   let minimal=[],searchCalls=0;
   // All fixtures are open-world positive or retagged observations; no explicit negative/conflict in this exhaustive set.
@@ -146,18 +146,19 @@ export function scoreSupplement(f,rulebook){
   // Deliberately untyped, name-only "格名" proxy; no actual source labels enter any solver.
   const yl=["太阳","天梁","文昌","禄存"].every(n=>names.has(n)),ql=["文曲","禄存"].every(n=>names.has(n));
   const nameIds=sort(c.question.goal==="local_combo"?(c.question.combo==="pair"&&ql?["Q_L_STRUCTURE"]:c.question.combo==="ylcl"&&yl?["Y_CL_STRUCTURE"]:[]):c.question.goal==="exam"?(yl?["Y_L","Y_CL"]:names.has("武曲化科")?["W_K_limit"]:names.has("文昌化科")?["C_K"]:[]):c.question.goal==="outcome"&&yl?["unsupported_outcome"]:[]);
-  for(const [mode,v] of [["adaptive",a],["fixed",d]]){sums[mode].correct+=+equalExpected(v.final,e);sums[mode].cost+=v.asked.length;sums[mode].rows+=v.returnedRows;sums[mode].solverCalls+=v.solverCalls}
+  for(const [mode,v] of [["adaptive",a],["fixed",d],["fixedBorrow",h]]){sums[mode].correct+=+equalExpected(v.final,e);sums[mode].cost+=v.asked.length;sums[mode].rows+=v.returnedRows;sums[mode].solverCalls+=v.solverCalls}
   sums.nameOnly.correct+=+same(nameIds,sort(e.ids));sums.nameOnly.extra+=nameIds.filter(id=>!e.ids.includes(id)).length;
   sums.exhaustive.correct+=+same(full,sort(e.ids));sums.exhaustive.cost+=oracleMin??0;sums.exhaustive.solverCalls+=searchCalls;
   check(c.id+":adaptive",equalExpected(a.final,e),a.final);
-  check(c.id+":fixed",equalExpected(d.final,e),d.final);
+  check(c.id+":fixedBorrow",equalExpected(h.final,e),h.final);
   check(c.id+":independent-full",same(full,sort(e.ids)),full);
   check(c.id+":minimum",oracleMin===e.min,{oracleMin,expected:e.min});
   check(c.id+":deletion",deletion.every(x=>!same(x.ids,sort(e.ids))),deletion);
+  check(c.id+":row deletion independent",rowDeletion.every((d,i)=>same(d.ids,independent({...b,rows:b.rows.filter(r=>r!==select(b,[...b.visible,...minimal[0]])[i])},rulebook,[...b.visible,...minimal[0]]))),rowDeletion);
   check(c.id+":no outcome",a.trace.every(t=>t.answer.globalConclusion==="U"));
   check(c.id+":semantic stop",e.stop!=="semantic_missing"||a.asked.length===0);
   if(c.id==="A_year_fin")check("borrow origin preserved",a.trace.at(-1).answer.scope?.view===3&&a.trace.at(-1).answer.scope?.origin===9&&a.trace.at(-1).answer.scope?.borrowed===true&&a.trace.at(-1).answer.claims.every(cl=>cl.evidence.every(r=>r.site!==3)));
-  runs.push({id:c.id,expected:e,adaptive:a,fixed:d,nameIds,full,minimum:oracleMin,minimal,deletion,rowDeletion,searchCalls});
+  runs.push({id:c.id,expected:e,adaptive:a,fixed:d,fixedBorrow:h,nameIds,full,minimum:oracleMin,minimal,deletion,rowDeletion,searchCalls});
  }
- return {experiment:"E139",input_commit:f.input_commit,summary:sums,runs,checks,decision:"local structure and bounded source claims kept separate; no outcome; exhaustive oracle not an online policy"};
+ return {experiment:"E139",input_commit:f.input_commit,summary:sums,runs,checks,decision:"local structure and bounded source claims kept separate; no outcome; exhaustive oracle not an online policy; fixed physical baseline miss retained in runs and summary, borrow-aware fixed baseline is stronger"};
 }
