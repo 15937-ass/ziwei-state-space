@@ -7,7 +7,7 @@ export function mod(x){return (x%12+12)%12;}
 export function area(p){return p===null||p===undefined?[]:[p,mod(p+4),mod(p+6),mod(p+8)];}
 
 export function normalize(rows){
- const m=new Map();for(const r of rows){if(!r.source||!r.layer||!r.period||!r.name||!Object.hasOwn(r,"site")||!["T","F"].includes(r.value??"T"))throw Error("invalid row");const x={...r,value:r.value??"T"};const k=JSON.stringify([x.source,x.layer,x.period,x.name,x.site,x.value]);if(!m.has(k))m.set(k,x);}
+ const m=new Map();for(const r of rows){if(!r.source||!r.layer||!r.period||!r.name||!Object.hasOwn(r,"site")||(r.site!==null&&(!Number.isInteger(r.site)||r.site<0||r.site>11))||!["T","F"].includes(r.value??"T"))throw Error("invalid row");const x={...r,value:r.value??"T"};const k=JSON.stringify([x.source,x.layer,x.period,x.name,x.site,x.value,x.kind??null]);if(!m.has(k))m.set(k,x);}
  return [...m.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,v])=>v);
 }
 
@@ -18,59 +18,88 @@ export function triAnd(xs){return xs.includes("F")?"F":xs.includes("C")?"C":xs.e
 export function triOr(xs){return xs.includes("T")?"T":xs.includes("C")?"C":xs.every(v=>v==="F")?"F":"U";}
 
 export function atom(rows,scope,a,closed){
- const filtered=within(rows,scope).filter(r=>a.names.includes(r.name)),loc=r=>r.site!==null&&a.sites.includes(r.site);
- const byName=new Map();for(const r of filtered){if(!byName.has(r.name))byName.set(r.name,[]);byName.get(r.name).push(r);}
- const conflict=[...byName.values()].some(rs=>new Set(rs.filter(r=>r.value==="T"&&r.site!==null).map(r=>r.site)).size>1||rs.some(r=>r.value==="T"&&rs.some(q=>q.site===r.site&&q.value==="F")));
- const v=conflict?"C":filtered.some(r=>r.value==="T"&&loc(r))?"T":filtered.some(r=>r.value==="T"&&r.site===null)?"U":closed?"F":"U";
- return {v,evidence:filtered};
+ const relevant=within(rows,scope).filter(r=>a.names.includes(r.name));
+ const perName=a.names.map(name=>{
+  const rs=relevant.filter(r=>r.name===name),yes=rs.filter(r=>r.value==="T"),no=rs.filter(r=>r.value==="F");
+  const conflicting=new Set(yes.filter(r=>r.site!==null).map(r=>r.site)).size>1||yes.some(r=>no.some(q=>q.site===r.site));
+  const hit=yes.some(r=>r.site!==null&&a.sites.includes(r.site));
+  const ruledOut=a.sites.length>0&&a.sites.every(site=>no.some(r=>r.site===site));
+  const v=conflicting?"C":hit?"T":yes.some(r=>r.site===null)?"U":ruledOut||closed?"F":"U";
+  return {name,v,evidence:rs,conflicts:conflicting?rs:[]};
+ });
+ return {v:triOr(perName.map(x=>x.v)),evidence:relevant,conflicts:normalize(perName.flatMap(x=>x.conflicts)),alternatives:perName.map(({name,v})=>({name,v}))};
 }
 
 export function inspect(raw,scope,spec,closed=[]){
  const rows=normalize(raw);
- if(spec.constant!==undefined)return {v:spec.constant,evidence:[],basis:"explicit scope/reading constant",inputCount:raw.length,uniqueCount:rows.length};
- if(spec.unknown)return {v:"U",evidence:[],basis:"undefined predicate",inputCount:raw.length,uniqueCount:rows.length};
- if(spec.sitesUnknown)return {v:"U",evidence:[],basis:"missing observation center",inputCount:raw.length,uniqueCount:rows.length};
+ if(spec.constant!==undefined)return {v:spec.constant,evidence:[],conflicts:[],basis:"explicit scope/reading constant",inputCount:raw.length,uniqueCount:rows.length};
+ if(spec.unknown)return {v:"U",evidence:[],conflicts:[],basis:"undefined predicate",inputCount:raw.length,uniqueCount:rows.length};
+ if(spec.sitesUnknown)return {v:"U",evidence:[],conflicts:[],basis:"missing observation center",inputCount:raw.length,uniqueCount:rows.length};
  const active=within(rows,scope);
- // A full set of named placements is another explicit coverage witness, not a case ID.
- const coverage=spec.coverageNames?.every(name=>active.some(r=>r.name===name&&r.value==="T"&&r.site!==null));
+ const coverage=spec.coverageNames?.every(name=>{
+  const proof=atom(rows,scope,{names:[name],sites:[0,1,2,3,4,5,6,7,8,9,10,11]},false);
+  return proof.v==="T"&&!proof.conflicts.length;
+ });
  const isClosed=closed.includes(spec.closure)||!!coverage;
  const branches=spec.dnf.map(g=>g.map(a=>atom(rows,scope,a,isClosed)));
- let v=triOr(branches.map(g=>triAnd(g.map(x=>x.v))));
+ const branchStatus=branches.map(g=>triAnd(g.map(x=>x.v)));
+ let v=triOr(branchStatus);
  if(spec.blockOnly)v=v==="T"?"F":v==="C"?"C":"U";
- return {v,evidence:normalize(branches.flat(2).flatMap(x=>x.evidence)),basis:isClosed?"explicit closure or all named placements":"open world",inputCount:raw.length,uniqueCount:rows.length};
+ return {v,evidence:normalize(branches.flat().flatMap(x=>x.evidence)),conflicts:normalize(branches.flat().flatMap(x=>x.conflicts)),branchStatus,basis:isClosed?"explicit closure or all named placements":"open world",inputCount:raw.length,uniqueCount:rows.length};
 }
 
 export function combine(a,b){
- if(!a)return b;if(a.v==="U")return b;if(b.v==="U")return a;
- return {v:a.v===b.v?a.v:"C",evidence:normalize([...(a.evidence??[]),...(b.evidence??[])]),basis:[a.basis,b.basis].filter(Boolean).join("; ")};
+ if(!a)return b;if(!b)return a;
+ const v=a.v==="U"?b.v:b.v==="U"?a.v:a.v===b.v?a.v:"C";
+ const evidence=normalize([...(a.evidence??[]),...(b.evidence??[])]);
+ const conflicts=normalize([...(a.conflicts??[]),...(b.conflicts??[]),...(v==="C"&&a.v!==b.v&&a.v!=="U"&&b.v!=="U"?evidence:[])]);
+ return {v,evidence,conflicts,basis:[...new Set([a.basis,b.basis].filter(Boolean))].sort().join("; ")};
 }
 
 export function judge(rules,obs,targets){
  const status=Object.fromEntries(rules.map(r=>[r.id,triAnd(r.requires.map(k=>obs[k]?.v??"U"))]));
- const claims=Object.fromEntries(targets.map(n=>{const paths=rules.filter(r=>r.claims.includes(n));const support=paths.filter(r=>status[r.id]==="T").map(r=>r.id),pending=paths.filter(r=>status[r.id]==="U").map(r=>r.id),failed=paths.filter(r=>status[r.id]==="F").map(r=>r.id),conflicted=paths.filter(r=>status[r.id]==="C").map(r=>r.id);return [n,{state:support.length?"supported":conflicted.length?"conflicted":pending.length?"pending":"unsupported",support,pending,failed,conflicted,bases:Object.fromEntries(paths.map(r=>[r.id,{source:r.source,requires:Object.fromEntries(r.requires.map(k=>[k,obs[k]??{v:"U",evidence:[]}]))}]))}]}));
+ const claims=Object.fromEntries(targets.map(n=>{
+  const paths=rules.filter(r=>r.claims.includes(n)),support=paths.filter(r=>status[r.id]==="T").map(r=>r.id),pending=paths.filter(r=>status[r.id]==="U").map(r=>r.id),failed=paths.filter(r=>status[r.id]==="F").map(r=>r.id),conflicted=paths.filter(r=>status[r.id]==="C").map(r=>r.id);
+  const conflicts=paths.flatMap(r=>r.requires.filter(k=>obs[k]?.v==="C"||obs[k]?.conflicts?.length).map(k=>({path:r.id,condition:k,rows:obs[k].conflicts??[],evidence:obs[k].evidence??[]})));
+  return [n,{state:!paths.length?"not_applicable":support.length?"supported":conflicted.length?"conflicted":pending.length?"pending":"unsupported",support,pending,failed,conflicted,conflicts,bases:Object.fromEntries(paths.map(r=>[r.id,{source:r.source,requires:Object.fromEntries(r.requires.map(k=>[k,obs[k]??{v:"U",evidence:[]}]))}]))}];
+ }));
  return {status,claims};
 }
 
-export function addObservation(obs,a,reply,derivations){
- let n={...obs,[a]:combine(obs[a],reply)};
- for(const d of derivations)if(d.any.some(k=>n[k]?.v==="T")){const e=d.any.filter(k=>n[k]?.v==="T").flatMap(k=>n[k].evidence??[]);n[d.target]=combine(n[d.target],{v:"F",basis:"derived from "+d.any.join("/"),evidence:e});}
+export function deriveObservations(direct,derivations){
+ const n={...direct};
+ for(const d of derivations){
+  const keys=d.any.filter(k=>direct[k]?.v==="T");
+  if(keys.length)n[d.target]=combine(n[d.target],{v:"F",basis:"derived from "+keys.join("/"),evidence:keys.flatMap(k=>direct[k].evidence??[]),conflicts:keys.flatMap(k=>direct[k].conflicts??[])});
+ }
  return n;
 }
 
+export function addObservation(obs,a,reply){
+ return {...obs,[a]:combine(obs[a],reply)};
+}
+
 export function solve({rules,targets,actions,initial,derivations=[],budget=8},ask,plan=null){
- let obs={...initial},asked=[],history=[];
- const snapshot=(action,reply)=>{const j=judge(rules,obs,targets);const legal=actions.filter(a=>!asked.includes(a)&&(obs[a]?.v??"U")==="U");return {action,reply,cost:history.length,legal,facts:Object.fromEntries(Object.entries(obs).map(([k,v])=>[k,v.v])),...j}};
+ let direct={...initial},asked=[],history=[];
+ const resolved=h=>targets.every(k=>!["pending","conflicted"].includes(h.claims[k].state));
+ const snapshot=(action,reply)=>{
+  const obs=deriveObservations(direct,derivations),j=judge(rules,obs,targets);
+  const legal=actions.filter(a=>!asked.includes(a)&&["U","C"].includes(obs[a]?.v??"U"));
+  return {action,reply,cost:history.length,legal,facts:Object.fromEntries(Object.entries(obs).map(([k,v])=>[k,v.v])),...j};
+ };
  history.push(snapshot(null,null));
  for(let i=0;i<budget;i++){
   let a;
   if(plan){a=plan[i];if(a===undefined)break;}else{
-   if(targets.every(k=>!["pending","conflicted"].includes(history.at(-1).claims[k].state)))break;
-   a=history.at(-1).legal.find(k=>rules.some(r=>r.claims.some(t=>targets.includes(t))&&r.requires.includes(k)&&history.at(-1).status[r.id]==="U"));
+   if(resolved(history.at(-1)))break;
+   a=history.at(-1).legal.find(k=>rules.some(r=>r.claims.some(t=>targets.includes(t))&&r.requires.includes(k)&&["U","C"].includes(history.at(-1).status[r.id])));
    if(!a)break;
   }
   if(a==="repeat_primary"){if(!plan)throw Error("repeat reserved");history.push(snapshot(a,null));continue;}
   if(!actions.includes(a))throw Error("illegal action "+a);
-  asked.push(a);const reply=ask(a);obs=addObservation(obs,a,reply,derivations);history.push(snapshot(a,reply));
+  asked.push(a);const reply=ask(a);direct=addObservation(direct,a,reply);history.push(snapshot(a,reply));
  }
- const last=history.at(-1);return {history,stop:targets.every(k=>!["pending","conflicted"].includes(last.claims[k].state))?"all_catalogue_paths_resolved":last.cost>=budget?"budget":last.legal.length===0?"no_more_checks":"no_relevant_checks_or_replay_end"};
+ const last=history.at(-1),conflicts=Object.values(last.claims).some(c=>c.conflicts.length);
+ return {history,stop:resolved(last)?conflicts?"claims_resolved_with_conflicts":"all_requested_claim_states_resolved":last.cost>=budget?"budget":last.legal.length===0?"no_more_checks":"no_relevant_checks_or_replay_end",unresolvedPaths:Object.entries(last.status).filter(([k,v])=>["U","C"].includes(v)&&rules.some(r=>r.id===k&&r.claims.some(c=>targets.includes(c)))).map(([k])=>k)};
 }
+

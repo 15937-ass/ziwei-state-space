@@ -13,14 +13,16 @@ export function makeSpecs(topic,p,mode,raw){
  throw Error("unknown topic");
 }
 
-export function openTopic(topic,c,mode,f,source){
+export function queryReply(result){const {inputCount,uniqueCount,...visible}=result;return visible;}
+
+export function openTopic(topic,c,mode,f,source,{legacyClosure=true}={}){
  const pairs=topic==="career"?["initial","positive","adverse","scopeCheck"].flatMap(k=>c[k]):c.rows,raw=starRows(pairs,source),initialRaw=starRows(topic==="career"?c.initial:c.rows.filter(([n,p])=>p===c.center&&n===c.main),source);
  const model=makeSpecs(topic,c.center,mode);
  // Legacy replay closure is an explicit fixture assertion; not inferred from missing rows in live input.
- const closed=topic==="career"?[...c.closed,"primary"]:["xiang","liang","opposite_wupo","wu_trans","luma","opposite_tiantong","same_horse","firebell_flank"];
+ const closed=topic==="career"?[...c.closed,"primary"]:legacyClosure?["xiang","liang","opposite_wupo","wu_trans","luma","opposite_tiantong","same_horse","firebell_flank"]:["xiang","liang"];
  const baseClosed=topic==="career"?["primary"]:["xiang","liang"];
- const ask=a=>inspect(raw,model.scope,model.specs[a],closed);
- const initial=Object.fromEntries([...model.base,...f.actions].map(k=>[k,model.base.includes(k)?inspect(initialRaw,model.scope,model.specs[k],baseClosed):{v:"U",evidence:[],basis:"unasked"}]));
+ const ask=a=>queryReply(inspect(raw,model.scope,model.specs[a],closed));
+ const initial=Object.fromEntries([...model.base,...f.actions].map(k=>[k,model.base.includes(k)?queryReply(inspect(initialRaw,model.scope,model.specs[k],baseClosed)):{v:"U",evidence:[],basis:"unasked"}]));
  return {raw,initialRaw,closed,model,initial,ask,config:{rules:f.rules,actions:f.actions,initial,derivations:model.derivations}};
 }
 
