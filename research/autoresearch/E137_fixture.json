@@ -1,0 +1,1030 @@
+{
+  "experiment": "E137",
+  "input_commit": "07620281f8840cf12c3d9f7a72b65c4cdeca5fe8",
+  "prior": "E136_fixture.json blob fa0ce62d5ab59610f4afb73b8f2138fb71e5b259",
+  "sources": {
+    "upper": {
+      "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "pdf": [
+        85,
+        105,
+        106
+      ],
+      "printed": [
+        169,
+        208,
+        210,
+        211
+      ]
+    },
+    "intro": {
+      "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+      "pdf": [
+        54,
+        55
+      ],
+      "printed": [
+        108,
+        109
+      ]
+    },
+    "excluded": [
+      "安星法图六解释与结果",
+      "初级64同例及派生答案"
+    ]
+  },
+  "groups": 1,
+  "baseConditions": {
+    "ck": {
+      "stem": "丙",
+      "root": 3,
+      "rows": [
+        [
+          "P",
+          "文昌",
+          3
+        ],
+        [
+          "Y",
+          "文昌化科",
+          3
+        ]
+      ]
+    },
+    "yl": {
+      "stem": "甲",
+      "root": 3,
+      "rows": [
+        [
+          "P",
+          "太阳",
+          3
+        ],
+        [
+          "P",
+          "天梁",
+          3
+        ],
+        [
+          "P",
+          "文昌",
+          7
+        ],
+        [
+          "P",
+          "禄存",
+          11
+        ]
+      ]
+    },
+    "dual": {
+      "stem": "丙",
+      "root": 3,
+      "rows": [
+        [
+          "P",
+          "太阳",
+          3
+        ],
+        [
+          "P",
+          "天梁",
+          3
+        ],
+        [
+          "P",
+          "文昌",
+          3
+        ],
+        [
+          "P",
+          "禄存",
+          11
+        ],
+        [
+          "Y",
+          "文昌化科",
+          3
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "fig_recognition",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {},
+      "expected": {
+        "supports": [
+          "Q_L",
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_credential",
+      "group": "figure",
+      "goal": "credential",
+      "base": "figure",
+      "edit": {},
+      "expected": {
+        "supports": [],
+        "limits": [
+          "W_K_limit"
+        ]
+      }
+    },
+    {
+      "id": "fig_exam",
+      "group": "figure",
+      "goal": "exam",
+      "base": "figure",
+      "edit": {},
+      "expected": {
+        "supports": [],
+        "limits": [
+          "W_K_limit"
+        ]
+      }
+    },
+    {
+      "id": "fig_interference",
+      "group": "figure",
+      "goal": "interference",
+      "base": "figure",
+      "edit": {},
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_outcome",
+      "group": "figure",
+      "goal": "outcome",
+      "base": "figure",
+      "edit": {},
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_del_lu",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "禄存"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_del_wenqu",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "文曲"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_only_pair",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "omit": [
+          [
+            "Y",
+            "武曲化科"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "Q_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_no_basis",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "禄存"
+          ],
+          [
+            "Y",
+            "武曲化科"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_irrelevant",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "铃星"
+          ],
+          [
+            "P",
+            "破军"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "Q_L",
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_wrong_stem",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "stem": "己"
+      },
+      "expected": {
+        "supports": [
+          "Q_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_wrong_ke_site",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "move": [
+          [
+            "Y",
+            "武曲化科",
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "Q_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_wrong_ke_period",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "retag": [
+          [
+            "Y",
+            "武曲化科",
+            "Y",
+            "Y2"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "Q_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_pair_not_same",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "move": [
+          [
+            "P",
+            "文曲",
+            8
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_dup",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "duplicate": true
+      },
+      "expected": {
+        "supports": [
+          "Q_L",
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_reverse",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "reverse": true
+      },
+      "expected": {
+        "supports": [
+          "Q_L",
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_conflict_lu",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "negative": [
+          [
+            "P",
+            "禄存",
+            6
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_explicit_no_lu",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "禄存"
+          ]
+        ],
+        "negative": [
+          [
+            "P",
+            "禄存",
+            6
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_wrong_role",
+      "group": "figure",
+      "goal": "exam",
+      "base": "figure",
+      "edit": {
+        "role": "fortune"
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_no_goal",
+      "group": "figure",
+      "goal": null,
+      "base": "figure",
+      "edit": {},
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_wrong_question_period",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "questionPeriod": "Y2"
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_mixed_source",
+      "group": "figure",
+      "goal": "recognition",
+      "base": "figure",
+      "edit": {
+        "foreign": [
+          [
+            "P",
+            "禄存",
+            6
+          ]
+        ],
+        "omit": [
+          [
+            "P",
+            "禄存"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "W_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "fig_all_same_question",
+      "group": "figure",
+      "goal": "exam",
+      "base": "figure",
+      "edit": {
+        "omit": [
+          [
+            "Y",
+            "武曲化科"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {},
+      "expected": {
+        "supports": [
+          "C_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_no_ke",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "omit": [
+          [
+            "Y",
+            "文昌化科"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_wrong_stem",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "stem": "甲"
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_wrong_carrier_site",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "move": [
+          [
+            "Y",
+            "文昌化科",
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_wrong_period",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "retag": [
+          [
+            "Y",
+            "文昌化科",
+            "Y",
+            "Y2"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_wrong_layer",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "retag": [
+          [
+            "Y",
+            "文昌化科",
+            "D",
+            "D1"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_wrong_role",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "role": "fortune"
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_credential",
+      "group": "condition",
+      "goal": "credential",
+      "base": "ck",
+      "edit": {},
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_outcome",
+      "group": "condition",
+      "goal": "outcome",
+      "base": "ck",
+      "edit": {},
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_irrelevant",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "extra": [
+          [
+            "P",
+            "火星",
+            5
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "C_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_no_carrier",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "文昌"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "ck_conflict",
+      "group": "condition",
+      "goal": "exam",
+      "base": "ck",
+      "edit": {
+        "negative": [
+          [
+            "Y",
+            "文昌化科",
+            3
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "yl",
+      "group": "condition",
+      "goal": "exam",
+      "base": "yl",
+      "edit": {},
+      "expected": {
+        "supports": [
+          "Y_CL",
+          "Y_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "yl_no_lu",
+      "group": "condition",
+      "goal": "exam",
+      "base": "yl",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "禄存"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "Y_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "yl_no_wen",
+      "group": "condition",
+      "goal": "exam",
+      "base": "yl",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "文昌"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "yl_wrong_wen_site",
+      "group": "condition",
+      "goal": "exam",
+      "base": "yl",
+      "edit": {
+        "move": [
+          [
+            "P",
+            "文昌",
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "yl_wrong_role",
+      "group": "condition",
+      "goal": "exam",
+      "base": "yl",
+      "edit": {
+        "role": "fortune"
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "yl_no_liang",
+      "group": "condition",
+      "goal": "exam",
+      "base": "yl",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "天梁"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "yl_wrong_center",
+      "group": "condition",
+      "goal": "exam",
+      "base": "yl",
+      "edit": {
+        "root": 9
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "yl_wenqu_only",
+      "group": "condition",
+      "goal": "exam",
+      "base": "yl",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "文昌"
+          ]
+        ],
+        "extra": [
+          [
+            "P",
+            "文曲",
+            7
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "dual",
+      "group": "condition",
+      "goal": "exam",
+      "base": "dual",
+      "edit": {},
+      "expected": {
+        "supports": [
+          "C_K",
+          "Y_CL",
+          "Y_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "dual_no_ke",
+      "group": "condition",
+      "goal": "exam",
+      "base": "dual",
+      "edit": {
+        "omit": [
+          [
+            "Y",
+            "文昌化科"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "Y_CL",
+          "Y_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "dual_no_sun",
+      "group": "condition",
+      "goal": "exam",
+      "base": "dual",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "太阳"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "C_K"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "dual_no_lu",
+      "group": "condition",
+      "goal": "exam",
+      "base": "dual",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "禄存"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [
+          "C_K",
+          "Y_L"
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "dual_no_wen",
+      "group": "condition",
+      "goal": "exam",
+      "base": "dual",
+      "edit": {
+        "omit": [
+          [
+            "P",
+            "文昌"
+          ]
+        ]
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "dual_no_goal",
+      "group": "condition",
+      "goal": null,
+      "base": "dual",
+      "edit": {},
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    },
+    {
+      "id": "dual_wrong_role",
+      "group": "condition",
+      "goal": "exam",
+      "base": "dual",
+      "edit": {
+        "role": "fortune"
+      },
+      "expected": {
+        "supports": [],
+        "limits": []
+      }
+    }
+  ],
+  "paired": [
+    [
+      "fig_recognition",
+      "fig_exam"
+    ],
+    [
+      "fig_recognition",
+      "fig_del_lu"
+    ],
+    [
+      "fig_recognition",
+      "fig_irrelevant"
+    ],
+    [
+      "fig_recognition",
+      "fig_dup"
+    ],
+    [
+      "fig_recognition",
+      "fig_reverse"
+    ],
+    [
+      "ck",
+      "ck_no_ke"
+    ],
+    [
+      "ck",
+      "ck_irrelevant"
+    ],
+    [
+      "yl",
+      "yl_no_lu"
+    ],
+    [
+      "dual",
+      "dual_no_ke"
+    ],
+    [
+      "dual",
+      "dual_no_sun"
+    ],
+    [
+      "dual",
+      "dual_no_wen"
+    ],
+    [
+      "fig_exam",
+      "fig_all_same_question"
+    ]
+  ],
+  "scope": "manual expected positive support IDs and explicit reason-limit IDs, not truth of external events. No negative global conclusion from blocked path. Unsupported goals always U; no prediction. Conditions are logic partial instances, not asserted legal birth charts. Both questions and rows must be used; unknown goal asks clarification."
+}

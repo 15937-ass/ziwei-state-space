@@ -1,0 +1,198 @@
+{
+  "version": "E137-rules-v1",
+  "sources": {
+    "upper": {
+      "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "pdf": [
+        85,
+        105,
+        106
+      ],
+      "printed": [
+        169,
+        208,
+        210,
+        211
+      ]
+    },
+    "intro": {
+      "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+      "pdf": [
+        54,
+        55
+      ],
+      "printed": [
+        108,
+        109
+      ]
+    },
+    "excluded": [
+      "安星法图六解释与结果",
+      "初级64同例及派生答案"
+    ]
+  },
+  "rules": [
+    {
+      "id": "Q_L",
+      "goals": [
+        "recognition"
+      ],
+      "claim": "local_visibility",
+      "scope": "fixed_same_palace_in_requested_view",
+      "strength": "textual_tendency",
+      "source": "upper169 §11",
+      "conditions": [
+        {
+          "op": "pair",
+          "names": [
+            "文曲",
+            "禄存"
+          ],
+          "layer": "P",
+          "where": "view"
+        }
+      ],
+      "limit": "知名度与好坏分离；不自动变为当年个人声誉或成绩"
+    },
+    {
+      "id": "W_K",
+      "goals": [
+        "recognition"
+      ],
+      "claim": "bounded_reputation",
+      "scope": "observed_year_life_carrier",
+      "strength": "textual_general_tendency",
+      "source": "upper208 武曲化科",
+      "conditions": [
+        {
+          "op": "carrier",
+          "name": "武曲",
+          "where": "center"
+        }
+      ],
+      "limit": "行业或范围内声誉，不一定公众所知；非科名"
+    },
+    {
+      "id": "W_K_limit",
+      "goals": [
+        "credential",
+        "exam"
+      ],
+      "claim": "wu_ke_not_exam_basis",
+      "kind": "limit",
+      "scope": "this_reason_only",
+      "source": "upper208 武曲化科",
+      "conditions": [
+        {
+          "op": "carrier",
+          "name": "武曲",
+          "where": "center"
+        }
+      ],
+      "limit": "不能仅凭武曲化科推出科名或利试；不否定其他理由"
+    },
+    {
+      "id": "C_K",
+      "goals": [
+        "exam"
+      ],
+      "claim": "exam_favorable",
+      "scope": "same_year_life_sufficient_subset",
+      "strength": "tendency_only",
+      "source": "upper210–211 文昌化科",
+      "conditions": [
+        {
+          "op": "carrier",
+          "name": "文昌",
+          "where": "center"
+        }
+      ],
+      "limit": "原文大运流年见文昌化科；本包保守只测试当年命宫同度的充分子域；前一年留辛，不宣称别宫必无作用，不推成绩"
+    },
+    {
+      "id": "Y_L",
+      "goals": [
+        "exam"
+      ],
+      "claim": "exam_favorable",
+      "scope": "same_year_life_sufficient_subset",
+      "strength": "tendency_only",
+      "source": "intro108–109 阳梁",
+      "conditions": [
+        {
+          "op": "centerPair",
+          "names": [
+            "太阳",
+            "天梁"
+          ],
+          "sites": [
+            3,
+            9
+          ],
+          "layer": "P"
+        },
+        {
+          "op": "star",
+          "name": "文昌",
+          "layer": "P",
+          "where": "view"
+        }
+      ],
+      "limit": "文星全集未穷举；文昌由108与169明确支持为保守子集，文曲单独不作为否定"
+    },
+    {
+      "id": "Y_CL",
+      "goals": [
+        "exam"
+      ],
+      "claim": "exam_favorable",
+      "scope": "same_year_life_sufficient_subset",
+      "strength": "tendency_only",
+      "source": "upper169 §12; intro108–109",
+      "conditions": [
+        {
+          "op": "centerPair",
+          "names": [
+            "太阳",
+            "天梁"
+          ],
+          "sites": [
+            3,
+            9
+          ],
+          "layer": "P"
+        },
+        {
+          "op": "star",
+          "name": "文昌",
+          "layer": "P",
+          "where": "view"
+        },
+        {
+          "op": "star",
+          "name": "禄存",
+          "layer": "P",
+          "where": "view"
+        }
+      ],
+      "limit": "完整固定阳梁昌禄会合；年限命宫由初109另立，不以一般格名替代；不独立作者证据"
+    }
+  ],
+  "carrier": {
+    "stems": "甲乙丙丁戊己庚辛壬癸",
+    "ke": [
+      "武曲",
+      "紫微",
+      "文昌",
+      "天机",
+      "太阳",
+      "天梁",
+      "天府",
+      "文曲",
+      "天府",
+      "太阴"
+    ],
+    "source": "E128 fixture 干表的科列（与既有核心同表；仅核载星，不推真实生日）"
+  },
+  "scopePolicy": "P fixed chart, Y requested period, conservative sufficient subset; exclude D overlays for P fixed pair; unknown does not imply absence; no cross-year until E138; evidence source IDs must belong to one selected chart."
+}
