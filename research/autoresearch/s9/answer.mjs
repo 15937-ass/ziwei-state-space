@@ -21,7 +21,7 @@ function visibleRecords(records,question){
  if(question.topic==="semantic"){
   const facts={};
   for(const [key,values] of Object.entries(alph)){
-   const rs=records.filter(r=>r.key===key&&r.value!=="U"),vals=sort(rs.map(r=>r.value));
+   const rs=[...new Map(records.filter(r=>r.key===key&&r.value!=="U").map(r=>[JSON.stringify([r.key,r.value,r.source]),{key:r.key,value:r.value,source:r.source}])).entries()].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,r])=>r),vals=sort(rs.map(r=>r.value));
    if(vals.some(x=>!values.includes(x))||vals.length>1)throw Error("invalid or conflicting categorical observation");
    for(const v of values)facts[key+"="+v]={v:vals.length?vals[0]===v?"T":"F":"U",evidence:rs.map(r=>({key:r.key,value:r.value,source:r.source})),basis:"upstream supplied category, not independently derived"};
   }
@@ -84,7 +84,7 @@ function revision(previous,answer,paths){
 /** Main callable: current observations only; optional previous answer used solely to explain changes. */
 export function answerVisible(question,observation,{previous=null,budget=question.actions.length,order=question.actions,mode="recompute",cache=null}={}){
  const obs=Array.isArray(observation)?visibleRecords(observation,question):observation;
- const status=pathStates(question,obs,mode==="cache"?cache:null),got=collect(question,obs,status);
+ const status=pathStates(question,obs,mode==="cache"?cache:null),got=collect(question,obs,status); // paths_rendered is the stateless path baseline plus the identical renderer
  const paths=mode==="pending"?[]:got.paths,added=paths.filter(x=>!(previous?.paths??[]).includes(x));
  const answer=scoped(question,paths,mode,previous?.answer,added);
  const legal=order.filter(x=>!obs.seen.includes(x)),next=obs.seen.length<budget?legal[0]??null:null;

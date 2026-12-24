@@ -1,6 +1,6 @@
 import {same} from './core.mjs';
 import {semanticQuestion,financeQuestion,financeObservation,answerVisible} from './answer.mjs';
-const modes=["recompute","cache","paths","last","pending"];
+const modes=["recompute","cache","paths_rendered","paths","last","pending"];
 const sorted=x=>[...new Set(x)].sort();
 const sarr=s=>[...s].sort();
 const barr=s=>s?s.split(" ").sort():[];
@@ -32,7 +32,7 @@ function assess(trace,expected){
   coverage+=o.paths.length;
   wrongDirection+=Number(e.direction!==undefined&&o.answer.direction!==e.direction);
   if(i){
-   const ex=expectedChange(expected[i-1],e),good=endpointCorrect(trace[i-1],expected[i-1])&&ok&&same(revisionFields(o),ex);
+   const ex=expectedChange(expected[i-1],e),reasons={scope_restricted:"new opposing path; prior support retained but single observed direction no longer sufficient",support_removed:"support missing",new_support:"additional independent or qualified support",preserve:"no new positive support; unchanged claims"},good=endpointCorrect(trace[i-1],expected[i-1])&&ok&&same(revisionFields(o),ex)&&o.revision.reason===reasons[ex.kind];
    const lost=ex.retained.filter(x=>!o.paths.includes(x)||e.favorable?.includes(x)&&!o.answer.favorable?.includes(x)||e.adverse?.includes(x)&&!o.answer.adverse?.includes(x)||e.general?.includes(x)&&!o.answer.general?.includes(x)||e.early?.includes(x)&&!o.answer.early?.includes(x));
    erased+=lost.length;pairs+=Number(good);per.push({step:i,pass:good,expected:ex,actual:revisionFields(o),lost});
   }
@@ -101,8 +101,20 @@ export function scoreAnswer(f,f128,f122,f123){
  const rr=records.map(k=>({key:k,value:p[k],source:"E128 given category "+k}));
  // Test a real duplicate and reverse in the input before evaluation; source duplicates do not change support or evidence.
  const d=answerVisible(q,[...rr,...rr.map(r=>({...r}))]),b=answerVisible(q,rr);
- check("duplicate support and scope",same(observed(d),observed(b))&&d.cost===b.cost);
- check("reordered records scope",same(observed(answerVisible(q,[...rr].reverse())),observed(b)));
+ check("duplicate support scope and provenance",same(observed(d),observed(b))&&d.cost===b.cost&&same(d.evidence,b.evidence));
+ const rev=answerVisible(q,[...rr].reverse());
+ check("reordered records scope and provenance",same(observed(rev),observed(b))&&same(rev.evidence,b.evidence));
+ const independent=answerVisible(q,[...rr,{...rr[0],source:"distinct-source"}]);
+ check("distinct provenance retained but not double-counted as a path",same(observed(independent),observed(b))&&independent.evidence.D.conditions["C=dark"].evidence.length===2);
+ for(const r of best){
+  const rendered=rows.find(x=>x.topic===r.topic&&x.id===r.id&&same(x.order,r.order)&&x.mode==="paths_rendered");
+  check("path listing plus identical renderer equals direct "+r.topic+" "+r.id+" "+r.order.join(","),same(r.trace,rendered.trace));
+  check("only additive path evidence "+r.topic+" "+r.id+" "+r.order.join(","),r.trace.every(o=>o.revision.removed.length===0));
+ }
+ for(const id of ["dark_harmony_moon","dark_isolated_goodmoon"]){
+  const z=best.filter(r=>r.topic==="semantic"&&r.id===id);
+  check("both directions retained "+id,z.every(r=>r.trace.at(-1).answer.direction==="mixed"&&r.trace.at(-1).answer.favorable.length&&r.trace.at(-1).answer.adverse.length&&r.trace.at(-1).answer.globalDirection==="U"));
+ }
  const summary=Object.fromEntries(["semantic","finance"].map(topic=>[topic,Object.fromEntries(modes.map(m=>[m,aggregate(rows,topic,m)]))]));
  return {experiment:"E135",summary,rows,checks,orderPairs,witnesses,preserve:{before:preserve[0],after:preserve[1]},decision:{method:"recompute",reason:"affected path cache provides no answer gain; preserve simple recomputation",trueSemanticNarrowing:"not_identifiable",scopeRestriction:"single observed direction to mixed; no globally valid earlier directional assertion was established",finance:"B2 adds a time-bound independent path; not a withdrawal",independentGroups:"one conservative author group, two source passage groups"}};
 }

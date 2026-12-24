@@ -1,0 +1,299 @@
+{
+  "experiment": "E135",
+  "originalInput": "41ffd9c18c970c2a82082e9fefa845832e198826",
+  "expectationCheckpoint": "b13db9f3e2b875c4a82d6b165a37aa09b909cbd5",
+  "initialCheckpoint": "13a8cf6960907377a9558e9ff40aea3d4e575433",
+  "execution": "V8 isolate: fetched full modules with mechanical named import/export binding, actual evaluation and full repeated output comparison; native Node CLI and full repository clone not executed",
+  "sourcePages": {
+    "upper": {
+      "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "pdf": 27,
+      "printed": 52
+    },
+    "lower": {
+      "sha256": "6bddb3cac2e4b4efcf265229cbda22904ab3394aeef832e338ee5939088e5c5c",
+      "pdf": 45,
+      "printed": 89
+    }
+  },
+  "sourceReview": "local sha256sum verified; pdftotext and actual page raster inspected: upper PDF27 print52, lower PDF45 print89; no external predictive validation",
+  "inputBlobs": {
+    "E135_fixture.json": "e6749933157a266387631be94ff5edf6ea724bdd",
+    "E128_fixture.json": "0858b8edd7f50db238f6b915a914343edcc59434",
+    "E122_fixture.json": "9c4b792b3af9cb0ddda8590d318712a1e8262c9e",
+    "E123_fixture.json": "61f2ce7cf1dd302d21ad0108f920217dbb1f0fc3",
+    "s9/core.mjs": "2cd5a00cd8b943e83c70dd655e19546ebe35d83f",
+    "s9/adapters.mjs": "48f5c608dd45eac782855ebf5ad520dd9f5de0b4",
+    "s9/answer.mjs": "9db212fab2463faf6f92eb60fb1fd8a4dc3653b8",
+    "s9/answer_regression.mjs": "82977406065e51d9686f0746c8d45571390b9dbd",
+    "s9/run_answer.mjs": "45374f95104e4130e463c8ced187974579f4d933",
+    "state.json": "a2cf648ffe10454de40b0d267572f1af96611374"
+  },
+  "counts": {
+    "checks": 165,
+    "passed": 165,
+    "orderPairs": 12,
+    "orderPass": 12,
+    "witnesses": [
+      {
+        "probe": "dark_harmony_moon",
+        "order": 0,
+        "pass": true
+      },
+      {
+        "probe": "dark_isolated_goodmoon",
+        "order": 0,
+        "pass": true
+      },
+      {
+        "probe": "dark_harmony_moon",
+        "order": 1,
+        "pass": true
+      }
+    ],
+    "repeat": true
+  },
+  "first": {
+    "id": "duplicate source provenance",
+    "before": {
+      "records": [
+        {
+          "key": "C",
+          "value": "dark",
+          "source": "E128 given category C"
+        },
+        {
+          "key": "S",
+          "value": "harmonious",
+          "source": "E128 given category S"
+        },
+        {
+          "key": "M",
+          "value": "fallen_ji",
+          "source": "E128 given category M"
+        }
+      ],
+      "counts": {
+        "D": {
+          "C=dark": [
+            1,
+            2
+          ]
+        },
+        "M": {
+          "M=fallen_ji": [
+            1,
+            2
+          ]
+        },
+        "R": {
+          "C=dark": [
+            1,
+            2
+          ],
+          "S=harmonious": [
+            1,
+            2
+          ]
+        },
+        "S": {
+          "S=harmonious": [
+            1,
+            2
+          ]
+        }
+      },
+      "sameEvidence": false,
+      "sameAnswer": true
+    },
+    "after": {
+      "counts": {
+        "D": {
+          "C=dark": [
+            1,
+            1
+          ]
+        },
+        "M": {
+          "M=fallen_ji": [
+            1,
+            1
+          ]
+        },
+        "R": {
+          "C=dark": [
+            1,
+            1
+          ],
+          "S=harmonious": [
+            1,
+            1
+          ]
+        },
+        "S": {
+          "S=harmonious": [
+            1,
+            1
+          ]
+        }
+      },
+      "sameEvidence": true,
+      "sameAnswer": true
+    },
+    "firstCheckpoint": "13a8cf6960907377a9558e9ff40aea3d4e575433"
+  },
+  "score": {
+    "semantic": {
+      "recompute": {
+        "endpoints": 72,
+        "totalEndpoints": 72,
+        "pairs": 54,
+        "totalPairs": 54,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 0,
+        "coverage": 72,
+        "erased": 0
+      },
+      "cache": {
+        "endpoints": 72,
+        "totalEndpoints": 72,
+        "pairs": 54,
+        "totalPairs": 54,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 0,
+        "coverage": 72,
+        "erased": 0
+      },
+      "paths_rendered": {
+        "endpoints": 72,
+        "totalEndpoints": 72,
+        "pairs": 54,
+        "totalPairs": 54,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 0,
+        "coverage": 72,
+        "erased": 0
+      },
+      "paths": {
+        "endpoints": 39,
+        "totalEndpoints": 72,
+        "pairs": 21,
+        "totalPairs": 54,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 33,
+        "coverage": 72,
+        "erased": 0
+      },
+      "last": {
+        "endpoints": 67,
+        "totalEndpoints": 72,
+        "pairs": 49,
+        "totalPairs": 54,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 5,
+        "coverage": 72,
+        "erased": 6
+      },
+      "pending": {
+        "endpoints": 28,
+        "totalEndpoints": 72,
+        "pairs": 10,
+        "totalPairs": 54,
+        "overclaim": 0,
+        "omitted": 72,
+        "wrongDirection": 33,
+        "coverage": 0,
+        "erased": 34
+      }
+    },
+    "finance": {
+      "recompute": {
+        "endpoints": 18,
+        "totalEndpoints": 18,
+        "pairs": 12,
+        "totalPairs": 12,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 0,
+        "coverage": 48,
+        "erased": 0
+      },
+      "cache": {
+        "endpoints": 18,
+        "totalEndpoints": 18,
+        "pairs": 12,
+        "totalPairs": 12,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 0,
+        "coverage": 48,
+        "erased": 0
+      },
+      "paths_rendered": {
+        "endpoints": 18,
+        "totalEndpoints": 18,
+        "pairs": 12,
+        "totalPairs": 12,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 0,
+        "coverage": 48,
+        "erased": 0
+      },
+      "paths": {
+        "endpoints": 18,
+        "totalEndpoints": 18,
+        "pairs": 12,
+        "totalPairs": 12,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 0,
+        "coverage": 48,
+        "erased": 0
+      },
+      "last": {
+        "endpoints": 12,
+        "totalEndpoints": 18,
+        "pairs": 6,
+        "totalPairs": 12,
+        "overclaim": 0,
+        "omitted": 0,
+        "wrongDirection": 0,
+        "coverage": 48,
+        "erased": 7
+      },
+      "pending": {
+        "endpoints": 0,
+        "totalEndpoints": 18,
+        "pairs": 0,
+        "totalPairs": 12,
+        "overclaim": 0,
+        "omitted": 48,
+        "wrongDirection": 0,
+        "coverage": 0,
+        "erased": 28
+      }
+    }
+  },
+  "decision": {
+    "method": "recompute",
+    "reason": "affected path cache provides no answer gain; preserve simple recomputation",
+    "trueSemanticNarrowing": "not_identifiable",
+    "scopeRestriction": "single observed direction to mixed; no globally valid earlier directional assertion was established",
+    "finance": "B2 adds a time-bound independent path; not a withdrawal",
+    "independentGroups": "one conservative author group, two source passage groups"
+  },
+  "oldDependencies": "s9/core.mjs and s9/adapters.mjs unmodified, prior modules unchanged by E135; no claim of rerunning E131–134 during E135",
+  "limits": [
+    "one conservative same-author development group",
+    "manual known-case expected supports; not independent labels",
+    "source categories supplied, not learned from raw chart",
+    "no unconditional source-warranted narrowing witness; mixed direction scope restriction is not original claim falsification",
+    "weak baselines are diagnostics, identical renderer with paths equals direct recompute"
+  ]
+}
