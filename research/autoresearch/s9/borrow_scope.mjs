@@ -19,21 +19,24 @@ function matchingLinks(inp,site){
 }
 function usableLinks(inp,site){return matchingLinks(inp,site).filter(l=>l.source&&l.sourceSite===opp(site))}
 function own(inp,site){
- const c=inp.cells[site],records=new Map();
+ const c=inp.cells[site],records=new Map(),negatives=new Map();
  if(!c||c.chart!==inp.chart||c.site!==site)return {site,occupancy:"unknown",proof:null,payload:"unknown",rows:[]};
  for(const r of c.rows??[]){
-  if(r.chart!==inp.chart||r.site!==site||r.layer!=="P"||r.period!=="fixed"||!r.source||r.value!=="T")continue;
-  const k=id(r),a=records.get(k)??{id:k,chart:r.chart,layer:r.layer,period:r.period,site:r.site,name:r.name,sources:[],marks:[]};
+  if(r.chart!==inp.chart||r.site!==site||r.layer!=="P"||r.period!=="fixed"||!r.source||!["T","F"].includes(r.value))continue;
+  const k=id(r);
+  if(r.value==="F"){negatives.set(k,sort(uniq((negatives.get(k)??[]).concat(r.source))));continue;}
+  const a=records.get(k)??{id:k,chart:r.chart,layer:r.layer,period:r.period,site:r.site,name:r.name,sources:[],marks:[]};
   a.sources=sort(uniq(a.sources.concat(r.source)));a.marks=uniq(a.marks.concat((r.marks??[]).map(x=>JSON.stringify(x)))).sort();records.set(k,a);
  }
- const rows=[...records.values()].sort((a,b)=>a.id.localeCompare(b.id)).map(r=>({...r,marks:r.marks.map(JSON.parse)}));
- const positive=rows.some(r=>M.includes(r.name));
+ const disputes=[...records.values()].filter(r=>negatives.has(r.id)).map(r=>({id:r.id,name:r.name,site:r.site,positive:r.sources,negative:negatives.get(r.id)}));
+ const rows=[...records.values()].filter(r=>!negatives.has(r.id)).sort((a,b)=>a.id.localeCompare(b.id)).map(r=>({...r,marks:r.marks.map(JSON.parse)}));
+ const positive=rows.some(r=>M.includes(r.name)),anyPositiveMajor=[...records.values()].some(r=>M.includes(r.name));
  let occupancy=c.occupancySource&&["occupied","empty"].includes(c.occupancy)?c.occupancy:"unknown";
- if(positive&&occupancy==="empty")occupancy="conflict";
+ if(anyPositiveMajor&&occupancy==="empty")occupancy="conflict";
  else if(positive)occupancy="occupied";
- return {site,occupancy,proof:occupancy==="unknown"?null:{source:c.occupancySource??"visible fixed positive major",state:occupancy},payload:c.payload==="displayed"?"displayed":"partial",rows};
+ return {site,occupancy,proof:occupancy==="unknown"?null:{source:c.occupancySource??"visible fixed positive major",state:occupancy},payload:c.payload==="displayed"&&!disputes.length?"displayed":"partial",rows,disputes};
 }
-const rawRows=inp=>Object.values(inp.cells).flatMap(c=>(c.rows??[]).filter(r=>r.chart===inp.chart&&r.site===c.site&&r.layer==="P"&&r.period==="fixed"&&r.value==="T"&&r.source));
+const rawRows=inp=>Object.entries(inp.cells).filter(([k,c])=>c.chart===inp.chart&&c.site===Number(k)).flatMap(([,c])=>(c.rows??[]).filter(r=>r.chart===inp.chart&&r.site===c.site&&r.layer==="P"&&r.period==="fixed"&&["T","F"].includes(r.value)&&r.source));
 function projectRow(r,viewSite,borrowed){return {...r,viewSite,borrowed}}
 /** Query receives only current visible cells and declared anchors/links. No future rows, expected, or case id. */
 export function borrowAnswer(inp,mode="typed"){
@@ -67,22 +70,23 @@ export function borrowAnswer(inp,mode="typed"){
      else{
       status=b.payload==="displayed"?"displayed_borrow":"partial_borrow";
       borrowed=b.rows.map(r=>projectRow(r,s,true));
-      proof={view:s,origin:opp(s),empty:a.proof,donor:b.proof,links:good,payload:b.payload};
+      proof={view:s,origin:opp(s),empty:a.proof,donor:b.proof,links:good,payload:b.payload,disputes:b.disputes??[]};
      }
     }
    }else if(matchingLinks(inp,s).length)status="conflicting_link";
   }
-  return {site:s,occupancy:a.occupancy,nativeProof:a.proof,payload:a.payload,status,native,borrowed,proof};
+  return {site:s,occupancy:a.occupancy,nativeProof:a.proof,payload:a.payload,status,native,borrowed,proof,disputes:a.disputes??[]};
  });
  const flat=views.flatMap(v=>v.native.concat(v.borrowed));
  const unique=sort(uniq(flat.map(r=>r.id))),borrow=views.filter(v=>v.proof).map(v=>[v.site,v.proof.origin]);
  const pos=rawRows(inp),physicalNames=new Map();
- for(const r of pos){if(!physicalNames.has(r.name))physicalNames.set(r.name,new Set());physicalNames.get(r.name).add(r.site)}
- const conflicts=[...physicalNames].filter(([,s])=>s.size>1).map(([n])=>n).sort();
+ for(const r of pos.filter(r=>r.value==="T")){if(!physicalNames.has(r.name))physicalNames.set(r.name,new Set());physicalNames.get(r.name).add(r.site)}
+ const contradictory=pos.filter(r=>r.value==="F"&&pos.some(t=>t.value==="T"&&id(t)===id(r)));
+ const conflicts=sort(uniq([...physicalNames].filter(([,s])=>s.size>1).map(([n])=>n).concat(contradictory.map(r=>r.name))));
  const visible=(n,vs=views)=>vs.flatMap(v=>v.native.concat(v.borrowed)).filter(r=>r.name===n&&!conflicts.includes(n));
  const mayOrig=vs=>uniq(vs.flatMap(v=>[v.site,...(!physical&&v.occupancy!=="occupied"?[opp(v.site)]:[])]));
  function condition(n,vs=views){
-  if(conflicts.includes(n))return {name:n,v:"C",witnesses:[]};
+  if(conflicts.includes(n))return {name:n,v:"C",witnesses:[],counterproof:pos.filter(r=>r.name===n)};
   const w=visible(n,vs);if(w.length)return {name:n,v:"T",witnesses:w.map(r=>({id:r.id,site:r.site,viewSite:r.viewSite,borrowed:r.borrowed}))};
   const known=physicalNames.get(n);
   return {name:n,v:known?.size===1&&!mayOrig(vs).includes([...known][0])?"F":"U",witnesses:[]};
@@ -155,9 +159,10 @@ function reference(b){
  const opposite=s=>s<6?s+6:s-6;
  const state=s=>{
   const cell=raw[s];if(!cell||cell.chart!==b.chart||cell.site!==s)return "unknown";
-  const positive=(cell.rows??[]).some(r=>r.chart===b.chart&&r.site===s&&r.layer==="P"&&r.period==="fixed"&&r.value==="T"&&r.source&&M.includes(r.name));
-  if(positive&&cell.occupancySource&&cell.occupancy==="empty")return "conflict";
-  return positive?"occupied":cell.occupancySource?cell.occupancy:"unknown";
+  const rs=(cell.rows??[]).filter(r=>r.chart===b.chart&&r.site===s&&r.layer==="P"&&r.period==="fixed"&&r.source);
+  const majors=rs.filter(r=>r.value==="T"&&M.includes(r.name));
+  if(majors.length&&cell.occupancySource&&cell.occupancy==="empty")return "conflict";
+  return majors.some(r=>!rs.some(n=>n.value==="F"&&n.name===r.name))?"occupied":cell.occupancySource?cell.occupancy:"unknown";
  };
  const lk=s=>(b.links??[]).filter(l=>l.chart===b.chart&&l.view===s&&l.layer===q.layer&&l.period===q.period&&l.role===q.role);
  const wrong=s=>lk(s).some(l=>!l.source||l.sourceSite!==opposite(s));
@@ -168,7 +173,7 @@ function reference(b){
   const include=(p,borrowed)=>{
    const names=new Set();
    for(const r of raw[p]?.rows??[]){
-    if(r.chart!==b.chart||r.site!==p||r.layer!=="P"||r.period!=="fixed"||r.value!=="T"||!r.source||names.has(r.name))continue;
+    if(r.chart!==b.chart||r.site!==p||r.layer!=="P"||r.period!=="fixed"||r.value!=="T"||!r.source||names.has(r.name)||(raw[p]?.rows??[]).some(n=>n.chart===b.chart&&n.site===p&&n.layer==="P"&&n.period==="fixed"&&n.source&&n.value==="F"&&n.name===r.name))continue;
     names.add(r.name);unique.add(JSON.stringify([b.chart,"P","fixed",p,r.name]));placements.push([s,p,r.name,borrowed]);
    }
   };
@@ -192,7 +197,7 @@ export function scoreBorrow(f){
   check(c.id+":no event and original unchanged",JSON.stringify(b)===before&&Object.values(modes).every(x=>x.globalConclusion==="U"));
   for(const [mode,v] of Object.entries(modes)){
    const p=sig(v),a=new Set(p.placements.map(x=>JSON.stringify(x))),g=new Set(ref.placements.map(x=>JSON.stringify(x))),z=totals[mode];
-   z.correct+=+equal(p,sig(t));z.extra+=[...a].filter(k=>!g.has(k)).length;z.missing+=[...g].filter(k=>!a.has(k)).length;
+   z.correct+=+(equal({sites:p.sites,borrow:p.borrow,unique:p.unique,placements:p.placements},ref)&&p.status===e.status);z.extra+=[...a].filter(k=>!g.has(k)).length;z.missing+=[...g].filter(k=>!a.has(k)).length;
    for(const s of ref.sites){z.slots++;z.slotCorrect+=+equal(p.placements.filter(x=>x[0]===s),ref.placements.filter(x=>x[0]===s))}
   }
   const sims=Object.fromEntries(Object.keys(policies).map(k=>[k,simulate(b,k)]));
@@ -212,20 +217,32 @@ export function scoreBorrow(f){
  check("wrong link blocked",get("fig_wrong_link").typed.views.find(v=>v.site===0).status==="conflicting_link");
  check("A target and source distinct",a.typed.status==="F"&&o.typed.status==="T"&&raw.typed.status==="U"&&a.typed.sites.join(",")==="3,7,11,9"&&o.typed.sites.join(",")==="9,1,5,3");
  check("A source remote rows cannot appear in target",!a.typed.views.some(v=>v.native.concat(v.borrowed).some(r=>r.site===5)));
+ check("direct page Hai Tianji agrees with conditional layout",get("A_year_direct_page").typed.status==="F"&&equal(sig(get("A_year_direct_page").typed),sig(a.typed)));
  check("A remote withdrawal does not change displayed target",equal(sig(a.typed).placements,sig(get("A_year_far_removed").typed).placements)&&get("A_origin_far_removed").typed.status==="U");
  check("A origin link must be scoped",["A_origin_no_link","A_origin_wrong_link","A_wrong_scope_link"].every(id=>get(id).typed.sites.length===0));
  check("withdraw then restore observed borrow",get("A_year_withdraw_empty").typed.borrow.length===0&&equal(sig(raw.typed),sig(get("A_year_restore").typed)));
  const openA=get("fig_same_open_occupied").sims,openB=get("fig_same_open_empty").sims;
  const z3=get("layout_z3").sims,z11=get("layout_z11").sims;
  const openings={figure:{sameOpening:equal(openA.adaptive.trace[0],openB.adaptive.trace[0]),occupied:openA.adaptive.asked,empty:openB.adaptive.asked,staticOccupied:openA.static.asked,staticEmpty:openB.static.asked},layouts:{sameOpening:equal(z3.adaptive.trace[0],z11.adaptive.trace[0]),z3:z3.adaptive.asked,z11:z11.adaptive.asked,staticZ3:z3.static.asked,staticZ11:z11.static.asked,stopZ3:z3.staticStop.asked,stopZ11:z11.staticStop.asked}};
- check("same opening divergent response actions",openings.figure.sameOpening&&!equal(openings.figure.occupied,openings.figure.empty)&&openings.layouts.sameOpening&&!equal(openings.layouts.z3,openings.layouts.z11),openings);
+ const actualOpen=id=>{const b=makeBorrowInput(f,f.cases.find(c=>c.id===id));return visible(b,b.observedSites)};
+ openings.figure.sameInputs=equal(actualOpen("fig_same_open_occupied"),actualOpen("fig_same_open_empty"));
+ openings.layouts.sameInputs=equal(actualOpen("layout_z3"),actualOpen("layout_z11"));
+ check("same opening divergent response actions",openings.figure.sameInputs&&openings.figure.sameOpening&&!equal(openings.figure.occupied,openings.figure.empty)&&openings.layouts.sameInputs&&openings.layouts.sameOpening&&!equal(openings.layouts.z3,openings.layouts.z11),openings);
+ const union=uniq(z3.adaptive.asked.concat(z11.adaptive.asked)),required=[z3.adaptive.asked,z11.adaptive.asked];let minFixed=Infinity,count=0,best=[];
+ function enumerate(prefix,left){if(left.length){for(const s of left)enumerate(prefix.concat(s),left.filter(x=>x!==s));return;}count++;const cost=required.reduce((n,rs)=>n+Math.max(...rs.map(s=>prefix.indexOf(s)+1)),0);if(cost<minFixed){minFixed=cost;best=prefix;}}
+ enumerate([],union);openings.layouts.bestStaticLowerBound={orders:count,minCost:minFixed,oneOrder:best,adaptiveCost:required.reduce((n,x)=>n+x.length,0),scope:"hindsight optimal common fixed permutation with early stop; required physical read sets for two displayed-domain probes only"};
+ check("fixed order lower bound in two same-opening domain probes",count===720&&minFixed===11&&openings.layouts.bestStaticLowerBound.adaptiveCost===10,openings.layouts.bestStaticLowerBound);
  // Additional real interface controls (not new independent source groups).
  const b=makeBorrowInput(f,f.cases.find(c=>c.id==="fig_all")),before=borrowAnswer(visible(b,R));
  const alien=copy(b);alien.cells[0].rows.push({...alien.cells[0].rows[0],chart:"B",name:"擎羊",source:"foreign"});
  const wrongSite=copy(b);wrongSite.cells[0].rows.push({...wrongSite.cells[0].rows[0],site:6,name:"铃星",source:"wrong physical site"});
  const conflict=copy(b);conflict.cells[0].rows.push({...conflict.cells[0].rows[0],name:"武曲",source:"contradicts known empty"});
  const aliases=copy(b);aliases.cells[6].rows.push({...aliases.cells[6].rows[0],source:"same physical corroboration"});
- const ex={foreign:sig(borrowAnswer(visible(alien,R))),wrongSite:sig(borrowAnswer(visible(wrongSite,R))),conflict:borrowAnswer(visible(conflict,R)),alias:borrowAnswer(visible(aliases,R))};
+ const neg=copy(b),negRow={...neg.cells[6].rows.find(r=>r.name==="铃星"),value:"F",source:"synthetic explicit counterproof"};neg.cells[6].rows.push(negRow);
+ const contrad=borrowAnswer(visible(neg,R)),restored=copy(neg);restored.cells[6].rows=restored.cells[6].rows.filter(r=>r.source!==negRow.source);const restoration=borrowAnswer(visible(restored,R));
+ const ex={foreign:sig(borrowAnswer(visible(alien,R))),wrongSite:sig(borrowAnswer(visible(wrongSite,R))),conflict:borrowAnswer(visible(conflict,R)),alias:borrowAnswer(visible(aliases,R)),contrad,restoration};
+ check("explicit negative withdraws affected star only, restore reverses",contrad.status==="U"&&contrad.gap==="conflict"&&!contrad.views.find(v=>v.site===0).borrowed.some(r=>r.name==="铃星")&&contrad.views.find(v=>v.site===0).borrowed.some(r=>r.name==="擎羊")&&equal(sig(restoration),sig(before)),{negative:negRow,after:sig(contrad),restored:sig(restoration)});
+ const refNeg=reference(visible(neg,R));check("independent negative projection",equal({sites:contrad.sites,borrow:contrad.borrow,unique:contrad.unique,placements:sig(contrad).placements},refNeg));
  check("foreign and wrong physical rows ignored",equal(ex.foreign,sig(before))&&equal(ex.wrongSite,sig(before)));
  check("occupancy contradiction blocks borrowed group",ex.conflict.views.find(v=>v.site===0).status==="conflict_local"&&!ex.conflict.views.find(v=>v.site===0).borrowed.length&&ex.conflict.status==="U");
  check("same physical corroboration not extra star",equal(sig(ex.alias),sig(before))&&ex.alias.views.find(v=>v.site===0).borrowed.some(r=>r.sources.includes("same physical corroboration")));
@@ -233,5 +250,5 @@ export function scoreBorrow(f){
  const ab=makeBorrowInput(f,f.cases.find(c=>c.id==="A_origin_raw")),rr=rawRows(ab);
  const old=derive({chart:ab.chart,anchors:ab.anchors,rows:rr,borrow:ab.links,question:{goal:"local_combo",combo:"ylcl",role:"finance",layer:"Y",period:"Y1"}});
  check("E140 original source combo preserved",equal(old.ids,["Y_CL_STRUCTURE"])&&get("A_origin_raw").typed.status==="T"&&get("A_year_raw").typed.status==="U",old.ids);
- return {experiment:"E141",input_commit:f.input_commit,summary:{cases:runs.length,totals,policies,checks:checks.length,passed:checks.filter(x=>x.pass).length},runs,openings,checks,extra:{foreign:ex.foreign,wrongSite:ex.wrongSite,conflict:sig(ex.conflict),alias:sig(ex.alias),oldSourceIds:old.ids},decision:"scope-specific projection and simple conditional queries; no general semantic transfer or expert ordering; all source variants retained"};
+ return {experiment:"E141",input_commit:f.input_commit,summary:{cases:runs.length,totals,policies,checks:checks.length,passed:checks.filter(x=>x.pass).length},runs,openings,checks,extra:{foreign:ex.foreign,wrongSite:ex.wrongSite,conflict:sig(ex.conflict),alias:sig(ex.alias),oldSourceIds:old.ids,negative:{input:negRow,after:sig(ex.contrad),gap:ex.contrad.gap,conditions:ex.contrad.conditions,restored:sig(ex.restoration)}},decision:"scope-specific projection and simple conditional queries; no general semantic transfer or expert ordering; all source variants retained"};
 }
