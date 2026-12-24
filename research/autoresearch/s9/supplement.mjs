@@ -28,10 +28,18 @@ function evalStructure(rule,rows,center){
 const claimsIds=x=>sort([...x.claims,...x.limits].map(c=>c.id));
 function status(x){return !x.paths.length?x.stop:x.claims.length||x.limits.length?"bounded":x.paths.some(p=>["U","C"].includes(p.v))?"fact_gap":"blocked_in_subset"}
 /** Only visible raw rows and explicitly supplied anchors/borrow relation enter the policy. */
-export function answerSupplement({question:q,anchors={},rows=[],borrow=[],chart,rulebook}){
+export function answerSupplement({question:q,anchors={},rows=[],borrow=[],chart,rulebook,observedSites=[]}){
  const z=chart?normalize(rows.filter(r=>r.chart===chart).map(({chart,...r})=>r)):[];
  const ctx=anchor(q,anchors,chart);
- const result=(claims,limits,paths,stop,actions=[],scope=null)=>({claims,limits,paths,stop,actions:uniq(actions),scope,globalConclusion:"U"});
+ const result=(claims,limits,paths,stop,actions=[],scope=null)=>{
+  const pending=paths.filter(p=>p.v==="U"||p.v==="C");
+  const nextSites=uniq(actions).filter(s=>!observedSites.includes(s));
+  const gap=stop==="semantic_missing"?"general_rule_missing":pending.length||stop==="fact_gap"?"observable_fact_or_provenance_missing":"none_in_frozen_subset";
+  return {claims,limits,paths,stop,actions:nextSites,scope,gap,
+   next:nextSites.length?{site:nextSites[0],kind:"read_physical_site"}:null,
+   stopReason:nextSites.length?null:gap==="general_rule_missing"?"no authorized general bridge; stop":gap==="observable_fact_or_provenance_missing"?"no remaining in-scope site query; need missing fact/provenance or stop":"frozen conditions resolved; no event conclusion",
+   pending:pending.map(p=>({id:p.id,v:p.v,conditions:p.conditions??p.parts})),globalConclusion:"U"};
+ };
  if(["outcome","interference"].includes(q.goal))return result([],[],[],"semantic_missing");
  if(!ctx)return result([],[],[],"fact_gap");
  if(q.goal==="exam"||q.goal==="recognition"||q.goal==="credential"){
@@ -83,7 +91,7 @@ function output(x){return {ids:claimsIds(x),stop:status(x)}}
 function equalExpected(x,e){return same(x.ids,sort(e.ids))&&x.stop===e.stop}
 const select=(b,sites)=>b.rows.filter(r=>sites.includes(r.site));
 function simulate(b,rulebook,mode){
- const sites=[...b.visible],asked=[],trace=[],call=()=>answerSupplement({question:b.question,anchors:b.anchors,rows:select(b,sites),borrow:b.borrow,chart:b.chart,rulebook});
+ const sites=[...b.visible],asked=[],trace=[],call=()=>answerSupplement({question:b.question,anchors:b.anchors,rows:select(b,sites),borrow:b.borrow,chart:b.chart,rulebook,observedSites:sites});
  let x=call();trace.push({site:null,answer:x});
  const a=anchor(b.question,b.anchors,b.chart);
  const fixed=a?uniq([...area(a.root),...area(mod(a.root-4)),...(mode==="fixedBorrow"?b.borrow.filter(l=>l.chart===b.chart&&l.layer===b.question.layer&&l.period===b.question.period&&l.source&&l.view===a.center&&l.sourceSite===mod(a.center+6)&&l.role===b.question.role).flatMap(l=>area(l.sourceSite)):[])]):[];
@@ -160,5 +168,31 @@ export function scoreSupplement(f,rulebook){
   if(c.id==="A_year_fin")check("borrow origin preserved",a.trace.at(-1).answer.scope?.view===3&&a.trace.at(-1).answer.scope?.origin===9&&a.trace.at(-1).answer.scope?.borrowed===true&&a.trace.at(-1).answer.claims.every(cl=>cl.evidence.every(r=>r.site!==3)));
   runs.push({id:c.id,expected:e,adaptive:a,fixed:d,fixedBorrow:h,nameIds,full,minimum:oracleMin,minimal,deletion,rowDeletion,searchCalls});
  }
- return {experiment:"E139",input_commit:f.input_commit,summary:sums,runs,checks,decision:"local structure and bounded source claims kept separate; no outcome; exhaustive oracle not an online policy; fixed physical baseline miss retained in runs and summary, borrow-aware fixed baseline is stronger"};
+ const extra=[];
+ const probe=(id,base,question,transform)=>{
+  const b=copy(f.bases[base]);b.question=question;
+  const call=x=>answerSupplement({question:x.question,anchors:x.anchors,rows:x.rows,borrow:x.borrow,chart:x.chart,rulebook,observedSites:range});
+  const pre=call(b),mutated=transform(copy(b)),post=call(mutated),back=call(b);
+  extra.push({id,before:output(pre),after:output(post),restored:output(back),afterGap:post.gap,afterPaths:post.paths,afterScope:post.scope});
+  check(id+":restored",same(pre,back));
+  return {pre,post,back};
+ };
+ const exam=f.cases.find(c=>c.id==="positive_exam").question,fin=f.cases.find(c=>c.id==="A_year_fin").question,pair=f.cases.find(c=>c.id==="fig_pair").question;
+ const conflicting=probe("same_source_conflict","logic",exam,b=>{b.rows.push({...b.rows.find(r=>r.name==="文昌"),site:2,source:"synthetic counterproof"});return b});
+ check("conflict retracts both exam routes",claimsIds(conflicting.pre).length===2&&claimsIds(conflicting.post).length===0&&conflicting.post.paths.some(p=>p.v==="C"));
+ const neg=probe("explicit_negative","fig",pair,b=>{b.rows.push({...b.rows.find(r=>r.name==="文曲"),value:"F",source:"synthetic negative"});return b});
+ check("explicit negative retracts local pair",same(claimsIds(neg.pre),["Q_L_STRUCTURE"])&&claimsIds(neg.post).length===0&&neg.post.paths.some(p=>p.v==="C"));
+ const withheld=probe("withdraw_borrow","a",fin,b=>{b.borrow=[];return b});
+ check("withdraw borrow leaves physical rows and removes view claim",same(claimsIds(withheld.pre),["Y_CL_STRUCTURE"])&&claimsIds(withheld.post).length===0&&withheld.post.gap==="observable_fact_or_provenance_missing");
+ const off=probe("wrong_borrow_scope","a",fin,b=>{b.borrow=b.borrow.map(x=>({...x,period:"Y2"}));return b});
+ check("wrong period link cannot authorize view",claimsIds(off.post).length===0);
+ const foreign=probe("foreign_borrow","a",fin,b=>{b.borrow=b.borrow.map(x=>({...x,chart:"B"}));return b});
+ check("foreign link cannot authorize view",claimsIds(foreign.post).length===0);
+ const order=probe("reversed_duplicate","a",fin,b=>{b.rows=[...b.rows].reverse().concat(b.rows[0]);return b});
+ check("reverse and duplicate preserve answer",same(order.pre,order.post));
+ check("semantic gaps never produce site query",runs.filter(r=>r.expected.stop==="semantic_missing").every(r=>r.adaptive.trace.every(t=>t.answer.gap==="general_rule_missing"&&t.answer.next===null)));
+ check("no answer after all site actions exhausted",runs.filter(r=>r.expected.stop==="fact_gap").every(r=>r.adaptive.trace.at(-1).answer.next===null));
+ const positiveRuns=runs.filter(r=>r.expected.ids.length>0);
+ const metrics={positiveOrLimit:positiveRuns.length,minimumDefined:runs.filter(r=>r.minimum!==null).length,minimumPositiveCost:positiveRuns.reduce((n,r)=>n+(r.minimum??0),0),adaptivePositiveCost:positiveRuns.reduce((n,r)=>n+r.adaptive.asked.length,0),semanticStops:runs.filter(r=>r.expected.stop==="semantic_missing").length,factGaps:runs.filter(r=>r.expected.stop==="fact_gap").length,requiredMinSetDeletions:runs.reduce((n,r)=>n+r.deletion.length,0),rowDeletionChecks:runs.reduce((n,r)=>n+r.rowDeletion.length,0),firstMismatch:runs.find(r=>!equalExpected(r.fixed.final,r.expected))?.id??null};
+ return {experiment:"E139",input_commit:f.input_commit,summary:sums,metrics,runs,extra,checks,decision:"local structure and bounded source claims kept separate; no outcome; exhaustive oracle not an online policy; fixed physical baseline miss retained in runs and summary, borrow-aware fixed baseline is stronger"};
 }
