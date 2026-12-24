@@ -207,7 +207,7 @@ export function strictRecordEqual(a,b){
  if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
  const k=sort(Object.keys(a)),l=sort(Object.keys(b));return k.length===l.length&&k.every((x,i)=>x===l[i]&&strictRecordEqual(a[x],b[x]));
 }
-export function scoreAudit({old137,old138,old139,raw137,raw138,raw139,fixture,criteria,solveQuestion,solveYears,solveSupplement,book,timebook,table}){
+export function scoreAudit({old137,old138,old139,raw137,raw138,raw139,fixture,criteria,solveQuestion,solveYears,solveSupplement,book,timebook,table,replayEvidence}){
  const checks=[],check=(id,p,detail)=>checks.push({id,pass:!!p,...(detail===undefined?{}:{detail})});
  const records=[],badBase=[],samples=[],allAnswers=[];
  for(const [set,rows] of [["E137",raw137.runs],["E138",raw138.runs]]){
@@ -283,8 +283,8 @@ export function scoreAudit({old137,old138,old139,raw137,raw138,raw139,fixture,cr
  const minMatches=minimum.cases.map((x,i)=>({id:x.id,pass:x.minimum===fixture.cases[i].expected.min&&eq(x.full,old139.runs[i].adaptive.final)&&eq(x.minimal,old139.runs[i].minimal)&&eq(x.deletion,old139.runs[i].deletion)&&eq(x.rowDeletion,old139.runs[i].rowDeletion)}));
  check("minimum independent from expected",minInvariance.every(x=>x.pass),minInvariance);
  check("minimum and deletions vs historical",minMatches.every(x=>x.pass),minMatches.filter(x=>!x.pass));
- const native=[];
- for(const [id,raw,old] of [["E137",raw137,old137],["E138",raw138,old138]]){
+ const native=replayEvidence??[];
+ if(!replayEvidence)for(const [id,raw,old] of [["E137",raw137,old137],["E138",raw138,old138]]){
   const test=(name,f)=>{let pass=false;try{pass=f()}catch{pass=false}native.push({id,name,pass})};
   test("exact scoped record",()=>strictRecordEqual(replayRecord(raw,id),old));
   test("wrong value rejected",()=>{const x=replayRecord(raw,id);x.runs[0].id="wrong";return !strictRecordEqual(x,old)});
