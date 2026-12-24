@@ -1,0 +1,136 @@
+{
+  "experiment": "E136",
+  "input": "d61359a29a2255f26a2434f313e9fa448ed52422",
+  "firstExecution": {
+    "checks": 390,
+    "passed": 390,
+    "typed": "360/360",
+    "mixed": "336/360",
+    "initial_only": "250/360",
+    "repeat": true,
+    "serializedCharacters": 4255464,
+    "commitSucceeded": false,
+    "error": "h2 protocol error: error reading a body from connection",
+    "verifiedBranchUnchanged": "d61359a29a2255f26a2434f313e9fa448ed52422"
+  },
+  "repack": {
+    "reason": "replace recursive proof copies with snapshot table and row indices; add 90 index checks",
+    "summary": {
+      "summary": {
+        "typed": {
+          "runs": 30,
+          "correct": 360,
+          "total": 360,
+          "miss": 0,
+          "strong": 0,
+          "semanticUnknown": 30
+        },
+        "mixed": {
+          "runs": 30,
+          "correct": 336,
+          "total": 360,
+          "miss": 0,
+          "strong": 24,
+          "semanticUnknown": 30
+        },
+        "initial_only": {
+          "runs": 30,
+          "correct": 250,
+          "total": 360,
+          "miss": 110,
+          "strong": 0,
+          "semanticUnknown": 30
+        }
+      },
+      "checks": 480,
+      "passed": 480,
+      "failures": [],
+      "trace": [
+        {
+          "states": {
+            "life_main": "T",
+            "life_ke": "T",
+            "life_lu": "T",
+            "life_wen": "T",
+            "life_fu": "T",
+            "life_pattern": "T",
+            "life_pair": "U",
+            "fortune_main": "U",
+            "fortune_ji": "U",
+            "fortune_lu": "U",
+            "fortune_pair": "U",
+            "fortune_wenfu": "T"
+          },
+          "legal": [
+            "life",
+            "fortune"
+          ],
+          "next": "life",
+          "semantic": {
+            "generalPerformance": "U",
+            "occasionInterference": "U",
+            "outcome": "U"
+          },
+          "stop": null
+        },
+        {
+          "states": {
+            "life_main": "T",
+            "life_ke": "T",
+            "life_lu": "T",
+            "life_wen": "T",
+            "life_fu": "T",
+            "life_pattern": "T",
+            "life_pair": "T",
+            "fortune_main": "U",
+            "fortune_ji": "U",
+            "fortune_lu": "U",
+            "fortune_pair": "U",
+            "fortune_wenfu": "T"
+          },
+          "legal": [
+            "fortune"
+          ],
+          "next": "fortune",
+          "semantic": {
+            "generalPerformance": "U",
+            "occasionInterference": "U",
+            "outcome": "U"
+          },
+          "stop": null
+        },
+        {
+          "states": {
+            "life_main": "T",
+            "life_ke": "T",
+            "life_lu": "T",
+            "life_wen": "T",
+            "life_fu": "T",
+            "life_pattern": "T",
+            "life_pair": "T",
+            "fortune_main": "T",
+            "fortune_ji": "T",
+            "fortune_lu": "T",
+            "fortune_pair": "T",
+            "fortune_wenfu": "T"
+          },
+          "legal": [],
+          "next": null,
+          "semantic": {
+            "generalPerformance": "U",
+            "occasionInterference": "U",
+            "outcome": "U"
+          },
+          "stop": "available local observations exhausted; missing general semantic bridge"
+        }
+      ],
+      "repeat": true,
+      "snapshots": 105,
+      "bytes": 676208
+    }
+  },
+  "oracleCorrection": {
+    "fromCommit": "38a9a2c14d166f8aacd55e88af990739e50657ac",
+    "reason": "Known 午6、申8 raw companion rows are in both area(0) and area(2). Before any solver execution correct initial, after-life, and hide-fortune oracle: fortune_wenfu already T. Do not hide known shared evidence or inflate observation gain. Added actual layer retag and missing anchors controls before running."
+  }
+}
