@@ -11,6 +11,7 @@ function position(z,n){let i=M.indexOf(n);return i<6?mod(z+[0,-1,-3,-4,-5,-8][i]
 function admitted(i,r){return r.chart===i.chart&&r.source&&validSite(r.site)&&["T","F"].includes(r.value)}
 function fixed(i){return i.rows.filter(r=>admitted(i,r)&&r.layer==="P"&&r.period==="fixed")}
 function epoch(i){
+ if(typeof i.chart!=="string"||!i.chart.trim())return F("U","missing chart identity");
  const q=i.question,a=i.anchors?.[q.layer==="N"?"natal":q.layer==="Y"?"annual":"decade"];
  if(!a||a.chart!==i.chart||a.layer!==q.layer||a.period!==q.period||!a.source||!validSite(a.root))return F("U","missing matching epoch");
  const si=S.indexOf(a.stem);
@@ -46,10 +47,11 @@ function carrier(i,a,n,stem){
  if(a.stem!==stem)return F("F","verified stem selects different Ke carrier",[a]);
  return all(observed(i,n,[a.root]),observed(i,n+"化科",[a.root],a.layer,a.period),F("T","matching carrier stem",[a]));
 }
-function claim(id,meaning,source,scope,evidence,limit){return {id,meaning,source,scope,evidence,limit}}
+function claim(id,meaning,source,scope,evidence,limit){return {id,meaning,source,scope,evidence:uniq(evidence.map(r=>JSON.stringify(r))).map(JSON.parse),limit}}
 function stopAnswer(gate,detail){return {vector:[gate,"X","X","X","X","X",false],claims:[],pending:[],detail,globalConclusion:"U"}}
 export function answerPartial(i){
  const e=epoch(i),g=geometry(i);
+ if(typeof i.chart!=="string"||!i.chart.trim())return stopAnswer("U",{epoch:e});
  if(e.v==="C"||g.v==="C")return stopAnswer("C",{epoch:e,geometry:g});
  if(e.v!=="T")return stopAnswer("U",{epoch:e,geometry:g});
  const q=i.question,a=e.anchor,c=a.root,dom=four(c),p=(n,s)=>observed(i,n,s),inDom=n=>p(n,dom),claims=[],pending=[];
@@ -118,6 +120,7 @@ export function materializePartial(f,c){
 // No calls to answerPartial, epoch, geometry, observed, carrier, knownLu, or rule result.
 export function directPartial(i){
  const q=i.question,a=i.anchors?.[q.layer==="N"?"natal":"annual"],invalid=g=>[g,"X","X","X","X","X",false];
+ if(typeof i.chart!=="string"||!i.chart.trim())return invalid("U");
  const physical=i.rows.filter(r=>r.chart===i.chart&&r.source&&Number.isInteger(r.site)&&r.site>=0&&r.site<12&&["T","F"].includes(r.value));
  const majorRows=physical.filter(r=>r.layer==="P"&&r.period==="fixed"&&M.includes(r.name));
  const compatible=[];
@@ -167,7 +170,7 @@ export function scorePartial(f){
  const runs=[],checks=[],check=(id,pass,detail)=>checks.push({id,pass:!!pass,...(detail===undefined?{}:{detail})});
  const sums={typed:0,direct:0,gradeExact:0,gradeMiss:0,gradeExtra:0,allKePositiveExact:0,allKeFalsePositive:0,allKeFalseNegative:0,positiveCases:0,weak:0,formed:0,ambiguities:0,pendingLayer:0,claimItems:0};
  for(const c of f.cases){
-  const i=materializePartial(f,c),before=JSON.stringify(i),a=answerPartial(i),b=directPartial(i),gold=decisions(c.expected),ids=a.claims.map(x=>x.id).sort(),alt=baselines(i,a.vector),positive=gold.some(x=>x!=="FORM_WITNESS"),anyKe=alt.allKe.length>0;
+  const i=materializePartial(f,c),before=JSON.stringify(i),a=answerPartial(i),b=directPartial(i),gold=decisions(c.expected),ids=a.claims.map(x=>x.id).sort(),alt=baselines(i,b),positive=gold.some(x=>x!=="FORM_WITNESS"),anyKe=alt.allKe.length>0;
   sums.typed+=+eq(a.vector,c.expected);sums.direct+=+eq(b,c.expected);sums.gradeExact+=+eq(alt.grade,gold);sums.gradeMiss+=gold.filter(x=>!alt.grade.includes(x)).length;sums.gradeExtra+=alt.grade.filter(x=>!gold.includes(x)).length;
   sums.allKePositiveExact+=+(positive===anyKe);sums.allKeFalsePositive+=+(!positive&&anyKe);sums.allKeFalseNegative+=+(positive&&!anyKe);sums.positiveCases+=+positive;sums.weak+=+(a.vector[3]==="WEAK");sums.formed+=+(a.vector[3]==="FORM");sums.ambiguities+=+(a.vector[5]==="AMBIG");sums.pendingLayer+=+a.vector[6];sums.claimItems+=ids.length;
   check(c.id+":frozen",eq(a.vector,c.expected),{actual:a.vector,expected:c.expected});
@@ -188,5 +191,29 @@ export function scorePartial(f){
  const original=materializePartial(f,f.cases.find(c=>c.id==="zi_form")),minus={...original,rows:original.rows.filter(r=>r.name!=="天梁化科")};
  const a=answerPartial(original),b=answerPartial(minus),restore=answerPartial(original);
  check("remove Ke retains formation, removes enhanced relative and general",eq(b.claims.map(x=>x.id),["FORM_WITNESS"])&&eq(a,restore),{before:a.vector,after:b.vector,restored:restore.vector});
- return {experiment:"E142",input_commit:f.input_commit,summary:{cases:f.cases.length,...sums,checks:checks.length,passed:checks.filter(x=>x.pass).length},runs,checks,extra:{oldBoundary:answerPartial({...f.oldBoundary,question:{goal:"exam",role:"life",layer:"Y",period:"Y1"}}),formedKeWithdrawal:{before:a.vector,after:b.vector,restored:restore.vector}},decision:"bounded natal general and relative reasons; source ambiguity on annual transfer and Wen Chang fall preserved; no numeric weights or event claims"};
+
+// Same-chart identity is essential even when all missing keys happen to compare equal.
+ const base=materializePartial(f,f.cases.find(c=>c.id==="zi_weak")),bad=copy(base);
+ delete bad.chart;for(const r of bad.rows)delete r.chart;delete bad.anchors.natal.chart;
+ const noChart=answerPartial(bad);
+ check("untagged chart cannot join untagged rows/anchor",noChart.vector[0]==="U"&&noChart.claims.length===0&&eq(noChart.vector,directPartial(bad)),noChart.vector);
+ const dup=copy(base);dup.rows.push(...copy(dup.rows));const d=answerPartial(dup),orig=answerPartial(base);
+ check("duplicate evidence cannot multiply proof rows",eq(d.claims,orig.claims),{normal:orig.claims.map(c=>[c.id,c.evidence.length]),duplicate:d.claims.map(c=>[c.id,c.evidence.length])});
+ // Complete explicit absence certificate versus one negative row or missing observation.
+ const absent=copy(base);absent.rows=absent.rows.filter(r=>!["文昌","文曲"].includes(r.name));
+ const excluded=copy(absent);
+ for(const name of ["文昌","文曲"])for(const site of [0,4,6,8])excluded.rows.push({chart:"A",layer:"P",period:"fixed",name,site,source:"explicit domain exclusion "+name+" "+site,value:"F"});
+ const partial=copy(excluded);partial.rows=partial.rows.filter(r=>r.source!=="explicit domain exclusion 文曲 8");
+ const a0=answerPartial(absent),a1=answerPartial(partial),a2=answerPartial(excluded);
+ check("complete domain exclusions support weaker clause, partial do not",a0.vector[3]==="U"&&a1.vector[3]==="U"&&a2.vector[3]==="WEAK"&&[absent,partial,excluded].every(x=>eq(answerPartial(x).vector,directPartial(x))),{none:a0.vector,partial:a1.vector,full:a2.vector});
+ const wrong=copy(excluded);wrong.rows.push({chart:"A",layer:"P",period:"fixed",name:"文曲",site:8,source:"explicit positive counterproof",value:"T"});
+ const a3=answerPartial(wrong);
+ check("contradictory domain absence withdraws only relative claim",a3.vector[3]==="U"&&a3.vector[1]==="T"&&a3.detail.qu.v==="C"&&eq(a3.vector,directPartial(wrong)),a3.vector);
+ const wrongLu=copy(base);wrongLu.rows=wrongLu.rows.map(r=>r.name==="禄存"?{...r,site:0,source:"deliberately wrong 己 fixed Lu"}:r);
+ const wl=answerPartial(wrongLu);check("wrong Lu site cannot activate weaker clause",wl.vector[1]==="T"&&wl.vector[3]==="U"&&wl.detail.lu.v==="C"&&eq(wl.vector,directPartial(wrongLu)),wl.vector);
+ const scope=copy(base);scope.question={goal:"exam",layer:"Y",period:"Y1",role:"life"};scope.anchors.annual={chart:"A",layer:"Y",period:"Y1",root:1,cycle:25,stem:"己",branch:"丑",source:"verified conditional annual scope"};
+ const as=answerPartial(scope);check("natal carrier not copied to annual scope",as.vector[0]==="OK"&&as.vector[1]==="X"&&as.vector[3]==="X"&&as.claims.length===0&&eq(as.vector,directPartial(scope)),as.vector);
+ const probes={noChart:noChart.vector,duplicate:{normal:orig.claims.map(c=>[c.id,c.evidence.length]),duplicated:d.claims.map(c=>[c.id,c.evidence.length])},absence:{missing:a0.vector,partial:a1.vector,complete:a2.vector,conflict:a3.vector,certificate:a2.detail.absence.evidence},wrongLu:wl.vector,crossLayer:as.vector};
+
+ return {experiment:"E142",input_commit:f.input_commit,summary:{cases:f.cases.length,...sums,checks:checks.length,passed:checks.filter(x=>x.pass).length},runs,checks,extra:{probes,oldBoundary:answerPartial({...f.oldBoundary,question:{goal:"exam",role:"life",layer:"Y",period:"Y1"}}),formedKeWithdrawal:{before:a.vector,after:b.vector,restored:restore.vector}},decision:"bounded natal general and relative reasons; source ambiguity on annual transfer and Wen Chang fall preserved; no numeric weights or event claims"};
 }
