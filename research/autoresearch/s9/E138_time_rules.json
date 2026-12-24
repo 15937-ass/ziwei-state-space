@@ -1,0 +1,49 @@
+{
+  "version": "E138-time-v1",
+  "source": {
+    "file": "中州派-紫微斗数深造讲义(上册).pdf",
+    "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "pdf": [
+      105,
+      106,
+      115
+    ],
+    "printed": [
+      208,
+      210,
+      211,
+      229
+    ],
+    "group": 1
+  },
+  "policies": [
+    {
+      "id": "C_K_PREP",
+      "base": "C_K",
+      "goal": [
+        "exam",
+        "preparation"
+      ],
+      "requiresImportant": true,
+      "relation": "previous",
+      "claim": "preparation_support",
+      "strength": "bounded_tendency",
+      "source": "upper211 重要典试前一年",
+      "scope": "source-year Ke; applies to important exam preparation in next year only; no event result"
+    },
+    {
+      "id": "C_J_WARN",
+      "goal": [
+        "exam"
+      ],
+      "relation": "same",
+      "carrier": "文昌",
+      "transform": "忌",
+      "claim": "document_error_caution",
+      "strength": "caution_only",
+      "source": "upper229 文昌辛干化忌",
+      "scope": "same-year life sufficient subset; no assertion of failure; no previous-year extension"
+    }
+  ],
+  "limits": "C_K_PREP only uses E137 C_K when source year has own valid annual anchor and carrier. Independent same-year support retained. No duplicate apparent adjacent 文昌化科; no general rule for all Ke/Ji. Relative link source and valid sexagenary indices required; cycle wrap handled, same cycle labels do not prove 60-year distance."
+}

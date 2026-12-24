@@ -1,0 +1,961 @@
+{
+  "experiment": "E138",
+  "input_commit": "be9e049d075898e98792fdb9dbae52f1e5620323",
+  "source": {
+    "file": "中州派-紫微斗数深造讲义(上册).pdf",
+    "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "pdf": [
+      105,
+      106,
+      115
+    ],
+    "printed": [
+      208,
+      210,
+      211,
+      229
+    ],
+    "group": 1
+  },
+  "scope": "logical partial charts with consistent sexagenary indices, annual life root = year branch as in E116; no civil calendar/birth reconstruction. Same-year E137 sufficient subset. Previous-year important exam: bounded preparation/support, never result. Unknown relationship is not a negative event. Source year roles stay in source year.",
+  "base": {
+    "ck": {
+      "cycle": 12,
+      "fixed": [
+        [
+          "文昌",
+          0
+        ]
+      ],
+      "overlays": [
+        [
+          "文昌化科",
+          0
+        ]
+      ]
+    },
+    "wu": {
+      "cycle": 10,
+      "fixed": [
+        [
+          "武曲",
+          10
+        ]
+      ],
+      "overlays": [
+        [
+          "武曲化科",
+          10
+        ]
+      ]
+    },
+    "ji": {
+      "cycle": 7,
+      "fixed": [
+        [
+          "文昌",
+          7
+        ]
+      ],
+      "overlays": [
+        [
+          "文昌化忌",
+          7
+        ]
+      ]
+    },
+    "yl": {
+      "cycle": 3,
+      "fixed": [
+        [
+          "太阳",
+          3
+        ],
+        [
+          "天梁",
+          3
+        ],
+        [
+          "文昌",
+          7
+        ],
+        [
+          "禄存",
+          11
+        ]
+      ],
+      "overlays": []
+    }
+  },
+  "cases": [
+    {
+      "id": "ck_same",
+      "base": "ck",
+      "delta": 0,
+      "goal": "exam",
+      "important": false,
+      "edit": {},
+      "expected": {
+        "support": [
+          "C_K"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "ck_same_important",
+      "base": "ck",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [
+          "C_K"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "ck_previous",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [
+          "C_K_PREP"
+        ],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_prep",
+      "base": "ck",
+      "delta": 1,
+      "goal": "preparation",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [
+          "C_K_PREP"
+        ],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_ordinary",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": false,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_important_unknown",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": null,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_prep_ordinary",
+      "base": "ck",
+      "delta": 1,
+      "goal": "preparation",
+      "important": false,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_remote",
+      "base": "ck",
+      "delta": 2,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "other"
+      }
+    },
+    {
+      "id": "ck_later",
+      "base": "ck",
+      "delta": -1,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "other"
+      }
+    },
+    {
+      "id": "ck_cycle_repeat",
+      "base": "ck",
+      "delta": 60,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "other"
+      }
+    },
+    {
+      "id": "ck_no_link",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "link": "missing"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "ck_retracted",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "link": "retracted"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "ck_conflict",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "link": "conflict"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "conflict"
+      }
+    },
+    {
+      "id": "ck_reverse_link",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "link": "reverse"
+      },
+      "expected": {
+        "support": [
+          "C_K_PREP"
+        ],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_bad_link",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "link": "wrong"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "conflict"
+      }
+    },
+    {
+      "id": "ck_foreign_link",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "link": "foreign"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "ck_dup_link",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "link": "duplicate"
+      },
+      "expected": {
+        "support": [
+          "C_K_PREP"
+        ],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_wrong_stem",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "sourceStem": "甲"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "ck_wrong_branch",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "sourceBranch": "卯"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "ck_wrong_target_stem",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "targetStem": "丙"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "ck_wrong_target_root",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "targetRoot": 8
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "ck_wrong_ke",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "overlayName": "武曲化科"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_no_ke",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "omitOverlay": true
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_no_fixed",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "omitFixed": [
+          "文昌"
+        ]
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_wrong_site",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "overlaySite": 4
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_wrong_layer",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "overlayLayer": "D"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_wrong_period",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "overlayPeriod": "other"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_wrong_chart",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "overlayChart": "B"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_neg",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "negative": true
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_other_role",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "role": "fortune"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_outcome",
+      "base": "ck",
+      "delta": 1,
+      "goal": "outcome",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_credential",
+      "base": "ck",
+      "delta": 1,
+      "goal": "credential",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_duplicate",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "duplicate": true
+      },
+      "expected": {
+        "support": [
+          "C_K_PREP"
+        ],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_reverse",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "reverse": true,
+        "link": "reverse"
+      },
+      "expected": {
+        "support": [
+          "C_K_PREP"
+        ],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ck_foreign_anchor",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "sourceChart": "B"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "ck_no_chart",
+      "base": "ck",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "noChart": true
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "unknown"
+      }
+    },
+    {
+      "id": "wu_same",
+      "base": "wu",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [
+          "W_K_limit"
+        ],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "wu_previous",
+      "base": "wu",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "wu_previous_recognition",
+      "base": "wu",
+      "delta": 1,
+      "goal": "recognition",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ji_same",
+      "base": "ji",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [
+          "C_J_WARN"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "ji_previous",
+      "base": "ji",
+      "delta": 1,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "previous"
+      }
+    },
+    {
+      "id": "ji_remote",
+      "base": "ji",
+      "delta": 2,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "other"
+      }
+    },
+    {
+      "id": "ji_wrong_layer",
+      "base": "ji",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "overlayLayer": "D"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "ji_bad_carrier",
+      "base": "ji",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "overlayName": "文昌化科"
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "ji_wrong_site",
+      "base": "ji",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "overlaySite": 3
+      },
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "ji_outcome",
+      "base": "ji",
+      "delta": 0,
+      "goal": "outcome",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "yl_same",
+      "base": "yl",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {},
+      "expected": {
+        "support": [
+          "Y_CL",
+          "Y_L"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "yl_no_lu",
+      "base": "yl",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "omitFixed": [
+          "禄存"
+        ]
+      },
+      "expected": {
+        "support": [
+          "Y_L"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "yl_prior_unrelated",
+      "base": "yl",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "unrelated": "prior"
+      },
+      "expected": {
+        "support": [
+          "Y_CL",
+          "Y_L"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "yl_prior_retracted",
+      "base": "yl",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "unrelated": "retracted"
+      },
+      "expected": {
+        "support": [
+          "Y_CL",
+          "Y_L"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "ck_same_extra_unrelated",
+      "base": "ck",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "unrelated": "prior"
+      },
+      "expected": {
+        "support": [
+          "C_K"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    },
+    {
+      "id": "ck_same_extra_retracted",
+      "base": "ck",
+      "delta": 0,
+      "goal": "exam",
+      "important": true,
+      "edit": {
+        "unrelated": "retracted"
+      },
+      "expected": {
+        "support": [
+          "C_K"
+        ],
+        "limits": [],
+        "relation": "same"
+      }
+    }
+  ],
+  "pairs": [
+    [
+      "ck_same",
+      "ck_previous"
+    ],
+    [
+      "ck_previous",
+      "ck_remote"
+    ],
+    [
+      "ck_previous",
+      "ck_ordinary"
+    ],
+    [
+      "ck_previous",
+      "ck_no_link"
+    ],
+    [
+      "ck_previous",
+      "ck_conflict"
+    ],
+    [
+      "ck_previous",
+      "ck_reverse_link"
+    ],
+    [
+      "ck_previous",
+      "ck_dup_link"
+    ],
+    [
+      "ck_previous",
+      "ck_duplicate"
+    ],
+    [
+      "ck_previous",
+      "ck_reverse"
+    ],
+    [
+      "ck_previous",
+      "ck_no_ke"
+    ],
+    [
+      "yl_prior_unrelated",
+      "yl_prior_retracted"
+    ],
+    [
+      "ck_same_extra_unrelated",
+      "ck_same_extra_retracted"
+    ],
+    [
+      "ji_same",
+      "ji_previous"
+    ],
+    [
+      "wu_same",
+      "wu_previous"
+    ]
+  ],
+  "trajectories": [
+    {
+      "id": "link_lifecycle",
+      "steps": [
+        "ck_no_link",
+        "ck_previous",
+        "ck_conflict",
+        "ck_retracted",
+        "ck_previous"
+      ]
+    },
+    {
+      "id": "question_year",
+      "steps": [
+        "ck_same_important",
+        "ck_previous",
+        "ck_remote",
+        "ck_later",
+        "ck_previous"
+      ]
+    },
+    {
+      "id": "independent",
+      "steps": [
+        "yl_same",
+        "yl_prior_unrelated",
+        "yl_prior_retracted",
+        "yl_no_lu"
+      ]
+    }
+  ]
+}
