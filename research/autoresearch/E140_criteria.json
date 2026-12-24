@@ -1,0 +1,147 @@
+{
+  "experiment": "E140",
+  "input_commit": "d7ffd690838c051bd05d3155eb4c6761048d1f3c",
+  "group": "one author/school; public developer judgments, no independent expert",
+  "sourceReview": {
+    "upper": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "intro": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+    "example": "5bd86e9409e6cc3a04942338ba74f0776bdb4918b30e5f02d573cec0608aed0e",
+    "method": "local sha256sum; pdftotext -layout upper PDF25,26,85,105,106,108,115 and intro54–55; figure PDF5 rendered, existing E136 raw rows; no author outcome as input"
+  },
+  "criteria": [
+    {
+      "concept": "visibility",
+      "page": "upper printed169 §11",
+      "meaning": "文曲与禄存同宫有知名度线索，不保证评价好坏",
+      "allows": "局部一般性质",
+      "denies": [
+        "当年必然成名",
+        "评价必好",
+        "成绩"
+      ],
+      "observations": "两颗固定星原位相同，所问宫域包括原位"
+    },
+    {
+      "concept": "trade_reputation",
+      "page": "upper208",
+      "meaning": "武曲甲科的一行一业或有限范围声誉",
+      "allows": "有范围的声誉倾向",
+      "denies": [
+        "大众必知",
+        "科名",
+        "考试成败"
+      ],
+      "observations": "甲干、武曲原位与同年科标注同位；此接口限年命"
+    },
+    {
+      "concept": "reason_not_credential",
+      "page": "upper208",
+      "meaning": "仅武曲化科这条理由不主科名",
+      "allows": "限制该理由",
+      "denies": [
+        "本人无科名",
+        "本人考试失利",
+        "其他理由无效"
+      ],
+      "observations": "同上，区别目标与理由"
+    },
+    {
+      "concept": "exam_study",
+      "page": "upper210–211",
+      "meaning": "文昌丙科一般利典试或研习；年限亦有此说",
+      "allows": "倾向而非结果，接口限年命同位充分子域",
+      "denies": [
+        "一定录取",
+        "给概率",
+        "落陷无条件等同"
+      ],
+      "observations": "丙干、文昌固定原位及同年科在中心；寅午戌修饰范围未定"
+    },
+    {
+      "concept": "annual_sun_beam",
+      "page": "intro108–109",
+      "meaning": "大限流年命宫太阳天梁会文星利年限考试甄选",
+      "allows": "固定阳梁卯酉同度及文昌会照的保守子域",
+      "denies": [
+        "财帛当命",
+        "见文曲就自动代替文昌",
+        "当次必胜"
+      ],
+      "observations": "年命中心阳梁同度，文昌在四正；不把原位改为借入位"
+    },
+    {
+      "concept": "annual_sun_beam_lu",
+      "page": "upper169 §12; intro108–109",
+      "meaning": "阳梁会文昌禄存与竞争；年限命宫另据初109",
+      "allows": "更强前件的同一倾向，不独立投票",
+      "denies": [
+        "只看格名",
+        "必然夺魁",
+        "加权叠票"
+      ],
+      "observations": "上项加固定禄存在四正"
+    },
+    {
+      "concept": "prior_exam_prep",
+      "page": "upper211",
+      "meaning": "重要典试前一年文昌科也有利，研习准备是保守读法",
+      "allows": "先前实际证据作用于指定重要考试目标年",
+      "denies": [
+        "隔两年",
+        "事后",
+        "保证当年录取",
+        "原位迁移"
+      ],
+      "observations": "前一年丙科同位；明示带来源整数年差+1；重要典试"
+    },
+    {
+      "concept": "document_caution",
+      "page": "upper229",
+      "meaning": "辛干文昌忌涉及文书错误，应试宜谨慎",
+      "allows": "提醒",
+      "denies": [
+        "必然失利",
+        "等同于武曲忌",
+        "前一年无条件适用"
+      ],
+      "observations": "辛干文昌原位与同年忌标注；接口限年命"
+    },
+    {
+      "concept": "structural_projection",
+      "page": "upper169 §11/12; upper49–50",
+      "meaning": "只确认原位组合及来源宫几何条件",
+      "allows": "可核物理关系；借入路径单独列明",
+      "denies": [
+        "借入原位改写",
+        "源宫四正就是目标四正",
+        "从财帛组合推出年命考试",
+        "当次表现"
+      ],
+      "observations": "文曲禄存同位或原位阳梁会昌禄；借入须明示目标、对宫原位与作用层"
+    }
+  ],
+  "scope": "不建立上215新规则；寅午戌落陷语义保留两读法；不解决子包逐格借入。上215子午天梁化科与完整配合即便未成格亦可能较弱利试，不能判未成格必无利试。",
+  "protocol": {
+    "mutations": [
+      "meaning",
+      "source",
+      "scope",
+      "strength",
+      "factPeriod",
+      "appliesPeriod",
+      "evidence",
+      "globalConclusion",
+      "missing claim"
+    ],
+    "controls": [
+      "equivalent wording with defined proposition vocabulary",
+      "irrelevant raw row",
+      "duplicate evidence",
+      "restore",
+      "only change requested role"
+    ],
+    "metrics": "逐实际返回项及真实输入；预期非空不能靠全拒答通过；源独立摘记与求解器规则表分开；核支持行与允许语义；等义仅限预登记有限词汇，不宣称自然语言通用理解",
+    "minima": "先由原始位置/编辑独立计算全部子集及全行答案，不读 expected；最后才比预期；null、wrong、delete 三种扰动下计算完全不变；删项不增加独立样本；事后最小不等于在线证书",
+    "native": "仅允许 runs[19].question.goal、runs[19].inputs.question.goal、runs[48].question.goal、runs[48].inputs.question.goal、runs[35].inputs.chart 的指定负控 own undefined；分别在新增入口记录构造时删除，其他任意额外undefined或缺键拒绝，严格比较；不改旧评分或结果"
+  }
+}
