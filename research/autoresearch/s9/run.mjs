@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--question')) {
+if(process.argv.includes('--year-applicability')) {
+ await import('./run_year_applicability.mjs');
+} else if(process.argv.includes('--question')) {
  await import('./run_question.mjs');
 } else if(process.argv.includes('--case-replay')) {
  await import('./run_case_replay.mjs');
