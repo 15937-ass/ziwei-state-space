@@ -1,0 +1,917 @@
+{
+  "experiment": "E126",
+  "input_commit": "23838c3b024fa8b1f45ea99891c16228a0bff1e5",
+  "stats": {
+    "sourceRows": 7,
+    "sourceBlocks": 2,
+    "conservativeIndependentGroups": 1,
+    "visibilityRows": 42,
+    "conditionalExact": 4,
+    "unionExact": 0,
+    "unionExtra": 12,
+    "duplicateInvariant": 7,
+    "wrongScopeNoRule": 7,
+    "missingUpperPending": 12
+  },
+  "representation": [
+    {
+      "mode": "env_only",
+      "groups": 4,
+      "maxExact": 4,
+      "collisions": [
+        {
+          "ids": [
+            "P",
+            "J"
+          ],
+          "distinctClaims": 2
+        },
+        {
+          "ids": [
+            "SL",
+            "IL"
+          ],
+          "distinctClaims": 2
+        },
+        {
+          "ids": [
+            "SJ",
+            "IJ"
+          ],
+          "distinctClaims": 2
+        }
+      ]
+    },
+    {
+      "mode": "parallel_labels",
+      "groups": 7,
+      "maxExact": 7,
+      "collisions": []
+    },
+    {
+      "mode": "conditional_keys",
+      "groups": 7,
+      "maxExact": 7,
+      "collisions": []
+    }
+  ],
+  "algebra": {
+    "observedCells": 2,
+    "possibleCells": 4,
+    "rankObservedAdditive": 2,
+    "rankObservedInteraction": 2,
+    "rankFullAdditive": 3,
+    "rankFullInteraction": 4,
+    "unidentified": "environment main effect and interaction in preface; no numeric target assigned"
+  },
+  "rows": [
+    {
+      "id": "P",
+      "variant": "as_is",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "孤君无道紫微",
+        "env": "乙未限局部四正",
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "pending",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "P",
+      "variant": "hide_natal",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": "乙未限局部四正",
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "P",
+      "variant": "hide_env",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "孤君无道紫微",
+        "env": null,
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "pending",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "P",
+      "variant": "wrong_scope",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "孤君无道紫微",
+        "env": "乙未限局部四正",
+        "scope": "不同未获授权宫域"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "P",
+      "variant": "duplicate",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "孤君无道紫微",
+        "env": "乙未限局部四正",
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "pending",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "P",
+      "variant": "hide_both",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": null,
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "J",
+      "variant": "as_is",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "天机化权",
+        "env": "乙未限局部四正",
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "J",
+      "variant": "hide_natal",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": "乙未限局部四正",
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "J",
+      "variant": "hide_env",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "天机化权",
+        "env": null,
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "J",
+      "variant": "wrong_scope",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "天机化权",
+        "env": "乙未限局部四正",
+        "scope": "不同未获授权宫域"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "J",
+      "variant": "duplicate",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "天机化权",
+        "env": "乙未限局部四正",
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "J",
+      "variant": "hide_both",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": null,
+        "scope": "命宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SL",
+      "variant": "as_is",
+      "conditional": {
+        "status": "source_contract",
+        "claims": [
+          "开创"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "开创",
+        "波折",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "同巨化禄",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SL",
+      "variant": "hide_natal",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "开创",
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [
+        "开创",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": null,
+        "env": "同巨化禄",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SL",
+      "variant": "hide_env",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "仍有建树",
+          "开创",
+          "波折"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "开创",
+        "波折"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": null,
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SL",
+      "variant": "wrong_scope",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "同巨化禄",
+        "scope": "不同未获授权宫域"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SL",
+      "variant": "duplicate",
+      "conditional": {
+        "status": "source_contract",
+        "claims": [
+          "开创"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "开创",
+        "波折",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "同巨化禄",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SL",
+      "variant": "hide_both",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "仍有建树",
+          "开创",
+          "怨尤情绪低落",
+          "沉沦",
+          "波折",
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": null,
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IL",
+      "variant": "as_is",
+      "conditional": {
+        "status": "source_contract",
+        "claims": [
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [
+        "开创",
+        "怨尤情绪低落",
+        "沉沦",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁孤忌",
+        "env": "同巨化禄",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IL",
+      "variant": "hide_natal",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "开创",
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [
+        "开创",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": null,
+        "env": "同巨化禄",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IL",
+      "variant": "hide_env",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "怨尤情绪低落",
+          "沉沦",
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [
+        "怨尤情绪低落",
+        "沉沦",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁孤忌",
+        "env": null,
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IL",
+      "variant": "wrong_scope",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "阳梁孤忌",
+        "env": "同巨化禄",
+        "scope": "不同未获授权宫域"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IL",
+      "variant": "duplicate",
+      "conditional": {
+        "status": "source_contract",
+        "claims": [
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [
+        "开创",
+        "怨尤情绪低落",
+        "沉沦",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁孤忌",
+        "env": "同巨化禄",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IL",
+      "variant": "hide_both",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "仍有建树",
+          "开创",
+          "怨尤情绪低落",
+          "沉沦",
+          "波折",
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": null,
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SJ",
+      "variant": "as_is",
+      "conditional": {
+        "status": "source_contract",
+        "claims": [
+          "仍有建树",
+          "波折"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "开创",
+        "怨尤情绪低落",
+        "沉沦",
+        "波折"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "同巨化忌",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SJ",
+      "variant": "hide_natal",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "仍有建树",
+          "怨尤情绪低落",
+          "沉沦",
+          "波折"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "怨尤情绪低落",
+        "沉沦",
+        "波折"
+      ],
+      "parallelLabels": {
+        "natal": null,
+        "env": "同巨化忌",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SJ",
+      "variant": "hide_env",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "仍有建树",
+          "开创",
+          "波折"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "开创",
+        "波折"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": null,
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SJ",
+      "variant": "wrong_scope",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "同巨化忌",
+        "scope": "不同未获授权宫域"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SJ",
+      "variant": "duplicate",
+      "conditional": {
+        "status": "source_contract",
+        "claims": [
+          "仍有建树",
+          "波折"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "开创",
+        "怨尤情绪低落",
+        "沉沦",
+        "波折"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "同巨化忌",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "SJ",
+      "variant": "hide_both",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "仍有建树",
+          "开创",
+          "怨尤情绪低落",
+          "沉沦",
+          "波折",
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": null,
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IJ",
+      "variant": "as_is",
+      "conditional": {
+        "status": "source_contract",
+        "claims": [
+          "怨尤情绪低落",
+          "沉沦"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "怨尤情绪低落",
+        "沉沦",
+        "波折",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁孤忌",
+        "env": "同巨化忌",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IJ",
+      "variant": "hide_natal",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "仍有建树",
+          "怨尤情绪低落",
+          "沉沦",
+          "波折"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "怨尤情绪低落",
+        "沉沦",
+        "波折"
+      ],
+      "parallelLabels": {
+        "natal": null,
+        "env": "同巨化忌",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IJ",
+      "variant": "hide_env",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "怨尤情绪低落",
+          "沉沦",
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [
+        "怨尤情绪低落",
+        "沉沦",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁孤忌",
+        "env": null,
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IJ",
+      "variant": "wrong_scope",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "阳梁孤忌",
+        "env": "同巨化忌",
+        "scope": "不同未获授权宫域"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IJ",
+      "variant": "duplicate",
+      "conditional": {
+        "status": "source_contract",
+        "claims": [
+          "怨尤情绪低落",
+          "沉沦"
+        ]
+      },
+      "naiveUnion": [
+        "仍有建树",
+        "怨尤情绪低落",
+        "沉沦",
+        "波折",
+        "虚耗光阴"
+      ],
+      "parallelLabels": {
+        "natal": "阳梁孤忌",
+        "env": "同巨化忌",
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "IJ",
+      "variant": "hide_both",
+      "conditional": {
+        "status": "pending",
+        "claims": [],
+        "possible": [
+          "仍有建树",
+          "开创",
+          "怨尤情绪低落",
+          "沉沦",
+          "波折",
+          "虚耗光阴"
+        ]
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": null,
+        "scope": "星系运限性质"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "A125",
+      "variant": "as_is",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "己未年财宫借阳梁曲忌",
+        "scope": "财帛宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "A125",
+      "variant": "hide_natal",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": "己未年财宫借阳梁曲忌",
+        "scope": "财帛宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "A125",
+      "variant": "hide_env",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": null,
+        "scope": "财帛宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "A125",
+      "variant": "wrong_scope",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "己未年财宫借阳梁曲忌",
+        "scope": "不同未获授权宫域"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "A125",
+      "variant": "duplicate",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": "阳梁祥和",
+        "env": "己未年财宫借阳梁曲忌",
+        "scope": "财帛宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    },
+    {
+      "id": "A125",
+      "variant": "hide_both",
+      "conditional": {
+        "status": "no_rule",
+        "claims": []
+      },
+      "naiveUnion": [],
+      "parallelLabels": {
+        "natal": null,
+        "env": null,
+        "scope": "财帛宫反应"
+      },
+      "broadSelfCaused": "no_rule",
+      "actualEvent": "not_inferred"
+    }
+  ],
+  "limits": [
+    "same local fourth-directions only, not identical full charts",
+    "conditional contract replay is not independent semantic prediction",
+    "parallel labels retain same input information as conditional keys",
+    "preface two different outcomes at one shared environment cannot identify interaction versus natal main effect",
+    "upper categorical descriptions not common numeric scale; no interaction magnitude",
+    "E125 career stability is a source-specific claim, no general rule"
+  ]
+}
