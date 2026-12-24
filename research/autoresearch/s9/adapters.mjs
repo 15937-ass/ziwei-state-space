@@ -15,12 +15,12 @@ export function makeSpecs(topic,p,mode,raw){
 
 export function queryReply(result){const {inputCount,uniqueCount,...visible}=result;return visible;}
 
-export function openTopic(topic,c,mode,f,source,{legacyClosure=true}={}){
+export function openTopic(topic,c,mode,f,source,{legacyClosure=null}={}){
  const pairs=topic==="career"?["initial","positive","adverse","scopeCheck"].flatMap(k=>c[k]):c.rows,raw=starRows(pairs,source),initialRaw=starRows(topic==="career"?c.initial:c.rows.filter(([n,p])=>p===c.center&&n===c.main),source);
  const model=makeSpecs(topic,c.center,mode);
  // Legacy replay closure is an explicit fixture assertion; not inferred from missing rows in live input.
- const closed=topic==="career"?[...c.closed,"primary"]:legacyClosure?["xiang","liang","opposite_wupo","wu_trans","luma","opposite_tiantong","same_horse","firebell_flank"]:["xiang","liang"];
- const baseClosed=topic==="career"?["primary"]:["xiang","liang"];
+ const closed=legacyClosure===null?[]:topic==="career"?[...c.closed,"primary"]:legacyClosure?["xiang","liang","opposite_wupo","wu_trans","luma","opposite_tiantong","same_horse","firebell_flank"]:["xiang","liang"];
+ const baseClosed=legacyClosure===null?[]:topic==="career"?["primary"]:["xiang","liang"];
  const ask=a=>queryReply(inspect(raw,model.scope,model.specs[a],closed));
  const initial=Object.fromEntries([...model.base,...f.actions].map(k=>[k,model.base.includes(k)?queryReply(inspect(initialRaw,model.scope,model.specs[k],baseClosed)):{v:"U",evidence:[],basis:"unasked"}]));
  return {raw,initialRaw,closed,model,initial,ask,config:{rules:f.rules,actions:f.actions,initial,derivations:model.derivations}};
@@ -32,7 +32,7 @@ export function temporalRows(f,w){
  return r;
 }
 
-export function temporalQuery(raw,scope,name,sites){
+function legacyTemporalQuery(raw,scope,name,sites){
  const rows=normalize(raw),active=within(rows,scope);if(sites===null)return {v:"U",evidence:[],basis:"missing center"};
  const candidates=active.filter(r=>r.name===name);
  const ji=active.filter(r=>r.kind==="ji"&&r.value==="T");
@@ -40,4 +40,28 @@ export function temporalQuery(raw,scope,name,sites){
  // A present unique star or a present complete single-carrier Ji record permits exclusion.
  const closure=candidates.some(r=>r.value==="T"&&r.site!==null)||(name.endsWith("忌")&&ji.length>0&&!candidates.length);
  return inspect(raw,scope,{closure:"temporal",dnf:[[{names:[name],sites}]]},closure?["temporal"]:[]);
+}
+
+/** Open-world temporal query. Explicit legacy switch only for frozen E131 replay.
+ * carrierProof is a source-specific table compiler attestation, not inferred from absence. */
+export function temporalQuery(raw,scope,name,sites,{carrierProof=null,legacyClosure=false}={}){
+ if(legacyClosure)return legacyTemporalQuery(raw,scope,name,sites);
+ if(sites===null||sites===undefined)return {v:"U",evidence:[],conflicts:[],basis:"missing center"};
+ const active=within(normalize(raw),scope),spec={closure:"temporal",dnf:[[{names:[name],sites}]]};
+ const direct=inspect(raw,scope,spec,[]);
+ const candidates=active.filter(r=>r.name===name),yes=candidates.filter(r=>r.value==="T"&&r.site!==null);
+ const ji=active.filter(r=>r.kind==="ji"),pos=ji.filter(r=>r.value==="T"),carriers=[...new Set(pos.map(r=>r.name))];
+ const carrierRows=normalize([...ji,...active.filter(r=>carriers.includes(r.name))]);
+ const carrierConflict=carriers.length>1||carriers.some(n=>inspect(active,scope,{dnf:[[{names:[n],sites:[0,1,2,3,4,5,6,7,8,9,10,11]}]]},[]).v==="C");
+ if(name.endsWith("忌")&&carrierConflict){
+  if(carriers.includes(name))return {...direct,v:"C",branchStatus:["C"],evidence:carrierRows,conflicts:carrierRows,basis:"contradictory Ji carriers"};
+  if(direct.v!=="U")return {...direct,conflicts:normalize([...direct.conflicts,...carrierRows]),basis:"independent direct evidence; other carrier conflict"};
+  return {...direct,evidence:normalize([...direct.evidence,...carrierRows]),conflicts:carrierRows,basis:"conflicting carrier cannot exclude another"};
+ }
+ if(direct.v!=="U")return direct;
+ if(yes.length&&new Set(yes.map(r=>r.site)).size===1&&!candidates.some(r=>r.value==="T"&&r.site===null)&&!direct.conflicts.length)
+  return {...inspect(raw,scope,spec,["temporal"]),basis:"unique known placement",closureEvidence:yes};
+ if(name.endsWith("忌")&&carrierProof&&carrierProof.layer===scope.layer&&carrierProof.period===scope.period&&carrierProof.tableSource&&carrierProof.stem&&carriers.length===1&&carrierProof.carrier===carriers[0]&&name!==carriers[0]&&pos.some(r=>r.source===carrierProof.source&&r.site!==null)&&!candidates.length)
+  return {...direct,v:"F",branchStatus:["F"],evidence:carrierRows,basis:"explicit same-period complete unique Ji carrier",closureEvidence:{...carrierProof}};
+ return direct;
 }

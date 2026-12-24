@@ -25,7 +25,7 @@ export function applyEvent(ledger,event){
    const canonicalRecord=r.type==="row"?rowEntry(r.row):r.type==="closure"?closureEntry(r):null;
    if(!canonicalRecord||!same(r,canonicalRecord))throw Error("invalid record identity");
    const old=m.get(r.id);if(old){if(!same(old.record,r))throw Error("same evidence id changed");continue;}
-   m.set(r.id,{record:r,active:true});
+   m.set(r.id,{record:canonicalRecord,active:true});
   }
   for(const {record:r} of m.values())if(r.type==="closure"&&r.dependsOn.some(id=>!m.has(id)||m.get(id).record.type!=="row"||m.get(id).record.row.layer!==r.layer||m.get(id).record.row.period!==r.period))throw Error("invalid closure dependency");
  }else if(event.type==="invalidate"||event.type==="restore"){
