@@ -1,0 +1,586 @@
+{
+  "experiment": "E131",
+  "stage": "S9",
+  "management": "management/2026-12-24_1704.md",
+  "input_commit": "afe1f822fe23c9d1e1ef7eb996312b8a3804e0c7",
+  "first_checkpoint": "73ba7c04b9d433bba6c5018cc98e776ef18b5e0b",
+  "validated_checkpoint": "5ea1a5b137d5d3fb42194c6f11cde84d30c49da0",
+  "scope": "公开教材四例、两种读法各，非独立监督；回归与工程验收",
+  "stats": {
+    "cases": 4,
+    "sourceAuthorGroups": 1,
+    "derivedCaseReadings": 8,
+    "legacySnapshots": 358,
+    "legacyClaimChecks": 2244,
+    "legacyMatched": 2244,
+    "unexplainedDifferences": 0,
+    "controlPass": 24,
+    "controlTotal": 24,
+    "temporalPass": 14,
+    "temporalTotal": 14,
+    "autonomousTargets": 68,
+    "fullSupported": 25,
+    "returnedSupported": 25,
+    "missedSupported": 0,
+    "unsupportedOnUnknownOrSupport": 0,
+    "pending": 8,
+    "unresolvedPaths": 7,
+    "autonomousRuns": 8
+  },
+  "legacy": {
+    "stage120": {
+      "snapshots": 16,
+      "total": 112,
+      "match": 112,
+      "diffs": []
+    },
+    "replay121": {
+      "snapshots": 163,
+      "total": 846,
+      "match": 846,
+      "diffs": []
+    },
+    "replay122": {
+      "snapshots": 179,
+      "total": 1286,
+      "match": 1286,
+      "diffs": []
+    }
+  },
+  "controls": [
+    {
+      "id": "autonomous_support_career0full",
+      "pass": true
+    },
+    {
+      "id": "autonomous_support_career0partial",
+      "pass": true
+    },
+    {
+      "id": "autonomous_support_career1full",
+      "pass": true
+    },
+    {
+      "id": "autonomous_support_career1partial",
+      "pass": true
+    },
+    {
+      "id": "autonomous_support_finance0single_auspicious",
+      "pass": true
+    },
+    {
+      "id": "autonomous_support_finance0unresolved_threshold",
+      "pass": true
+    },
+    {
+      "id": "autonomous_support_finance1single_auspicious",
+      "pass": true
+    },
+    {
+      "id": "autonomous_support_finance1unresolved_threshold",
+      "pass": true
+    },
+    {
+      "id": "E121_open_pair",
+      "old": "F",
+      "new": "U",
+      "pass": true,
+      "rawBefore": 21,
+      "rawAfter": 20
+    },
+    {
+      "id": "E122_open_tiantong",
+      "old": "F",
+      "new": "U",
+      "self_start": "pending",
+      "hard": "supported",
+      "pass": true
+    },
+    {
+      "id": "E124_wrong_period_I",
+      "old": [
+        "U",
+        "F"
+      ],
+      "new": [
+        "U",
+        "U"
+      ],
+      "pass": true
+    },
+    {
+      "id": "E124_wrong_period_II",
+      "old": [
+        "U",
+        "F"
+      ],
+      "new": [
+        "U",
+        "U"
+      ],
+      "pass": true
+    },
+    {
+      "id": "actual_duplicate_career",
+      "input": 42,
+      "unique": 21,
+      "pass": true
+    },
+    {
+      "id": "raw_conflict_career",
+      "before": "T",
+      "after": "T",
+      "evidence": [
+        {
+          "name": "三台",
+          "site": 1,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "八座",
+          "site": 1,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "台辅",
+          "site": 2,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "天官",
+          "site": 9,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "天福",
+          "site": 2,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "天贵",
+          "site": 6,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "封诰",
+          "site": 10,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "恩光",
+          "site": 8,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "三台",
+          "site": 1,
+          "source": "contradictory-reading",
+          "layer": "N",
+          "period": "N",
+          "value": "F"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "career_last_pair_conflict",
+      "before": "T",
+      "after": "C",
+      "conflicts": [
+        {
+          "name": "恩光",
+          "site": 8,
+          "source": "career",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        },
+        {
+          "name": "恩光",
+          "site": 8,
+          "source": "contradictory-supporting-member",
+          "layer": "N",
+          "period": "N",
+          "value": "F"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "supported_claim_retains_unrelated_conflict",
+      "state": "supported",
+      "conflictCount": 2,
+      "pass": true
+    },
+    {
+      "id": "identity_and_hidden_career",
+      "pass": true
+    },
+    {
+      "id": "actual_duplicate_finance",
+      "input": 42,
+      "unique": 21,
+      "pass": true
+    },
+    {
+      "id": "raw_conflict_finance",
+      "before": "T",
+      "after": "C",
+      "evidence": [
+        {
+          "name": "天同",
+          "site": 11,
+          "source": "contradictory-reading",
+          "layer": "N",
+          "period": "N",
+          "value": "F"
+        },
+        {
+          "name": "天同",
+          "site": 11,
+          "source": "finance",
+          "layer": "N",
+          "period": "N",
+          "value": "T"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "identity_and_hidden_finance",
+      "pass": true
+    },
+    {
+      "id": "nonvacuous_hidden_change_career",
+      "firstDifferent": 1,
+      "firstAction": "good",
+      "replyBefore": "T",
+      "replyAfter": "U",
+      "pass": true
+    },
+    {
+      "id": "nonvacuous_hidden_change_finance",
+      "firstDifferent": 1,
+      "firstAction": "opposite_wupo",
+      "replyBefore": "T",
+      "replyAfter": "U",
+      "pass": true
+    },
+    {
+      "id": "explicit_negation_vs_missing_or_wrong_scope",
+      "values": [
+        "F",
+        "U",
+        "U",
+        "C"
+      ],
+      "pass": true
+    },
+    {
+      "id": "outside_rule_scope",
+      "state": "not_applicable",
+      "pass": true
+    }
+  ],
+  "temporal": [
+    {
+      "window": "I",
+      "q": [
+        {
+          "id": "year_wu",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "decade_qu",
+          "v": "F",
+          "expected": "F",
+          "pass": true
+        },
+        {
+          "id": "year_flowqu",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "natal_greed",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "decade_yang",
+          "v": "F",
+          "expected": "F",
+          "pass": true
+        },
+        {
+          "id": "year_yang",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "natal_fire",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "window": "II",
+      "q": [
+        {
+          "id": "year_wu",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "decade_qu",
+          "v": "F",
+          "expected": "F",
+          "pass": true
+        },
+        {
+          "id": "year_flowqu",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "natal_greed",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "decade_yang",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "year_yang",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        },
+        {
+          "id": "natal_fire",
+          "v": "T",
+          "expected": "T",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "autonomous": [
+    {
+      "topic": "career",
+      "case": 0,
+      "mode": "full",
+      "cost": 5,
+      "stop": "all_requested_claim_states_resolved",
+      "states": {
+        "supported": 2,
+        "unsupported": 5
+      },
+      "actions": [
+        "good",
+        "aux",
+        "purple",
+        "malefic",
+        "tanJi"
+      ]
+    },
+    {
+      "topic": "career",
+      "case": 0,
+      "mode": "partial",
+      "cost": 7,
+      "stop": "all_requested_claim_states_resolved",
+      "states": {
+        "supported": 5,
+        "unsupported": 2
+      },
+      "actions": [
+        "good",
+        "aux",
+        "pairs",
+        "wu",
+        "purple",
+        "malefic",
+        "tanJi"
+      ]
+    },
+    {
+      "topic": "career",
+      "case": 1,
+      "mode": "full",
+      "cost": 3,
+      "stop": "all_requested_claim_states_resolved",
+      "states": {
+        "supported": 2,
+        "unsupported": 5
+      },
+      "actions": [
+        "good",
+        "aux",
+        "tanJi"
+      ]
+    },
+    {
+      "topic": "career",
+      "case": 1,
+      "mode": "partial",
+      "cost": 3,
+      "stop": "all_requested_claim_states_resolved",
+      "states": {
+        "supported": 2,
+        "unsupported": 5
+      },
+      "actions": [
+        "good",
+        "aux",
+        "tanJi"
+      ]
+    },
+    {
+      "topic": "finance",
+      "case": 0,
+      "mode": "single_auspicious",
+      "cost": 6,
+      "stop": "no_relevant_checks_or_replay_end",
+      "states": {
+        "unsupported": 5,
+        "pending": 2,
+        "supported": 3
+      },
+      "actions": [
+        "opposite_wupo",
+        "wu_trans",
+        "auspicious",
+        "luma",
+        "firebell_flank",
+        "heavy_adverse"
+      ]
+    },
+    {
+      "topic": "finance",
+      "case": 0,
+      "mode": "unresolved_threshold",
+      "cost": 6,
+      "stop": "no_relevant_checks_or_replay_end",
+      "states": {
+        "unsupported": 5,
+        "pending": 4,
+        "supported": 1
+      },
+      "actions": [
+        "opposite_wupo",
+        "wu_trans",
+        "auspicious",
+        "luma",
+        "firebell_flank",
+        "heavy_adverse"
+      ]
+    },
+    {
+      "topic": "finance",
+      "case": 1,
+      "mode": "single_auspicious",
+      "cost": 3,
+      "stop": "no_relevant_checks_or_replay_end",
+      "states": {
+        "supported": 5,
+        "pending": 1,
+        "unsupported": 4
+      },
+      "actions": [
+        "luma",
+        "opposite_tiantong",
+        "same_horse"
+      ]
+    },
+    {
+      "topic": "finance",
+      "case": 1,
+      "mode": "unresolved_threshold",
+      "cost": 3,
+      "stop": "no_relevant_checks_or_replay_end",
+      "states": {
+        "supported": 5,
+        "pending": 1,
+        "unsupported": 4
+      },
+      "actions": [
+        "luma",
+        "opposite_tiantong",
+        "same_horse"
+      ]
+    }
+  ],
+  "firstFailure": {
+    "checkpoint": "73ba7c04b9d433bba6c5018cc98e776ef18b5e0b",
+    "test": "raw_conflict_career",
+    "before": "T but conflict not separated; test incorrectly required C",
+    "after": "T with both opposing rows; independent support retained; sole support conflict yields C"
+  },
+  "cli": {
+    "node": "v22.16.0",
+    "python": "3.13.5",
+    "commands": [
+      "python project_inputs.py (transport projection only)",
+      "node s9/run.mjs --emit > node-result.json",
+      "git hash-object node-result.json",
+      "node s9/run.mjs --check"
+    ],
+    "moduleBlobs": {
+      "s9/core.mjs": "2cd5a00cd8b943e83c70dd655e19546ebe35d83f",
+      "s9/adapters.mjs": "117596e83ff0750521cee62abf957bac54147481",
+      "s9/regression.mjs": "199dad39f2a8d1d6b903f690bf75b88c790fd71c",
+      "s9/run.mjs": "ea10792fcfcb0c10969b4a4027dd7bed66fdbe3f"
+    },
+    "resultBlob": "45ba33cd6de1284695754d7d08e83942d0abd411",
+    "resultPath": "s9/E131_working.json",
+    "inputTransfer": "容器不能解析 github.com；四个模块逐字重建并 git hash-object 校验；从连接器读取冻结原输入，保留实际访问字段；旧输出仅用原逐规则状态和原动作无损恢复2244项评分记录，连接器执行逐项等值断言；本地 Node 导入运行的完整输出与远端已存结果 blob 一致；再以该已验证输出作为 --check 比较文件。不是完整仓库克隆。",
+    "emittedMatch": true,
+    "checkPassed": true
+  },
+  "limits": [
+    "历史财帛闭合仅用于回归；自主开放输入保留未知",
+    "同源教材公开开发，未独立评审或盲测",
+    "固定相关选查仅基线，不宣称学会策略",
+    "证据撤销/恢复完整生命周期未测，转乙",
+    "时间适配器仅测结构查询；不同化忌载星导致F的证明行还需在丁补充，不做转忌或应象推断",
+    "规则含两种研究者读法，未裁定阈值或正式知识；Human Gate均保留"
+  ]
+}
