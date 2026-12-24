@@ -1,0 +1,1198 @@
+{
+  "experiment": "E132",
+  "input_commit": "35c0df9a6b4b9488a4f96ca5ea11706014c6beea",
+  "source": "E122/123 source audit: 深造下册87–89; E120初级194/深造149; engineering interventions on observed rows, not new natal charts",
+  "notes": [
+    "B2 early_middle_difficulty only applies to the early/middle difficulty subclaim; B3/B4 general difficulty unchanged. X3 eventual_savings and X2 broken_seal_volatility retained as separate qualified claims.",
+    "Explicit negative or second-source rows are fabricated observation stress controls, not textbook additional facts. No new actual chart or event label.",
+    "All expectation strings manually specified before running; T supported path, U pending, F blocked, C conflicting. Claim value uses S:path ids, P pending, N unsupported, C conflicting."
+  ],
+  "scenarios": [
+    {
+      "id": "liang_single_auspicious",
+      "topic": "finance",
+      "case": 1,
+      "mode": "single_auspicious",
+      "source": "liang-observation",
+      "coverage": [
+        {
+          "key": "opposite_tiantong",
+          "dependsOn": [
+            "天同"
+          ]
+        },
+        {
+          "key": "liang",
+          "dependsOn": [
+            "天梁"
+          ]
+        },
+        {
+          "key": "xiang",
+          "dependsOn": [
+            "天梁"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "observe_all",
+          "ref": null,
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "save": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "U",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "reissue",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "U",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "add_wrong_scope",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "U",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "wrong_scope",
+          "paths": {
+            "B1": "T",
+            "B2": "U",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "add_negative",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "F",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "N",
+            "early_middle_difficulty": "N",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "C",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "C",
+            "early_middle_difficulty": "C",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "negative:天同",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天马",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "U"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天马",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天魁",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天魁",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天梁",
+          "paths": {
+            "B1": "U",
+            "B2": "U",
+            "B3": "U",
+            "B4": "U"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "P",
+            "service_mode": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天梁",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "recover": "full"
+        }
+      ]
+    },
+    {
+      "id": "liang_unresolved_threshold",
+      "topic": "finance",
+      "case": 1,
+      "mode": "unresolved_threshold",
+      "source": "liang-observation",
+      "coverage": [
+        {
+          "key": "opposite_tiantong",
+          "dependsOn": [
+            "天同"
+          ]
+        },
+        {
+          "key": "liang",
+          "dependsOn": [
+            "天梁"
+          ]
+        },
+        {
+          "key": "xiang",
+          "dependsOn": [
+            "天梁"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "observe_all",
+          "ref": null,
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "save": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "U",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "reissue",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "U",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "add_wrong_scope",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "U",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "wrong_scope",
+          "paths": {
+            "B1": "T",
+            "B2": "U",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "add_negative",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "F",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "N",
+            "early_middle_difficulty": "N",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天同",
+          "paths": {
+            "B1": "T",
+            "B2": "C",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "C",
+            "early_middle_difficulty": "C",
+            "hard_accumulation": "S:B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "negative:天同",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天马",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "U"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天马",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天魁",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天魁",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天梁",
+          "paths": {
+            "B1": "U",
+            "B2": "U",
+            "B3": "U",
+            "B4": "U"
+          },
+          "claims": {
+            "self_start": "P",
+            "early_middle_difficulty": "P",
+            "hard_accumulation": "P",
+            "service_mode": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天梁",
+          "paths": {
+            "B1": "T",
+            "B2": "T",
+            "B3": "T",
+            "B4": "T"
+          },
+          "claims": {
+            "self_start": "S:B2",
+            "early_middle_difficulty": "S:B2",
+            "hard_accumulation": "S:B2,B3,B4",
+            "service_mode": "S:B1"
+          },
+          "recover": "full"
+        }
+      ]
+    },
+    {
+      "id": "xiang_single",
+      "topic": "finance",
+      "case": 0,
+      "mode": "single_auspicious",
+      "source": "xiang-observation",
+      "coverage": [],
+      "steps": [
+        {
+          "op": "observe_all",
+          "ref": null,
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          },
+          "save": "full"
+        },
+        {
+          "op": "reissue",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "reissue",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "add_independent",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "independent:天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "add_negative",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "C",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "C",
+            "savings": "C",
+            "eventual_savings": "C",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "negative:天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "restore",
+          "ref": "negative:天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "C",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "C",
+            "savings": "C",
+            "eventual_savings": "C",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "invalidate",
+          "ref": "negative:天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "火星",
+          "paths": {
+            "X1": "T",
+            "X2": "U",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1",
+            "broken_seal_volatility": "P",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "火星",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "武曲科",
+          "paths": {
+            "X1": "U",
+            "X2": "T",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "武曲科",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "T",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "S:X3",
+            "savings": "S:X3",
+            "eventual_savings": "S:X3",
+            "severe_loss": "P"
+          },
+          "recover": "full"
+        }
+      ]
+    },
+    {
+      "id": "xiang_unresolved",
+      "topic": "finance",
+      "case": 0,
+      "mode": "unresolved_threshold",
+      "source": "xiang-observation",
+      "coverage": [],
+      "steps": [
+        {
+          "op": "observe_all",
+          "ref": null,
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          },
+          "save": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天魁",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "火星",
+          "paths": {
+            "X1": "T",
+            "X2": "U",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1",
+            "broken_seal_volatility": "P",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "火星",
+          "paths": {
+            "X1": "T",
+            "X2": "T",
+            "X3": "U",
+            "X4": "U"
+          },
+          "claims": {
+            "volatility": "S:X1,X2",
+            "broken_seal_volatility": "S:X2",
+            "relative_stability": "P",
+            "savings": "P",
+            "eventual_savings": "P",
+            "severe_loss": "P"
+          },
+          "recover": "full"
+        }
+      ]
+    },
+    {
+      "id": "career_A_partial",
+      "topic": "career",
+      "case": 0,
+      "mode": "partial",
+      "source": "career-A-observation",
+      "coverage": [],
+      "steps": [
+        {
+          "op": "observe_all",
+          "ref": null,
+          "paths": {
+            "G": "T",
+            "T": "F",
+            "W": "T",
+            "P": "T",
+            "B": "T",
+            "S": "T"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "political_possible": "S:P,B",
+            "political_mediation": "S:B",
+            "political_preferred": "S:S",
+            "commercial_preferred": "S:W"
+          },
+          "save": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "恩光",
+          "paths": {
+            "G": "T",
+            "T": "F",
+            "W": "T",
+            "P": "T",
+            "B": "U",
+            "S": "T"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "political_possible": "S:P",
+            "political_mediation": "P",
+            "political_preferred": "S:S",
+            "commercial_preferred": "S:W"
+          }
+        },
+        {
+          "op": "reissue",
+          "ref": "恩光",
+          "paths": {
+            "G": "T",
+            "T": "F",
+            "W": "T",
+            "P": "T",
+            "B": "U",
+            "S": "T"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "political_possible": "S:P",
+            "political_mediation": "P",
+            "political_preferred": "S:S",
+            "commercial_preferred": "S:W"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "恩光",
+          "paths": {
+            "G": "T",
+            "T": "F",
+            "W": "T",
+            "P": "T",
+            "B": "T",
+            "S": "T"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "political_possible": "S:P,B",
+            "political_mediation": "S:B",
+            "political_preferred": "S:S",
+            "commercial_preferred": "S:W"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "铃星",
+          "paths": {
+            "G": "T",
+            "T": "F",
+            "W": "U",
+            "P": "T",
+            "B": "T",
+            "S": "T"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "political_possible": "S:P,B",
+            "political_mediation": "S:B",
+            "political_preferred": "S:S",
+            "commercial_preferred": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "铃星",
+          "paths": {
+            "G": "T",
+            "T": "F",
+            "W": "T",
+            "P": "T",
+            "B": "T",
+            "S": "T"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "political_possible": "S:P,B",
+            "political_mediation": "S:B",
+            "political_preferred": "S:S",
+            "commercial_preferred": "S:W"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "天巫",
+          "paths": {
+            "G": "T",
+            "T": "F",
+            "W": "T",
+            "P": "T",
+            "B": "T",
+            "S": "T"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "political_possible": "S:P,B",
+            "political_mediation": "S:B",
+            "political_preferred": "S:S",
+            "commercial_preferred": "S:W"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "天巫",
+          "paths": {
+            "G": "T",
+            "T": "F",
+            "W": "T",
+            "P": "T",
+            "B": "T",
+            "S": "T"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "political_possible": "S:P,B",
+            "political_mediation": "S:B",
+            "political_preferred": "S:S",
+            "commercial_preferred": "S:W"
+          },
+          "recover": "full"
+        }
+      ]
+    },
+    {
+      "id": "career_B_full",
+      "topic": "career",
+      "case": 1,
+      "mode": "full",
+      "source": "career-B-observation",
+      "coverage": [],
+      "steps": [
+        {
+          "op": "observe_all",
+          "ref": null,
+          "paths": {
+            "G": "T",
+            "K": "T",
+            "T": "F"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "competition": "S:K"
+          },
+          "save": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "贪狼忌",
+          "paths": {
+            "G": "T",
+            "K": "U",
+            "T": "F"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "competition": "P"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "贪狼忌",
+          "paths": {
+            "G": "T",
+            "K": "T",
+            "T": "F"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "competition": "S:K"
+          },
+          "recover": "full"
+        },
+        {
+          "op": "invalidate",
+          "ref": "火星",
+          "paths": {
+            "G": "T",
+            "K": "T",
+            "T": "F"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "competition": "S:K"
+          }
+        },
+        {
+          "op": "restore",
+          "ref": "火星",
+          "paths": {
+            "G": "T",
+            "K": "T",
+            "T": "F"
+          },
+          "claims": {
+            "external_work": "S:G",
+            "competition": "S:K"
+          },
+          "recover": "full"
+        }
+      ]
+    }
+  ]
+}
