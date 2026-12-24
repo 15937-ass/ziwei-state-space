@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BRANCH = "research/ziwei-autoresearch-pilot"
 # Refresh only when deliberately revising CHAT.md or STRUCTURE.md. Ignore line endings at checkout.
-PROMPT_SHA256 = "fb6de9ccad3a48b0e4e2747bf1108200463e45fd22712ed42951a10a3299cd35"
+PROMPT_SHA256 = "3d433c1cadf487d0f058aacbdc43fb9e94498b0fb86faec0a491204b0427e85c"
 STRUCTURE_SHA256 = "c57b084bdb032a9f56992d246c3f7bf427a8b949836bf01238152ca7856f712e"
 EXPERIMENT = re.compile(r"E[0-9]{3,}(?![0-9])")
 
@@ -33,7 +33,7 @@ def check(root=ROOT, seen_last=None):
     plan = (root / "CHAT.md").read_text(encoding="utf-8")
     sections = re.findall(r"^## ([0-9]+)\s", plan, re.M)
     if sections != list("12345678") or not plan.rstrip().endswith(
-        "**聊天版 1.5 完｜第 1 至 8 节齐全。**"
+        "**聊天版 1.6 完｜第 1 至 8 节齐全。**"
     ):
         raise ValueError("提示词缺段、末行不全或版本变化，请重新核对全文")
     if hashlib.sha256(plan.rstrip().encode("utf-8")).hexdigest() != PROMPT_SHA256:
@@ -78,13 +78,39 @@ def check(root=ROOT, seen_last=None):
     return last, state["latest_report"], todo
 
 
+def handoff_draft(last, report, todo, root=ROOT):
+    """Use the checked prompt itself so the two startup texts cannot diverge."""
+    plan = (root / "CHAT.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"^```text\n(继续紫微斗数研究 #983。[^\n]+)\n", plan, re.M)
+    if len(blocks) != 2 or blocks[0] != blocks[1]:
+        raise ValueError("启动语与交接词不一致，请核对第 1、8 节")
+    return "\n".join((
+        "建议新开对话｜本地草稿，补齐上窗实情后整块发送，块外另附接续行。",
+        "```text",
+        blocks[0],
+        f"上窗本地线索为 {last} · {report}。待核对的工作包为 {todo}",
+        "远端提交、证据与关键限制、换窗原因、未提交内容及恢复方式均待上窗补核。",
+        "从最新远端复核上述线索和新增提交。已完成的题不重做，未完成的包从首个未过项继续。"
+        "若记录矛盾先核实，无法还原方案则暂停相关写入并提醒我。",
+        "```",
+    ))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seen-last", help="可选。上次核实的末项，用于识别版本差异")
+    parser.add_argument("--round", type=int, help="本普通实验窗的实质研究轮次，逢五附交接草稿")
+    parser.add_argument("--handoff", action="store_true", help="提前交接或轮次不明时附交接草稿")
     args = parser.parse_args()
+    if args.round is not None and args.round < 1:
+        parser.error("--round 从 1 开始")
     try:
         last, report, todo = check(seen_last=args.seen_last)
+        show = args.handoff or (args.round is not None and args.round % 5 == 0)
+        draft = handoff_draft(last, report, todo) if show else None
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SystemExit(f"需要复核｜{exc}") from None
-    print(f"本地文件结构一致｜聊天版 1.5 · 结构版 1.1｜{last}｜{report}\n下一步｜{todo}")
+    print(f"本地文件结构一致｜聊天版 1.6 · 结构版 1.1｜{last}｜{report}\n下一步｜{todo}")
     print("还须人工或通过仓库工具核实远端提交、具体结果和结论边界。")
+    if draft:
+        print(draft)
