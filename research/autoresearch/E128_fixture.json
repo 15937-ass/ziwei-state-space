@@ -1,0 +1,381 @@
+{
+  "input_commit": "4d33c8157f222132d6db1f3182ae106e909ca4b2",
+  "blobs": {
+    "state.json": "c3d55aae02e8e3c9fe23806f721f5a52c08db789",
+    "LEAD.md": "d3f70a4618987ea43d3dd2a9a0bbcd35bd604e86",
+    "CORRECTIONS.md": "2b838224346eea8a47c059499829c66b81e56612",
+    "CHAT.md": "a5df62e5cf62d2f5380c9f12582ad7ed36d83f8a",
+    "STRUCTURE.md": "7ce3bb8a43a510f02d0c8caba80135c4ae8a3c93",
+    "README.md": "8fb2e2d0c26f4bfbe32a57e704c3359286189f5f",
+    "management/2026-12-24_1403.md": "54277074f7c96014362941c66bcb407cf13a80c9",
+    "E127.json": "dae8549cbd8cd2497246fc42d89237ab1d615d0a",
+    "E100.json": "14e8b82501f24052b44c9ee3cb5683a85a97aa01",
+    "E051_fixture.json": "88154189cc2348e49ffdb7bce38751695e0957d7"
+  },
+  "source": {
+    "book": "中州派紫微斗数深造讲义上册",
+    "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "pdf": [
+      27,
+      28
+    ],
+    "printed": [
+      52,
+      53,
+      54
+    ],
+    "scope": "p52天机坐命本质条文；p53–54疾厄例只核局部结构，不评价医学或事件。"
+  },
+  "rules": [
+    {
+      "id": "B",
+      "requires": {
+        "C": "bright"
+      },
+      "claim": "机变基础"
+    },
+    {
+      "id": "D",
+      "requires": {
+        "C": "dark"
+      },
+      "claim": "机谋基础"
+    },
+    {
+      "id": "R",
+      "requires": {
+        "C": "dark",
+        "S": "harmonious"
+      },
+      "claim": "机谋偏学术设计正道"
+    },
+    {
+      "id": "T",
+      "requires": {
+        "C": "dark",
+        "S": "isolated"
+      },
+      "claim": "机谋偏手段"
+    },
+    {
+      "id": "M",
+      "requires": {
+        "M": "fallen_ji"
+      },
+      "claim": "太阴路径偏机诈"
+    },
+    {
+      "id": "A",
+      "requires": {
+        "M": "auspicious"
+      },
+      "claim": "太阴路径良好不偏机诈"
+    },
+    {
+      "id": "S",
+      "requires": {
+        "S": "harmonious"
+      },
+      "claim": "阳梁路径不流为诈"
+    }
+  ],
+  "actions": [
+    "C",
+    "S",
+    "M"
+  ],
+  "meaning": {
+    "C": "同巨性质",
+    "S": "阳梁性质",
+    "M": "太阴落陷化忌或入庙祥瑞条件"
+  },
+  "probes": [
+    {
+      "id": "bright_harmony",
+      "C": "bright",
+      "S": "harmonious",
+      "M": "U"
+    },
+    {
+      "id": "dark_harmony",
+      "C": "dark",
+      "S": "harmonious",
+      "M": "U"
+    },
+    {
+      "id": "dark_isolated",
+      "C": "dark",
+      "S": "isolated",
+      "M": "U"
+    },
+    {
+      "id": "bright_isolated_moon",
+      "C": "bright",
+      "S": "isolated",
+      "M": "fallen_ji"
+    },
+    {
+      "id": "dark_harmony_moon",
+      "C": "dark",
+      "S": "harmonious",
+      "M": "fallen_ji"
+    },
+    {
+      "id": "dark_isolated_goodmoon",
+      "C": "dark",
+      "S": "isolated",
+      "M": "auspicious"
+    },
+    {
+      "id": "unknown_c_harmony",
+      "C": "U",
+      "S": "harmonious",
+      "M": "U"
+    },
+    {
+      "id": "dark_unknown_s",
+      "C": "dark",
+      "S": "U",
+      "M": "U"
+    },
+    {
+      "id": "moon_only",
+      "C": "U",
+      "S": "U",
+      "M": "fallen_ji"
+    }
+  ],
+  "manual": [
+    [
+      "dark_harmony",
+      "D",
+      "T"
+    ],
+    [
+      "dark_harmony",
+      "R",
+      "T"
+    ],
+    [
+      "dark_harmony",
+      "T",
+      "F"
+    ],
+    [
+      "dark_isolated",
+      "T",
+      "T"
+    ],
+    [
+      "dark_isolated",
+      "R",
+      "F"
+    ],
+    [
+      "bright_harmony",
+      "B",
+      "T"
+    ],
+    [
+      "dark_harmony_moon",
+      "M",
+      "T"
+    ],
+    [
+      "dark_harmony_moon",
+      "S",
+      "T"
+    ],
+    [
+      "dark_isolated_goodmoon",
+      "A",
+      "T"
+    ],
+    [
+      "dark_unknown_s",
+      "T",
+      "U"
+    ],
+    [
+      "unknown_c_harmony",
+      "R",
+      "U"
+    ],
+    [
+      "moon_only",
+      "M",
+      "T"
+    ]
+  ],
+  "case": {
+    "natalRoot": 4,
+    "decadeRoot": 6,
+    "role": 5,
+    "natalStem": "甲",
+    "decadeStem": "庚",
+    "jiSite": 11,
+    "sunActual": 9,
+    "sunBorrowView": 3,
+    "natalYang": 3,
+    "sourceDecadeSite": 1,
+    "sourceDecadeGroup": "天同巨门",
+    "sourceDuo": "陀罗同度，冲起原局的陀罗",
+    "notes": "不以太阳忌及擎羊自动等同整体阳梁孤忌，原文未提供同巨明暗/太阴完整分类；不将命宫道德词移作疾厄人格或医学结论。陀罗文字与层位推导分栏。"
+  },
+  "stems": "甲乙丙丁戊己庚辛壬癸",
+  "mutagen": [
+    [
+      "廉贞",
+      "破军",
+      "武曲",
+      "太阳"
+    ],
+    [
+      "天机",
+      "天梁",
+      "紫微",
+      "太阴"
+    ],
+    [
+      "天同",
+      "天机",
+      "文昌",
+      "廉贞"
+    ],
+    [
+      "太阴",
+      "天同",
+      "天机",
+      "巨门"
+    ],
+    [
+      "贪狼",
+      "太阴",
+      "太阳",
+      "天机"
+    ],
+    [
+      "武曲",
+      "贪狼",
+      "天梁",
+      "文曲"
+    ],
+    [
+      "太阳",
+      "武曲",
+      "天府",
+      "天同"
+    ],
+    [
+      "巨门",
+      "太阳",
+      "文曲",
+      "文昌"
+    ],
+    [
+      "天梁",
+      "紫微",
+      "天府",
+      "武曲"
+    ],
+    [
+      "破军",
+      "巨门",
+      "太阴",
+      "贪狼"
+    ]
+  ],
+  "flow": [
+    [
+      1,
+      7,
+      2,
+      3,
+      1,
+      5,
+      9
+    ],
+    [
+      0,
+      8,
+      3,
+      4,
+      2,
+      6,
+      8
+    ],
+    [
+      11,
+      9,
+      5,
+      6,
+      4,
+      8,
+      6
+    ],
+    [
+      11,
+      9,
+      6,
+      7,
+      5,
+      9,
+      5
+    ],
+    [
+      1,
+      7,
+      5,
+      6,
+      4,
+      8,
+      6
+    ],
+    [
+      0,
+      8,
+      6,
+      7,
+      5,
+      9,
+      5
+    ],
+    [
+      1,
+      7,
+      8,
+      9,
+      7,
+      11,
+      3
+    ],
+    [
+      6,
+      2,
+      9,
+      10,
+      8,
+      0,
+      2
+    ],
+    [
+      3,
+      5,
+      11,
+      0,
+      10,
+      2,
+      0
+    ],
+    [
+      3,
+      5,
+      0,
+      1,
+      11,
+      3,
+      11
+    ]
+  ],
+  "note": "9个条件探针不是合法替换命盘；同一源组，公开开发。一次动作读取一个预定义复合性质标签，成本仅抽象。U是真未知，不能根据未见规则断反面。"
+}
