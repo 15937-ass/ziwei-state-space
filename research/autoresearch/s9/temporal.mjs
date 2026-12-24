@@ -1,5 +1,5 @@
-import {area,mod,normalize,within,solve} from './core.mjs';
-import {openTopic,temporalQuery} from './adapters.mjs';
+import {area,mod,normalize,within,solve,inspect} from './core.mjs';
+import {makeSpecs,queryReply,temporalQuery} from './adapters.mjs';
 import {buildConfig} from './lifecycle.mjs';
 const allSites=Array.from({length:12},(_,i)=>i);
 const scopeOf=(period,layer)=>({layer,period:layer==="N"?"N":period});
@@ -37,10 +37,12 @@ function located(b,name,sites,pool=false){
 export function natalJudgment(raw,rules,metadata){
  if(!raw.natalContext)return {scope:"N",claims:{},supported:[],history:[],stop:"no natal semantic input"};
  // Derive from current visible original records every time, never from the stored old judgment.
- const n=raw.natal.filter(r=>r.source===raw.natalContext.source&&r.value!=="F"),caseFacts={center:finance(raw.roots.N),main:raw.natalContext.main,rows:n.map(r=>[r.name,r.site])};
- const o=openTopic("finance",caseFacts,"single_auspicious",rules,raw.natalContext.source);
+ const n=raw.natal.filter(r=>r.source===raw.natalContext.source).map(r=>({...r,layer:"N",period:"N",value:r.value??"T"})),caseFacts={center:finance(raw.roots.N),main:raw.natalContext.main,rows:n.map(r=>[r.name,r.site])};
+ const model=makeSpecs("finance",caseFacts.center,"single_auspicious"),initialRaw=n.filter(r=>r.name===caseFacts.main&&r.site===caseFacts.center);
+ const initial=Object.fromEntries([...model.base,...rules.actions].map(k=>[k,model.base.includes(k)?queryReply(inspect(initialRaw,model.scope,model.specs[k],[])):{v:"U",evidence:[],basis:"unasked"}]));
+ const ask=a=>queryReply(inspect(n,model.scope,model.specs[a],[]));
  const cfg=buildConfig("finance",caseFacts,"single_auspicious",rules,metadata);
- const run=solve({...o.config,rules:cfg.rules,targets:cfg.targets,budget:rules.actions.length},o.ask,rules.actions);
+ const run=solve({rules:cfg.rules,targets:cfg.targets,actions:rules.actions,initial,derivations:model.derivations,budget:rules.actions.length},ask,rules.actions);
  const last=run.history.at(-1),compact=s=>Object.fromEntries(Object.entries(s.claims).map(([k,v])=>[k,{state:v.state,support:v.support,pending:v.pending,conflicted:v.conflicted}]));
  return {scope:"N",claims:compact(last),supported:Object.entries(last.claims).filter(([,v])=>v.state==="supported").map(([k])=>k),supportEvidence:Object.fromEntries(Object.entries(last.claims).filter(([,v])=>v.state==="supported").map(([k,v])=>[k,Object.fromEntries(v.support.map(id=>[id,v.bases[id]]))])),qualifiers:cfg.qualified,history:run.history.map(h=>({action:h.action,cost:h.cost,facts:h.facts,claims:compact(h)})),stop:run.stop};
 }
@@ -54,12 +56,19 @@ function qsites(b,q){
 }
 export function windowQuery(b,q){
  const sites=qsites(b,q),typed=scopeQuery(b,q.layer,q.name,sites);
- return {question:{layer:q.layer,name:q.name,relation:q.relation},sites,typed,located:located(b,q.name,sites),pool:located(b,q.name,sites,true)};
+ const referenceEvidence=q.relation==="sameWu"?uniquePlacement(within(normalize(b.rows),scopeOf(b.period,"N")),"武曲").evidence:[];
+ return {question:{layer:q.layer,name:q.name,relation:q.relation},sites,referenceEvidence,typed,located:located(b,q.name,sites),pool:located(b,q.name,sites,true)};
 }
 function relation(a,b){if(a==null||b==null)return "unknown";const d=mod(a-b);return d===0?"same":d===6?"opposite":d===4||d===8?"trine":"outside";}
 function pairShape(a,b,x,y,center){
  const r=relation(a,b),known=r!=="unknown",sameName=x===baseName[y];
  return {jiSite:a,flowSite:b,relation:r,inYearFinanceArea:center===null||b===null?"U":relation(center,b)==="outside"?"F":"T",sameNameMeeting:known?(sameName&&r!=="outside"?"T":"F"):"U",differentNameColocation:known?(!sameName&&r==="same"?"T":"F"):"U"};
+}
+// Stronger flat baseline: agree on a relation across all candidate positions, without pretending to know the layer or unique location.
+function flatRelationSet(b,x,y){
+ const pos=(name,kind)=>[...new Set(b.rows.filter(r=>r.name===name&&(!kind||r.kind===kind)&&r.value==="T").map(r=>r.site))];
+ const left=pos(x+"忌","ji"),right=pos(y),possible=[...new Set(left.flatMap(a=>right.map(c=>relation(a,c))))].sort(),r=possible.length===1?possible[0]:"unknown",known=r!=="unknown",sameName=x===baseName[y];
+ return {possible,relation:r,sameNameMeeting:known?(sameName&&r!=="outside"?"T":"F"):"U",differentNameColocation:known?(!sameName&&r==="same"?"T":"F"):"U"};
 }
 export function pairQuery(b,[a,x,c,y]){
  const j=scopeQuery(b,a,x+"忌",allSites),f=scopeQuery(b,c,y,allSites);
@@ -69,7 +78,7 @@ export function pairQuery(b,[a,x,c,y]){
  // Unlicensed projection is only a comparison hypothesis; never materialize a Ji row.
  const jiPresent=j.evidence.some(r=>r.name===x+"忌"&&r.kind==="ji"&&r.value==="T"&&r.layer===a&&r.period===scopeOf(b.period,a).period);
  const flowPresent=f.evidence.some(r=>r.name===y&&r.value==="T"&&r.layer===c&&r.period===scopeOf(b.period,c).period);
- return {question:[a,x,c,y],typed:{...typed,unlicensedProjection:jiPresent&&flowPresent?(a==="D"&&c==="Y"&&x===baseName[y]?"T":"F"):"U",assignedToFlow:"not_assigned_by_table",semantic:"not_inferred",evidence:{ji:j,flow:f}},flat:pairShape(flatJ.site,flatF.site,x,y,center)};
+ return {question:[a,x,c,y],typed:{...typed,unlicensedProjection:jiPresent&&flowPresent?(a==="D"&&c==="Y"&&x===baseName[y]?"T":"F"):"U",assignedToFlow:"not_assigned_by_table",semantic:"not_inferred",evidence:{ji:j,flow:f}},flat:pairShape(flatJ.site,flatF.site,x,y,center),flatRelation:flatRelationSet(b,x,y)};
 }
 export function answerWindow(raw,questions,pairs,rules,metadata){
  const natal=natalJudgment(raw,rules,metadata),b=buildTemporal(raw),trace=[];

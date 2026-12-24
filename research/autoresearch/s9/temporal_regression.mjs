@@ -1,5 +1,5 @@
 import {same} from './core.mjs';
-import {answerWindow} from './temporal.mjs';
+import {answerWindow,natalJudgment} from './temporal.mjs';
 import {firstCounterexamples} from './e134_first.mjs';
 const relevantPair=x=>Object.fromEntries(["jiSite","flowSite","relation","inYearFinanceArea","sameNameMeeting","differentNameColocation","unlicensedProjection","assignedToFlow","semantic"].map(k=>[k,x[k]]));
 const vList=["as_is","hide_year_stem","hide_decade_stem","hide_year_root","duplicate","wrong_period","old_qu","hide_qu","reverse","rename"];
@@ -63,8 +63,14 @@ export function temporalScore({f122,f123,f124,f125,e100,old124,old125}){
  const base=windows.filter(x=>x.variant==="as_is");
  check("same natal across two windows",base[0].answer.natal.snapshot===base[1].answer.natal.snapshot&&same(base[0].answer.records.filter(r=>r.layer==="N"),base[1].answer.records.filter(r=>r.layer==="N")));
  check("natal positive coverage",["service_mode","self_start","effort","limited_sources","hard_accumulation","early_middle_difficulty"].every(x=>base[0].answer.natal.supported.includes(x)));
+ const nr={natal:rawNatal,natalContext,roots:{N:f124.natalRoot}};
+ const absent=natalJudgment({...nr,natal:rawNatal.filter(r=>r.name!=="天同")},f122,f123.metadata);
+ const conflict=natalJudgment({...nr,natal:[...rawNatal,{...rawNatal.find(r=>r.name==="天同"&&r.source==="E122-natal"),value:"F"}]},f122,f123.metadata);
+ check("natal absence preserves broad claim",absent.claims.self_start.state==="pending"&&absent.claims.hard_accumulation.state==="supported",absent.claims);
+ check("natal contradiction preserves broad claim",conflict.claims.self_start.state==="conflicted"&&conflict.claims.hard_accumulation.state==="supported",conflict.claims);
  for(const [ci,c] of f125.cases.entries()){
-  const sameOriginal=c.roots.N===f124.natalRoot;
+  // Explicit source-fixture linkage only; equal natal roots do not establish identity.
+  const sameOriginal=c.id==="E124_B_I";
   const raw={natal:[...(sameOriginal?original:[]),...sourceRows(Object.entries(c.natal),"E125-natal")],natalContext:sameOriginal?natalContext:null,period:"pair"+ci,roots:c.roots,epochs:Object.entries(c.stems).filter(([layer])=>layer!=="N").map(([layer,stem])=>({layer,stem,source:"E125:stem:"+layer+":"+stem})),table};
   const outcomes={};
   for(const v of pList){
@@ -86,9 +92,9 @@ export function temporalScore({f122,f123,f124,f125,e100,old124,old125}){
   check("pair hide decade stem "+c.id,outcomes.hide_decade_stem.trace.every(t=>t.reply.question[0]!=="D"||t.reply.typed.relation==="unknown"));
   for(const [v,name] of [["hide_qu","文曲"],["hide_chang","文昌"]])check("pair missing carrier "+c.id+" "+v,outcomes[v].trace.every(t=>t.reply.question[1]!==name||t.reply.typed.relation==="unknown"));
  }
- const manualPairs=f125.manual.map(([id,label,relation,s,d])=>{const ans=pairs.find(x=>x.case===id&&x.variant==="as_is").answer;const reply=ans.trace.map(x=>x.reply).find(x=>x.question[0]+x.question[1]+":"+x.question[2]+x.question[3]===label);const test=x=>x.relation===relation&&x.sameNameMeeting===(s?"T":"F")&&x.differentNameColocation===(d?"T":"F");return {id,label,typed:test(reply.typed),flat:test(reply.flat),actual:relevantPair(reply.typed),flatActual:reply.flat};});
+ const manualPairs=f125.manual.map(([id,label,relation,s,d])=>{const ans=pairs.find(x=>x.case===id&&x.variant==="as_is").answer;const reply=ans.trace.map(x=>x.reply).find(x=>x.question[0]+x.question[1]+":"+x.question[2]+x.question[3]===label);const test=x=>x.relation===relation&&x.sameNameMeeting===(s?"T":"F")&&x.differentNameColocation===(d?"T":"F");return {id,label,typed:test(reply.typed),flat:test(reply.flat),flatStrong:test(reply.flatRelation),flatStrongActual:reply.flatRelation,actual:relevantPair(reply.typed),flatActual:reply.flat};});
  manualPairs.forEach(x=>check("manual pair "+x.id+" "+x.label,x.typed));
  const first=firstCounterexamples(f122);first.controls.forEach(c=>check("first "+c.id,c.pass));
  const modes=["typed","located","pool"],matches=Object.fromEntries(modes.map(m=>[m,base.reduce((a,x,i)=>a+x.answer.trace.filter((t,j)=>(m==="typed"?t.reply.typed.v:t.reply[m])===f124.manual[i][j]).length,0)]));
- return {experiment:"E134",sourceGroups:1,stats:{windows:windows.length,windowQueries:windows.reduce((a,x)=>a+x.answer.trace.length,0),windowBaseTotal:14,windowMatches:matches,pairRows:pairs.length,pairQueries:pairs.reduce((a,x)=>a+x.answer.trace.length,0),pairBaseTotal:6,pairTyped:manualPairs.filter(x=>x.typed).length,pairFlat:manualPairs.filter(x=>x.flat).length,checks:checks.length,passed:checks.filter(x=>x.pass).length},natalSnapshots,windows,pairs,manualPairs,oldVariantDiffs,pairVariantDiffs,firstCounterexample:first,checks,limits:["same-author development contract only","no independent semantic or predictive evaluation","no general semantic bridge for transferring Ji onto flow stars","calendar 1971/1972 discrepancy quarantined; no birth reconstruction","old Qu negative control only"]};
+ return {experiment:"E134",sourceGroups:1,stats:{windows:windows.length,windowQueries:windows.reduce((a,x)=>a+x.answer.trace.length,0),windowBaseTotal:14,windowMatches:matches,pairRows:pairs.length,pairQueries:pairs.reduce((a,x)=>a+x.answer.trace.length,0),pairBaseTotal:6,pairTyped:manualPairs.filter(x=>x.typed).length,pairFlat:manualPairs.filter(x=>x.flat).length,pairFlatStrong:manualPairs.filter(x=>x.flatStrong).length,checks:checks.length,passed:checks.filter(x=>x.pass).length},natalSnapshots,windows,pairs,manualPairs,oldVariantDiffs,pairVariantDiffs,firstCounterexample:first,checks,limits:["same-author development contract only","no independent semantic or predictive evaluation","no general semantic bridge for transferring Ji onto flow stars","calendar 1971/1972 discrepancy quarantined; no birth reconstruction","old Qu negative control only"]};
 }
