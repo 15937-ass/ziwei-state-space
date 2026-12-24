@@ -109,7 +109,14 @@ export function borrowAnswer(inp,mode="typed"){
   }
   gap=status==="T"?"bounded_structure":status==="F"?"specific_structural_condition_blocked":conditions.some(x=>x.v==="C")?"conflict":"observable_or_provenance_missing";
  }
- return out(sites,views,claims,status,gap,{viewCenter:root,sourceProof,borrow,unique,occurrences:flat.length,conditions,conflicts,limit:"no natal relocation; no whole-source-domain transfer; no event result"});
+ const overlayMap=new Map();
+ for(const r of inp.overlays??[]){
+  if(r.chart!==inp.chart||!validSite(r.site)||!observed.has(r.site)||!["D","Y","N"].includes(r.layer)||!r.period||!r.source||!["T","F"].includes(r.value))continue;
+  const k=JSON.stringify([r.chart,r.layer,r.period,r.site,r.name,r.source,r.value]);
+  if(!overlayMap.has(k))overlayMap.set(k,{...r,authorization:"observed_physical_only; no borrowed placement or inference"});
+ }
+ const observedOverlays=[...overlayMap.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([,r])=>r);
+ return out(sites,views,claims,status,gap,{viewCenter:root,sourceProof,borrow,unique,occurrences:flat.length,conditions,conflicts,observedOverlays,limit:"no natal relocation; no whole-source-domain transfer; no event result"});
 }
 export function makeBorrowInput(f,c){
  const b=copy(f.bases[c.base]),e=c.edit;
@@ -250,5 +257,11 @@ export function scoreBorrow(f){
  const ab=makeBorrowInput(f,f.cases.find(c=>c.id==="A_origin_raw")),rr=rawRows(ab);
  const old=derive({chart:ab.chart,anchors:ab.anchors,rows:rr,borrow:ab.links,question:{goal:"local_combo",combo:"ylcl",role:"finance",layer:"Y",period:"Y1"}});
  check("E140 original source combo preserved",equal(old.ids,["Y_CL_STRUCTURE"])&&get("A_origin_raw").typed.status==="T"&&get("A_year_raw").typed.status==="U",old.ids);
- return {experiment:"E141",input_commit:f.input_commit,summary:{cases:runs.length,totals,policies,checks:checks.length,passed:checks.filter(x=>x.pass).length},runs,openings,checks,extra:{foreign:ex.foreign,wrongSite:ex.wrongSite,conflict:sig(ex.conflict),alias:sig(ex.alias),oldSourceIds:old.ids,negative:{input:negRow,after:sig(ex.contrad),gap:ex.contrad.gap,conditions:ex.contrad.conditions,restored:sig(ex.restoration)}},decision:"scope-specific projection and simple conditional queries; no general semantic transfer or expert ordering; all source variants retained"};
+ const ob=makeBorrowInput(f,f.cases.find(c=>c.id==="A_year_direct_page")),oo=borrowAnswer(visible(ob,R)),overlay=copy(ob);
+ overlay.overlays.push({chart:ob.chart,layer:"Y",period:"Y1",site:9,name:"文曲",source:"conditional E119 same-name layer control",value:"T"});
+ const ox=borrowAnswer(visible(overlay,R));
+ check("fixed and year same-name sources not collapsed or projected",equal(sig(oo),sig(ox))&&ox.observedOverlays.some(r=>r.name==="文曲"&&r.layer==="Y"&&r.site===9)&&ox.views.some(v=>v.borrowed.some(r=>r.name==="文曲"&&r.layer==="P"&&r.site===9))&&ox.views.every(v=>v.native.concat(v.borrowed).every(r=>r.layer==="P"))&&oo.observedOverlays.some(r=>r.name==="文曲化忌"&&r.layer==="Y"&&r.period==="Y1"&&r.site===9)&&oo.observedOverlays.some(r=>r.name==="流昌"&&r.layer==="Y"&&r.site===9));
+ const multi=copy(b);multi.cells[8].rows.push({...multi.cells[6].rows.find(r=>r.name==="铃星"),site:8,source:"synthetic conflicting physical position"});
+ const mx=borrowAnswer(visible(multi,R));check("conflicting physical identity cannot support four-malefic condition",mx.status==="U"&&mx.conflicts.includes("铃星")&&mx.conditions.find(c=>c.name==="铃星").v==="C");
+ return {experiment:"E141",input_commit:f.input_commit,summary:{cases:runs.length,totals,policies,checks:checks.length,passed:checks.filter(x=>x.pass).length},runs,openings,checks,extra:{foreign:ex.foreign,wrongSite:ex.wrongSite,conflict:sig(ex.conflict),alias:sig(ex.alias),oldSourceIds:old.ids,overlay:{raw:oo.observedOverlays,synthetic:ox.observedOverlays},multiSiteConflict:{status:mx.status,conflicts:mx.conflicts,conditions:mx.conditions},negative:{input:negRow,after:sig(ex.contrad),gap:ex.contrad.gap,conditions:ex.contrad.conditions,restored:sig(ex.restoration)}},decision:"scope-specific projection and simple conditional queries; no general semantic transfer or expert ordering; all source variants retained"};
 }
