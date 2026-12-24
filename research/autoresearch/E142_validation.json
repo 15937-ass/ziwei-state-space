@@ -1,0 +1,272 @@
+{
+  "experiment": "E142",
+  "input_commit": "fa72be37ed92013d6c0f83b6d8336115fd91ea42",
+  "frozen": "b73eec96ce71e669bb56220183665121c90e37e1",
+  "initialSolver": "3c071c24d6ba557dc40ea6b2b937fff54e88f343",
+  "finalSolver": "247f4a2950792bc0371ef6248ce305424ea7e171",
+  "source": {
+    "upper": {
+      "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "pdf": [
+        85,
+        106,
+        108
+      ],
+      "printed": [
+        169,
+        210,
+        211,
+        214,
+        215
+      ]
+    },
+    "intro": {
+      "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+      "pdf": [
+        54,
+        55
+      ],
+      "printed": [
+        108,
+        109
+      ]
+    },
+    "method": "local SHA256; visually read upper106/108 intro54/55; upper85 text extraction. Same author."
+  },
+  "initial": {
+    "cases": 43,
+    "checks": 137,
+    "passed": 137,
+    "errors": [
+      {
+        "kind": "fixture construction syntax",
+        "detail": "first uncommitted JS tool script had extra closing parenthesis, fixed before freeze"
+      },
+      {
+        "kind": "missing chart identity",
+        "input": "remove chart from input, anchor and all rows of zi_weak",
+        "actual": [
+          "OK",
+          "T",
+          "F",
+          "WEAK",
+          "X",
+          "X",
+          false
+        ],
+        "expected": "U gate, no claims"
+      },
+      {
+        "kind": "duplicate proof inflation",
+        "actual": {
+          "general": [
+            3,
+            5
+          ],
+          "weak": [
+            14,
+            27
+          ]
+        },
+        "expected": "same evidence cardinality before and after duplication"
+      },
+      {
+        "kind": "baseline dependency",
+        "detail": "grade baseline initially consumed typed vector; corrected to independent direct vector, not gold or solver output"
+      }
+    ]
+  },
+  "fixed": {
+    "noChart": [
+      "U",
+      "X",
+      "X",
+      "X",
+      "X",
+      "X",
+      false
+    ],
+    "duplicate": {
+      "normal": [
+        [
+          "TL_GENERAL",
+          3
+        ],
+        [
+          "TL_WEAK",
+          10
+        ]
+      ],
+      "duplicated": [
+        [
+          "TL_GENERAL",
+          3
+        ],
+        [
+          "TL_WEAK",
+          10
+        ]
+      ]
+    },
+    "absence": {
+      "missing": [
+        "OK",
+        "T",
+        "U",
+        "U",
+        "X",
+        "X",
+        false
+      ],
+      "partial": [
+        "OK",
+        "T",
+        "F",
+        "U",
+        "X",
+        "X",
+        false
+      ],
+      "complete": [
+        "OK",
+        "T",
+        "F",
+        "WEAK",
+        "X",
+        "X",
+        false
+      ],
+      "conflict": [
+        "OK",
+        "T",
+        "F",
+        "U",
+        "X",
+        "X",
+        false
+      ],
+      "certificate": [
+        {
+          "chart": "A",
+          "layer": "P",
+          "period": "fixed",
+          "name": "文昌",
+          "site": 0,
+          "source": "explicit domain exclusion 文昌 0",
+          "value": "F"
+        },
+        {
+          "chart": "A",
+          "layer": "P",
+          "period": "fixed",
+          "name": "文昌",
+          "site": 4,
+          "source": "explicit domain exclusion 文昌 4",
+          "value": "F"
+        },
+        {
+          "chart": "A",
+          "layer": "P",
+          "period": "fixed",
+          "name": "文昌",
+          "site": 6,
+          "source": "explicit domain exclusion 文昌 6",
+          "value": "F"
+        },
+        {
+          "chart": "A",
+          "layer": "P",
+          "period": "fixed",
+          "name": "文昌",
+          "site": 8,
+          "source": "explicit domain exclusion 文昌 8",
+          "value": "F"
+        },
+        {
+          "chart": "A",
+          "layer": "P",
+          "period": "fixed",
+          "name": "文曲",
+          "site": 0,
+          "source": "explicit domain exclusion 文曲 0",
+          "value": "F"
+        },
+        {
+          "chart": "A",
+          "layer": "P",
+          "period": "fixed",
+          "name": "文曲",
+          "site": 4,
+          "source": "explicit domain exclusion 文曲 4",
+          "value": "F"
+        },
+        {
+          "chart": "A",
+          "layer": "P",
+          "period": "fixed",
+          "name": "文曲",
+          "site": 6,
+          "source": "explicit domain exclusion 文曲 6",
+          "value": "F"
+        },
+        {
+          "chart": "A",
+          "layer": "P",
+          "period": "fixed",
+          "name": "文曲",
+          "site": 8,
+          "source": "explicit domain exclusion 文曲 8",
+          "value": "F"
+        }
+      ]
+    },
+    "wrongLu": [
+      "OK",
+      "T",
+      "F",
+      "U",
+      "X",
+      "X",
+      false
+    ],
+    "crossLayer": [
+      "OK",
+      "X",
+      "X",
+      "X",
+      "F",
+      "F",
+      false
+    ]
+  },
+  "summary": {
+    "cases": 43,
+    "typed": 43,
+    "direct": 43,
+    "gradeExact": 22,
+    "gradeMiss": 26,
+    "gradeExtra": 0,
+    "allKePositiveExact": 34,
+    "allKeFalsePositive": 8,
+    "allKeFalseNegative": 1,
+    "positiveCases": 24,
+    "weak": 5,
+    "formed": 3,
+    "ambiguities": 4,
+    "pendingLayer": 3,
+    "claimItems": 37,
+    "checks": 143,
+    "passed": 143
+  },
+  "execution": "Actual full fetched source JavaScript execution in V8 with mechanical named import binding. Repeat equality tested; native Node CLI and full repository CI not executed. No historical file changes.",
+  "limits": [
+    "43 frozen cases are public source-derived conditional rows and counterproof probes, not independent real people or full birth reconstructions. One author/source group.",
+    "Upper215 子午 stronger/weak relative comparison is ordinal only. Form witness based on upper169 昌禄 and 215 possibility, not an exhaustive complete-grade definition; intro108 narrower 同度 separate.",
+    "Annual extension of upper214/215 not established; upper211 fall scope remains unresolved. Two readings and discriminating source requirement retained.",
+    "卯酉天梁科 section upper215 text around competition is defective/unclear; do not infer relative strength from it. No extension of weak rule to that geometry.",
+    "Only fixed physical positions under supported domains, not comprehensive borrowed-star interpretation. No actual grade, outcome, probability or real efficacy.",
+    "AllKe baseline scored binary presence of justified positive directional claim; grade-only scored exact claim set. No direct apples-to-apples numeric comparison across these metrics.",
+    "Auxiliary positions formula-compatible, but no birth date, month/day/hour feasibility reconstruction, civil calendar or formal engine.",
+    "S6/S7 independent gate, 0/182, S8 paused, CORR-001/E100/E101, E114, E128 and #981 and Human Gates retained."
+  ]
+}

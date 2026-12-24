@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--borrow-scope')) {
+if(process.argv.includes('--partial-judgment')) {
+ await import('./run_partial_judgment.mjs');
+} else if(process.argv.includes('--borrow-scope')) {
  await import('./run_borrow_scope.mjs');
 } else if(process.argv.includes('--answer-audit')) {
  await import('./run_answer_audit.mjs');
