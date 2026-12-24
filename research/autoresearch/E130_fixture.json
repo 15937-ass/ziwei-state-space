@@ -1,0 +1,227 @@
+{
+  "experiment": "E130",
+  "input_commit": "6fecf47b22345b269c714f9a385fa2a48f729cb9",
+  "source": {
+    "book": "王亭之《中州派紫微斗数深造讲义》上册",
+    "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "pdf_pages": [
+      28,
+      29
+    ],
+    "printed": "55–56",
+    "inspection": "container sha256sum, pdftotext -layout, pdftoppm 115dpi, visual inspection of PDF28–29"
+  },
+  "scope": "one source group; local semantic probes, not actual chart substitutions or independent judgments",
+  "fields": {
+    "n": "author's natal 紫破 classification D 动荡 / A 安定, no classifier",
+    "e": "period star system F 天府 / T 紫破武杀廉贪三宫 / M 太阴 / J 天机",
+    "goodF": "天府得禄或会财荫夹印天相 (p55)",
+    "badF": "天府露库或空库 (p55–56)",
+    "changed": "该三宫因运限飞星转为动荡 (p55); false only when explicitly given",
+    "moonGood": "太阴吉化",
+    "moonSha": "太阴见煞",
+    "moonLu": "太阴化禄",
+    "jiGood": "天机吉化",
+    "jiAux": "天机见吉曜",
+    "jiJi": "天机化忌; distinct from absence of 吉化"
+  },
+  "probes": [
+    {
+      "id": "F_good_D",
+      "o": {
+        "n": "D",
+        "e": "F",
+        "goodF": true,
+        "badF": false
+      }
+    },
+    {
+      "id": "F_good_A",
+      "o": {
+        "n": "A",
+        "e": "F",
+        "goodF": true,
+        "badF": false
+      }
+    },
+    {
+      "id": "F_bad_D",
+      "o": {
+        "n": "D",
+        "e": "F",
+        "badF": true,
+        "goodF": false
+      }
+    },
+    {
+      "id": "F_bad_A",
+      "o": {
+        "n": "A",
+        "e": "F",
+        "badF": true,
+        "goodF": false
+      }
+    },
+    {
+      "id": "F_bad_unknown",
+      "o": {
+        "e": "F",
+        "badF": true
+      }
+    },
+    {
+      "id": "triad_D",
+      "o": {
+        "n": "D",
+        "e": "T",
+        "changed": false
+      }
+    },
+    {
+      "id": "triad_A",
+      "o": {
+        "n": "A",
+        "e": "T",
+        "changed": false
+      }
+    },
+    {
+      "id": "triad_A_changed",
+      "o": {
+        "n": "A",
+        "e": "T",
+        "changed": true
+      }
+    },
+    {
+      "id": "triad_A_unknown",
+      "o": {
+        "n": "A",
+        "e": "T"
+      }
+    },
+    {
+      "id": "moon_A_mixed",
+      "o": {
+        "n": "A",
+        "e": "M",
+        "moonGood": true,
+        "moonSha": true
+      }
+    },
+    {
+      "id": "moon_D_mixed",
+      "o": {
+        "n": "D",
+        "e": "M",
+        "moonGood": true,
+        "moonSha": true
+      }
+    },
+    {
+      "id": "moon_D_lu",
+      "o": {
+        "n": "D",
+        "e": "M",
+        "moonGood": true,
+        "moonLu": true
+      }
+    },
+    {
+      "id": "moon_A_lu",
+      "o": {
+        "n": "A",
+        "e": "M",
+        "moonGood": true,
+        "moonLu": true
+      }
+    },
+    {
+      "id": "ji_A_good",
+      "o": {
+        "n": "A",
+        "e": "J",
+        "jiGood": true,
+        "jiJi": false
+      }
+    },
+    {
+      "id": "ji_D_good",
+      "o": {
+        "n": "D",
+        "e": "J",
+        "jiGood": true,
+        "jiJi": false
+      }
+    },
+    {
+      "id": "ji_D_aux",
+      "o": {
+        "n": "D",
+        "e": "J",
+        "jiGood": false,
+        "jiAux": true,
+        "jiJi": false
+      }
+    },
+    {
+      "id": "ji_A_aux",
+      "o": {
+        "n": "A",
+        "e": "J",
+        "jiGood": false,
+        "jiAux": true,
+        "jiJi": false
+      }
+    },
+    {
+      "id": "ji_D_aux_ji",
+      "o": {
+        "n": "D",
+        "e": "J",
+        "jiGood": false,
+        "jiAux": true,
+        "jiJi": true
+      }
+    },
+    {
+      "id": "ji_D_aux_unknown",
+      "o": {
+        "n": "D",
+        "e": "J",
+        "jiAux": true
+      }
+    },
+    {
+      "id": "ji_D_ji",
+      "o": {
+        "n": "D",
+        "e": "J",
+        "jiGood": false,
+        "jiJi": true
+      }
+    },
+    {
+      "id": "ji_A_ji",
+      "o": {
+        "n": "A",
+        "e": "J",
+        "jiGood": false,
+        "jiJi": true
+      }
+    },
+    {
+      "id": "ji_D_noaux",
+      "o": {
+        "n": "D",
+        "e": "J",
+        "jiGood": false,
+        "jiAux": false
+      }
+    }
+  ],
+  "prior": {
+    "E129_blob": "c7dd0ea244c2046bab3fdf1df2dbbc0bc02aa052"
+  },
+  "ordinalNote": "Researcher-created ordinal preference comparison, not source numbers: good treasury preferable to bad for either natal type; stable preferred to turbulent in each treasury condition. No distance or cardinal scale is asserted."
+}
