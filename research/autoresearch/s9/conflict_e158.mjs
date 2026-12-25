@@ -7,11 +7,30 @@ const cp=x=>JSON.parse(JSON.stringify(x)),sort=x=>x.slice().sort(),ids=a=>sort(a
 const mod=n=>(n+12)%12,valid=x=>typeof x==="string"&&!!x.trim(),major="紫微 天机 太阳 武曲 天同 廉贞 天府 太阴 贪狼 巨门 天相 天梁 七杀 破军".split(" ");
 function oldAnswer(i,m,p,t,b,c){const s=openCheckedExam(i,m,t,p,b,c),v=s.consume(s.answer);if(!v.audit.pass)throw Error("old consumer "+JSON.stringify(v.audit));return s.answer.answer;}
 const oldState=a=>({...Object.fromEntries(reasons.map(k=>[k,a.claims.some(c=>c.id===k)?"T":"U"])),CARRIER:a.carrier?.state??(a.gate==="C"?"C":"U"),HOUR_COMPAT:a.physical?.hours.length?"T":a.physical?"C":"U",CONTEXT:a.gate==="OK"?"T":a.gate==="C"?"C":"U"});
-function actualRepairVerify(i,m,p,t,b,c,r){
- const errors=[];
- for(const o of r.options){const ks=new Set(o.removed.map(key)),q={...i,rows:i.rows.filter(x=>!ks.has(key(x)))},a=oldAnswer(q,m,p,t,b,c);
-  if(a.gate!=="OK"||!a.physical.hours.length||a.carrier.state==="C"||!same(sort(o.supported),ids(a)))errors.push({unit:o.unit,expected:o.supported,actual:ids(a),gate:a.gate,carrier:a.carrier?.state});
+// Second enumeration: actual formula-path solver, not the E047 slot filter. Verify all possible
+// single deletion choices, including rejected ones, rather than only verifying positive options.
+function actualRepairVerify(i,m,p,t,b,c,r,receipts){
+ const errors=[],rows=scoped(i),units=[],grouped=new Set(),rejected=[],rowsByKey=Object.fromEntries(rows.map(x=>[key(x),x]));
+ if(r.mode==="bundle")for(const q of receipts??[]){
+  const ks=Array.isArray(q?.rows)?q.rows.map(key):[],xs=ks.map(k=>rowsByKey[k]);
+  const first=xs[0],legal=valid(q?.id)&&valid(q?.source)&&ks.length>=2&&new Set(ks).size===ks.length&&!!first&&xs.every(x=>x&&x.chart===i.chart&&x.source===q.source&&x.layer===first.layer&&x.period===first.period)&&ks.every(k=>!grouped.has(k));
+  if(!legal){rejected.push(q?.id??null);continue;}ks.forEach(k=>grouped.add(k));units.push({id:"receipt:"+q.id,rows:xs});
  }
+ for(const x of rows)if(!grouped.has(key(x)))units.push({id:"row:"+key(x),rows:[x]});
+ if(units.length!==r.units||!same(rejected,r.rejected))errors.push({units:"different grouping",unitsActual:units.length,unitsReference:r.units});
+ if(!r.trigger)return errors;
+ const actual=[];
+ for(const unit of units){
+  const ks=new Set(unit.rows.map(key)),q={...i,rows:i.rows.filter(x=>!ks.has(key(x)))},a=natalExam(q,m,t);
+  if(a.gate!=="OK"||!a.physical?.hours.length||a.carrier?.state==="C")continue;
+  const nr=scoped(q).filter(x=>x.layer==="P"&&x.name==="禄存"),root=q.anchors.natal.root,op=mod(root+6),sites=Array.from({length:12},(_,j)=>j).filter(s=>nr.every(x=>(s===x.site)===(x.value==="T")));
+  if(!sites.length||sites.every(s=>s===root||s===op)&&!(sites.length===1&&sites[0]===6))continue;
+  actual.push(unit.id);const expected=r.options.find(o=>o.unit===unit.id);
+  if(!expected){errors.push({unit:unit.id,reason:"missing feasible actual option"});continue;}
+  const check=oldAnswer(q,m,p,t,b,c);
+  if(!same(sort(expected.supported),ids(check)))errors.push({unit:unit.id,expected:expected.supported,actual:ids(check),gate:check.gate,carrier:check.carrier?.state});
+ }
+ if(!same(sort(actual),sort(r.options.map(o=>o.unit))))errors.push({reason:"feasible unit set differs",actual,expected:r.options.map(o=>o.unit)});
  return errors;
 }
 function directConflicts(rows){const out=[];for(let j=0;j<rows.length;j++)for(let k=j+1;k<rows.length;k++){const a=rows[j],b=rows[k];if(a.layer!==b.layer||a.period!==b.period||a.name!==b.name)continue;if(a.value!==b.value&&a.site===b.site||a.value==="T"&&b.value==="T"&&a.site!==b.site)out.push({kind:a.site===b.site?"same_site_positive_negative":"two_positive_sites",rows:[a,b]});}return out;}
@@ -23,11 +42,12 @@ function calculate(i,m,p,t,b,c,receipts){
   local[id]={...v,independentSubsetClaim:direct,admissibleForCurrentChart:old.gate==="OK"&&g.length>0&&old.claims.some(x=>x.id===id),factLayer:"N",factPeriod:i.anchors.natal.period,appliesLayer:"N",appliesPeriod:i.question.period,chart:i.chart};
  }
  const repairs=loc.applicable?{row:repairReference(i,m,p,t,receipts,"row"),bundle:repairReference(i,m,p,t,receipts,"bundle")}:null;
- if(repairs)for(const r of Object.values(repairs))errors.push(...actualRepairVerify(i,m,p,t,b,c,r));
+ if(repairs)for(const r of Object.values(repairs))errors.push(...actualRepairVerify(i,m,p,t,b,c,r,receipts));
  if(g.length===0&&old.gate!=="C")errors.push({global:"zero layout not rejected"});
  if(loc.applicable&&old.gate==="OK"&&!same(sort(old.claims.map(c=>c.id)),sort(Object.keys(local).filter(k=>local[k].admissibleForCurrentChart))))errors.push({local:"old positive not retained"});
  const usable=g.length&&old.gate==="OK"?old.claims:[],carrier=old.carrier?{evaluation:"evaluated",state:old.carrier.state,evidence:old.carrier}:{evaluation:"blocked",state:"B",evidence:null};
- const output={chart:i.chart,permission:m,global:{gate:old.gate,layoutState:g.length?"consistent":"C",candidateCount:g.length,candidates:g,conflictCore:g.length?[]:geometryCore(i,p),constraints:rows.filter(r=>r.layer==="P"&&major.includes(r.name)),directConflicts:directConflicts(rows),hourCandidates:loc.hours,layoutGatePass:old.gate==="OK"&&g.length>0,allCheckedDomainsConsistent:consistency(i,m,p,t).valid},carrier,localCarrier:loc.localCarrier,local,usableClaims:usable,conditionalReasons:Object.keys(local).filter(k=>local[k].state==="T"),repairs,globalConclusion:"U",old:{gate:old.gate,carrier:old.carrier?.state??null,claims:old.claims,states:oldState(old)},errors};
+ const hourEvaluation=old.physical?{evaluation:"evaluated",state:old.physical.hours.length?"T":"C"}:{evaluation:"blocked",state:"B"};
+ const output={chart:i.chart,permission:m,hourEvaluation,global:{gate:old.gate,layoutState:g.length?"consistent":"C",candidateCount:g.length,candidates:g,conflictCore:g.length?[]:geometryCore(i,p),constraints:rows.filter(r=>r.layer==="P"&&major.includes(r.name)),directConflicts:directConflicts(rows),hourCandidates:loc.hours,layoutGatePass:old.gate==="OK"&&g.length>0,allCheckedDomainsConsistent:consistency(i,m,p,t).valid},carrier,localCarrier:loc.localCarrier,local,usableClaims:usable,conditionalReasons:Object.keys(local).filter(k=>local[k].state==="T"),repairs,globalConclusion:"U",old:{gate:old.gate,carrier:old.carrier?.state??null,claims:old.claims,states:oldState(old)},errors};
  return output;
 }
 export function openConflict(raw,m,p,t,b,c,receipts=[]){
@@ -35,7 +55,7 @@ export function openConflict(raw,m,p,t,b,c,receipts=[]){
  const consume=a=>{try{const z=cp(a),ok=equal(z,calc())&&!z.errors.length&&z.globalConclusion==="U"&&(z.global.layoutState!=="C"||z.usableClaims.length===0)&&(!z.carrier.evidence?z.carrier.state==="B":z.carrier.evaluation==="evaluated");return {audit:{pass:ok},answer:ok?freeze(z):null};}catch(e){return {audit:{pass:false,error:String(e)},answer:null};}};
  return {answer,consume};
 }
-export function summarize(a){return {gate:a.global.gate,layout:a.global.candidateCount,carrier:a.carrier.state,localCarrier:a.localCarrier?.state??null,local:Object.fromEntries(Object.entries(a.local).map(([k,v])=>[k,v.state])),conditional:a.conditionalReasons,usable:ids({claims:a.usableClaims}),repairs:a.repairs?Object.fromEntries(Object.entries(a.repairs).map(([k,v])=>[k,{classification:v.classification,options:v.options.length,certain:v.certain,possible:v.possible,rejected:v.rejected}])):null};}
+export function summarize(a){return {gate:a.global.gate,layout:a.global.candidateCount,carrier:a.carrier.state,hourEvaluation:a.hourEvaluation.state,localCarrier:a.localCarrier?.state??null,local:Object.fromEntries(Object.entries(a.local).map(([k,v])=>[k,v.state])),conditional:a.conditionalReasons,usable:ids({claims:a.usableClaims}),repairs:a.repairs?Object.fromEntries(Object.entries(a.repairs).map(([k,v])=>[k,{classification:v.classification,options:v.options.length,certain:v.certain,possible:v.possible,rejected:v.rejected}])):null};}
 function run(i,m,data,receipts=[]){const {p,t,b,c}=data,s=openConflict(i,m,p,t,b,c,receipts),v=s.consume(s.answer);return {audit:v.audit.pass,answer:s.answer};}
 const row=(i,name,site,layer="P",value="T",source="E158 scoped observation")=>({chart:i.chart,name,site,layer,period:layer==="P"?"fixed":i.anchors.natal.period,value,source});
 const sparse=(i,rows)=>({...cp(i),rows:cp(rows)});
@@ -54,6 +74,7 @@ export function mainExperiment(data){
   const add=(id,i,test,receipts=[])=>{const z=run(i,m,data,receipts),a=z.answer;controls.push({base,permission:m,id,input:i,receipts,answer:a,pass:z.audit&&test(a),audit:z.audit});return a;};
   add("same-site mark counterproof",{...cp(full),rows:[...cp(full.rows),{...ke,value:"F",source:"counterproof mark"}]},a=>a.global.candidateCount===1&&a.carrier.state==="C"&&a.local.TL_GENERAL.state==="C"&&a.local.FORM_WITNESS.state==="T"&&a.usableClaims.some(x=>x.id==="FORM_WITNESS")&&!a.usableClaims.some(x=>x.id==="TL_GENERAL"));
   add("negative mark only",{...cp(full),rows:full.rows.filter(r=>r.name!=="天梁化科").concat({...ke,value:"F"})},a=>a.carrier.state==="F"&&a.local.TL_GENERAL.state==="F"&&a.local.FORM_WITNESS.state==="T");
+  add("wrong carrier positive",{...cp(full),rows:full.rows.filter(r=>r.name!=="天梁化科").concat({...ke,name:"太阳化科"})},a=>a.carrier.state==="C"&&a.local.TL_GENERAL.state==="C"&&a.local.FORM_WITNESS.state==="T");
   add("other-site mark negative",{...cp(full),rows:full.rows.concat({...ke,site:mod(ke.site+1),value:"F"})},a=>same(ids({claims:a.usableClaims}),oldIds)&&a.localCarrier.state==="T");
   add("major negative only",{...cp(full),rows:full.rows.filter(r=>r.name!=="太阳").concat({...sun,value:"F",source:"negative only"})},a=>a.global.layoutState==="C"&&a.carrier.state==="B"&&a.local.TL_GENERAL.state==="T"&&a.local.FORM_WITNESS.negative.some(r=>r.name==="太阳"&&r.value==="F")&&a.usableClaims.length===0);
   add("hour contradiction",{...cp(full),rows:full.rows.concat({...ch,value:"F",source:"hour contradiction"})},a=>a.global.candidateCount===1&&a.global.hourCandidates.length===0&&a.carrier.state==="T"&&a.local.TL_GENERAL.state==="T"&&a.local.FORM_WITNESS.state==="C"&&ids({claims:a.usableClaims}).includes("TL_GENERAL"));
