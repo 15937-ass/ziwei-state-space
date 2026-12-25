@@ -1,0 +1,153 @@
+{
+  "experiment": "E154",
+  "input": "e76b610a01b43f3b63eea3464ea1fa4552074e91",
+  "sourceGroups": 1,
+  "summary": {
+    "pairs": 72,
+    "pairsPassed": 72,
+    "single": {
+      "n": 36,
+      "changed": 32,
+      "minPaid": 32,
+      "methods": {
+        "legacy": {
+          "passed": 12,
+          "paid": 12,
+          "duplicate": 4,
+          "optimal": 12,
+          "search": 0
+        },
+        "fixed": {
+          "passed": 36,
+          "paid": 32,
+          "duplicate": 0,
+          "optimal": 36,
+          "search": 0
+        },
+        "reason": {
+          "passed": 36,
+          "paid": 32,
+          "duplicate": 0,
+          "optimal": 36,
+          "search": 88
+        },
+        "direct": {
+          "passed": 36,
+          "paid": 32,
+          "duplicate": 0,
+          "optimal": 36,
+          "search": 0
+        }
+      }
+    },
+    "double": {
+      "n": 144,
+      "changed": 144,
+      "minPaid": 258,
+      "methods": {
+        "legacy": {
+          "passed": 12,
+          "paid": 70,
+          "duplicate": 28,
+          "optimal": 12,
+          "search": 0
+        },
+        "fixed": {
+          "passed": 144,
+          "paid": 258,
+          "duplicate": 0,
+          "optimal": 144,
+          "search": 0
+        },
+        "reason": {
+          "passed": 144,
+          "paid": 258,
+          "duplicate": 0,
+          "optimal": 144,
+          "search": 2420
+        },
+        "direct": {
+          "passed": 144,
+          "paid": 258,
+          "duplicate": 0,
+          "optimal": 144,
+          "search": 0
+        }
+      }
+    },
+    "returns": {
+      "n": 88,
+      "changed": 38,
+      "minPaid": 44,
+      "methods": {
+        "legacy": {
+          "passed": 64,
+          "paid": 90,
+          "duplicate": 0,
+          "optimal": 14,
+          "search": 0
+        },
+        "fixed": {
+          "passed": 88,
+          "paid": 124,
+          "duplicate": 0,
+          "optimal": 18,
+          "search": 0
+        },
+        "reason": {
+          "passed": 88,
+          "paid": 114,
+          "duplicate": 0,
+          "optimal": 18,
+          "search": 768
+        },
+        "direct": {
+          "passed": 88,
+          "paid": 114,
+          "duplicate": 0,
+          "optimal": 18,
+          "search": 0
+        }
+      }
+    }
+  },
+  "counterproof": {
+    "passed": 4,
+    "total": 4,
+    "confirmationPaid": 8
+  },
+  "layout": {
+    "passed": 20,
+    "total": 20,
+    "permission": "diagnostic only; not supplied to query policy or consumer"
+  },
+  "regression": {
+    "E152": {
+      "pairs": 72,
+      "pairsPassed": 72,
+      "fullHours": 48,
+      "fullHoursPassed": 48,
+      "attacks": 8,
+      "attacksPassed": 8,
+      "checks": 131,
+      "passed": 131,
+      "sourceGroups": 1
+    },
+    "readback": {
+      "records": true,
+      "pairs": true,
+      "summary": true,
+      "boundary": true,
+      "E152": true
+    }
+  },
+  "selected": "direct dependency lookup; local recovery contract, not global stopping guarantee",
+  "limits": [
+    "public same-source development",
+    "positive recovery limited to at most two missing fields; local scoped observer returns",
+    "minimal realized subset is hindsight, not an online oracle",
+    "separate derived confirmation needed for same-prefix counterproof; no global event conclusion",
+    "layout diagnostic not authorized as inference; no native Node CLI or CI executed",
+    "S6/S7/S8 and all Human Gate unchanged"
+  ]
+}
