@@ -1,0 +1,283 @@
+{
+ "experiment": "E163",
+ "input": "3a465f0d9efe8fb0df5eb78b14ad4456b1350e30",
+ "program": "4e855ab2c86fe701722b5b20b7f5c887875bef3a",
+ "revisionProgram": "b34ff98d1785c8ec568e3bed9e56f4af158ff79b",
+ "sourceReceipts": {
+  "upper": {
+   "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+   "printed": "48–49 (PDF25),176–177 (PDF89) rechecked; other clause authority frozen from E155/156/158/159/160/161/162"
+  },
+  "inputPolicy": "E147 example A raw, E159 observation receipt, E162 legal cohort, E158 zero-layout case, E160 B only after primary comparison"
+ },
+ "files": {
+  "E163_finance.json": "a3f7221919a0537e83a3017ea7371daae6a50fe3",
+  "E163_examination.json": "22bbff030b6516e022c263f91959fe56cf581c10",
+  "E163_controls.json": "6db72950547007c9c2dadde7bee9766df96fbaf5",
+  "E163_first.json": "eee83c9dc42e0c84b0d8d3ecfd6310ca70dae119",
+  "E163_public_regression.json": "9922fdfe21caf17099c94c452d3479a5e430680e",
+  "E163_revisions.json": "4429b0b3b91fbd55aa711185083f8b4867a963d4",
+  "E163_finance_traces_01.json": "766243cf1906416488f8ae94f93b4070b170cb96",
+  "E163_finance_traces_02.json": "09dbdd9db28726d4a32f40b868228faeaa16f823",
+  "E163_finance_traces_03.json": "16c734443a5ac338fc2a3b46716409b1aa13fb5c",
+  "E163_finance_traces_04.json": "37f084ff9a9e02315038f6dd394ec6addcd1210b",
+  "E163_finance_traces_05.json": "282eef4d4fedc4f364369fe9ce87a9d07eca9e98",
+  "E163_finance_traces_06.json": "3d6b841a7df85dc9db9cc702e687a7d0e0f0b83a",
+  "E163_finance_traces_07.json": "0cb8cb103735d629d819ce8063794b471ece16be"
+ },
+ "environment": "V8 strict Function ESM adaptation; E158 snapshot with pinned current changed modules, actual domain entry and consumers; native Node CLI / CI / Lean not run",
+ "summary": {
+  "sourceGroups": 1,
+  "families": 2,
+  "questions": 6,
+  "financeCompletionPairs": 36,
+  "examCompletionPairs": 30,
+  "budgetComparisons": 594,
+  "actualPolicyTraces": 1188,
+  "checks": 1188,
+  "checksPassed": 1188,
+  "tracePoolFinance": 162,
+  "tracePoolExam": 54,
+  "uniquePolicyEvaluations": 198,
+  "externalControls": 20,
+  "externalControlsPassed": 20,
+  "traceAttacks": 10,
+  "traceAttacksRejected": 10,
+  "publicRegression": 6,
+  "publicRegressionPassed": 6,
+  "revisionPass": true,
+  "finance": [
+   {
+    "budget": 0,
+    "scenes": 108,
+    "direct": {
+     "paid": 0,
+     "miss": 456,
+     "missState": 96,
+     "missConflict": 120,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 48,
+     "pending": 864,
+     "leaves": 0
+    },
+    "common": {
+     "paid": 0,
+     "miss": 456,
+     "missState": 96,
+     "missConflict": 120,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 48,
+     "pending": 864,
+     "leaves": 3888
+    }
+   },
+   {
+    "budget": 1,
+    "scenes": 108,
+    "direct": {
+     "paid": 108,
+     "miss": 114,
+     "missState": 24,
+     "missConflict": 30,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 12,
+     "pending": 216,
+     "leaves": 0
+    },
+    "common": {
+     "paid": 108,
+     "miss": 114,
+     "missState": 24,
+     "missConflict": 30,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 12,
+     "pending": 216,
+     "leaves": 4536
+    }
+   },
+   {
+    "budget": 2,
+    "scenes": 108,
+    "direct": {
+     "paid": 144,
+     "miss": 0,
+     "missState": 0,
+     "missConflict": 0,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 0,
+     "pending": 0,
+     "leaves": 0
+    },
+    "common": {
+     "paid": 144,
+     "miss": 0,
+     "missState": 0,
+     "missConflict": 0,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 0,
+     "pending": 0,
+     "leaves": 4572
+    }
+   }
+  ],
+  "exam": [
+   {
+    "budget": 0,
+    "scenes": 90,
+    "direct": {
+     "paid": 0,
+     "miss": 319,
+     "missState": 88,
+     "missConflict": 64,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 34,
+     "pending": 870,
+     "leaves": 0
+    },
+    "common": {
+     "paid": 0,
+     "miss": 319,
+     "missState": 88,
+     "missConflict": 64,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 34,
+     "pending": 600,
+     "leaves": 2700
+    }
+   },
+   {
+    "budget": 1,
+    "scenes": 90,
+    "direct": {
+     "paid": 90,
+     "miss": 0,
+     "missState": 0,
+     "missConflict": 0,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 0,
+     "pending": 0,
+     "leaves": 0
+    },
+    "common": {
+     "paid": 90,
+     "miss": 0,
+     "missState": 0,
+     "missConflict": 0,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 0,
+     "pending": 0,
+     "leaves": 3210
+    }
+   },
+   {
+    "budget": 2,
+    "scenes": 90,
+    "direct": {
+     "paid": 90,
+     "miss": 0,
+     "missState": 0,
+     "missConflict": 0,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 0,
+     "pending": 0,
+     "leaves": 0
+    },
+    "common": {
+     "paid": 90,
+     "miss": 0,
+     "missState": 0,
+     "missConflict": 0,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 0,
+     "pending": 0,
+     "leaves": 3210
+    }
+   }
+  ],
+  "differentActionSequences": 0,
+  "decision": "retain direct per-question lookup with explicit dependencies, scoped consumer and stopping boundaries; no complex common enumeration promotion"
+ },
+ "firstComparison": {
+  "finance": {
+   "runs": 324,
+   "checks": 648,
+   "failed": [],
+   "eval": 108,
+   "pool": 198,
+   "aggregate": {
+    "direct": {
+     "paid": 252,
+     "miss": 570,
+     "missState": 120,
+     "missConflict": 150,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 60,
+     "pending": 2592,
+     "leaves": 0
+    },
+    "common": {
+     "paid": 288,
+     "miss": 684,
+     "missState": 144,
+     "missConflict": 180,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 72,
+     "pending": 1296,
+     "leaves": 13032
+    }
+   }
+  },
+  "examination": {
+   "runs": 270,
+   "checks": 540,
+   "failed": [],
+   "eval": 90,
+   "pool": 116,
+   "aggregate": {
+    "direct": {
+     "paid": 180,
+     "miss": 319,
+     "missState": 88,
+     "missConflict": 64,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 34,
+     "pending": 1200,
+     "leaves": 0
+    },
+    "common": {
+     "paid": 240,
+     "miss": 523,
+     "missState": 136,
+     "missConflict": 88,
+     "falseStable": 0,
+     "strongWrong": 0,
+     "omittedUsable": 58,
+     "pending": 960,
+     "leaves": 9060
+    }
+   }
+  }
+ },
+ "archiveFailure": {
+  "attemptBytes": 3757599,
+  "error": "h2 protocol error: error reading a body from connection",
+  "headUnchanged": true
+ },
+ "decision": "retain direct per-question lookup with explicit dependencies, scoped consumer and stopping boundaries; no complex common enumeration promotion",
+ "next": "E164 S9 待组长复审"
+}
