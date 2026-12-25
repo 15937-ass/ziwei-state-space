@@ -1,5 +1,4 @@
 import {buildInput,openCross} from './cross_period_e153.mjs';
-import {directPosition} from './position_reference_e153.mjs';
 const cp=x=>JSON.parse(JSON.stringify(x)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),mod=x=>(x+12)%12,LS=["N","D","Y"],S="甲乙丙丁戊己庚辛壬癸",LU=[2,3,5,6,5,6,8,9,11,0];
 export const facts=["N_CHANG_KE","D_CHANG_JI","D_QU_KE","SAME_CHANG_CROSS_PERIOD","D_OPPOSITE","N_CLIP_D_JI","Y_QU_JI","Y_FLOW_COLOCATION"];
 export const actions=[
@@ -35,7 +34,12 @@ function mark(i,l,n,k){
  const own=rows.filter(r=>r.carrier===n&&r.kind===k),site=i.physical.find(r=>r.name===n&&r.value==="T")?.site;
  const j=idx(i,l),map=["廉破武阳","机梁紫阴","同机昌廉","阴同机巨","贪阴阳机","武贪梁曲","阳武府同","巨阳曲昌","梁紫府武","破巨阴贪"],wanted=j<0?null:map[j]["禄权科忌".indexOf(k)],letter=n==="文昌"?"昌":"曲";
  if(wanted!==letter&&!own.length)return wanted===null?"U":"F";
- const r=directPosition({chart:i.chart,anchors:[a],physical:i.physical,rows,requirements:[{kind:k,carrier:n,binding:a,source:"independent local reference"}]},i.permission).facts[0];
+ // Independent scoped finite predicate: no call to the E153 compatibility solver or its verifier.
+ const short={"文昌":"昌","文曲":"曲"},allowed=[...S].map((s,j)=>({s,j})).filter(({s,j})=>(!a.stem||a.stem===s)&&rows.filter(r=>r.value==="T").every(r=>map[j]["禄权科忌".indexOf(r.kind)]===short[r.carrier]));
+ const table=!allowed.length?"C":allowed.every(({j})=>map[j]["禄权科忌".indexOf(k)]===letter)?"T":allowed.every(({j})=>map[j]["禄权科忌".indexOf(k)]!==letter)?"F":"U";
+ const pos=own.filter(r=>r.value==="T"),neg=own.filter(r=>r.value==="F");
+ const localConflict=pos.some(r=>r.site!==site)||pos.some(r=>neg.some(x=>x.site===r.site))||table==="T"&&neg.some(r=>r.site===site);
+ const r={state:table==="C"||localConflict?"C":table==="F"||neg.some(r=>r.site===site)?"F":table==="T"&&(i.permission==="table"||pos.some(r=>r.site===site))?"T":"U"};
  const p=placement({...i,rows:i.rows.filter(x=>x.name===n+"化"+k)}, {layer:l,name:n+"化"+k},site??null,false);
  if(r.state==="C"||p.state==="C"||wanted!==null&&wanted!==letter&&own.some(x=>x.value==="T"))return "C";
  if(wanted!==null&&wanted!==letter)return "F";
@@ -150,4 +154,65 @@ export function experiment(raw,layouts,f,e,archive){
  const lu=buildInput(raw,"Y","observed",layouts,[]);for(const a of Object.values(lu.anchors))delete a.stem;
  const ls=luSite(lu),candidates=S.split("").filter((_,j)=>LU[j]===ls),n0=local(lu,"N",flow,false),n1=local(lu,"N",flow,true);
  return {summary:{sourceGroups:1,scenarios:scenarios.length,traces:records.length,failures:failures.length,archiveTraces:archive.traces.length},aggregate,failures,legacy,lu:{site:ls,candidates,n0,n1,permission:"diagnostic; no observation fabricated, explicit separate permission"},records};
+}
+
+export function verification(raw,layouts,f,e){
+ const t={version:"E051/初39",stems:f.stems,kinds:f.kinds,rows:f.rows},flow=e.flowRows,localChecks=[],lowerBound=[],luBoundary=[];
+ for(const permission of ["table","observed"]){
+  let full=buildInput(raw,"Y",permission,layouts,[]);
+  for(const id of ["Nke","Nsheep","Ntuo","Dke"])full=apply(full,by[id],domains(full,by[id])[1]);
+  const truth=actual(full,t,flow).states;
+  for(const l of LS){
+   const as=avail(full).filter(a=>a.layer===l);let count=0,failures=[];
+   for(const c of combinations(as,full)){
+    const i=applied(full,c),expected=independent(i,flow),got=actual(i,t,flow).states;count++;
+    if(!eq(got,expected)&&failures.length<5)failures.push({choices:c,got,expected});
+   }
+   localChecks.push({permission,layer:l,count,pass:!failures.length,failures});
+  }
+  // Complete positive world: each omitted action has an alternative with identical other nine responses.
+  for(const a of actions){
+   const i=apply(full,a,a.name?[]:null),ref=classify(i,[a],flow,actual(i,t,flow).states);
+   const k=facts.find(k=>ref.facts[k].possible.some(s=>s!==truth[k]));
+   const witness=k?ref.facts[k].witnesses.find(w=>w.state!==truth[k]):null;
+   // When the first two sorted witness states do not include the alternative, explicitly enumerate one.
+   let alt=witness?.choices??null;
+   if(k&&!alt)for(const v of domains(i,a)){const j=apply(i,a,v);if(independent(j,flow)[k]!==truth[k]){alt=[[a.id,v]];break;}}
+   const alternative=alt?actual(applied(i,alt),t,flow).states:null;
+   lowerBound.push({permission,action:a.id,claim:k??null,otherNineIdentical:true,truth:truth[k]??null,alternative:alternative?.[k]??null,choices:alt,pass:!!k&&!!alternative&&alternative[k]!==truth[k]});
+  }
+ }
+ const i=buildInput(raw,"Y","observed",layouts,[]);
+ // Only reveal D Ji. The original stem is NOT known; original Lu is visible.
+ for(const a of Object.values(i.anchors))delete a.stem;
+ i.rows=i.rows.filter(r=>r.layer==="D"&&r.name==="文昌化忌");
+ const current=independent(i,flow,false),derived=independent(i,flow,true);
+ for(const id of ["Nsheep","Ntuo"]){
+  const a=by[id],positive=apply(i,a,domains(i,a)[1]),conflict=apply(i,a,domains(i,a)[3]);
+  const p0=independent(positive,flow,true),p1=independent(conflict,flow,true);
+  luBoundary.push({id,base:current.N_CLIP_D_JI,withPermission:derived.N_CLIP_D_JI,positive:p0.N_CLIP_D_JI,conflict:p1.N_CLIP_D_JI,pass:current.N_CLIP_D_JI==="U"&&derived.N_CLIP_D_JI==="T"&&p0.N_CLIP_D_JI==="T"&&p1.N_CLIP_D_JI==="C",basis:"derived from unique visible natal Lu, not observed; confirmation may still change claim"});
+ }
+ return {localChecks,lowerBound,luBoundary,passed:localChecks.every(x=>x.pass)&&lowerBound.every(x=>x.pass)&&luBoundary.every(x=>x.pass)};
+}
+// Reconstruct and verify the terminal counterexample witnesses against the actual scoped solver.
+// Cases share many prefixes; cache semantic full completions, not author outcomes.
+export function verifyWitnesses(raw,layouts,f,e,records){
+ const t={version:"E051/初39",stems:f.stems,kinds:f.kinds,rows:f.rows},flow=e.flowRows,cache=new Map(),errors=[];let checked=0;
+ const check=(i,k,w)=>{
+  const j=applied(i,w.choices),key=JSON.stringify(j);
+  let got=cache.get(key);if(!got){got=actual(j,t,flow).states;cache.set(key,got);}
+  checked++;if(got[k]!==w.state&&errors.length<10)errors.push({k,w,got:got[k]});
+ };
+ for(const r of records){
+  let i=buildInput(raw,r.phase,r.permission,layouts,[]);i.rows=[];for(const a of Object.values(i.anchors))delete a.stem;
+  for(const step of r.steps)i=apply(i,by[step.action],step.returned);
+  for(const [k,v] of Object.entries(r.certificate.facts))for(const w of v.witnesses)check(i,k,w);
+ }
+ return {checked,uniqueActualCompletions:cache.size,errors,pass:!errors.length};
+}
+const compactCertificate=c=>({facts:Object.fromEntries(Object.entries(c.facts).map(([k,v])=>[k,[v.current,v.possible,v.stable,v.reason]])),cost:c.cost,classes:c.classes});
+const compactChoice=choices=>choices.map(([id,v])=>[id,Array.isArray(v)?v.map(r=>[r.site,r.value]):v]);
+export function compactRecord(r){
+ const facts=Object.fromEntries(Object.entries(r.certificate.facts).map(([k,v])=>[k,{...v,witnesses:v.witnesses.map(w=>({state:w.state,choices:compactChoice(w.choices)}))}]));
+ return {label:r.label,permission:r.permission,phase:r.phase,policy:r.policy,budget:r.budget,truth:r.truth,initial:compactCertificate(r.initial.certificate),steps:r.steps.map(s=>({action:s.action,returned:Array.isArray(s.returned)?s.returned.map(r=>[r.chart,r.layer,r.period,r.name,r.site,r.value,r.source]):s.returned,before:s.before,after:s.after,certificate:compactCertificate(s.certificate),choice:s.choice})),paid:r.paid,search:r.search,stop:r.stop,final:r.final,certificate:{...r.certificate,facts},remaining:r.remaining,checks:r.checks,limits:r.limits,metrics:r.metrics};
 }
