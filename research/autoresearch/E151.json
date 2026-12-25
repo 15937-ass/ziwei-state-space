@@ -1,0 +1,272 @@
+{
+  "experiment": "E151",
+  "sourceGroups": 1,
+  "summary": {
+    "crossPeriod": {
+      "runs": 37,
+      "runsPassed": 37,
+      "prefix": 12,
+      "prefixPassed": 12,
+      "attacks": 6,
+      "attacksPassed": 6,
+      "checks": 60,
+      "passed": 60,
+      "sourceGroups": 1
+    },
+    "query": {
+      "sourceGroups": 1,
+      "scenarios": 4,
+      "policies": 3,
+      "traces": 24,
+      "checks": 32,
+      "passed": 32,
+      "budgets": [
+        3,
+        6,
+        10
+      ]
+    },
+    "minimal": {
+      "runs": 16,
+      "passed": 16,
+      "deletions": 42,
+      "deletionsPassed": 42,
+      "sourceGroups": 1
+    },
+    "readbackRerun": {
+      "crossPeriod": true,
+      "query": true,
+      "minimal": true
+    }
+  },
+  "aggregate": [
+    {
+      "permission": "observed",
+      "budget": 3,
+      "policy": "fixed",
+      "scenarios": 4,
+      "exact": 8,
+      "denominator": 32,
+      "validPositive": 3,
+      "laterWithdrawn": 0,
+      "missedPositive": 18,
+      "conflictsFound": 1
+    },
+    {
+      "permission": "observed",
+      "budget": 3,
+      "policy": "direct",
+      "scenarios": 4,
+      "exact": 18,
+      "denominator": 32,
+      "validPositive": 13,
+      "laterWithdrawn": 0,
+      "missedPositive": 8,
+      "conflictsFound": 1
+    },
+    {
+      "permission": "observed",
+      "budget": 3,
+      "policy": "adaptive",
+      "scenarios": 4,
+      "exact": 16,
+      "denominator": 32,
+      "validPositive": 7,
+      "laterWithdrawn": 0,
+      "missedPositive": 14,
+      "conflictsFound": 0
+    },
+    {
+      "permission": "observed",
+      "budget": 6,
+      "policy": "fixed",
+      "scenarios": 4,
+      "exact": 23,
+      "denominator": 32,
+      "validPositive": 13,
+      "laterWithdrawn": 0,
+      "missedPositive": 8,
+      "conflictsFound": 1
+    },
+    {
+      "permission": "observed",
+      "budget": 6,
+      "policy": "direct",
+      "scenarios": 4,
+      "exact": 25,
+      "denominator": 32,
+      "validPositive": 20,
+      "laterWithdrawn": 0,
+      "missedPositive": 1,
+      "conflictsFound": 1
+    },
+    {
+      "permission": "observed",
+      "budget": 6,
+      "policy": "adaptive",
+      "scenarios": 4,
+      "exact": 24,
+      "denominator": 32,
+      "validPositive": 15,
+      "laterWithdrawn": 0,
+      "missedPositive": 6,
+      "conflictsFound": 0
+    },
+    {
+      "permission": "observed",
+      "budget": 10,
+      "policy": "fixed",
+      "scenarios": 4,
+      "exact": 32,
+      "denominator": 32,
+      "validPositive": 21,
+      "laterWithdrawn": 0,
+      "missedPositive": 0,
+      "conflictsFound": 2
+    },
+    {
+      "permission": "observed",
+      "budget": 10,
+      "policy": "direct",
+      "scenarios": 4,
+      "exact": 32,
+      "denominator": 32,
+      "validPositive": 21,
+      "laterWithdrawn": 0,
+      "missedPositive": 0,
+      "conflictsFound": 2
+    },
+    {
+      "permission": "observed",
+      "budget": 10,
+      "policy": "adaptive",
+      "scenarios": 4,
+      "exact": 32,
+      "denominator": 32,
+      "validPositive": 21,
+      "laterWithdrawn": 0,
+      "missedPositive": 0,
+      "conflictsFound": 2
+    },
+    {
+      "permission": "table",
+      "budget": 3,
+      "policy": "fixed",
+      "scenarios": 4,
+      "exact": 5,
+      "denominator": 32,
+      "validPositive": 4,
+      "laterWithdrawn": 0,
+      "missedPositive": 21,
+      "conflictsFound": 1
+    },
+    {
+      "permission": "table",
+      "budget": 3,
+      "policy": "direct",
+      "scenarios": 4,
+      "exact": 30,
+      "denominator": 32,
+      "validPositive": 25,
+      "laterWithdrawn": 2,
+      "missedPositive": 0,
+      "conflictsFound": 0
+    },
+    {
+      "permission": "table",
+      "budget": 3,
+      "policy": "adaptive",
+      "scenarios": 4,
+      "exact": 23,
+      "denominator": 32,
+      "validPositive": 18,
+      "laterWithdrawn": 1,
+      "missedPositive": 7,
+      "conflictsFound": 0
+    },
+    {
+      "permission": "table",
+      "budget": 6,
+      "policy": "fixed",
+      "scenarios": 4,
+      "exact": 24,
+      "denominator": 32,
+      "validPositive": 18,
+      "laterWithdrawn": 0,
+      "missedPositive": 7,
+      "conflictsFound": 1
+    },
+    {
+      "permission": "table",
+      "budget": 6,
+      "policy": "direct",
+      "scenarios": 4,
+      "exact": 31,
+      "denominator": 32,
+      "validPositive": 25,
+      "laterWithdrawn": 1,
+      "missedPositive": 0,
+      "conflictsFound": 1
+    },
+    {
+      "permission": "table",
+      "budget": 6,
+      "policy": "adaptive",
+      "scenarios": 4,
+      "exact": 30,
+      "denominator": 32,
+      "validPositive": 25,
+      "laterWithdrawn": 2,
+      "missedPositive": 0,
+      "conflictsFound": 0
+    },
+    {
+      "permission": "table",
+      "budget": 10,
+      "policy": "fixed",
+      "scenarios": 4,
+      "exact": 32,
+      "denominator": 32,
+      "validPositive": 25,
+      "laterWithdrawn": 0,
+      "missedPositive": 0,
+      "conflictsFound": 2
+    },
+    {
+      "permission": "table",
+      "budget": 10,
+      "policy": "direct",
+      "scenarios": 4,
+      "exact": 32,
+      "denominator": 32,
+      "validPositive": 25,
+      "laterWithdrawn": 0,
+      "missedPositive": 0,
+      "conflictsFound": 2
+    },
+    {
+      "permission": "table",
+      "budget": 10,
+      "policy": "adaptive",
+      "scenarios": 4,
+      "exact": 32,
+      "denominator": 32,
+      "validPositive": 25,
+      "laterWithdrawn": 0,
+      "missedPositive": 0,
+      "conflictsFound": 2
+    }
+  ],
+  "decision": {
+    "representation": "physical identity plus layer/period scoped attributes; no overwrite",
+    "query": "retain direct dependency order as development baseline; no demonstrated adaptive advantage; require counterproof review",
+    "next": "E152 exam package"
+  },
+  "limits": [
+    "same-source public development",
+    "fixed local example-A contract",
+    "observed source relation and independently derived positions are distinct",
+    "no independent semantic supervision or reality validation",
+    "native Node CLI not executed during chat"
+  ]
+}

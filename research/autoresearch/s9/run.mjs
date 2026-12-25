@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--example-a-prefix')) {
+if(process.argv.includes('--cross-period-marks')) {
+ await import('./run_e151.mjs');
+} else if(process.argv.includes('--example-a-prefix')) {
  await import('./run_e150.mjs');
 } else if(process.argv.includes('--compatibility-audit')) {
  await import('./run_e149.mjs');
