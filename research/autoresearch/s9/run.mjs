@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--exam-unified-e152')) {
+if(process.argv.includes('--position-counterproof')) {
+ await import('./run_e153.mjs');
+} else if(process.argv.includes('--exam-unified-e152')) {
  await import('./run_e152.mjs');
 } else if(process.argv.includes('--cross-period-marks')) {
  await import('./run_e151.mjs');
