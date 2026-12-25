@@ -30,6 +30,27 @@ function sites(i,n){
  const s=n==="天梁"||n==="天梁化科"?[r]:n==="太阳"?[opp]:n==="禄存"?[6]:["天机","太阴","天同"].includes(n)?tri:R;
  return s.filter(x=>!own(i,n).some(v=>v.value==="F"&&v.site===x));
 }
+// Lightweight direct dependency test, no hypothetical solver calls. Restricted to this local contract.
+function directNext(i,permission,available,spent,a){
+ const root=i.anchors.natal.root,op=(root+6)%12,tri=[(root+4)%12,(root+8)%12],domain=[root,...tri,op];
+ const hrs=a.physical?.hours??[];
+ const possibilities=n=>{const rs=own(i,n);return R.filter(s=>rs.every(r=>r.value==="T"?r.site===s:r.site!==s));};
+ const has=(n,allowed,exact=true)=>{
+  if(n==="天梁化科")return own(i,n).some(r=>r.value==="T"&&r.site===root)&&!own(i,n).some(r=>r.value==="F"&&r.site===root)||available.includes(n);
+  const ps=possibilities(n);
+  if(permission==="derived"&&["文昌","文曲"].includes(n))return hrs.some(h=>allowed.includes(n==="文昌"?(22-h)%12:(4+h)%12));
+  if(available.includes(n))return ps.some(s=>allowed.includes(s));
+  return ps.length>0&&ps.every(s=>allowed.includes(s))&&(!exact||ps.length===1);
+ };
+ const g=has("天梁",[root])&&has("天梁化科",[root]),base=has("天梁",[root])&&has("太阳",[op])&&has("禄存",[6]);
+ const special=base&&has("天同",tri)&&has("天机",tri)&&has("太阴",tri);
+ const inD=n=>has(n,domain,false),outD=n=>has(n,R.filter(s=>!domain.includes(s)),false);
+ const possible={TL_GENERAL:g,FORM_WITNESS:base&&hrs.length>0&&inD("文昌"),TL_FORM:g&&special&&hrs.length>0&&inD("文昌")&&inD("文曲"),TL_WEAK:g&&special&&hrs.length>0&&outD("文昌")&&outD("文曲")};
+ const before=ids(a),supports=available.map(n=>({n,reasons:claims.filter(id=>possible[id]&&!before.includes(id)&&dep[id].includes(n))}));
+ const best=supports.filter(x=>x.reasons.length).sort((x,y)=>y.reasons.length-x.reasons.length||names.indexOf(x.n)-names.indexOf(y.n))[0];
+ return {actions:best?[scoped(i,best.n)]:[],search:0,reason:best?"direct unresolved reason":"no remaining positive dependency",supports};
+}
+
 export function select(i,permission,spent,t,method="reason"){
  const a=natalExam(i,permission,t),available=candidates(i,permission,spent);
  if(!validContext(i)||a.gate!=="OK")return {actions:[],search:0,reason:"scope_or_conflict"};
@@ -37,6 +58,7 @@ export function select(i,permission,spent,t,method="reason"){
    const old=a.actions[0],n=old?.type==="observe_scoped_ke"?"天梁化科":old?.type==="fixed_star_placement"?old.name:null;
    return {actions:n&&!spent.includes(n)?[scoped(i,n)]:[],search:0,reason:"E152 legacy action"};
  }
+ if(method==="direct")return directNext(i,permission,available,spent,a);
  if(method==="fixed")return {actions:available.slice(0,1).map(n=>scoped(i,n)),search:0,reason:"fixed missing-field order"};
  // Positive recovery only, not proof of stability under every possible later counterproof.
  // Enumerate source-compatible positive completion sites plus no return for at most two missing fields.
@@ -68,11 +90,12 @@ export function runTrace(raw,permission,ask,method,t,p,b,c,budget=2){
   steps.push({action:q,returned,before,after:ids(a),duplicate,carrier:a.carrier?.state??null,stop:a.stop,search:plan.search});
  }
  if(!stop)stop="budget";
- return {initial,final:ids(a),paid:steps.length,steps,search,stop,carrier:a.carrier?.state??null,globalConclusion:a.globalConclusion};
+ const inferred=permission==="derived"?(a.physical?.stars??[]).filter(x=>x.basis==="derived"&&!own(i,x.name).some(r=>r.value==="T")).map(x=>scoped(i,x.name)):[];
+ return {initial,final:ids(a),paid:steps.length,steps,search,stop,carrier:a.carrier?.state??null,globalConclusion:a.globalConclusion,derivedPendingCounterproof:inferred,positiveRecoveryOnly:true};
 }
 export function experiment(f,t,p,b,c,arch){
  const records=[],pairs=[];const ref=(i,m)=>referenceNatal(i,m,p).ids;
- const methods=["legacy","fixed","reason"];
+ const methods=["legacy","fixed","reason","direct"];
  for(const q of arch.pairs){
   const s=openCheckedExam(q.changed,q.permission,t,p,b,c),v=s.consume(s.answer);
   pairs.push({base:q.base,permission:q.permission,id:q.id,pass:v.audit.pass&&same(ids(v.answer.answer),q.expected.changed)});
@@ -81,11 +104,12 @@ export function experiment(f,t,p,b,c,arch){
   const full=f.bases[base],i={...clone(full),rows:full.rows.filter(r=>!missing.includes(r.name))};
   let replies=full.rows.filter(r=>missing.includes(r.name)).map(clone);
   if(variant!=="positive"){
-   const r=replies.find(r=>r.name==="天梁化科");if(!r)throw Error("variant requires mark");
+   const cq=variant.startsWith("cq_"),kind=cq?variant.slice(3):variant;
+   const r=replies.find(r=>cq?["文昌","文曲"].includes(r.name):r.name==="天梁化科");if(!r)throw Error("variant requires scoped row");
    replies=replies.filter(x=>x.name!==r.name);
-   if(variant==="negative"||variant==="both"||variant==="both_reverse")replies.push({...r,value:"F",source:"synthetic scoped negative"});
-   if(variant==="both"||variant==="both_reverse")replies.push(r);
-   if(variant==="both_reverse")replies.reverse();
+   if(["negative","both","both_reverse","outside_negative","positive_plus_outside_negative"].includes(kind))replies.push({...r,site:kind.includes("outside")?(r.site+1)%12:r.site,value:"F",source:"synthetic scoped negative"});
+   if(["both","both_reverse","positive_plus_outside_negative"].includes(kind))replies.push(r);
+   if(kind==="both_reverse")replies.reverse();
   }
   const expected=ref({...i,rows:[...i.rows,...replies]},permission),initial=ref(i,permission);
   // Scoring only: enumerate all subsets of actual scoped returns to find equivalent minimal paths.
@@ -100,11 +124,26 @@ export function experiment(f,t,p,b,c,arch){
  for(const base of ["ziForm","wuForm"])for(const permission of ["observed","derived"]){
   for(const n of names)records.push(one(base,permission,[n]));
   for(let j=0;j<names.length;j++)for(let k=j+1;k<names.length;k++)records.push(one(base,permission,[names[j],names[k]]));
-  for(const variant of ["negative","empty","both","both_reverse"])for(const missing of [["天梁化科"],["天梁化科","天梁"],["天梁化科","文曲"]])records.push(one(base,permission,missing,variant));
+  for(const variant of ["negative","empty","both","both_reverse","outside_negative","positive_plus_outside_negative"])for(const missing of [["天梁化科"],["天梁化科","天梁"],["天梁化科","文曲"]])records.push(one(base,permission,missing,variant));
+  if(permission==="observed")for(const variant of ["cq_negative","cq_empty","cq_both","cq_both_reverse"])for(const missing of [["文昌"],["文曲"]])records.push(one(base,permission,missing,variant));
  }
  const summary={pairs:pairs.length,pairsPassed:pairs.filter(x=>x.pass).length};
  for(const [kind,rs] of [["single",records.filter(x=>x.missing.length===1&&x.variant==="positive")],["double",records.filter(x=>x.missing.length===2&&x.variant==="positive")],["returns",records.filter(x=>x.variant!=="positive")]]){
   summary[kind]={n:rs.length,changed:rs.filter(x=>!same(x.initial,x.expected)).length,minPaid:rs.reduce((s,x)=>s+x.min,0),methods:Object.fromEntries(methods.map(m=>[m,{passed:rs.filter(x=>same(x.traces[m].final,x.expected)).length,paid:rs.reduce((s,x)=>s+x.traces[m].paid,0),duplicate:rs.reduce((s,x)=>s+x.traces[m].steps.filter(y=>y.duplicate).length,0),optimal:rs.filter(x=>same(x.traces[m].final,x.expected)&&x.traces[m].paid===x.min).length,search:rs.reduce((s,x)=>s+x.traces[m].search,0)}]))};
  }
  return {summary,pairs,records};
+}
+
+// Same visible prefix, different unobserved CQ replies: separate confirmation from positive restoration.
+export function counterproofBoundary(f,t,p,b,c){
+ const records=[];
+ for(const base of ["ziForm","wuForm"])for(const n of ["文昌","文曲"]){
+  const full=f.bases[base],r=full.rows.find(x=>x.name===n),raw={...clone(full),rows:full.rows.filter(x=>x.name!==n)};
+  const pos=observer([r]),conf=observer([r,{...r,value:"F",source:"synthetic same-site counterproof"}]);
+  const zeroA=runTrace(raw,"derived",pos,"direct",t,p,b,c),zeroB=runTrace(raw,"derived",conf,"direct",t,p,b,c);
+  const confirm=ask=>{const q=scoped(raw,n),returned=ask(q),i={...raw,rows:[...raw.rows,...returned]},s=openCheckedExam(i,"derived",t,p,b,c),v=s.consume(s.answer);return {action:q,returned,paid:1,pass:v.audit.pass,ids:ids(v.answer.answer),globalConclusion:v.answer.answer.globalConclusion};};
+  const a=confirm(pos),z=confirm(conf),pass=same(zeroA.final,zeroB.final)&&zeroA.paid===0&&zeroB.paid===0&&zeroA.derivedPendingCounterproof.some(q=>q.name===n)&&a.pass&&z.pass&&same(a.ids,zeroA.final)&&same(z.ids,["TL_GENERAL"]);
+  records.push({base,name:n,zeroA,zeroB,confirmationPositive:a,confirmationConflict:z,pass});
+ }
+ return {records,passed:records.filter(x=>x.pass).length,total:records.length};
 }
