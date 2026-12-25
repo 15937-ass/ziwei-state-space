@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--review-e166')) {
+if(process.argv.includes('--year-transition-e167')) {
+ await import('./run_e167.mjs');
+} else if(process.argv.includes('--review-e166')) {
  await import('./run_e166.mjs');
 } else if(process.argv.includes('--gap-e165')) {
  await import('./run_e165.mjs');
