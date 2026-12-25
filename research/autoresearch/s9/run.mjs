@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--limit-year-e156')) {
+if(process.argv.includes('--transfer-e157')) {
+ await import('./run_e157.mjs');
+} else if(process.argv.includes('--limit-year-e156')) {
  await import('./run_e156.mjs');
 } else if(process.argv.includes('--stop-e155')) {
  await import('./run_e155.mjs');
