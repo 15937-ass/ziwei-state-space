@@ -14,6 +14,7 @@ function actualRepairVerify(i,m,p,t,b,c,r){
  }
  return errors;
 }
+function directConflicts(rows){const out=[];for(let j=0;j<rows.length;j++)for(let k=j+1;k<rows.length;k++){const a=rows[j],b=rows[k];if(a.layer!==b.layer||a.period!==b.period||a.name!==b.name)continue;if(a.value!==b.value&&a.site===b.site||a.value==="T"&&b.value==="T"&&a.site!==b.site)out.push({kind:a.site===b.site?"same_site_positive_negative":"two_positive_sites",rows:[a,b]});}return out;}
 function calculate(i,m,p,t,b,c,receipts){
  const old=oldAnswer(i,m,p,t,b,c),rows=scoped(i),g=geometry(rows,p),loc=localReference(i,m,p,t),errors=[],local={};
  if(loc.applicable)for(const id of reasons){
@@ -26,7 +27,7 @@ function calculate(i,m,p,t,b,c,receipts){
  if(g.length===0&&old.gate!=="C")errors.push({global:"zero layout not rejected"});
  if(loc.applicable&&old.gate==="OK"&&!same(sort(old.claims.map(c=>c.id)),sort(Object.keys(local).filter(k=>local[k].admissibleForCurrentChart))))errors.push({local:"old positive not retained"});
  const usable=g.length&&old.gate==="OK"?old.claims:[],carrier=old.carrier?{evaluation:"evaluated",state:old.carrier.state,evidence:old.carrier}:{evaluation:"blocked",state:"B",evidence:null};
- const output={chart:i.chart,permission:m,global:{gate:old.gate,layoutState:g.length?"consistent":"C",candidateCount:g.length,candidates:g,conflictCore:g.length?[]:geometryCore(i,p),constraints:rows.filter(r=>r.layer==="P"&&major.includes(r.name)),hourCandidates:loc.hours,wholeChartUsable:old.gate==="OK"&&g.length>0},carrier,localCarrier:loc.localCarrier,local,usableClaims:usable,conditionalReasons:Object.keys(local).filter(k=>local[k].state==="T"),repairs,globalConclusion:"U",old:{gate:old.gate,carrier:old.carrier?.state??null,claims:old.claims,states:oldState(old)},errors};
+ const output={chart:i.chart,permission:m,global:{gate:old.gate,layoutState:g.length?"consistent":"C",candidateCount:g.length,candidates:g,conflictCore:g.length?[]:geometryCore(i,p),constraints:rows.filter(r=>r.layer==="P"&&major.includes(r.name)),directConflicts:directConflicts(rows),hourCandidates:loc.hours,layoutGatePass:old.gate==="OK"&&g.length>0,allCheckedDomainsConsistent:consistency(i,m,p,t).valid},carrier,localCarrier:loc.localCarrier,local,usableClaims:usable,conditionalReasons:Object.keys(local).filter(k=>local[k].state==="T"),repairs,globalConclusion:"U",old:{gate:old.gate,carrier:old.carrier?.state??null,claims:old.claims,states:oldState(old)},errors};
  return output;
 }
 export function openConflict(raw,m,p,t,b,c,receipts=[]){
@@ -46,7 +47,7 @@ export function mainExperiment(data){
   baseline.push({base,m,input:full,answer:orig.answer,audit:orig.audit});
   for(const r of full.rows.filter(x=>x.layer==="P"&&major.includes(x.name))){
    const neg={...r,value:"F",source:"management same-site counterproof"},i={...cp(full),rows:[...cp(full.rows),neg]},z=run(i,m,data),restore=run(full,m,data),a=z.answer,exp=expected56(r.name),states=Object.fromEntries(Object.entries(a.local).map(([k,v])=>[k,v.state]));
-   const naiveDirectWouldAdopt=a.conditionalReasons.length>0,wholeGate=a.global.layoutState==="C"&&a.usableClaims.length===0&&a.old.carrier===null&&a.carrier.state==="B",independentLocal=same(states,exp),repair=a.repairs.row.options.length===1&&same(a.repairs.row.options[0].removed,[neg]),restorePass=restore.audit&&same(ids({claims:restore.answer.usableClaims}),oldIds),counterproofPreserved=a.global.conflictCore.some(x=>same(x,neg))&&a.global.conflictCore.some(x=>same(x,r));
+   const naiveDirectWouldAdopt=a.conditionalReasons.length>0,wholeGate=a.global.layoutState==="C"&&a.usableClaims.length===0&&a.old.carrier===null&&a.carrier.state==="B",independentLocal=same(states,exp),repair=a.repairs.row.options.length===1&&same(a.repairs.row.options[0].removed,[neg]),restorePass=restore.audit&&same(ids({claims:restore.answer.usableClaims}),oldIds),counterproofPreserved=a.global.directConflicts.some(c=>c.rows.some(x=>same(x,neg))&&c.rows.some(x=>same(x,r)))&&a.global.constraints.some(x=>same(x,neg))&&a.global.constraints.some(x=>same(x,r))&&geometry(a.global.conflictCore,p).length===0&&a.global.conflictCore.every((_,j)=>geometry(a.global.conflictCore.filter((_,k)=>j!==k),p).length>0);
    records.push({base,permission:m,star:r.name,input:i,oldBaseline:oldIds,answer:a,expected:exp,naiveDirectWouldAdopt,checks:{audit:z.audit,wholeGate,independentLocal,repair,restore:restorePass,counterproofPreserved},pass:z.audit&&wholeGate&&independentLocal&&repair&&restorePass&&counterproofPreserved});
   }
   const get=n=>full.rows.find(r=>r.name===n),sun=get("太阳"),tl=get("天梁"),ke=get("天梁化科"),ch=get("文昌"),qu=get("文曲"),zhi=get("紫微");
