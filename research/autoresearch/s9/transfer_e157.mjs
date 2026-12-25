@@ -37,14 +37,15 @@ function scopeAudit(i,topic,a){
  if(topic==="limit")for(const p of a.paths){if(p.appliesPeriod!==q.period)errors.push(p.id+":path applies");if(p.id==="UPPER_INHERITANCE"&&p.state!=="X"&&(p.factPeriod!==i.anchors.natal.period||p.transferPermission!=="U"||p.state==="T"))errors.push("inheritance promoted");}
  return {errors,proof};
 }
+const cleanFinance=i=>({...i,rows:i.rows.filter(r=>r.chart===i.chart&&i.anchors[r.layer]?.period===r.period),physical:i.physical.filter(r=>r.chart===i.chart&&r.layer==="P"&&r.period==="fixed")});
 const financeState=a=>Object.fromEntries(Object.entries(a.facts).map(([k,v])=>[k,v.state]));
 const natalState=a=>({...Object.fromEntries(names.map(k=>[k,a.claims.some(c=>c.id===k)?"T":"U"])),CARRIER:a.carrier?.state??(a.gate==="C"?"C":"U"),HOUR_COMPAT:a.physical?.hours.length?"T":a.physical?"C":"U",CONTEXT:a.gate==="OK"?"T":a.gate==="C"?"C":"U"});
-const limitState=a=>({...Object.fromEntries(a.paths.map(p=>[p.id,p.state])),SOURCE_PATTERN:a.paths.find(p=>p.id==="UPPER_INHERITANCE")?.sourcePattern??"U",TEXT_TRANSFER:a.paths.find(p=>p.id==="UPPER_INHERITANCE")?.transferPermission??"U",CONTEXT:a.gate==="OK"?"T":a.gate==="C"?"C":"U"});
+const limitState=a=>({...Object.fromEntries(["SUN_GENERAL","SUN_NECESSARY","FORM_WITNESS","INTRO_PERIOD_CHANG","UPPER_PERIOD_PATTERN","UPPER_INHERITANCE","BORROW_PERIOD_SCOPE","INTRO_QU_ONLY_SCOPE"].map(k=>[k,a.paths.find(p=>p.id===k)?.state??"X"])),SOURCE_PATTERN:a.paths.find(p=>p.id==="UPPER_INHERITANCE")?.sourcePattern??"U",TEXT_TRANSFER:a.paths.find(p=>p.id==="UPPER_INHERITANCE")?.transferPermission??"U",CONTEXT:a.gate==="OK"?"T":a.gate==="C"?"C":"U"});
 function adapter(topic,permission,data){
  const {p,t,e,b,c}=data,table={...t,version:"E051/初39"};
  const actual=i=>{
   let a,v,ref,state;
-  if(topic==="finance"){const s=openCross(i,table,e.flowRows);v=s.consume(s.answer);a=s.answer;state=financeState(a);ref=equal(state,independent(i,e.flowRows));}
+  if(topic==="finance"){const s=openCross(i,table,e.flowRows);v=s.consume(s.answer);a=s.answer;state=financeState(a);ref=equal(state,independent(cleanFinance(i),e.flowRows));}
   if(topic==="natal"){const s=openCheckedExam(i,permission,t,p,b,c);v=s.consume(s.answer);a=s.answer.answer;state=natalState(a);ref=equal(a.claims.map(x=>x.id).sort(),referenceNatal(i,permission,p).ids);}
   if(topic==="limit"){const s=openLimitYear(i,permission,t,p);v=s.consume(s.answer);a=s.answer;state=limitState(a);ref=equal(a.claims.map(x=>x.id).sort(),limitReference(i,permission,p,t).ids);}
   const audit=scopeAudit(i,topic,a),event=topic==="finance"?a.limits.event:a.globalConclusion;
@@ -53,7 +54,7 @@ function adapter(topic,permission,data){
  };
  // Hypothetical states only, independently checked on actual trajectory and completion witnesses.
  const hypot=i=>{
-  if(topic==="finance")return independent(i,e.flowRows);
+  if(topic==="finance")return independent(cleanFinance(i),e.flowRows);
   if(topic==="natal"){const a=natalExam(i,permission,t),z=natalState(a),r=referenceNatal(i,permission,p);if(!equal(a.claims.map(x=>x.id).sort(),r.ids))throw Error("hypothetical natal reference mismatch");return z;}
   const a=limitSolve(i,permission,t),r=limitReference(i,permission,p,t);if(!equal(a.claims.map(x=>x.id).sort(),r.ids))throw Error("hypothetical limit reference mismatch");return limitState(a);
  };
