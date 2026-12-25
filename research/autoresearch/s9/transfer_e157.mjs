@@ -84,7 +84,7 @@ function genericRun(s,ad,policy,budget,shared){
  cert=makeCert();const initial={state:current.state,proof:current.proof,certificate:cert};
  while(paid<budget){
   // The policy is passed opaque reason IDs and action IDs only. No closures into the environment.
-  const keys=Object.keys(cert),opaque=Object.fromEntries(keys.map((k,j)=>["r"+j,cert[k]])),od=Object.fromEntries(keys.map((k,j)=>["r"+j,dep[k]??[]]));
+  const keys=Object.keys(cert),opaque=Object.fromEntries(keys.map((k,j)=>["r"+j,{pending:cert[k].pending}])),od=Object.fromEntries(keys.map((k,j)=>["r"+j,dep[k]??[]]));
   const id=choose(remaining.slice(),opaque,od,policy);if(id===null)break;
   const a=by[id],returned=observe(id);if(!returned.every(r=>matches(r,a)))throw Error("reply scope");
   const before=current.state;i=apply(i,a,returned);remaining=remaining.filter(x=>x!==id);paid++;
@@ -140,4 +140,37 @@ export function experiment(data){
  }
  const paired=[];for(const topic of ["finance","natal","limit"])for(const budget of budgets){const rs=records.filter(r=>r.topic===topic),diff=rs.map(r=>{const a=r.traces.find(x=>x.policy==="direct"&&x.budget===budget),z=r.traces.find(x=>x.policy==="frozen"&&x.budget===budget);return {group:r.group,permission:r.permission,variant:r.variant,delta:z.paid-a.paid,newMissConflict:z.metrics.missedConflict>a.metrics.missedConflict,newMissSupport:z.metrics.missedSupport>a.metrics.missedSupport,deltaExact:z.metrics.exact-a.metrics.exact,firstDirect:a.steps[0]?.action.name??null,firstFrozen:z.steps[0]?.action.name??null};});paired.push({topic,budget,n:rs.length,less:diff.filter(x=>x.delta<0).length,equal:diff.filter(x=>x.delta===0).length,more:diff.filter(x=>x.delta>0).length,newMissConflict:diff.filter(x=>x.newMissConflict).length,newMissSupport:diff.filter(x=>x.newMissSupport).length,firstDifference:diff.find(x=>x.firstDirect!==x.firstFrozen||x.delta!==0)??null});}
  return {summary:{sourceGroups:1,groups:groups.length,cases:records.length,traces:records.reduce((a,r)=>a+r.traces.length,0),pairs:pairs.length,pairsPassed:pairs.filter(x=>x.pass).length,negative:negative.length,negativePassed:negative.filter(x=>x.pass).length,prefixGroups:groups.filter(x=>x.identicalPrefix).length,wrongStable:aggregate.reduce((s,x)=>s+x.falseStable,0)},groups,aggregate,paired,pairs,negative,records};
+}
+
+// Independent-of-case-name archive and paired criteria. Full semantic rows retained in dictionary.
+export function summarizeChecks(x){
+ const all=x.records.flatMap(r=>r.traces),prefix=[],pairResults=[];
+ for(const g of x.groups){
+  const rs=x.records.filter(r=>r.topic===g.topic&&r.permission===g.permission&&r.group===g.group);
+  const passes=[];for(const policy of policies)for(const budget of budgets){
+   const actions=rs.map(r=>r.traces.find(z=>z.policy===policy&&z.budget===budget).steps[0]?.action.id??null);
+   passes.push(actions.every(a=>a===actions[0]));
+  }
+  prefix.push({topic:g.topic,permission:g.permission,group:g.group,pass:passes.every(Boolean),comparisons:passes.length});
+  const base=rs.find(r=>r.variant.kind==="positive");
+  for(const r of rs.filter(r=>["conflict","other"].includes(r.variant.kind))){
+   const a=r.actions[r.variant.index],k=Object.keys(base.truth),changed=k.filter(k=>base.truth[k]!==r.truth[k]),retained=k.filter(k=>base.truth[k]==="T"&&r.truth[k]==="T");
+   const same=r.variant.kind==="conflict",retention= g.topic==="finance"?(a.name==="文昌化忌"?r.truth.Y_FLOW_COLOCATION==="T"&&r.truth.N_CHANG_KE==="T":r.truth.D_OPPOSITE==="T"):
+     g.topic==="natal"?(a.name==="天梁化科"?r.truth.FORM_WITNESS==="T":a.name==="文昌"||a.name==="文曲"?r.truth.TL_GENERAL==="T":r.truth.TL_GENERAL==="T"):
+     a.name==="太阳化科"?r.truth.INTRO_PERIOD_CHANG==="T":r.truth.SOURCE_PATTERN==="T";
+   const otherNoChange=equal(base.truth,r.truth);
+   pairResults.push({topic:g.topic,permission:g.permission,group:g.group,action:a,variant:r.variant.kind,changed,retained,retention,otherNoChange,pass:same?retention&&changed.length>0:otherNoChange});
+  }
+ }
+ const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
+ const keys=new Map(),disagreements=[];
+ for(const r of x.records){const i=r.input,k=JSON.stringify(canon({topic:r.topic,permission:r.permission,input:{...i,rows:i.rows.slice().sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))},actions:r.actions,dependencies:r.dependencies,actualReturns:r.traces.find(z=>z.policy==="full"&&z.budget===3).steps.map(s=>[s.action.id,s.returned])})),v=JSON.stringify(canon(r.truth));if(keys.has(k)&&keys.get(k)!==v)disagreements.push([r.group,r.variant]);keys.set(k,v);}
+ const perTopic={};for(const topic of ["finance","natal","limit"]){const rs=x.records.filter(r=>r.topic===topic),same=pairResults.filter(r=>r.topic===topic&&r.variant==="conflict"),other=pairResults.filter(r=>r.topic===topic&&r.variant==="other"),z=rs.flatMap(r=>r.traces);perTopic[topic]={cases:rs.length,conflictPairs:same.length,conflictPairsPassed:same.filter(r=>r.pass).length,otherPairs:other.length,otherPairsPassed:other.filter(r=>r.pass).length,verifiedWitnesses:z.reduce((s,r)=>s+r.checked,0),maxCost:Math.max(...z.map(r=>r.paid))};}
+ return {prefix,pairResults,perTopic,grouping:{records:x.records.length,groups:keys.size,duplicates:x.records.length-keys.size,disagreements},summary:{prefixGroups:prefix.length,prefixPassed:prefix.filter(x=>x.pass).length,paired:pairResults.length,pairedPassed:pairResults.filter(x=>x.pass).length,terminalWitnessChecks:all.reduce((s,x)=>s+x.checked,0),uniqueWitnessInputs:x.groups.reduce((s,x)=>s+x.uniqueWitnessInputs,0),uniqueHypotheticalInputs:x.groups.reduce((s,x)=>s+x.uniqueCompletionInputs,0),semanticPromotions:x.records.filter(r=>r.topic==="limit").flatMap(r=>r.traces).filter(z=>z.final.TEXT_TRANSFER==="T"||z.final.UPPER_INHERITANCE==="T").length}};
+}
+export function packGroup(records){
+ const pools={input:[],actions:[],dependencies:[],domains:[],state:[],proof:[],certificate:[],step:[]},maps=Object.fromEntries(Object.keys(pools).map(k=>[k,new Map()]));
+ const intern=(k,x)=>{const s=JSON.stringify(x),m=maps[k];if(m.has(s))return m.get(s);const id=pools[k].length;m.set(s,id);pools[k].push(x);return id;};
+ const pack=r=>({...r,input:intern("input",r.input),actions:intern("actions",r.actions),dependencies:intern("dependencies",r.dependencies),domains:intern("domains",r.domains),truth:intern("state",r.truth),truthProof:intern("proof",r.truthProof),traces:r.traces.map(t=>({...t,initial:{state:intern("state",t.initial.state),proof:intern("proof",t.initial.proof),certificate:intern("certificate",t.initial.certificate)},steps:t.steps.map(s=>intern("step",{...s,before:intern("state",s.before),after:intern("state",s.after),proof:intern("proof",s.proof),certificate:intern("certificate",s.certificate)})),final:intern("state",t.final),certificate:intern("certificate",t.certificate),proof:intern("proof",t.proof)}))});
+ return {schema:"E157 v1 dictionary. Each index is in same named pool, step.before/after and truth/final use state pool. No evidence rows removed.",records:records.map(pack),pools};
 }
