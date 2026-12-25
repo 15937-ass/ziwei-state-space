@@ -147,3 +147,18 @@ export function counterproofBoundary(f,t,p,b,c){
  }
  return {records,passed:records.filter(x=>x.pass).length,total:records.length};
 }
+
+export function layoutDiagnostic(f,t,p){
+ const B="子丑寅卯辰巳午未申酉戌亥",maj="紫微 天机 太阳 武曲 天同 廉贞 天府 太阴 贪狼 巨门 天相 天梁 七杀 破军".split(" ");
+ const maps=R.map(z=>Object.fromEntries(p.slots.filter(s=>s.z===B[z]&&s.g).flatMap(s=>s.g.split("+").map(n=>[n,B.indexOf(s.p)]))));
+ const records=[];
+ for(const base of ["ziForm","wuForm"])for(const permission of ["observed","derived"])for(const n of ["天梁","太阳","天机","太阴","天同"]){
+  const full=f.bases[base],raw={...clone(full),rows:full.rows.filter(x=>x.name!==n)};
+  const visible=raw.rows.filter(r=>maj.includes(r.name)&&r.layer==="P"&&r.period==="fixed"&&r.chart===raw.chart);
+  const zs=R.filter(z=>visible.every(r=>(maps[z][r.name]===r.site)===(r.value==="T")));
+  const inferred=[...new Set(zs.map(z=>maps[z][n]))],current=select(raw,permission,[],t,"direct").actions[0];
+  const pass=inferred.length===1&&inferred[0]===full.rows.find(r=>r.name===n).site&&current?.name===n;
+  records.push({base,permission,name:n,visibleCandidates:zs,possibleSites:inferred,currentAction:current,ifExplicitlyAuthorized:"derive placement, still not observed",pass});
+ }
+ return {total:records.length,passed:records.filter(r=>r.pass).length,records,permission:"diagnostic only; not supplied to query policy or consumer"};
+}
