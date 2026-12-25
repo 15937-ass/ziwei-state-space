@@ -49,9 +49,11 @@ function marks(i,physical,t,permission){
 export function evaluate(raw,p,t,hourPermission="observed",markPermission="observed"){
  const i=isolate(raw),q=i.question,n=i.anchors.natal,a=i.anchors[AK[q.layer]];
  const oldSession=openLimitYear(i,hourPermission,t,p),old=oldSession.answer;if(!oldSession.consume(old).audit.pass)throw Error("E156 audit");
- const invalid=Object.values(i.anchors).some(a=>!periodValid(a)||a.layer==="N"&&!cyc(a)||a.layer==="Y"&&(!cyc(a)||a.root!==a.cycle%12)||a.layer==="D"&&a.stem!==palaceStem(n.stem,a.root));
+ const aa=Object.entries(i.anchors),scopeErrors=aa.flatMap(([k,a])=>!periodValid(a)||a.chart!==i.chart||AK[a.layer]!==k||a.layer==="N"&&!cyc(a)||a.layer==="Y"&&(!cyc(a)||a.root!==a.cycle%12)||a.layer==="D"&&n&&periodValid(n)&&a.stem!==palaceStem(n.stem,a.root)?[k+":invalid chart/layer/epoch"]:[]);
+ if(new Set(aa.map(([,a])=>a.period)).size!==aa.length)scopeErrors.push("period identifiers collide across released layers");
+ const invalid=scopeErrors.length>0;
  const claimIds=old.claims.map(c=>c.id).sort(),legacy=old.paths.find(x=>x.id==="UPPER_INHERITANCE")??null;
- if(old.gate!=="OK"||invalid)return {gate:invalid?"C":old.gate,oldGate:old.gate,claimIds:[],oldClaimIds:claimIds,legacy,semanticPermission:"U",event:"U",participation:"B",paths:[],marks:[],next:[]};
+ if(old.gate!=="OK"||invalid)return {gate:invalid?"C":old.gate,oldGate:old.gate,claimIds:[],oldClaimIds:claimIds,legacy,semanticPermission:"U",event:"U",participation:"B",paths:[],marks:[],next:[],scopeErrors,localClaimIds:claimIds};
  const phys=i.rows.filter(r=>r.layer==="P"),w=worlds(p,phys);if(!w.zs.length||!eq(w.zs,old.geometry.layouts))throw Error("layout disagreement");
  const m=marks(i,phys,t,markPermission),v=borrowViews(i,phys,w,a.root),source=m.find(x=>x.layer==="N"&&x.carrier==="太阳"&&x.kind==="科")??null;
  const sourcePattern=m.filter(x=>x.layer==="N"),sourceFull=source&&sourcePattern.length===4&&sourcePattern.every(x=>x.state==="T"),target=q.layer!=="N"&&(old.geometry.native==="T"||old.geometry.borrowed==="T"),paths=[];
@@ -144,4 +146,19 @@ export function replayPending(archive,p,t){
   records.push({id:r.id,permission:r.permission,groupKey:key([r.permission,normalized]),prior:legacy,gate:a.gate,source:a.source?.state??"B",sourceFull:a.sourceFull??false,participation:a.participation,currentParticipation:a.currentParticipation??"B",pairs:a.paths.map(x=>[x.d,x.triggerLayer]),intro:a.claimIds.includes("INTRO_PERIOD_CHANG"),semanticPermission:a.semanticPermission,next:a.next,pass});
  }
  return {records,summary:{n:records.length,passed:records.filter(x=>x.pass).length,distinct:new Set(records.map(x=>x.groupKey)).size}};
+}
+
+const freeze=x=>{if(x&&typeof x==="object"&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
+export function openNatalKe(raw,p,t,hp="observed",mp="observed"){
+ const i=freeze(cp(raw)),P=freeze(cp(p)),T=freeze(cp(t)),calc=()=>evaluate(i,P,T,hp,mp),answer=calc();
+ return {answer,consume:x=>{try{const a=cp(x),pass=eq(a,calc())&&a.semanticPermission==="U"&&a.event==="U"&&a.paths.every(w=>w.semanticPermission==="U"&&w.factLayer==="N"&&w.factPeriod===i.anchors.natal.period&&w.appliesPeriod===i.question.period&&w.appliesLayer===i.question.layer&&w.role===i.question.role)&&!(a.claimIds??[]).includes("AUTO_UPPER_UNLICENSED");return {pass,answer:pass?freeze(a):null};}catch(e){return {pass:false,answer:null,error:String(e)};}}};
+}
+export function firstFaultReplay(first,p,t,seed){
+ const results=first.results.map(r=>{
+  const a=evaluate(r.input,p,t),pass=a.gate!=="OK"&&!a.paths.length&&!a.claimIds.length&&a.semanticPermission==="U"&&a.event==="U"&&(r.name==="missing natal anchor"?a.gate==="U"&&a.scopeErrors.length===0:a.gate==="C"&&a.scopeErrors.length>0&&eq(a.localClaimIds,a.oldClaimIds));
+  return {name:r.name,before:{gate:r.gate??null,error:r.error??null,pass:r.pass},after:a,pass};
+ });
+ const x=openNatalKe(seed,p,t),attacks=[["transfer permission",a=>a.semanticPermission="T"],["event",a=>a.event="T"],["rewrite natal as current",a=>a.paths[0].factPeriod=a.paths[0].appliesPeriod],["wrong applies scope",a=>a.paths[0].appliesPeriod="other"],["promote auto upper",a=>a.claimIds.push("AUTO_UPPER_UNLICENSED")],["path permission",a=>a.paths[0].semanticPermission="T"],["rewrite identity",a=>a.paths[0].n="invented"],["remove intro reason",a=>a.claimIds=[]]];
+ const controls=attacks.map(([name,mut])=>{const a=cp(x.answer);mut(a);return {name,pass:!eq(a,x.answer)&&!x.consume(a).pass};});
+ return {results,controls,authentic:x.consume(x.answer).pass,pass:results.every(x=>x.pass)&&controls.every(x=>x.pass)&&x.consume(x.answer).pass};
 }
