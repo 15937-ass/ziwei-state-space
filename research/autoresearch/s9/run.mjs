@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--finance-across')) {
+if(process.argv.includes('--carrier-compatibility')) {
+ await import('./run_carrier_compatibility.mjs');
+} else if(process.argv.includes('--finance-across')) {
  await import('./run_finance_across.mjs');
 } else if(process.argv.includes('--exam-conditions')) {
  await import('./run_exam_conditions.mjs');

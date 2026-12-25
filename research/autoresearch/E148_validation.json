@@ -1,0 +1,70 @@
+{
+  "experiment": "E148",
+  "input_commit": "d30bd79f1d99e710ddb99d22ac62614da36c6c18",
+  "criteria_blob": "4d0ebef241a30b235b7fb76d8c5ade5c3e9d69cf",
+  "generic_freeze_before_source": "bd66cc547b18b716156312b593be118e25bf52b3",
+  "first": {
+    "solver_blob": "bd66cc547b18b716156312b593be118e25bf52b3",
+    "score_blob": "27230ef861ba776c4152c08022252813349a7078",
+    "checks": 2205,
+    "passed": 2203,
+    "first_failure": {
+      "id": "different epochs no relation request",
+      "actualRelation": "not_requested",
+      "actualStop": "table_only; physical_and_semantic_scope_unverified",
+      "expectedRelation": "U"
+    },
+    "second_failure": {
+      "id": "link refers unrelated epochs",
+      "actualRelation": "T",
+      "expectedRelation": "U"
+    },
+    "auditIncorrectlyPassedBoth": true,
+    "repair": "validate both used endpoints, direction D→Y, exactly two bound epochs; distinguish per-scope compatibility and jointContext; independently verify relation; missing relation must stay U"
+  },
+  "final": {
+    "solver_blob": "1a6fdae524fbfe90ee07343b92f4061da2e95b93",
+    "score_blob": "28e0960e7956190f4f5c2e07eb13a0a6d0c4b7e2",
+    "generic": 2156,
+    "cases": 37,
+    "checks": 2211,
+    "passed": 2211,
+    "attacks": 15,
+    "detected": 15,
+    "literalCores": 2,
+    "explicitXinCores": 3,
+    "tableEntries": 40,
+    "genericCounts": {
+      "single:T": 39,
+      "single:C": 17,
+      "pair:T": 60,
+      "pair:C": 1480,
+      "stem:T": 40,
+      "stem:C": 520
+    },
+    "repeatJSONExact": true,
+    "jsonRoundtripExact": true,
+    "archives": {
+      "E148.json": "c0fb0952802230781081d197318343f04cee90df",
+      "E148_generic_1.json": "3ca22e74f95d7cc1dbc436cc33352bc4ef001f61",
+      "E148_generic_2.json": "8f6c1cd68471742f87dddc4108d373cd57510b19",
+      "E148_generic_3.json": "1dd5a57c4e862a94730a1dc04d11bb6279c9d180",
+      "E148_generic_4.json": "523b26c485f327ff6fe111196c09e57db2c56651"
+    }
+  },
+  "migration": {
+    "E147": "actual archived full answer anchor and observed mark proof adapter tested D/Y correct and relabeled negative; not direct invocation of financeAcross; original 56/56 archive verified but not full historical replay",
+    "E047": "two actual frozen slot layouts consulted; not birth legality"
+  },
+  "runtime": "actual V8 execution of frozen source modules with named export adaptation; no native Node CLI or full CI",
+  "limits": [
+    "Same author and fixed public table, no independent semantic labels",
+    "Source text does not specify separate epochs or alternate version",
+    "Hypothetical swapped Xin Ke/Ji row is sensitivity control, not actual edition",
+    "No actual birth reachability, not a career or event prediction",
+    "Relation authorization currently only one explicit D→Y edge between exactly two scopes; more general graph not implemented",
+    "Generic predicate cap 16 per scope; no silent truncation",
+    "No full E147 rerun, only actual archive adapter and current code"
+  ],
+  "command": "node s9/run.mjs --carrier-compatibility --check --emit"
+}
