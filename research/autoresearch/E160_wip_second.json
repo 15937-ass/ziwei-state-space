@@ -1,0 +1,43 @@
+{
+  "input": "6dcf44df621ee42e85a024f84d5d92ab84b473bf",
+  "summary": {
+    "sourceGroups": 1,
+    "examples": 2,
+    "queries": 12,
+    "checks": 108,
+    "passed": 108,
+    "controlCount": 17
+  },
+  "failed": [],
+  "faults": [
+    {
+      "type": "structural baseline counterexample",
+      "case": "B",
+      "physical": null,
+      "borrowed": {
+        "n": "[\"B\",\"N\",\"N1\",\"太阳\",\"禄\"]",
+        "d": "[\"B\",\"D\",\"D1\",\"天机\",\"禄\"]",
+        "nPhysical": "[\"B\",\"P\",\"fixed\",7,\"太阳\"]",
+        "dPhysical": "[\"B\",\"P\",\"fixed\",9,\"天机\"]",
+        "nCarrier": "太阳",
+        "dCarrier": "天机",
+        "nKind": "禄",
+        "dKind": "禄",
+        "nSite": 7,
+        "dSite": 9,
+        "physicalRelation": null,
+        "paths": [
+          {
+            "relation": "trine",
+            "nView": 1,
+            "dView": 9,
+            "nBorrow": true,
+            "dBorrow": false
+          }
+        ],
+        "semanticPermission": "U"
+      },
+      "semanticPermission": "U"
+    }
+  ]
+}

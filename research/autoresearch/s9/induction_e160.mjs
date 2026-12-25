@@ -8,7 +8,6 @@ const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x==="object"?Object.fromE
 const uniq=a=>[...new Map(a.map(x=>[key(x),x])).values()];
 const id=r=>JSON.stringify([r.chart,"P","fixed",r.site,r.name]);
 const relation=(a,b)=>a===b?"same":mod(a-b)===6?"opposite":[4,8].includes(mod(a-b))?"trine":null;
-const palaceStem=(n,s)=>S[mod(2*(S.indexOf(n)%5)+2+mod(s-2))%10]; // actual check below uses mod10 not mod12
 const stemAt=(n,s)=>S[(2*(S.indexOf(n)%5)+2+mod(s-2))%10];
 const tableMaps=p=>R.map(z=>Object.fromEntries(p.slots.filter(r=>r.z===B[z]&&r.g).flatMap(r=>r.g.split("+").map(n=>[n,B.indexOf(r.p)]))));
 const formulaMaps=()=>R.map(z=>Object.fromEntries(M.map((n,j)=>[n,j<6?mod(z+[0,-1,-3,-4,-5,-8][j]):mod(4-z+[0,1,2,3,4,5,6,10][j-6])])));
@@ -60,7 +59,7 @@ function marks(i,anchors,m,t,opts){
   const permission=(opts.hideMarks??[]).includes(a.layer)?"observed":"table";
   const actualRows=(i.overlays??[]).filter(r=>r.chart===i.chart&&r.layer===a.layer&&r.period===a.period&&valid(r.source));
   const input={chart:i.chart,anchors:[a],physical:m.physical,rows:actualRows,requirements:req};
-  const z=openPositionCompatibility(input,t,permission),c=z.consume(z.answer);if(!c.audit.pass)throw Error("E153 "+JSON.stringify(c.audit));
+  const z=openPositionCompatibility(input,{...t,version:'E051/初39'},permission),c=z.consume(z.answer);if(!c.audit.pass)throw Error("E153 "+JSON.stringify(c.audit));
   for(const f of c.answer.positionFacts){
    const s=f.physical.knownSite,physicalId=s===null?null:JSON.stringify([i.chart,"P","fixed",s,f.carrier]);
    out.push({id:JSON.stringify([i.chart,a.layer,a.period,f.carrier,f.kind]),layer:a.layer,period:a.period,carrier:f.carrier,kind:f.kind,state:f.state,site:s,physicalId,basis:f.basis,physicalBasis:m.origins[physicalId]??null,anchor:a,rows:f.localRows,tableState:f.tableState,permission});
