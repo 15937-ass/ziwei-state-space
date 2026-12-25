@@ -1,0 +1,700 @@
+{
+  "binary": {
+    "id": "figure5",
+    "input": {
+      "chart": "fig5",
+      "scope": "Y",
+      "periods": {
+        "P": "fixed",
+        "D": "D-local",
+        "Y": "Y-local"
+      },
+      "anchors": [
+        {
+          "chart": "fig5",
+          "layer": "D",
+          "period": "D-local",
+          "source": "初214图示及215–216说明"
+        },
+        {
+          "chart": "fig5",
+          "layer": "Y",
+          "period": "Y-local",
+          "source": "初214图示及215–216说明"
+        }
+      ],
+      "rows": [
+        {
+          "chart": "fig5",
+          "layer": "P",
+          "period": "fixed",
+          "site": 5,
+          "kind": "禄存",
+          "value": "T",
+          "source": "初214图示及215–216说明",
+          "basis": "observed"
+        },
+        {
+          "chart": "fig5",
+          "layer": "D",
+          "period": "D-local",
+          "site": 0,
+          "kind": "流禄",
+          "value": "T",
+          "source": "初214图示及215–216说明",
+          "basis": "observed"
+        },
+        {
+          "chart": "fig5",
+          "layer": "Y",
+          "period": "Y-local",
+          "site": 11,
+          "kind": "流禄",
+          "value": "T",
+          "source": "初214图示及215–216说明",
+          "basis": "observed"
+        }
+      ]
+    },
+    "answer": {
+      "state": "MAY_PARTICIPATE",
+      "possible": [
+        "MAY_PARTICIPATE"
+      ],
+      "edges": [
+        {
+          "pair": "PD",
+          "relation": "none",
+          "possible": [
+            "none"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig5",
+                "P",
+                "fixed",
+                "禄存",
+                5
+              ],
+              "receipt": [
+                "fig5",
+                "P",
+                "fixed",
+                5
+              ],
+              "physical": 5,
+              "view": 5,
+              "sourceLayer": "P",
+              "sourcePeriod": "fixed",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            },
+            {
+              "identity": [
+                "fig5",
+                "D",
+                "D-local",
+                "流禄",
+                0
+              ],
+              "receipt": [
+                "fig5",
+                "D",
+                "D-local",
+                0
+              ],
+              "physical": 0,
+              "view": 0,
+              "sourceLayer": "D",
+              "sourcePeriod": "D-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        },
+        {
+          "pair": "PY",
+          "relation": "opposite",
+          "possible": [
+            "opposite"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig5",
+                "P",
+                "fixed",
+                "禄存",
+                5
+              ],
+              "receipt": [
+                "fig5",
+                "P",
+                "fixed",
+                5
+              ],
+              "physical": 5,
+              "view": 5,
+              "sourceLayer": "P",
+              "sourcePeriod": "fixed",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            },
+            {
+              "identity": [
+                "fig5",
+                "Y",
+                "Y-local",
+                "流禄",
+                11
+              ],
+              "receipt": [
+                "fig5",
+                "Y",
+                "Y-local",
+                11
+              ],
+              "physical": 11,
+              "view": 11,
+              "sourceLayer": "Y",
+              "sourcePeriod": "Y-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        },
+        {
+          "pair": "DY",
+          "relation": "none",
+          "possible": [
+            "none"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig5",
+                "D",
+                "D-local",
+                "流禄",
+                0
+              ],
+              "receipt": [
+                "fig5",
+                "D",
+                "D-local",
+                0
+              ],
+              "physical": 0,
+              "view": 0,
+              "sourceLayer": "D",
+              "sourcePeriod": "D-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            },
+            {
+              "identity": [
+                "fig5",
+                "Y",
+                "Y-local",
+                "流禄",
+                11
+              ],
+              "receipt": [
+                "fig5",
+                "Y",
+                "Y-local",
+                11
+              ],
+              "physical": 11,
+              "view": 11,
+              "sourceLayer": "Y",
+              "sourcePeriod": "Y-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        }
+      ],
+      "next": [],
+      "receiptCount": 3,
+      "event": "U",
+      "numericStrength": "U",
+      "generalFourTransform": "U"
+    }
+  },
+  "missing": {
+    "id": "figure5 mask 5",
+    "input": {
+      "chart": "fig5",
+      "scope": "Y",
+      "periods": {
+        "P": "fixed",
+        "D": "D-local",
+        "Y": "Y-local"
+      },
+      "anchors": [
+        {
+          "chart": "fig5",
+          "layer": "D",
+          "period": "D-local",
+          "source": "初214图示及215–216说明"
+        },
+        {
+          "chart": "fig5",
+          "layer": "Y",
+          "period": "Y-local",
+          "source": "初214图示及215–216说明"
+        }
+      ],
+      "rows": [
+        {
+          "chart": "fig5",
+          "layer": "P",
+          "period": "fixed",
+          "site": 5,
+          "kind": "禄存",
+          "value": "T",
+          "source": "初214图示及215–216说明",
+          "basis": "observed"
+        },
+        {
+          "chart": "fig5",
+          "layer": "Y",
+          "period": "Y-local",
+          "site": 11,
+          "kind": "流禄",
+          "value": "T",
+          "source": "初214图示及215–216说明",
+          "basis": "observed"
+        }
+      ]
+    },
+    "answer": {
+      "state": "U",
+      "possible": [
+        "MAY_PARTICIPATE",
+        "MUST_REVIEW"
+      ],
+      "edges": [
+        {
+          "pair": "PD",
+          "relation": "U",
+          "possible": [
+            "none",
+            "opposite",
+            "same",
+            "trine"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig5",
+                "P",
+                "fixed",
+                "禄存",
+                5
+              ],
+              "receipt": [
+                "fig5",
+                "P",
+                "fixed",
+                5
+              ],
+              "physical": 5,
+              "view": 5,
+              "sourceLayer": "P",
+              "sourcePeriod": "fixed",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        },
+        {
+          "pair": "PY",
+          "relation": "opposite",
+          "possible": [
+            "opposite"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig5",
+                "P",
+                "fixed",
+                "禄存",
+                5
+              ],
+              "receipt": [
+                "fig5",
+                "P",
+                "fixed",
+                5
+              ],
+              "physical": 5,
+              "view": 5,
+              "sourceLayer": "P",
+              "sourcePeriod": "fixed",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            },
+            {
+              "identity": [
+                "fig5",
+                "Y",
+                "Y-local",
+                "流禄",
+                11
+              ],
+              "receipt": [
+                "fig5",
+                "Y",
+                "Y-local",
+                11
+              ],
+              "physical": 11,
+              "view": 11,
+              "sourceLayer": "Y",
+              "sourcePeriod": "Y-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        },
+        {
+          "pair": "DY",
+          "relation": "U",
+          "possible": [
+            "none",
+            "opposite",
+            "same",
+            "trine"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig5",
+                "Y",
+                "Y-local",
+                "流禄",
+                11
+              ],
+              "receipt": [
+                "fig5",
+                "Y",
+                "Y-local",
+                11
+              ],
+              "physical": 11,
+              "view": 11,
+              "sourceLayer": "Y",
+              "sourcePeriod": "Y-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        }
+      ],
+      "next": [
+        {
+          "layer": "D",
+          "period": "D-local",
+          "action": "obtain_scoped_lu",
+          "why": "resolve incident edges before exact class"
+        }
+      ],
+      "receiptCount": 2,
+      "event": "U",
+      "numericStrength": "U",
+      "generalFourTransform": "U"
+    }
+  },
+  "strongIrrelevant": {
+    "id": "figure4",
+    "input": {
+      "chart": "fig4",
+      "scope": "Y",
+      "periods": {
+        "P": "fixed",
+        "D": "D-local",
+        "Y": "Y-local"
+      },
+      "anchors": [
+        {
+          "chart": "fig4",
+          "layer": "D",
+          "period": "D-local",
+          "source": "初214图示及215–216说明"
+        },
+        {
+          "chart": "fig4",
+          "layer": "Y",
+          "period": "Y-local",
+          "source": "初214图示及215–216说明"
+        }
+      ],
+      "rows": [
+        {
+          "chart": "fig4",
+          "layer": "P",
+          "period": "fixed",
+          "site": 3,
+          "kind": "禄存",
+          "value": "T",
+          "source": "初214图示及215–216说明",
+          "basis": "observed"
+        },
+        {
+          "chart": "fig4",
+          "layer": "D",
+          "period": "D-local",
+          "site": 8,
+          "kind": "流禄",
+          "value": "T",
+          "source": "初214图示及215–216说明",
+          "basis": "observed"
+        },
+        {
+          "chart": "fig4",
+          "layer": "Y",
+          "period": "Y-local",
+          "site": 2,
+          "kind": "流禄",
+          "value": "T",
+          "source": "初214图示及215–216说明",
+          "basis": "observed"
+        }
+      ]
+    },
+    "answer": {
+      "state": "OMIT_ALLOWED",
+      "possible": [
+        "OMIT_ALLOWED"
+      ],
+      "edges": [
+        {
+          "pair": "PD",
+          "relation": "none",
+          "possible": [
+            "none"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig4",
+                "P",
+                "fixed",
+                "禄存",
+                3
+              ],
+              "receipt": [
+                "fig4",
+                "P",
+                "fixed",
+                3
+              ],
+              "physical": 3,
+              "view": 3,
+              "sourceLayer": "P",
+              "sourcePeriod": "fixed",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            },
+            {
+              "identity": [
+                "fig4",
+                "D",
+                "D-local",
+                "流禄",
+                8
+              ],
+              "receipt": [
+                "fig4",
+                "D",
+                "D-local",
+                8
+              ],
+              "physical": 8,
+              "view": 8,
+              "sourceLayer": "D",
+              "sourcePeriod": "D-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        },
+        {
+          "pair": "PY",
+          "relation": "none",
+          "possible": [
+            "none"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig4",
+                "P",
+                "fixed",
+                "禄存",
+                3
+              ],
+              "receipt": [
+                "fig4",
+                "P",
+                "fixed",
+                3
+              ],
+              "physical": 3,
+              "view": 3,
+              "sourceLayer": "P",
+              "sourcePeriod": "fixed",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            },
+            {
+              "identity": [
+                "fig4",
+                "Y",
+                "Y-local",
+                "流禄",
+                2
+              ],
+              "receipt": [
+                "fig4",
+                "Y",
+                "Y-local",
+                2
+              ],
+              "physical": 2,
+              "view": 2,
+              "sourceLayer": "Y",
+              "sourcePeriod": "Y-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        },
+        {
+          "pair": "DY",
+          "relation": "opposite",
+          "possible": [
+            "opposite"
+          ],
+          "evidence": [
+            {
+              "identity": [
+                "fig4",
+                "D",
+                "D-local",
+                "流禄",
+                8
+              ],
+              "receipt": [
+                "fig4",
+                "D",
+                "D-local",
+                8
+              ],
+              "physical": 8,
+              "view": 8,
+              "sourceLayer": "D",
+              "sourcePeriod": "D-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            },
+            {
+              "identity": [
+                "fig4",
+                "Y",
+                "Y-local",
+                "流禄",
+                2
+              ],
+              "receipt": [
+                "fig4",
+                "Y",
+                "Y-local",
+                2
+              ],
+              "physical": 2,
+              "view": 2,
+              "sourceLayer": "Y",
+              "sourcePeriod": "Y-local",
+              "targetLayer": "Y",
+              "targetPeriod": "Y-local",
+              "sourceRole": null,
+              "targetRole": null,
+              "source": "初214图示及215–216说明",
+              "basis": "observed"
+            }
+          ]
+        }
+      ],
+      "next": [],
+      "receiptCount": 3,
+      "event": "U",
+      "numericStrength": "U",
+      "generalFourTransform": "U"
+    }
+  }
+}
