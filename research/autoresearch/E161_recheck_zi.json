@@ -1,0 +1,194 @@
+{
+  "program": "e62dcccce891ff1af0f22db3a2b25464851bea86",
+  "prior": "21dfc3f534236ab7d9593e681d5e097281da83ac",
+  "same": true,
+  "summary": {
+    "runs": 156,
+    "checks": 348,
+    "passed": 348,
+    "controls": 34,
+    "fullPeriod": 144,
+    "noCurrentTrigger": 0
+  },
+  "firstFault": {
+    "results": [
+      {
+        "name": "foreign intermediate anchor",
+        "before": {
+          "gate": "OK",
+          "error": null,
+          "pass": false
+        },
+        "after": {
+          "gate": "C",
+          "oldGate": "OK",
+          "claimIds": [],
+          "oldClaimIds": [
+            "INTRO_PERIOD_CHANG"
+          ],
+          "legacy": {
+            "id": "UPPER_INHERITANCE",
+            "state": "U",
+            "factLayer": "N",
+            "factPeriod": "N1",
+            "appliesLayer": "Y",
+            "appliesPeriod": "Y1",
+            "sourcePattern": "T",
+            "transferPermission": "U"
+          },
+          "semanticPermission": "U",
+          "event": "U",
+          "participation": "B",
+          "paths": [],
+          "marks": [],
+          "next": [],
+          "scopeErrors": [
+            "decade:invalid chart/layer/epoch"
+          ],
+          "localClaimIds": [
+            "INTRO_PERIOD_CHANG"
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "wrong intermediate anchor layer",
+        "before": {
+          "gate": "C",
+          "error": null,
+          "pass": true
+        },
+        "after": {
+          "gate": "C",
+          "oldGate": "OK",
+          "claimIds": [],
+          "oldClaimIds": [
+            "INTRO_PERIOD_CHANG"
+          ],
+          "legacy": {
+            "id": "UPPER_INHERITANCE",
+            "state": "U",
+            "factLayer": "N",
+            "factPeriod": "N1",
+            "appliesLayer": "Y",
+            "appliesPeriod": "Y1",
+            "sourcePattern": "T",
+            "transferPermission": "U"
+          },
+          "semanticPermission": "U",
+          "event": "U",
+          "participation": "B",
+          "paths": [],
+          "marks": [],
+          "next": [],
+          "scopeErrors": [
+            "decade:invalid chart/layer/epoch"
+          ],
+          "localClaimIds": [
+            "INTRO_PERIOD_CHANG"
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "same period N/D",
+        "before": {
+          "gate": "OK",
+          "error": null,
+          "pass": false
+        },
+        "after": {
+          "gate": "C",
+          "oldGate": "OK",
+          "claimIds": [],
+          "oldClaimIds": [
+            "INTRO_PERIOD_CHANG"
+          ],
+          "legacy": {
+            "id": "UPPER_INHERITANCE",
+            "state": "U",
+            "factLayer": "N",
+            "factPeriod": "N1",
+            "appliesLayer": "Y",
+            "appliesPeriod": "Y1",
+            "sourcePattern": "T",
+            "transferPermission": "U"
+          },
+          "semanticPermission": "U",
+          "event": "U",
+          "participation": "B",
+          "paths": [],
+          "marks": [],
+          "next": [],
+          "scopeErrors": [
+            "period identifiers collide across released layers"
+          ],
+          "localClaimIds": [
+            "INTRO_PERIOD_CHANG"
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "missing natal anchor",
+        "before": {
+          "gate": null,
+          "error": "TypeError: Cannot read properties of undefined (reading 'stem')",
+          "pass": false
+        },
+        "after": {
+          "gate": "U",
+          "oldGate": "U",
+          "claimIds": [],
+          "oldClaimIds": [],
+          "legacy": null,
+          "semanticPermission": "U",
+          "event": "U",
+          "participation": "B",
+          "paths": [],
+          "marks": [],
+          "next": [],
+          "scopeErrors": [],
+          "localClaimIds": []
+        },
+        "pass": true
+      }
+    ],
+    "controls": [
+      {
+        "name": "transfer permission",
+        "pass": true
+      },
+      {
+        "name": "event",
+        "pass": true
+      },
+      {
+        "name": "rewrite natal as current",
+        "pass": true
+      },
+      {
+        "name": "wrong applies scope",
+        "pass": true
+      },
+      {
+        "name": "promote auto upper",
+        "pass": true
+      },
+      {
+        "name": "path permission",
+        "pass": true
+      },
+      {
+        "name": "rewrite identity",
+        "pass": true
+      },
+      {
+        "name": "remove intro reason",
+        "pass": true
+      }
+    ],
+    "authentic": true,
+    "pass": true
+  }
+}
