@@ -1,0 +1,50 @@
+{
+  "experiment": "E168",
+  "input": "1a8641f113357baf46809cc9c7ac6fefa7ccaec5",
+  "sourceGroups": 1,
+  "oldSourceCases": 144,
+  "counts": {
+    "physical": 144,
+    "groups": 24,
+    "sequences": 1728,
+    "questionSteps": 5184,
+    "controls": 2328,
+    "passed": 2328,
+    "distinctFirstPrefixes": 2592,
+    "firstFault": 24
+  },
+  "totals": {
+    "observed": {
+      "sequences": 864,
+      "answers": 2592,
+      "cold": 6192,
+      "direct": 3312,
+      "dynamic": 3312,
+      "receiptUnion": 3312,
+      "directInternal": 13680,
+      "dynamicInternal": 12336,
+      "positive": 1008
+    },
+    "derived": {
+      "sequences": 864,
+      "answers": 2592,
+      "cold": 4752,
+      "direct": 2592,
+      "dynamic": 2592,
+      "receiptUnion": 2592,
+      "directInternal": 10800,
+      "dynamicInternal": 9936,
+      "positive": 1008
+    }
+  },
+  "files": [
+    "E168_observed_3.json",
+    "E168_observed_9.json",
+    "E168_derived_3.json",
+    "E168_derived_9.json",
+    "E168_controls.json",
+    "E168_first.json"
+  ],
+  "decision": "retain direct scope-keyed receipt union; dynamic certificate shortcut yields no paid increment; original reputation basis separate from current exam/competition; no cross-scope authority",
+  "environment": "actual V8 Function execution of pinned E164 module and new E168 module; two identical final replays; native Node CLI/CI/Lean not run"
+}
