@@ -15,7 +15,7 @@ function evaluate(i,topic,permission,d){
  if(topic==="natal"){
   const s=openConflict(i,permission,p,t,b,c),a=s.answer,v=s.consume(a),z=summarize(a);
   const state={...z.local,CARRIER:a.carrier.state,HOUR_COMPAT:a.hourEvaluation.state,CONTEXT:a.old.states.CONTEXT};
-  return {audit:v.audit.pass,old:a.old.states,state,proof:a,usable:sort(z.usable),blocked:a.carrier.state==="B",prohibited:a.global.layoutState==="C",scope:a.globalConclusion==="U"&&(!a.global.layoutState==="C"||a.usableClaims.length===0)};
+  return {audit:v.audit.pass,old:a.old.states,state,proof:a,usable:sort(z.usable),blocked:a.carrier.state==="B",prohibited:a.global.layoutState==="C",scope:a.globalConclusion==="U"&&(a.global.layoutState!=="C"||a.usableClaims.length===0)};
  }
  if(topic==="finance"){
   const s=openCross(i,{...t,version:"E051/初39"},e.flowRows),v=s.consume(s.answer),a=s.answer,state=Object.fromEntries(Object.entries(a.facts).map(([k,v])=>[k,v.state])),ref=independent(actualFinance(i),e.flowRows);
