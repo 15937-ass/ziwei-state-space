@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--integration-e163')) {
+if(process.argv.includes('--physical-query-e164')) {
+ await import('./run_e164.mjs');
+} else if(process.argv.includes('--integration-e163')) {
  await import('./run_e163.mjs');
 } else if(process.argv.includes('--question-switch-e162')) {
  await import('./run_e162.mjs');
