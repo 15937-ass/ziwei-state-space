@@ -27,7 +27,7 @@ export function referenceNatal(raw,permission,prior){
  const own=n=>rawSites(p.filter(r=>r.name===n)),poss=n=>permission==="derived"?[...new Set(hours.map(h=>HT[n][h]))]:own(n);
  const allIn=(s,d)=>s.length>0&&s.every(x=>d.includes(x)),allOut=(s,d)=>s.length>0&&s.every(x=>!d.includes(x)),observed=(n,d)=>allIn(own(n),d);
  const lu=(d)=>{const ps=own("禄存");return ps.length===1&&ps[0]===LU[S.indexOf(a.stem)]&&d.includes(ps[0]);};
- const n=keMap[a.stem],m=rs.filter(r=>r.layer==="N"&&r.period===a.period&&r.name.endsWith("化科")),ke=!!n&&observed(n,[c])&&allIn(rawSites(m.filter(r=>r.name===n+"化科")),[c])&&!m.some(r=>r.value==="T"&&r.name!==n+"化科");
+ const n=keMap[a.stem],m=rs.filter(r=>r.layer==="N"&&r.period===a.period&&r.name.endsWith("化科")),ke=!!n&&observed(n,[c])&&m.some(r=>r.name===n+"化科"&&r.value==="T"&&r.site===c)&&allIn(rawSites(m.filter(r=>r.name===n+"化科")),[c])&&!m.some(r=>r.value==="T"&&r.name!==n+"化科");
  const tl=observed("天梁",[c]),sun=observed("太阳",[op]),zi=[0,6].includes(c),mao=[3,9].includes(c),cp=poss("文昌"),qp=poss("文曲"),claims=[];
  if(n==="天梁"&&ke)claims.push("TL_GENERAL");
  const form=!!hours.length&&(zi&&tl&&sun&&lu([c,op])&&allIn(cp,d)||mao&&tl&&observed("太阳",[c])&&lu([c])&&allIn(cp,[c]));
@@ -104,4 +104,10 @@ export function scoreUnifiedReplay(records,prior,t,book,criteria){
  runs.push({id:r.id,group:r.group,visibleKey:visibleKey(i),old:ids(old),observed:trim(o.answer.answer),derived:trim(d.answer.answer),route:d.answer.route,pass,oldArchiveEqual:archive,reference:re});
  }
  return {summary:{runs:runs.length,natal:runs.filter(r=>r.route==="natal_E152").length,annual:runs.filter(r=>r.route==="annual_E143").length,checks:checks.length,passed:checks.filter(c=>c.pass).length},checks,runs};
+}
+
+export function compactMain(r){
+ const {runs:all,...rest}=r;
+ const compact=a=>{const {claims,carrier,stars,...keep}=a;return {...keep,claims:claims.map(c=>({id:c.id,meaning:c.meaning,source:c.source,limit:c.limit,evidence:c.evidence.map(r=>[r.layer,r.period,r.name??"anchor",r.site??r.root,r.value??r.stem,r.source]),proof:c.proof?{permission:c.proof.permission,hours:c.proof.hours,stars:c.proof.stars,solar:c.proof.solar}:null})),carrier:carrier?{name:carrier.name,state:carrier.state,anchor:carrier.anchor,physicalRows:carrier.physicalRows,markRows:carrier.markRows}:null,stars:stars?.map(({rows,...x})=>x)??null}};
+ const compactRuns=all.map(({observed,derived,visibleKey,...x})=>({...x,visibleKey,observed:compact(observed),derived:compact(derived)}));return {...rest,runs:compactRuns.map(({visibleKey,...x})=>({...x,visibleKey}))};
 }
