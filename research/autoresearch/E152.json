@@ -1,0 +1,179 @@
+{
+  "experiment": "E152",
+  "sourceGroups": 1,
+  "summary": {
+    "cross": {
+      "runs": 96,
+      "differences": 40,
+      "counts": {
+        "same": 56,
+        "derived_weak": 24,
+        "derived_form_and_relative": 4,
+        "old_extra_single_form": 8,
+        "derived_form_only": 4
+      },
+      "queries": {
+        "observed": 96,
+        "derived": 24
+      },
+      "checks": 291,
+      "passed": 291
+    },
+    "main": {
+      "main": 288,
+      "probes": 92,
+      "totals": {
+        "main": {
+          "n": 288,
+          "stemOnly": 288,
+          "stemPlusKe": 288,
+          "direct": 288,
+          "positive": 96
+        },
+        "probes": {
+          "n": 92,
+          "stemOnly": 68,
+          "stemPlusKe": 82,
+          "direct": 92,
+          "positive": 12
+        }
+      },
+      "checks": 380,
+      "passed": 380
+    },
+    "unified": {
+      "runs": 107,
+      "natal": 31,
+      "annual": 76,
+      "checks": 107,
+      "passed": 107
+    },
+    "pairs": {
+      "pairs": 72,
+      "pairsPassed": 72,
+      "fullHours": 48,
+      "fullHoursPassed": 48,
+      "attacks": 8,
+      "attacksPassed": 8,
+      "checks": 131,
+      "passed": 131,
+      "sourceGroups": 1
+    },
+    "query": {
+      "runs": 576,
+      "passed": 576,
+      "counts": {
+        "observed": 192,
+        "derived": 48
+      },
+      "noChange": {
+        "observed": 120,
+        "derived": 24
+      }
+    },
+    "groups": {
+      "total": 583,
+      "unique": 456,
+      "duplicateRecords": 127,
+      "multiRecord": 36,
+      "crossEntry": 16,
+      "failedGroups": 0,
+      "sourceGroups": 1
+    },
+    "direct": {
+      "traces": 576,
+      "passed": 576,
+      "paid": {
+        "observed": 192,
+        "derived": 48
+      }
+    },
+    "consumer": {
+      "checks": 976,
+      "passed": 976
+    },
+    "readbackRerun": {
+      "cross": true,
+      "main": true,
+      "unified": true,
+      "pairs": true,
+      "query": true,
+      "groups": true,
+      "direct": true
+    }
+  },
+  "pairAggregate": {
+    "stemOnly": {
+      "pairs": 72,
+      "bothCorrect": 0,
+      "binaryPairs": 32,
+      "failedToWithdraw": 40,
+      "wrongWithdrawal": 62,
+      "extra": 40,
+      "validAnswer": 32,
+      "missing": 62
+    },
+    "stemPlusKe": {
+      "pairs": 72,
+      "bothCorrect": 0,
+      "binaryPairs": 64,
+      "failedToWithdraw": 8,
+      "wrongWithdrawal": 62,
+      "extra": 8,
+      "validAnswer": 32,
+      "missing": 62
+    },
+    "E143": {
+      "pairs": 72,
+      "bothCorrect": 60,
+      "binaryPairs": 68,
+      "failedToWithdraw": 18,
+      "wrongWithdrawal": 4,
+      "extra": 18,
+      "validAnswer": 62,
+      "missing": 4
+    },
+    "E146": {
+      "pairs": 72,
+      "bothCorrect": 68,
+      "binaryPairs": 72,
+      "failedToWithdraw": 6,
+      "wrongWithdrawal": 0,
+      "extra": 6,
+      "validAnswer": 68,
+      "missing": 0
+    },
+    "direct": {
+      "pairs": 72,
+      "bothCorrect": 72,
+      "binaryPairs": 72,
+      "failedToWithdraw": 0,
+      "wrongWithdrawal": 0,
+      "extra": 0,
+      "validAnswer": 72,
+      "missing": 0
+    },
+    "new": {
+      "pairs": 72,
+      "bothCorrect": 72,
+      "binaryPairs": 72,
+      "failedToWithdraw": 0,
+      "wrongWithdrawal": 0,
+      "extra": 0,
+      "validAnswer": 72,
+      "missing": 0
+    }
+  },
+  "decision": {
+    "permissions": "explicit observation or allowed same-hour derivation; explicit scoped positive Ke required in both",
+    "baseline": "direct twelve-hour intersection equivalent on tested contracts; no learning or ranking",
+    "next": "E153 limit-year package"
+  },
+  "limits": [
+    "same-source public development",
+    "annual route remains E143, not a general extension of natal rules",
+    "main binary old metric non-discriminating",
+    "native Node CLI and whole-repo CI not executed",
+    "JSON contract; source authenticity and independent semantic/reality gates not established"
+  ]
+}
