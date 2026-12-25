@@ -1,0 +1,203 @@
+{
+  "first": {
+    "variant": "clean",
+    "policy": "display",
+    "question": {
+      "center": 9,
+      "view": 1,
+      "names": [
+        "天同",
+        "巨门"
+      ],
+      "layer": "Y",
+      "period": "Y1981"
+    },
+    "actual": {
+      "paid": 1,
+      "hits": 0,
+      "rejected": 0,
+      "available": 1,
+      "trace": [
+        {
+          "requested": 1,
+          "returned": {
+            "chart": "figure8",
+            "layer": "P",
+            "period": "fixed",
+            "appliesLayer": "Y",
+            "appliesPeriod": "Y1981",
+            "revision": "E167_fixture_frozen",
+            "site": 1,
+            "source": "E171 synthetic partial physical reader",
+            "cell": {
+              "chart": "figure8",
+              "site": 1,
+              "occupancy": "empty",
+              "occupancySource": "figure8 empty major palace",
+              "payload": "partial",
+              "rows": [
+                {
+                  "chart": "figure8",
+                  "layer": "P",
+                  "period": "fixed",
+                  "name": "文昌",
+                  "site": 1,
+                  "value": "T",
+                  "source": "figure8 text/diagram scoped observation"
+                },
+                {
+                  "chart": "figure8",
+                  "layer": "P",
+                  "period": "fixed",
+                  "name": "文曲",
+                  "site": 1,
+                  "value": "T",
+                  "source": "figure8 text/diagram scoped observation"
+                }
+              ]
+            }
+          },
+          "hit": false,
+          "accepted": true,
+          "answer": {
+            "state": "U",
+            "occupancy": "empty",
+            "origin": null,
+            "witness": [],
+            "unique": 0,
+            "emptySource": "figure8 empty major palace",
+            "wholeGroup": "U",
+            "event": "U",
+            "permission": "U"
+          },
+          "paid": 1
+        }
+      ],
+      "answer": {
+        "state": "U",
+        "occupancy": "empty",
+        "origin": null,
+        "witness": [],
+        "unique": 0,
+        "emptySource": "figure8 empty major palace",
+        "wholeGroup": "U",
+        "event": "U",
+        "permission": "U"
+      },
+      "stop": "missing_donor_receipt"
+    },
+    "expected": {
+      "state": "T",
+      "occupancy": "empty",
+      "origin": 7,
+      "witness": [
+        {
+          "name": "天同",
+          "physical": 7,
+          "view": 1,
+          "borrowed": true,
+          "sources": [
+            "figure8 text/diagram scoped observation"
+          ]
+        },
+        {
+          "name": "巨门",
+          "physical": 7,
+          "view": 1,
+          "borrowed": true,
+          "sources": [
+            "figure8 text/diagram scoped observation"
+          ]
+        }
+      ],
+      "unique": 2,
+      "emptySource": "figure8 empty major palace",
+      "wholeGroup": "U",
+      "event": "U",
+      "permission": "U"
+    }
+  },
+  "firstFault": {
+    "question": {
+      "center": 9,
+      "view": 3,
+      "names": [
+        "太阳",
+        "天梁"
+      ],
+      "layer": "Y",
+      "period": "Y1981"
+    },
+    "receipt": {
+      "chart": "figure8",
+      "layer": "P",
+      "period": "fixed",
+      "appliesLayer": "Y",
+      "appliesPeriod": "Y1981",
+      "revision": "E167_fixture_frozen",
+      "site": 3,
+      "source": "E171 synthetic partial physical reader",
+      "cell": {
+        "chart": "figure8",
+        "site": 3,
+        "occupancy": "empty",
+        "occupancySource": "figure8 empty major palace",
+        "payload": "partial",
+        "rows": [
+          {
+            "chart": "figure8",
+            "layer": "P",
+            "period": "fixed",
+            "name": "太阳",
+            "site": 3,
+            "value": "T",
+            "source": "synthetic contradictory occupancy"
+          }
+        ]
+      }
+    },
+    "before": {
+      "state": "C",
+      "occupancy": "conflict",
+      "origin": null,
+      "witness": [
+        {
+          "name": "太阳",
+          "physical": 3,
+          "view": 3,
+          "borrowed": false,
+          "sources": [
+            "synthetic contradictory occupancy"
+          ]
+        }
+      ],
+      "unique": 1,
+      "emptySource": null,
+      "wholeGroup": "U",
+      "event": "U",
+      "permission": "U"
+    },
+    "after": {
+      "state": "C",
+      "occupancy": "conflict",
+      "origin": null,
+      "witness": [],
+      "unique": 0,
+      "emptySource": null,
+      "wholeGroup": "U",
+      "event": "U",
+      "permission": "U"
+    },
+    "expected": {
+      "state": "C",
+      "occupancy": "conflict",
+      "origin": null,
+      "witness": [],
+      "unique": 0,
+      "emptySource": null,
+      "wholeGroup": "U",
+      "event": "U",
+      "permission": "U"
+    }
+  }
+}

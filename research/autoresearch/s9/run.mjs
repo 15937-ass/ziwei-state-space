@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--late-receipts-e170')) {
+if(process.argv.includes('--borrow-query-e171')) {
+ await import('./run_e171.mjs');
+} else if(process.argv.includes('--late-receipts-e170')) {
  await import('./run_e170.mjs');
 } else if(process.argv.includes('--complete-transfer-e169')) {
  await import('./run_e169.mjs');
