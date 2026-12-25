@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--stop-goal-e159')) {
+if(process.argv.includes('--induction-e160')) {
+ await import('./run_e160.mjs');
+} else if(process.argv.includes('--stop-goal-e159')) {
  await import('./run_e159.mjs');
 } else if(process.argv.includes('--conflict-e158')) {
  await import('./run_e158.mjs');
