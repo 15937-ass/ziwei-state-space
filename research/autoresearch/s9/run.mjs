@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--natal-ke-e161')) {
+if(process.argv.includes('--question-switch-e162')) {
+ await import('./run_e162.mjs');
+} else if(process.argv.includes('--natal-ke-e161')) {
  await import('./run_e161.mjs');
 } else if(process.argv.includes('--induction-e160')) {
  await import('./run_e160.mjs');

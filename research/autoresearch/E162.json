@@ -1,0 +1,826 @@
+{
+ "experiment": "E162",
+ "input": "a46dcb9d76f109d132f93f9c79cdfb946a7ead3d",
+ "sourceGroups": 1,
+ "program": "def5300340c470b21fdcaecee14a895a8acdae25",
+ "sourceReceipts": {
+  "upper": {
+   "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+   "printed": "177–178,220–221,227",
+   "pdfPages": [
+    89,
+    90,
+    111,
+    114
+   ]
+  },
+  "intro": {
+   "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+   "printed": "39–40,77–78 (brightness only),108–109",
+   "pdfPages": [
+    20,
+    39,
+    54,
+    55
+   ]
+  }
+ },
+ "files": {
+  "E162_legal_mao.json": "247af76c43dc92b935a44e29bf31bde4bb54efb5",
+  "E162_legal_you.json": "70b4470ee7b58370fe12d415b53e87859737147c",
+  "E162_recheck.json": "ccb99bb2eb84cbbaee7f2c866c4caa5188ba8cdc",
+  "E162_first_next.json": "9d8e2ecce7ac79094416836bcf196c256db1bfa8",
+  "E162_first.json": "3aedcd739a4f6b017c845947929caa4231fced26",
+  "E162_archive_fault.json": "954aaafe4ca0278220e9292d2fa8ceca319ac26d"
+ },
+ "environment": "Actual V8 Function ESM adapter with E158 dependency snapshot and pinned E161 module; native Node CLI and full CI not executed",
+ "summary": {
+  "runs": 648,
+  "queries": 1944,
+  "checks": 1354,
+  "passed": 1354,
+  "controls": 58,
+  "byLayer": {
+   "D": 120,
+   "Y": 528
+  },
+  "jiaGeng": 360,
+  "jiaGengMao": 180,
+  "jiaGengCurrentSees": 0,
+  "jiaGengSheepAtSun": 180,
+  "maoJiaSheepAtSun": 96,
+  "claims": {
+   "R177_BASE": 324,
+   "I109_COMP": 48,
+   "I109_EXAM": 48
+  },
+  "conditional": {
+   "R177_SUN": 96,
+   "C221_CURRENT": 96,
+   "R177_TONG": 84
+  },
+  "metrics": {
+   "direct": {
+    "differences": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "typed": {
+    "differences": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "blanket": {
+    "differences": 420,
+    "missing": 420,
+    "extra": 0
+   },
+   "visibleBlanket": {
+    "differences": 146,
+    "missing": 146,
+    "extra": 0
+   },
+   "netZero": {
+    "differences": 420,
+    "missing": 420,
+    "extra": 0
+   }
+  },
+  "countTopics": {
+   "reputation": {
+    "strict": 324,
+    "conditional": 180,
+    "visibleBlanketMiss": 70
+   },
+   "competition": {
+    "strict": 48,
+    "conditional": 96,
+    "visibleBlanketMiss": 38
+   },
+   "exam": {
+    "strict": 48,
+    "conditional": 0,
+    "visibleBlanketMiss": 38
+   }
+  },
+  "epoch": {
+   "annualJiaGeng": 12,
+   "annualJiaGengOdd": 0,
+   "decadeJiaGeng": 24,
+   "decadeJiaGengOdd": 0,
+   "annualWuOdd": 0,
+   "decadeWuOdd": 0
+  },
+  "dayNight": {
+   "night": 54,
+   "U": 540,
+   "day": 54
+  },
+  "unit": 10,
+  "unitPassed": 10,
+  "first": 2,
+  "firstPassed": 2,
+  "consumerAttacks": 8,
+  "consumerRejected": 8
+ },
+ "witnesses": {
+  "jia": {
+   "z": 6,
+   "h": 1,
+   "layer": "Y",
+   "root": 0,
+   "cycle": 0,
+   "stem": "甲",
+   "answers": [
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "T",
+      "tongJi": "F",
+      "natalSunJi": "F",
+      "sheepAtSun": "T",
+      "natalSheepAtSun": "F",
+      "sunSeen": "F",
+      "tongSeen": "F",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "F"
+     },
+     "claims": [
+      {
+       "id": "R177_BASE",
+       "topic": "reputation",
+       "state": "T",
+       "source": "上177",
+       "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+       "evidence": [
+        "originKe",
+        "temple"
+       ],
+       "event": "U",
+       "scopeReceipt": {
+        "chart": "A",
+        "sourcePeriod": "N1",
+        "originalPeriod": "N1",
+        "appliesLayer": "N",
+        "appliesPeriod": "N1",
+        "role": "life",
+        "sourceAuthority": "bounded source clause"
+       }
+      }
+     ],
+     "conditional": [
+      {
+       "id": "R177_SUN",
+       "topic": "reputation",
+       "state": "U",
+       "source": "上177",
+       "meaning": "声誉可能招是非口舌；不是全撤声誉",
+       "evidence": [
+        "originKe",
+        "temple",
+        "sunJi",
+        "sunInOriginal"
+       ],
+       "event": "U",
+       "condition": "original locus / cross-period reading requires source scope authority",
+       "scopeReceipt": {
+        "chart": "A",
+        "sourcePeriod": "Y1",
+        "originalPeriod": "N1",
+        "appliesLayer": "Y",
+        "appliesPeriod": "Y1",
+        "role": "life",
+        "sourceAuthority": "unresolved"
+       }
+      }
+     ],
+     "policies": {
+      "direct": [
+       "R177_BASE"
+      ],
+      "typed": [
+       "R177_BASE"
+      ],
+      "blanket": [],
+      "visibleBlanket": [
+       "R177_BASE"
+      ],
+      "netZero": []
+     },
+     "next": [
+      "核上177的见与适用宫期"
+     ]
+    },
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "T",
+      "tongJi": "F",
+      "natalSunJi": "F",
+      "sheepAtSun": "T",
+      "natalSheepAtSun": "F",
+      "sunSeen": "F",
+      "tongSeen": "F",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "F"
+     },
+     "claims": [],
+     "conditional": [
+      {
+       "id": "C221_CURRENT",
+       "topic": "competition",
+       "state": "U",
+       "source": "上221",
+       "meaning": "运年见变景的竞争倾向；不保证胜利",
+       "evidence": [
+        "maoYangLiang",
+        "sunJi",
+        "sheepAtSun",
+        "sunInOriginal"
+       ],
+       "event": "U",
+       "condition": "original locus / cross-period reading requires source scope authority",
+       "scopeReceipt": {
+        "chart": "A",
+        "sourcePeriod": "Y1",
+        "originalPeriod": null,
+        "appliesLayer": "Y",
+        "appliesPeriod": "Y1",
+        "role": "life",
+        "sourceAuthority": "unresolved"
+       }
+      }
+     ],
+     "policies": {
+      "direct": [],
+      "typed": [],
+      "blanket": [],
+      "visibleBlanket": [],
+      "netZero": []
+     },
+     "next": [
+      "核上221的见与适用宫期"
+     ]
+    },
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "T",
+      "tongJi": "F",
+      "natalSunJi": "F",
+      "sheepAtSun": "T",
+      "natalSheepAtSun": "F",
+      "sunSeen": "F",
+      "tongSeen": "F",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "F"
+     },
+     "claims": [],
+     "conditional": [],
+     "policies": {
+      "direct": [],
+      "typed": [],
+      "blanket": [],
+      "visibleBlanket": [],
+      "netZero": []
+     },
+     "next": []
+    }
+   ]
+  },
+  "geng": {
+   "z": 6,
+   "h": 1,
+   "layer": "Y",
+   "root": 6,
+   "cycle": 6,
+   "stem": "庚",
+   "answers": [
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "F",
+      "tongJi": "T",
+      "natalSunJi": "F",
+      "sheepAtSun": "F",
+      "natalSheepAtSun": "F",
+      "sunSeen": "F",
+      "tongSeen": "F",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "F"
+     },
+     "claims": [
+      {
+       "id": "R177_BASE",
+       "topic": "reputation",
+       "state": "T",
+       "source": "上177",
+       "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+       "evidence": [
+        "originKe",
+        "temple"
+       ],
+       "event": "U",
+       "scopeReceipt": {
+        "chart": "A",
+        "sourcePeriod": "N1",
+        "originalPeriod": "N1",
+        "appliesLayer": "N",
+        "appliesPeriod": "N1",
+        "role": "life",
+        "sourceAuthority": "bounded source clause"
+       }
+      }
+     ],
+     "conditional": [
+      {
+       "id": "R177_TONG",
+       "topic": "reputation",
+       "state": "U",
+       "source": "上177",
+       "meaning": "因声誉烦心、少享受；不改为必失名",
+       "evidence": [
+        "originKe",
+        "temple",
+        "tongJi",
+        "tongInOriginal"
+       ],
+       "event": "U",
+       "condition": "original locus / cross-period reading requires source scope authority",
+       "scopeReceipt": {
+        "chart": "A",
+        "sourcePeriod": "Y1",
+        "originalPeriod": "N1",
+        "appliesLayer": "Y",
+        "appliesPeriod": "Y1",
+        "role": "life",
+        "sourceAuthority": "unresolved"
+       }
+      }
+     ],
+     "policies": {
+      "direct": [
+       "R177_BASE"
+      ],
+      "typed": [
+       "R177_BASE"
+      ],
+      "blanket": [],
+      "visibleBlanket": [
+       "R177_BASE"
+      ],
+      "netZero": []
+     },
+     "next": [
+      "核上177的见与适用宫期"
+     ]
+    },
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "F",
+      "tongJi": "T",
+      "natalSunJi": "F",
+      "sheepAtSun": "F",
+      "natalSheepAtSun": "F",
+      "sunSeen": "F",
+      "tongSeen": "F",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "F"
+     },
+     "claims": [],
+     "conditional": [],
+     "policies": {
+      "direct": [],
+      "typed": [],
+      "blanket": [],
+      "visibleBlanket": [],
+      "netZero": []
+     },
+     "next": []
+    },
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "F",
+      "tongJi": "T",
+      "natalSunJi": "F",
+      "sheepAtSun": "F",
+      "natalSheepAtSun": "F",
+      "sunSeen": "F",
+      "tongSeen": "F",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "F"
+     },
+     "claims": [],
+     "conditional": [],
+     "policies": {
+      "direct": [],
+      "typed": [],
+      "blanket": [],
+      "visibleBlanket": [],
+      "netZero": []
+     },
+     "next": []
+    }
+   ]
+  },
+  "independentIntro": {
+   "z": 6,
+   "h": 1,
+   "layer": "D",
+   "root": 3,
+   "cycle": null,
+   "stem": "乙",
+   "answers": [
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "F",
+      "tongJi": "F",
+      "natalSunJi": "F",
+      "sheepAtSun": "F",
+      "natalSheepAtSun": "F",
+      "sunSeen": "T",
+      "tongSeen": "T",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "T"
+     },
+     "claims": [
+      {
+       "id": "R177_BASE",
+       "topic": "reputation",
+       "state": "T",
+       "source": "上177",
+       "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+       "evidence": [
+        "originKe",
+        "temple"
+       ],
+       "event": "U",
+       "scopeReceipt": {
+        "chart": "A",
+        "sourcePeriod": "N1",
+        "originalPeriod": "N1",
+        "appliesLayer": "N",
+        "appliesPeriod": "N1",
+        "role": "life",
+        "sourceAuthority": "bounded source clause"
+       }
+      }
+     ],
+     "conditional": [],
+     "policies": {
+      "direct": [
+       "R177_BASE"
+      ],
+      "typed": [
+       "R177_BASE"
+      ],
+      "blanket": [],
+      "visibleBlanket": [],
+      "netZero": []
+     },
+     "next": []
+    },
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "F",
+      "tongJi": "F",
+      "natalSunJi": "F",
+      "sheepAtSun": "F",
+      "natalSheepAtSun": "F",
+      "sunSeen": "T",
+      "tongSeen": "T",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "T"
+     },
+     "claims": [
+      {
+       "id": "I109_COMP",
+       "topic": "competition",
+       "state": "T",
+       "source": "初109",
+       "meaning": "同一条文的竞争理由；不由声誉段推出",
+       "evidence": [
+        "intro"
+       ],
+       "event": "U",
+       "scopeReceipt": {
+        "chart": "A",
+        "sourcePeriod": "fixed",
+        "originalPeriod": null,
+        "appliesLayer": "D",
+        "appliesPeriod": "D1",
+        "role": "life",
+        "sourceAuthority": "bounded source clause"
+       }
+      }
+     ],
+     "conditional": [],
+     "policies": {
+      "direct": [
+       "I109_COMP"
+      ],
+      "typed": [
+       "I109_COMP"
+      ],
+      "blanket": [],
+      "visibleBlanket": [],
+      "netZero": []
+     },
+     "next": []
+    },
+    {
+     "facts": {
+      "originKe": "T",
+      "temple": "T",
+      "maoYangLiang": "T",
+      "sunJi": "F",
+      "tongJi": "F",
+      "natalSunJi": "F",
+      "sheepAtSun": "F",
+      "natalSheepAtSun": "F",
+      "sunSeen": "T",
+      "tongSeen": "T",
+      "sunInOriginal": "T",
+      "tongInOriginal": "T",
+      "intro": "T"
+     },
+     "claims": [
+      {
+       "id": "I109_EXAM",
+       "topic": "exam",
+       "state": "T",
+       "source": "初109",
+       "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+       "evidence": [
+        "intro"
+       ],
+       "event": "U",
+       "scopeReceipt": {
+        "chart": "A",
+        "sourcePeriod": "fixed",
+        "originalPeriod": null,
+        "appliesLayer": "D",
+        "appliesPeriod": "D1",
+        "role": "life",
+        "sourceAuthority": "bounded source clause"
+       }
+      }
+     ],
+     "conditional": [],
+     "policies": {
+      "direct": [
+       "I109_EXAM"
+      ],
+      "typed": [
+       "I109_EXAM"
+      ],
+      "blanket": [],
+      "visibleBlanket": [],
+      "netZero": []
+     },
+     "next": []
+    }
+   ]
+  },
+  "originalJia": [
+   {
+    "z": 6,
+    "context": [
+     {
+      "id": "V178_NATAL",
+      "topic": "context",
+      "state": "T",
+      "source": "上178",
+      "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+      "evidence": [
+       "maoYangLiang",
+       "natalSunJi"
+      ],
+      "event": "U",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "N1",
+       "originalPeriod": null,
+       "appliesLayer": "N",
+       "appliesPeriod": "N1",
+       "role": "life",
+       "sourceAuthority": "bounded source clause"
+      }
+     },
+     {
+      "id": "V221_NATAL",
+      "topic": "context",
+      "state": "T",
+      "source": "上221",
+      "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+      "evidence": [
+       "maoYangLiang",
+       "natalSunJi",
+       "natalSheepAtSun"
+      ],
+      "event": "U",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "N1",
+       "originalPeriod": null,
+       "appliesLayer": "N",
+       "appliesPeriod": "N1",
+       "role": "life",
+       "sourceAuthority": "bounded source clause"
+      }
+     },
+     {
+      "id": "T227_CONTEXT",
+      "topic": "context",
+      "state": "F",
+      "source": "上227",
+      "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+      "evidence": [
+       "tongJi",
+       "tongSeen"
+      ],
+      "event": "U",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "Y1",
+       "originalPeriod": null,
+       "appliesLayer": "Y",
+       "appliesPeriod": "Y1",
+       "role": "life",
+       "sourceAuthority": "unresolved"
+      }
+     }
+    ],
+    "competition": [
+     {
+      "id": "C221_ORIGINAL_SEEN",
+      "topic": "competition",
+      "state": "U",
+      "source": "上221",
+      "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+      "evidence": [
+       "maoYangLiang",
+       "natalSunJi",
+       "natalSheepAtSun",
+       "sunSeen"
+      ],
+      "event": "U",
+      "condition": "original locus / cross-period reading requires source scope authority",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "N1",
+       "originalPeriod": "N1",
+       "appliesLayer": "Y",
+       "appliesPeriod": "Y1",
+       "role": "life",
+       "sourceAuthority": "unresolved"
+      }
+     }
+    ],
+    "exam": [
+     {
+      "id": "I109_EXAM",
+      "topic": "exam",
+      "state": "T",
+      "source": "初109",
+      "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+      "evidence": [
+       "intro"
+      ],
+      "event": "U",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "fixed",
+       "originalPeriod": null,
+       "appliesLayer": "Y",
+       "appliesPeriod": "Y1",
+       "role": "life",
+       "sourceAuthority": "bounded source clause"
+      }
+     }
+    ]
+   },
+   {
+    "z": 0,
+    "context": [
+     {
+      "id": "V178_NATAL",
+      "topic": "context",
+      "state": "F",
+      "source": "上178",
+      "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+      "evidence": [
+       "maoYangLiang",
+       "natalSunJi"
+      ],
+      "event": "U",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "N1",
+       "originalPeriod": null,
+       "appliesLayer": "N",
+       "appliesPeriod": "N1",
+       "role": "life",
+       "sourceAuthority": "unresolved"
+      }
+     },
+     {
+      "id": "V221_NATAL",
+      "topic": "context",
+      "state": "F",
+      "source": "上221",
+      "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+      "evidence": [
+       "maoYangLiang",
+       "natalSunJi",
+       "natalSheepAtSun"
+      ],
+      "event": "U",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "N1",
+       "originalPeriod": null,
+       "appliesLayer": "N",
+       "appliesPeriod": "N1",
+       "role": "life",
+       "sourceAuthority": "unresolved"
+      }
+     },
+     {
+      "id": "T227_CONTEXT",
+      "topic": "context",
+      "state": "F",
+      "source": "上227",
+      "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+      "evidence": [
+       "tongJi",
+       "tongSeen"
+      ],
+      "event": "U",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "Y1",
+       "originalPeriod": null,
+       "appliesLayer": "Y",
+       "appliesPeriod": "Y1",
+       "role": "life",
+       "sourceAuthority": "unresolved"
+      }
+     }
+    ],
+    "competition": [],
+    "exam": [
+     {
+      "id": "I109_EXAM",
+      "topic": "exam",
+      "state": "T",
+      "source": "初109",
+      "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+      "evidence": [
+       "intro"
+      ],
+      "event": "U",
+      "scopeReceipt": {
+       "chart": "A",
+       "sourcePeriod": "fixed",
+       "originalPeriod": null,
+       "appliesLayer": "Y",
+       "appliesPeriod": "Y1",
+       "role": "life",
+       "sourceAuthority": "bounded source clause"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "decision": "Retain direct source-specific lookup; typed effect no incremental benefit. Current life/trine/opposition view of odd physical Sun/Tong at Jia/Geng epochs impossible; preserve conditional original-locus reading, separate original Jia fragment and independent Intro109. Advance integration only."
+}
