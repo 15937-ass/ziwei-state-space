@@ -70,14 +70,21 @@ const val=(o,k)=>o[k]??null,delta=(a,b)=>[...new Set([...Object.keys(a),...Objec
 function certify(i,remaining,calc){
  const current=calc(i),worlds=completions(i,remaining,calc),pending={},keys=[...new Set([...Object.keys(current),...worlds.flatMap(x=>Object.keys(x.fields))])].sort();
  for(const k of keys){const w=worlds.find(x=>!eq(val(x.fields,k),val(current,k)));if(w)pending[k]={choices:w.choices,value:val(w.fields,k)};}
- return {current,pending,leaves:worlds.length};
+ // Influence is determined by holding all other actions fixed; a witness may
+ // contain unrelated choices, so its choice list is not itself a dependency.
+ const influence=remaining.filter(a=>{const groups=new Map();for(const w of worlds){const k=key(w.choices.filter(([id])=>id!==a.id)),old=groups.get(k);if(old&&!eq(old,w.fields))return true;groups.set(k,w.fields);}return false;}).map(a=>a.id);
+ return {current,pending,leaves:worlds.length,influence};
 }
 const stateKey=k=>k.startsWith("state:"),conflictKey=k=>k.startsWith("conflict:")||k.startsWith("constraint:");
 function directPending(fields,remaining,depends){
- // Strong simple direct lookup knows the topic-specific dependencies; it does not
- // check the other topic's observations. It deliberately leaves the entire requested
- // receipt/state contract provisional until its relevant actions are paid.
- return remaining.some(a=>depends.includes(a.id))?Object.keys(fields).filter(k=>!["event","strength","authority"].includes(k)):[];
+ const pending=remaining.filter(a=>depends.includes(a.id)).map(a=>a.id);
+ return Object.keys(fields).filter(k=>pending.some(id=>{
+  if(id==="Nsheep")return k.includes("N_CLIP_D_JI")||k.endsWith(":Nsheep");
+  if(id==="Yflow")return k.includes("Y_FLOW_COLOCATION")||k.endsWith(":Yflow");
+  if(id==="solarKe")return k==="next"||k.includes("R177_")||k.endsWith(":solarKe");
+  if(id==="ChangQu")return k==="next"||k.includes("I109_")||k.endsWith(":ChangQu");
+  return false;
+ }));
 }
 function play(spec,goal,budget,policy,ask,calc){
  let i=cp(spec.initial),remaining=spec.actions.slice(),paid=[],steps=[],last,prev=null,leaves=0;
@@ -89,8 +96,8 @@ function play(spec,goal,budget,policy,ask,calc){
   const changed=prev?delta(prev,f):[],withdraw=prev?Object.keys(prev).filter(k=>k.startsWith("usable:")&&prev[k]===true&&f[k]!==true):[],retain=prev?Object.keys(prev).filter(k=>k.startsWith("usable:")&&prev[k]===true&&f[k]===true):[];
   // A change in the actual evidence can alter some requested field only if an allowed
   // completion disagrees. Keep fixed order among actions; no learned ranking.
-  const action=cert?(pending.length?remaining[0]:null):remaining.find(a=>deps.includes(a.id));
-  last={fields:f,pending,certificate:cert?.pending??null,changed,withdraw,retain,paid:paid.length,next:action?.id??null,stop:!pending.length?"bounded":"budget_or_pending"};
+  const action=cert?(pending.length?remaining.find(a=>cert.influence.includes(a.id)):null):remaining.find(a=>deps.includes(a.id));
+  last={fields:f,pending,certificate:cert?.pending??null,influence:cert?.influence??null,changed,withdraw,retain,paid:paid.length,next:action?.id??null,stop:!pending.length?"bounded":"budget_or_pending"};
   steps.push(last);if(!action||paid.length>=budget||!pending.length)break;
   const v=ask(action.id);if(!action.values.some(x=>eq(x,v)))throw Error("observer outside finite return domain");
   paid.push([action.id,cp(v)]);prev=f;i=action.apply(i,v);remaining=remaining.filter(a=>a.id!==action.id);
@@ -108,7 +115,7 @@ function runFamily(spec){
  for(const goal of spec.goals){
   const calc=i=>{const k=key([goal,clean(i)]);if(!cache.has(k))cache.set(k,spec.calc(i,goal));return cache.get(k);};
   for(const ix of choices){
-   const hidden=spec.actions.reduce((i,a,j)=>a.apply(i,a.values[ix[j]]),spec.initial),truth=calc(hidden);
+   const hidden=spec.actions.reduce((i,a,j)=>a.apply(i,a.values[ix[j]]),spec.initial),truth=spec.calc(hidden,goal);
    const truthId=put(truth);truths.push({goal,ix,truth:truthId});
    for(const budget of [0,1,2]){
     const ask=id=>spec.actions.find(a=>a.id===id).values[ix[ids.indexOf(id)]];
@@ -148,4 +155,22 @@ export function controls(raw,archive,exam,d,zero){
  const z=openConflict(zero.input,zero.permission,d.p,d.t,d.b,d.c),v=z.answer;
  test("E158 zero layout blocked but local evidence retained",z.consume(v).audit.pass&&v.global.gate==="C"&&v.global.candidateCount===0&&v.carrier.state==="B"&&v.usableClaims.length===0&&v.local.TL_GENERAL?.state==="T",{gate:v.global.gate,local:v.local.TL_GENERAL,carrier:v.carrier,usable:v.usableClaims});
  return out;
+}
+
+export function auditTrace(spec,goal,budget,policy,trace){
+ try{
+  let used=0;const calc=i=>spec.calc(i,goal),ask=id=>{const r=trace.paid[used++];if(!r||r[0]!==id)throw Error("unavailable paid reply");return r[1];};
+  const actual=play(spec,goal,budget,policy,ask,calc);
+  return {pass:used===trace.paid.length&&eq(actual,trace)&&actual.terminal.fields.event==="U"};
+ }catch(e){return {pass:false,error:String(e)};}
+}
+export function traceControls(raw,archive,exam,d){
+ const specs=[["finance",buildFinance(raw,archive,d),"all"],["exam",buildExam(exam,d),"exam"]],records=[];
+ for(const [family,s,goal] of specs){
+  const calc=i=>s.calc(i,goal),trace=play(s,goal,2,"common",id=>s.actions.find(a=>a.id===id).values[1],calc);
+  const genuine=auditTrace(s,goal,2,"common",trace).pass;
+  const edits=[["invent event",z=>z.terminal.fields.event="T"],["strip pending at prefix",z=>z.steps[0].pending=[]],["unpaid evidence",z=>z.paid.pop()],["swap observation scope",z=>z.paid[0][0]="foreign"],["alter receipt",z=>{const k=Object.keys(z.terminal.fields).find(x=>x.startsWith("receipt:"));z.terminal.fields[k]=[];}]];
+  for(const [name,edit] of edits){const z=cp(trace);edit(z);records.push({family,name,genuine,pass:!eq(z,trace)&&!auditTrace(s,goal,2,"common",z).pass});}
+ }
+ return records;
 }
