@@ -7,7 +7,7 @@ export const actions=[
  ["Ystem","Y",null,null],["Yji","Y","文曲化忌",9],["Yflow","Y","流昌",9]
 ].map(([id,layer,name,site])=>({id,layer,name,site}));
 const by=Object.fromEntries(actions.map(a=>[a.id,a])), fixed=actions.map(a=>a.id),order={table:["Nstem","Dstem","Ystem","Dji","Yji","Yflow","Nsheep","Ntuo","Nke","Dke"],observed:["Dji","Yji","Yflow","Nke","Nsheep","Ntuo","Dke","Nstem","Dstem","Ystem"]};
-const dep={N_CHANG_KE:["Nstem","Nke"],D_CHANG_JI:["Dstem","Dji","Dke"],D_QU_KE:["Dstem","Dji","Dke"],SAME_CHANG_CROSS_PERIOD:["Nstem","Nke","Dstem","Dji","Dke"],D_OPPOSITE:["Dstem","Dji","Dke"],N_CLIP_D_JI:["Nstem","Nsheep","Ntuo","Dstem","Dji","Dke"],Y_QU_JI:["Ystem","Yji"],Y_FLOW_COLOCATION:["Ystem","Yji","Yflow"]};
+const dep={N_CHANG_KE:["Nstem","Nke"],D_CHANG_JI:["Dstem","Dji"],D_QU_KE:["Dstem","Dke"],SAME_CHANG_CROSS_PERIOD:["Nstem","Nke","Dstem","Dji"],D_OPPOSITE:["Dstem","Dji"],N_CLIP_D_JI:["Nstem","Nsheep","Ntuo","Dstem","Dji"],Y_QU_JI:["Ystem","Yji"],Y_FLOW_COLOCATION:["Ystem","Yji","Yflow"]};
 const conj=(...x)=>x.includes("C")?"C":x.includes("F")?"F":x.includes("U")?"U":"T";
 const state=a=>Object.fromEntries(facts.map(k=>[k,a.facts[k].state]));
 const avail=i=>actions.filter(a=>i.anchors[a.layer]&&!(i.phase==="N"&&["Nsheep","Ntuo"].includes(a.id)));
@@ -35,7 +35,7 @@ function mark(i,l,n,k){
  const j=idx(i,l),map=["廉破武阳","机梁紫阴","同机昌廉","阴同机巨","贪阴阳机","武贪梁曲","阳武府同","巨阳曲昌","梁紫府武","破巨阴贪"],wanted=j<0?null:map[j]["禄权科忌".indexOf(k)],letter=n==="文昌"?"昌":"曲";
  if(wanted!==letter&&!own.length)return wanted===null?"U":"F";
  // Independent scoped finite predicate: no call to the E153 compatibility solver or its verifier.
- const short={"文昌":"昌","文曲":"曲"},allowed=[...S].map((s,j)=>({s,j})).filter(({s,j})=>(!a.stem||a.stem===s)&&rows.filter(r=>r.value==="T").every(r=>map[j]["禄权科忌".indexOf(r.kind)]===short[r.carrier]));
+ const short={"文昌":"昌","文曲":"曲"},allowed=[...S].map((s,j)=>({s,j})).filter(({s,j})=>(!a.stem||a.stem===s)&&rows.filter(r=>r.value==="T"&&r.kind===k).every(r=>map[j]["禄权科忌".indexOf(r.kind)]===short[r.carrier]));
  const table=!allowed.length?"C":allowed.every(({j})=>map[j]["禄权科忌".indexOf(k)]===letter)?"T":allowed.every(({j})=>map[j]["禄权科忌".indexOf(k)]!==letter)?"F":"U";
  const pos=own.filter(r=>r.value==="T"),neg=own.filter(r=>r.value==="F");
  const localConflict=pos.some(r=>r.site!==site)||pos.some(r=>neg.some(x=>x.site===r.site))||table==="T"&&neg.some(r=>r.site===site);
