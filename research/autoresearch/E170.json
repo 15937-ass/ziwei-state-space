@@ -1,0 +1,106 @@
+{
+  "experiment": "E170",
+  "input": "c4df5bdb7f52221dbfdb9a17e0434c3891fd6fab",
+  "summary": {
+    "sourceGroups": 1,
+    "sourceYearAnchors": 2,
+    "scenarios": 10,
+    "sequences": 318,
+    "prefixes": 1386,
+    "match": 1386,
+    "terminalStable": 318,
+    "baselineMatch": 1066,
+    "baselineTerm": 188,
+    "arrivalTerm": 236,
+    "oldIsolation": 262,
+    "dupIsolation": 159,
+    "checks": 6604,
+    "passed": 6604,
+    "positionCalls": 13,
+    "tracePool": 138
+  },
+  "stats": [
+    {
+      "id": "clean+duplicate",
+      "sequences": 6,
+      "baselineTerminal": 6,
+      "arrivalTerminal": 4
+    },
+    {
+      "id": "old-late-correction",
+      "sequences": 24,
+      "baselineTerminal": 12,
+      "arrivalTerminal": 12
+    },
+    {
+      "id": "current-late-correction",
+      "sequences": 24,
+      "baselineTerminal": 8,
+      "arrivalTerminal": 18
+    },
+    {
+      "id": "same-version-conflict",
+      "sequences": 24,
+      "baselineTerminal": 0,
+      "arrivalTerminal": 18
+    },
+    {
+      "id": "untrusted-number",
+      "sequences": 24,
+      "baselineTerminal": 0,
+      "arrivalTerminal": 18
+    },
+    {
+      "id": "restore-higher-version",
+      "sequences": 120,
+      "baselineTerminal": 90,
+      "arrivalTerminal": 96
+    },
+    {
+      "id": "different-source-no-overwrite",
+      "sequences": 24,
+      "baselineTerminal": 24,
+      "arrivalTerminal": 18
+    },
+    {
+      "id": "unversioned-both",
+      "sequences": 24,
+      "baselineTerminal": 0,
+      "arrivalTerminal": 18
+    },
+    {
+      "id": "bad-chart-and-period",
+      "sequences": 24,
+      "baselineTerminal": 24,
+      "arrivalTerminal": 18
+    },
+    {
+      "id": "bad-anchor",
+      "sequences": 24,
+      "baselineTerminal": 24,
+      "arrivalTerminal": 16
+    }
+  ],
+  "source": "E167_fixture.json: figure8 original year rows; PDF109–110 text rechecked; synthetic revisions only",
+  "firstRun": {
+    "sequences": 318,
+    "prefixes": 1386,
+    "checks": 6603,
+    "passed": 6603,
+    "baselineTerm": 188,
+    "arrivalTerm": 236,
+    "scopeProjection": "initial fixture-specific root test; final uses four-palace geometry and physical rows/empty proof"
+  },
+  "files": [
+    "E170_runs.json",
+    "E170_first.json",
+    "E170_pool_01.json",
+    "E170_pool_02.json",
+    "E170_pool_03.json",
+    "E170_pool_04.json",
+    "E170_pool_05.json",
+    "E170_pool_06.json"
+  ],
+  "decision": "retain period-specific revision ledger and source-specific position consumer; never infer revision ordering from receipt arrival",
+  "environment": "actual strict V8 adapter, four fixed source modules, two identical final runs; native Node CLI/CI/Lean not executed"
+}
