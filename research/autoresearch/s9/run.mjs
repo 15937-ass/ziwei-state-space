@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--question-reuse-e168')) {
+if(process.argv.includes('--complete-transfer-e169')) {
+ await import('./run_e169.mjs');
+} else if(process.argv.includes('--question-reuse-e168')) {
  await import('./run_e168.mjs');
 } else if(process.argv.includes('--year-transition-e167')) {
  await import('./run_e167.mjs');

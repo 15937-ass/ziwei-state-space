@@ -1,0 +1,59 @@
+{
+  "experiment": "E169",
+  "input": "e4c9a5f74d8ec28fa90c1d2620633a3dd8367961",
+  "sourceGroups": 1,
+  "families": 2,
+  "counts": {
+    "A:observed": {
+      "sequences": 1,
+      "stages": 3,
+      "cold": 35,
+      "directCache": 14,
+      "common": 14,
+      "match": 3
+    },
+    "A:table": {
+      "sequences": 1,
+      "stages": 3,
+      "cold": 35,
+      "directCache": 14,
+      "common": 14,
+      "match": 3
+    },
+    "exam:observed": {
+      "sequences": 120,
+      "stages": 360,
+      "cold": 1320,
+      "directCache": 920,
+      "common": 920,
+      "match": 360
+    },
+    "exam:derived": {
+      "sequences": 120,
+      "stages": 360,
+      "cold": 1020,
+      "directCache": 720,
+      "common": 720,
+      "match": 360
+    }
+  },
+  "checks": 1130,
+  "passed": 1130,
+  "scopeKeyRegressions": 6,
+  "examPrefixGroups": 48,
+  "archiveRows": {
+    "A": 12,
+    "exam": 432
+  },
+  "files": [
+    "E169_A.json",
+    "E169_exam_observed_3.json",
+    "E169_exam_observed_9.json",
+    "E169_exam_derived_3.json",
+    "E169_exam_derived_9.json",
+    "E169_controls.json",
+    "E169_first.json"
+  ],
+  "decision": "retain simple exact-scope observation API and source-specific reasoners; no extra common inference policy beyond direct legal cache",
+  "environment": "actual V8 strict adapter, six pinned modules; unused projectAt import supplied throwing stub (never invoked); two identical final runs; native Node CLI/CI/Lean not run"
+}
