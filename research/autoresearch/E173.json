@@ -1,0 +1,98 @@
+{
+  "experiment": "E173",
+  "input": "085c0820e34f8fa95db96f52aef9ec680b4f2849",
+  "sourceGroups": 1,
+  "inputs": {
+    "s9/conflict_reference_e158.mjs": "32d50bfe8a45eccba6f3b329e0f537e5599c93b1",
+    "E047.json": "b94b27ab48dbee697d176c508e3445142670520a",
+    "E051_fixture.json": "88154189cc2348e49ffdb7bce38751695e0957d7",
+    "s9/E143_rules.json": "e866b2c4527397263d8c926922a38ca27092aea6",
+    "E166.json": "b288db42b6d674cf03ea376139000643ccecc2c5",
+    "E158_control_ziForm_observed.json": "86b3505a1ef99b85f8546e07be1b07db3115eeb9",
+    "E158_control_ziForm_derived.json": "5e355876444ae069cbe6b5ff2f360a9a966f742a",
+    "E158_control_wuForm_observed.json": "e18a3bef2ef9350ad6299d0e35e5d0185b56f59d",
+    "E158_control_wuForm_derived.json": "fe115b8f0578ac9302a96bb2e17ad8f3f32d05c9",
+    "E166_ziForm_observed.json": "9aa0ca1b88b431739e35ca9524ba74103b443971",
+    "E166_ziForm_derived.json": "3415db1a30dd44858b45c5b9f2b33ce813d8a15f",
+    "E166_wuForm_observed.json": "1a63c113915f7eeb3f60df90aa5ee184dfe2ce5a",
+    "E166_wuForm_derived.json": "538f17b0ea6ed0221fb64fbf6e0823df7b2b2aa1"
+  },
+  "parts": [
+    "E158_control_ziForm_observed.json",
+    "E158_control_ziForm_derived.json",
+    "E158_control_wuForm_observed.json",
+    "E158_control_wuForm_derived.json"
+  ],
+  "e166Parts": [
+    "E166_ziForm_observed.json",
+    "E166_ziForm_derived.json",
+    "E166_wuForm_observed.json",
+    "E166_wuForm_derived.json"
+  ],
+  "summary": {
+    "contracts": 168,
+    "checks": 4611,
+    "passed": 4611,
+    "triggered": 112,
+    "nonempty": 92,
+    "multiple": 48,
+    "zero": 20,
+    "notNeeded": 56,
+    "common": 144,
+    "possibleOnly": 56,
+    "shared": 132,
+    "different": 12,
+    "unsupported": 168,
+    "blocked": 80,
+    "oldCross": 72,
+    "proofDeletion": 534,
+    "proofRestoration": 534,
+    "rawDeletion": 534,
+    "rawRestoration": 534,
+    "classes": {
+      "multiple_different_answers": 32,
+      "not_needed": 56,
+      "unique_hypothesis": 44,
+      "no_one_unit_repair": 20,
+      "multiple_same_answer": 16
+    },
+    "paired": {
+      "reject": {
+        "n": 112,
+        "miss": 144,
+        "falseCommon": 0
+      },
+      "first": {
+        "n": 112,
+        "miss": 0,
+        "falseCommon": 8
+      },
+      "last": {
+        "n": 112,
+        "miss": 0,
+        "falseCommon": 48
+      },
+      "intersection": {
+        "n": 112,
+        "miss": 0,
+        "falseCommon": 0
+      },
+      "allChoices": {
+        "n": 140,
+        "miss": 0,
+        "falseCommon": 56
+      }
+    },
+    "internalCacheEntries": 502,
+    "controls": 84
+  },
+  "files": [
+    "E173_ziForm_observed.json",
+    "E173_ziForm_derived.json",
+    "E173_wuForm_observed.json",
+    "E173_wuForm_derived.json",
+    "E173_first.json"
+  ],
+  "decision": "retain conditional intersection with exact shared sufficient evidence; no adopted repair; queue exhausted, wait for formal lead review",
+  "environment": "actual strict V8 Function adapter; first restore assertion failed, corrected, two identical full executions and precommit replay; native Node CLI, CI, Lean not run"
+}
