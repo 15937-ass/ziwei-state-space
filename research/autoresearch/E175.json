@@ -1,0 +1,108 @@
+{
+  "experiment": "E175",
+  "input": "6467f0717c63adaea80dd956b758e8e0b7a5ff98",
+  "sourceGroups": 1,
+  "summary": {
+    "checks": 312,
+    "passed": 312,
+    "stages": 4,
+    "variants": 21,
+    "masks": 16,
+    "nextYearControls": 4,
+    "scoredFields": 77,
+    "methods": {
+      "nameOnly": {
+        "exact": 41,
+        "falsePositive": 36,
+        "miss": 0
+      },
+      "sameOnly": {
+        "exact": 47,
+        "falsePositive": 30,
+        "miss": 0
+      },
+      "scoped": {
+        "exact": 77,
+        "falsePositive": 0,
+        "miss": 0
+      }
+    },
+    "cleanMatchings": [
+      [
+        "D+D",
+        "Y+P"
+      ],
+      [
+        "D+D",
+        "Y+Y"
+      ],
+      [
+        "D+P",
+        "Y+D"
+      ],
+      [
+        "D+P",
+        "Y+Y"
+      ]
+    ],
+    "cleanGeneric": [
+      [
+        "D+D",
+        "opposite"
+      ],
+      [
+        "D+P",
+        "same"
+      ],
+      [
+        "Y+D",
+        "same"
+      ],
+      [
+        "Y+P",
+        "opposite"
+      ],
+      [
+        "Y+Y",
+        "opposite"
+      ]
+    ],
+    "uniqueTextReceipts": 4,
+    "pairingAuditCases": 7,
+    "cost": {
+      "cold": 8,
+      "shared": 4
+    }
+  },
+  "source": {
+    "initialPages": [
+      39,
+      40,
+      43,
+      44,
+      215,
+      216,
+      218,
+      219
+    ],
+    "deepPages": [
+      170,
+      171,
+      175,
+      176
+    ],
+    "figure": 8,
+    "sha256": {
+      "initial": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+      "deep": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a"
+    }
+  },
+  "environment": "actual strict V8 source execution; preliminary 247 checks then expanded 302 checks then final 312 checks; twice identical final output; native Node CLI/CI/Lean not run",
+  "files": [
+    "E175_fixture.json",
+    "E175_runs.json",
+    "E175_controls.json",
+    "E175_first.json"
+  ],
+  "decision": "retain explicit source-bound D and Y witnesses; distinguish conditional geometry alternatives and shared-fact reuse; no new learning/cache mechanism; backup two addressed in current package"
+}
