@@ -174,3 +174,17 @@ export function packGroup(records){
  const pack=r=>({...r,input:intern("input",r.input),actions:intern("actions",r.actions),dependencies:intern("dependencies",r.dependencies),domains:intern("domains",r.domains),truth:intern("state",r.truth),truthProof:intern("proof",r.truthProof),traces:r.traces.map(t=>({...t,initial:{state:intern("state",t.initial.state),proof:intern("proof",t.initial.proof),certificate:intern("certificate",t.initial.certificate)},steps:t.steps.map(s=>intern("step",{...s,before:intern("state",s.before),after:intern("state",s.after),proof:intern("proof",s.proof),certificate:intern("certificate",s.certificate)})),final:intern("state",t.final),certificate:intern("certificate",t.certificate),proof:intern("proof",t.proof)}))});
  return {schema:"E157 v1 dictionary. Each index is in same named pool, step.before/after and truth/final use state pool. No evidence rows removed.",records:records.map(pack),pools};
 }
+
+export function scopeBoundary(data){
+ const records=[];
+ for(const base of ["ziForm","wuForm"])for(const permission of ["observed","derived"]){
+  const i=cp(data.n.bases[base]),r=i.rows.find(r=>r.layer==="P"&&r.name==="太阳"&&r.value==="T"),changed=cp(i);
+  changed.rows.push({...r,value:"F",source:"scoped reply E157"});
+  const local={...cp(i),rows:i.rows.filter(r=>["天梁","天梁化科"].includes(r.name))};
+  const ad=adapter("natal",permission,data),snap=x=>{const z=ad.actual(x);return {state:z.state,gate:z.answer.gate,claims:z.answer.claims,stop:z.answer.stop,globalConclusion:z.answer.globalConclusion};};
+  const full=snap(i),conflict=snap(changed),subset=snap(local),restored=snap(i);
+  const pass=full.state.TL_GENERAL==="T"&&conflict.gate==="C"&&conflict.state.TL_GENERAL!=="T"&&subset.state.TL_GENERAL==="T"&&equal(full,restored);
+  records.push({base,permission,fullInput:i,conflictInput:changed,independentSubsetInput:local,full,conflict,subset,restored,pass,interpretation:"old E152 global layout gate rejects contradictory major star before local carrier; subset only diagnostic, NOT permission to discard conflict or assert full-chart answer"});
+ }
+ return {total:records.length,reproduced:records.filter(r=>r.pass).length,records};
+}
