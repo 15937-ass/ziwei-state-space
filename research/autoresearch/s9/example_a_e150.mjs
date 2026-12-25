@@ -94,7 +94,7 @@ export function openExampleA(raw,phase,permission,layouts,table,carrierTable,{re
   const {raw,phase,permission,layouts,table,carrierTable,receipt,visible,release}=authority,p=projectAt(raw,phase,permission,layouts,{visible,release}),s=solvePrefix(p.input,table,carrierTable);
   if(!s.audit.pass)return {audit:s.audit,answer:null};
   const a=s.answer,quotes=authorCitations(p,a,receipt);
-  return {audit:{pass:true,errors:[]},answer:{...a,quotes,observedSourceMap:p.citations,derived:p.derived,layout:p.layout,visibleInput:p.input}};
+  return {audit:{pass:true,errors:[]},answer:{...a,quotes,observedSourceMap:Object.fromEntries(Object.entries(p.citations).map(([k,v])=>[k,{path:v.path}])),derived:p.derived,layout:p.layout,visibleInput:p.input}};
  }
  const initial=calculate(),answer=initial.answer===null?null:cp(initial.answer);
  const consume=candidate=>{try{const expected=calculate(),a=cp(candidate),pass=expected.audit.pass&&a!==null&&equal(a,expected.answer);return {audit:{pass,errors:pass?[]:["prefix facts/proof/citation mismatch"]},answer:pass?frozen(a):null};}catch(e){return {audit:{pass:false,errors:[String(e)]},answer:null};}};
