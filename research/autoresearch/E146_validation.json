@@ -1,0 +1,78 @@
+{
+  "experiment": "E146",
+  "input_commit": "3fbe325e1a242ebe9199d78d6bea8a39939f5bf3",
+  "criteria_blob": "e1ae05ae55f530fe50d02ce9c9254aa8fe7005a5",
+  "sources": {
+    "upper": {
+      "sha": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+      "pdf": [
+        105,
+        107,
+        108
+      ],
+      "printed": [
+        208,
+        209,
+        212,
+        213,
+        214,
+        215
+      ]
+    },
+    "intro": {
+      "sha": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+      "pdf": [
+        20
+      ],
+      "printed": [
+        39,
+        40
+      ]
+    },
+    "method": "local pdftoppm rendered and visual reading; SHA256 verified"
+  },
+  "initial": {
+    "code": "ab67f7b6f1c91d61be2607a927fb5a2cf2b133f7",
+    "path": "s9/E146_first_fault.mjs",
+    "checks": 783,
+    "passed": 751,
+    "failed": 32,
+    "first": "己:3:0:0:reveal",
+    "firstReason": "FORM_WITNESS:insufficient evidence",
+    "directFailures": 24,
+    "revealFailures": 8,
+    "cause": "outer wrapper made TL Ke gate a prerequisite of independent structural witness; E144 FORM_WITNESS evidence legitimately lacked Ke."
+  },
+  "repair": {
+    "code": "ce865b24b96b5fe24a1ea7f6d38ea458d9ea74d9",
+    "checks": 791,
+    "passed": 791,
+    "method": "compute structural witness independently; suppress Ke-dependent claims only; reference sub-evidence recomputation and add remove/restore/extra wrong Ke and separate co-carrier counterexamples"
+  },
+  "final": {
+    "code": "3e3bb3b6a4b3c72062ca04d9ae90909bdded184b",
+    "checks": 813,
+    "passed": 813,
+    "oldE144": 917,
+    "oldE144Passed": 917,
+    "verified": 288,
+    "cases": 288,
+    "mutations": 21,
+    "mutationsDetected": 21,
+    "repeatExact": true,
+    "jsonRoundtripExact": true,
+    "archives": {
+      "E146.json": "129c5dbeb5f0c6afd07c4ac2d9d48c95c83614b0",
+      "E146_runs.json": "21578666c27608e17ee96282b87f27e81c130ab3",
+      "E146_probes.json": "bce40f341dd3ca0b05333b034d85dcc07b9d3eda"
+    }
+  },
+  "runtime": "actual V8 named-import/export adaptation of frozen modules; no native Node CLI, whole CI, independent expert, full birth-chart legality or reality validation",
+  "command": "node s9/run.mjs --exam-conditions --check --emit",
+  "limitations": [
+    "Only visible-row input contract; no whole-chart observedSites adapter for this separate exam entry.",
+    "No independent text labels; auditor reuses E144 and shared wording table, while hour candidates/solar readings/carrier identities cross-checked by E047/E051 fixture and direct code. No arbitrary text audit.",
+    "Sun necessary gate in four explicitly enumerated readings of meeting, not proof of exhaustive textual interpretation; p214 specific annual clause not merged.",
+    "All 6 groups fixed layout/stem within each hour sweep; documented co-moves of 地空/地劫 and 己文曲忌; not full chart or single-star causal effect. Other hour-related stars not constructed."
+  ]
+}

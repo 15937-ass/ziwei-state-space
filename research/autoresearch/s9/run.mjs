@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--scoped-borrow')) {
+if(process.argv.includes('--exam-conditions')) {
+ await import('./run_exam_conditions.mjs');
+} else if(process.argv.includes('--scoped-borrow')) {
  await import('./run_scoped_borrow.mjs');
 } else if(process.argv.includes('--shared-hour')) {
  await import('./run_shared_hour.mjs');
