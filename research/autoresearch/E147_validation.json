@@ -1,0 +1,110 @@
+{
+  "experiment": "E147",
+  "input_commit": "67a03d37077313c331f8def212304b1c09e5db79",
+  "criteria_blob": "40164a309d08c09ce6e19a0c8a46e46ab31c8b01",
+  "source": {
+    "book": "深造上",
+    "sha256": "1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a",
+    "pdf": [
+      25,
+      26
+    ],
+    "printed": [
+      48,
+      49,
+      50
+    ],
+    "review": "local pdftoppm 180dpi render and visual reread; page51 not used"
+  },
+  "first": {
+    "code_blob": "55a7ede627367e80e7059195feb653fb3e2710e7",
+    "path": "s9/E147_first_fault.mjs",
+    "scenarios": 27,
+    "verified": 27,
+    "checks": 43,
+    "passed": 42,
+    "first_failure": "duplicate physical rows",
+    "actual_diff_count": 71,
+    "first_diff": ".stages.D.target.answer.conditions.0.exclusionProof.observations.1",
+    "other_diffs": [
+      ".stages.D.mark.proof.2.layer",
+      ".stages.Y.target.answer.conditions.2.exclusionProof.observations.1",
+      ".stages.Y.mark.flow.0.observations.1"
+    ],
+    "additional_actual_audit": {
+      "N_overlays": [
+        [
+          "D",
+          "D1",
+          "文昌化忌"
+        ],
+        [
+          "Y",
+          "Y1",
+          "文曲化忌"
+        ],
+        [
+          "Y",
+          "Y1",
+          "流昌"
+        ]
+      ],
+      "D_overlays": [
+        [
+          "D",
+          "D1",
+          "文昌化忌"
+        ],
+        [
+          "Y",
+          "Y1",
+          "文曲化忌"
+        ],
+        [
+          "Y",
+          "Y1",
+          "流昌"
+        ]
+      ]
+    },
+    "cause": "E145 physical identity dedup did not dedup all raw exclusion evidence, E134 integration mark proof reused duplicate observations, and per-stage projection included all observed overlay layers"
+  },
+  "repair": {
+    "code_blob": "75e0570a9e80154e0f0019ae54ced4d2a8a33f64",
+    "checks": 55,
+    "passed": 55,
+    "method": "exact-row dedup after visible admission, per-layer and period overlay filter, preserve distinct sources and conflict rows, add independent regression and explicit scoped conflict actions"
+  },
+  "final": {
+    "code_blob": "d406a59eda9f6524e7e27b3bb1bdf3bfde69a011",
+    "checks": 56,
+    "passed": 56,
+    "scenarios": 32,
+    "verified": 32,
+    "mutations": 16,
+    "detected": 16,
+    "repeatExact": true,
+    "jsonRoundtripExact": true,
+    "E125pairs": 4,
+    "E125pairsCorrect": 4,
+    "E051tableMatch": true,
+    "E100tableMatch": true,
+    "archives": {
+      "E147.json": "17cca85c1f52624b91747c9f93ff6d656cd537ba",
+      "E147_runs_1.json": "65fe86bc1292d0d8c7e7710da616d938d5116ab5",
+      "E147_runs_2.json": "0f0f6037cf45d0305dea1689cf8174b0511a363a",
+      "E147_runs_3.json": "2872c017de86cfbd44fdcc067744662adfe1c0f6",
+      "E147_runs_4.json": "8e83c3e12217bfaac9a4fde9fc0fe2cddae01785"
+    }
+  },
+  "runtime": "actual V8 adaptation of pinned E145/E134 modules and dependencies; no native Node CLI or full CI",
+  "command": "node s9/run.mjs --finance-across --check --emit",
+  "limitations": [
+    "single source group, not 32 independent cases",
+    "source-specific notes require admitted original-page provenance; provenance string is contract not cryptographic authenticity or independent expert judgment",
+    "D-Y containment is source-context reading, no dates or actual calendar coverage inferred",
+    "no general strength or transfer rule, no outcome; original 羊陀夹 described by text not expanded to new fixed star data",
+    "independent direct geometry and time predicates share table and bounded semantics, exact proof validation reuses checked components; no general free text audit",
+    "E146 archive checked but not replayed; E134/E145 actual modules integrated, not entire historical regression"
+  ]
+}
