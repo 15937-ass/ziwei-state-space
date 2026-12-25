@@ -1,0 +1,130 @@
+{
+  "experiment": "E174",
+  "input": "04ccd2c9ba80d3c2a29951e8b2ef76d6a7624d31",
+  "summary": {
+    "observed": {
+      "sequences": 864,
+      "steps": 2592,
+      "positive": 1008,
+      "cold": 6192,
+      "direct": 3312,
+      "dynamic": 3312
+    },
+    "derived": {
+      "sequences": 864,
+      "steps": 2592,
+      "positive": 1008,
+      "cold": 4752,
+      "direct": 2592,
+      "dynamic": 2592
+    }
+  },
+  "checks": 65604,
+  "cross": {
+    "base/T/T/OK/T": 12,
+    "missing/F/U/OK/U": 12,
+    "wrong-period/T/U/OK/U": 12,
+    "no-source/T/U/OK/U": 12,
+    "opposite/T/C/C/": 12,
+    "restored/T/T/OK/T": 12,
+    "double-positive/T/C/C/": 12,
+    "foreign/F/U/OK/U": 12,
+    "whitespace/T/U/OK/U": 12,
+    "other-negative/T/T/OK/T": 12
+  },
+  "counts": {
+    "cleanSequences": 1728,
+    "controls": 240,
+    "mutatedSequences": 720
+  },
+  "environment": "strict V8 Function adapter; pinned direct E162/E168/E164/E161 sources + E158 adapter snapshot for transitive modules (management confirmed same at prior H except unused score_e153); two identical compact executions; native Node CLI/CI/Lean not executed",
+  "dependencies": [
+    "test_e174.mjs",
+    "question_reuse_e168.mjs",
+    "physical_query_e164.mjs",
+    "reputation_gate_e174.mjs",
+    "question_switch_e162.mjs",
+    "natal_ke_e161.mjs",
+    "limit_year_e156.mjs",
+    "exam_e152.mjs",
+    "unified_answer.mjs",
+    "answer_audit.mjs",
+    "partial_judgment.mjs",
+    "year_applicability.mjs",
+    "core.mjs",
+    "question.mjs",
+    "temporal.mjs",
+    "adapters.mjs",
+    "lifecycle.mjs",
+    "scoped_borrow.mjs",
+    "borrow_scope.mjs",
+    "position_compatibility_e153.mjs",
+    "position_reference_e153.mjs",
+    "carrier_compatibility_e149.mjs"
+  ],
+  "topics": [
+    "exam",
+    "competition",
+    "reputation"
+  ],
+  "seqs": [
+    [
+      "exam",
+      "competition",
+      "reputation"
+    ],
+    [
+      "exam",
+      "reputation",
+      "competition"
+    ],
+    [
+      "competition",
+      "exam",
+      "reputation"
+    ],
+    [
+      "competition",
+      "reputation",
+      "exam"
+    ],
+    [
+      "reputation",
+      "exam",
+      "competition"
+    ],
+    [
+      "reputation",
+      "competition",
+      "exam"
+    ]
+  ],
+  "schemas": {
+    "clean": "group index in E164_runs.groups, hour, sequence index, cold/direct/dynamic encoded state+paid for each of 3 steps",
+    "cases": "group, mutation, expected, old/cold tuples, physical gate, mark gate, warm tuple, restored tuple, E162 projection; tuple [state,paid,action tuples [type,site,hit,accepted]]",
+    "sequences": "group, mutation, sequence index, cold/direct/dynamic encoded state+paid; fixed hour 2"
+  },
+  "files": [
+    "E174_clean.json",
+    "E174_controls.json",
+    "E174_first.json",
+    "E174_revisions.json"
+  ],
+  "revisions": {
+    "checks": 384,
+    "steps": 108
+  },
+  "e169": {
+    "stages": 726,
+    "cold": 2410,
+    "cache": 1668,
+    "controls": 1130,
+    "passed": 1130,
+    "prefixGroups": 48,
+    "countsExact": true,
+    "shared": [
+      "physical_query_e164.mjs"
+    ],
+    "unchanged": true
+  }
+}

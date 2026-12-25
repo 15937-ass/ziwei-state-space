@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--consensus-e173')) {
+if(process.argv.includes('--reputation-gate-e174')) {
+ await import('./run_e174.mjs');
+} else if(process.argv.includes('--consensus-e173')) {
  await import('./run_e173.mjs');
 } else if(process.argv.includes('--fault-budget-e172')) {
  await import('./run_e172.mjs');
