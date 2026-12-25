@@ -30,9 +30,9 @@ export function clauses(f,reading){
  ];
 }
 function scopeView(i,physical,p,c,layer,period,role){
- const zs=R.filter(z=>physical.filter(r=>M.includes(r.name)).every(r=>(maps(p)[z][r.name]===r.site)===(r.value==="T")));
+ const mm=maps(p),zs=R.filter(z=>physical.filter(r=>M.includes(r.name)).every(r=>(mm[z][r.name]===r.site)===(r.value==="T")));
  if(!zs.length)return {gate:"C",domain:area(c),views:[],borrow:[],unknown:area(c)};
- const mm=maps(p),cells={};
+ const cells={};
  for(const s of R){
   const rows=physical.filter(r=>r.site===s),occupied=rows.some(r=>M.includes(r.name)&&r.value==="T"),ee=(i.empty??[]).filter(r=>r.chart===i.chart&&r.site===s&&good(r.source));
   let empty=ee.some(r=>r.value==="T")&&!ee.some(r=>r.value==="F")&&zs.every(z=>!Object.values(mm[z]).includes(s));
@@ -80,7 +80,7 @@ export function solve(raw,topic,p,t,permission="observed"){
  const s=sunSite===null?{state:"U",rows:[]}:sheep(i,a,sunSite,permission),ns=sunSite===null?{state:"U",rows:[]}:sheep(i,n,sunSite,permission);
  const view=scopeView(i,phys,p,mod(a.root+offset[role]),q.layer,a.period,role),original=scopeView(i,phys,p,n.root,"N",n.period,"life");
  const maoYangLiang=and(sunSite===null?"U":sunSite===3?"T":"F",fact(phys.filter(r=>r.name==="天梁"),3));
- const intro=role==="life"&&old.claimIds.includes("INTRO_PERIOD_CHANG")?"T":role==="life"&&old.geometry.native==="T"?old.hour.chang:"U";
+ const intro=role!=="life"?"X":old.claimIds.includes("INTRO_PERIOD_CHANG")?"T":old.geometry.native==="T"?old.hour.chang:membership(view,phys,"太阳")==="F"||membership(view,phys,"天梁")==="F"?"F":"U";
  const f={originKe:and(sun?.state??"F",natalAt),temple,maoYangLiang,sunJi:sunJi.state,tongJi:tongJi.state,natalSunJi:natalSunJi.state,sheepAtSun:s.state,natalSheepAtSun:ns.state,sunSeen:membership(view,phys,"太阳"),tongSeen:membership(view,phys,"天同"),sunInOriginal:membership(original,phys,"太阳"),tongInOriginal:membership(original,phys,"天同"),intro};
  const strict=clauses(f,"current"),wide=clauses(f,"original");
  // Even when the alternate reading has all factual premises, scope authority is U.
@@ -93,10 +93,16 @@ export function solve(raw,topic,p,t,permission="observed"){
  const visibleJi=old.marks.some(m=>m.layer===q.layer&&m.kind==="忌"&&m.state==="T"&&membership(view,phys,m.carrier)==="T");
  const anyJi=old.marks.some(m=>m.layer===q.layer&&m.kind==="忌"&&m.state==="T");
  // Strong simple direct source lookup and typed effect are equivalent in this bounded contract.
- const direct=strict.filter(x=>x.topic===topic&&x.state==="T"&&x.id!=="C221_ORIGINAL_SEEN").map(x=>x.id);
+ // Independent direct source lookup: not a re-filter of the typed clause output.
+ const all=(...names)=>names.every(k=>f[k]==="T");
+ const direct=topic==="reputation"?[...(all("originKe","temple")?["R177_BASE"]:[]),...(all("originKe","temple","sunJi","sunSeen")?["R177_SUN"]:[]),...(all("originKe","temple","tongJi","tongSeen")?["R177_TONG"]:[])]:topic==="competition"?[...(all("maoYangLiang","sunJi","sheepAtSun","sunSeen")?["C221_CURRENT"]:[]),...(f.intro==="T"?["I109_COMP"]:[])]:f.intro==="T"?["I109_EXAM"]:[];
  const policies={direct,typed:claims.map(x=>x.id),blanket:anyJi?[]:retained,visibleBlanket:visibleJi?[]:retained,netZero:anyJi&&retained.length?[]:retained};
- const next=uniq([...conditional.map(x=>"核"+x.source+"的见与适用宫期"),...strict.filter(x=>x.topic===topic&&x.state==="U").flatMap(x=>x.evidence.filter(k=>f[k]==="U"))]);
- return {gate:"OK",topic,role,layer:q.layer,period:q.period,center:mod(a.root+offset[role]),facts:f,markReceipts:{source:sun??null,sunJi,tongJi,natalSunJi,sheep:s,natalSheep:ns},scope:{current:view,original},adjacent,claims,conditional,retained,modified,notLicensed,strict,wide,policies,context:strict.filter(x=>x.topic==="context"),oldExamIds:old.claimIds,event:"U",next,stop:next.length?"bounded/conditional source permission":"bounded source clauses"};
+ const applicable=x=>x.topic===topic&&!claims.some(c=>c.id===x.id);
+ const alternatives=wide.filter(x=>applicable(x)&&["T","U"].includes(x.state));
+ const next=uniq([...alternatives.map(x=>"核"+x.source+"的见与适用宫期"),...[...strict,...wide].filter(x=>applicable(x)&&x.state==="U").flatMap(x=>x.evidence.filter(k=>f[k]==="U")),...[...strict,...wide].filter(x=>applicable(x)&&x.state==="C").map(x=>"复核冲突："+x.id)]);
+ // No original attribute is rewritten as an annual attribute. Claim-specific source/applicability bindings.
+ const bind=x=>({...x,scopeReceipt:{chart:i.chart,sourcePeriod:x.id==="R177_BASE"||x.id.startsWith("V")||x.id==="C221_ORIGINAL_SEEN"?n.period:x.id.startsWith("I109")?"fixed":a.period,originalPeriod:x.id.startsWith("R177")||x.id==="C221_ORIGINAL_SEEN"?n.period:null,appliesLayer:x.id==="R177_BASE"||x.id.startsWith("V")?"N":q.layer,appliesPeriod:x.id==="R177_BASE"||x.id.startsWith("V")?n.period:a.period,role:x.id==="R177_BASE"||x.id.startsWith("V")?"life":role,sourceAuthority:x.state==="T"?"bounded source clause":"unresolved"}});
+ return {gate:"OK",topic,role,layer:q.layer,period:q.period,center:mod(a.root+offset[role]),facts:f,markReceipts:{source:sun??null,sunJi,tongJi,natalSunJi,sheep:s,natalSheep:ns},scope:{current:view,original},adjacent,claims:claims.map(bind),conditional:conditional.map(bind),retained,modified,notLicensed,strict,wide,policies,context:strict.filter(x=>x.topic==="context").map(bind),oldExamIds:old.claimIds,event:"U",next,stop:next.length?"bounded/conditional source permission":"bounded source clauses"};
 }
 function fixture(p,t,e,z,h,layer,root,cycle,ncycle=4){
  const chart="A",m=maps(p)[z],n={chart,layer:"N",period:"N1",root:m.太阳,stem:S[ncycle%10],cycle:ncycle,branch:B[ncycle%12],source:"conditional natal epoch"},d={chart,layer:"D",period:"D1",root:layer==="D"?root:m.太阳,stem:palaceStem(n.stem,layer==="D"?root:m.太阳),source:"conditional decade epoch"},y={chart,layer:"Y",period:"Y1",root,stem:S[cycle%10],cycle,branch:B[cycle%12],source:"conditional annual epoch"},anchors={natal:n,decade:d,...(layer==="Y"?{annual:y}:{})};
@@ -181,4 +187,21 @@ export function unit(){
 export function openSwitch(i,topic,p,t,permission="observed"){
  const raw=cp(i),P=cp(p),T=cp(t),calc=()=>solve(raw,topic,P,T,permission),answer=calc();
  return {answer,consume:x=>{try{return {pass:eq(x,calc())&&x.event==="U"&&x.claims.every(c=>c.event==="U"&&c.topic===topic)&&x.conditional.every(c=>c.state==="U")};}catch(e){return {pass:false,error:String(e)};}}};
+}
+
+export function replayFirst(first,p,t){
+ const results=first.results.map(r=>{const a=solve(r.input,r.topic,p,t);return {name:r.name,before:r.pass,needed:r.needed,after:{gate:a.gate,next:a.next,retained:a.retained,conditional:a.conditional},pass:a.gate==="OK"&&a.next.includes(r.needed)&&a.next.some(x=>x.includes("适用宫期"))&&a.event==="U"};});
+ const seed=cp(first.results[0].input),phys=seed.rows.find(r=>r.layer==="P"&&r.name==="太阳");seed.rows.push({...phys,layer:"Y",period:"Y1",name:"太阳化忌"});
+ const rep=openSwitch(seed,"reputation",p,t),comp=openSwitch(seed,"competition",p,t),a=rep.answer,b=comp.answer;
+ const mutations=[["cross question",rep,x=>{x.topic="exam";}],["invent event",rep,x=>{x.event="T";}],["conditional promoted",rep,x=>{x.claims.push({...x.conditional[0],state:"T"});}],["strip natal basis",rep,x=>{x.claims=[];}],["rewrite origin period",rep,x=>{x.claims[0].scopeReceipt.sourcePeriod="Y1";}],["invent victory",comp,x=>{x.claims.push({...x.conditional[0],state:"T",meaning:"必胜"});}],["wrong applies period",comp,x=>{x.conditional[0].scopeReceipt.appliesPeriod="other";}],["erase next",rep,x=>{x.next=[];}]];
+ const attacks=mutations.map(([name,s,edit])=>{const x=cp(s.answer);edit(x);return {name,pass:!eq(x,s.answer)&&!s.consume(x).pass};});
+ return {results,attacks,authentic:[rep.consume(a).pass,comp.consume(b).pass],pass:results.every(x=>x.pass)&&attacks.every(x=>x.pass)&&rep.consume(a).pass&&comp.consume(b).pass};
+}
+// Lossless common-evidence pooling. No answer is used as a premise; all original inputs, checks and output fields are preserved.
+export function compact(z){
+ const pools={},indices={};
+ const put=(n,v)=>{if(v===undefined)return null;const k=key(v),p=pools[n]??=[],idx=indices[n]??new Map();if(!idx.has(k)){idx.set(k,p.length);p.push(v);}return idx.get(k);};
+ const input=i=>({chart:i.chart,question:put("questions",i.question),anchors:put("anchors",i.anchors),rows:i.rows.map(r=>put("rows",r)),empty:put("empty",i.empty),borrow:put("borrow",i.borrow),dayNight:put("dayNight",i.dayNight),other:Object.fromEntries(Object.entries(i).filter(([k])=>!["chart","question","anchors","rows","empty","borrow","dayNight"].includes(k)))});
+ const answer=a=>Object.fromEntries(Object.entries(a).map(([k,v])=>[k,put("answer_"+k,v)]));
+ return {z:z.z,summary:z.summary,checks:z.checks,runs:z.runs.map(({i,answers,auxiliaries,...r})=>({...r,input:input(i),auxiliaries:put("auxiliaries",auxiliaries),answers:answers.map(answer)})),controls:z.controls.map(({input:i,answers,...r})=>({...r,input:input(i),answers:answers.map(answer)})),pools};
 }
