@@ -27,11 +27,11 @@ function localFact(i,r,tableFact,local,permission){
  const known=positive.length===1&&possible.length===1?positive[0]:null;
  const own=local.filter(x=>a&&matches(x,a)&&x.kind===r.kind&&x.carrier===r.carrier),pos=own.filter(x=>x.value==="T"&&site(x.site)),neg=own.filter(x=>x.value==="F"&&site(x.site)),periodNegative=own.some(x=>x.extent==="period"&&x.value==="F")||R.every(s=>neg.some(x=>x.site===s));
  const markPossible=possible.filter(s=>pos.every(x=>x.site===s)&&!neg.some(x=>x.site===s)&&!periodNegative);
- const tableState=tableFact?.state??"U",actualPositive=known!==null&&pos.some(x=>x.site===known),localConflict=possible.length===0||pos.length>0&&markPossible.length===0||tableState==="T"&&markPossible.length===0;
+ const stems=tableFact?.contextStems??[],eligible=tableFact?.compatibleStems??[],tableState=!tableFact?"U":!stems.length?"C":stems.every(x=>eligible.includes(x))?"T":stems.every(x=>!eligible.includes(x))?"F":"U",actualPositive=known!==null&&pos.some(x=>x.site===known),localConflict=possible.length===0||pos.length>0&&markPossible.length===0||tableState==="T"&&markPossible.length===0;
  let state=tableState==="C"||localConflict?"C":tableState==="F"?"F":periodNegative?"F":known!==null&&neg.some(x=>x.site===known)?"F":known===null?"U":tableState==="T"&&(permission==="table"||actualPositive)?"T":"U";
  // A negative requirement belongs to the unchanged bare-period contract, not this local positive query interface.
  if(!tableFact||r.value!==undefined&&r.value!=="T")state="U";
- return {index:tableFact?.index??null,binding:a,kind:r.kind,carrier:r.carrier,state,tableState,physical:{state:!possible.length?"C":known!==null?"T":"U",knownSite:known,candidates:possible,rows:ps},positionCandidates:markPossible,observed:actualPositive&&state==="T",basis:state==="T"?actualPositive?"observed":"table_and_physical":"unresolved",localRows:own,periodNegative,quantifier:periodNegative?own.some(x=>x.extent==="period"&&x.value==="F")?"explicit period":"all 12 positions excluded":"local only"};
+ return {index:tableFact?.index??null,binding:a,kind:r.kind,carrier:r.carrier,state,tableState,bareState:tableFact?.state??"U",physical:{state:!possible.length?"C":known!==null?"T":"U",knownSite:known,candidates:possible,rows:ps},positionCandidates:markPossible,observed:actualPositive&&state==="T",basis:state==="T"?actualPositive?"observed":"table_and_physical":"unresolved",localRows:own,periodNegative,quantifier:periodNegative?own.some(x=>x.extent==="period"&&x.value==="F")?"explicit period":"all 12 positions excluded":"local only"};
 }
 export function solvePositionCompatibility(i,t,permission="table"){
  if(!["observed","table"].includes(permission))throw Error("invalid permission");
