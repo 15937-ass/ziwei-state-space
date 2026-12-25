@@ -200,7 +200,7 @@ export function replayFirst(first,p,t){
 // Lossless common-evidence pooling. No answer is used as a premise; all original inputs, checks and output fields are preserved.
 export function compact(z){
  const pools={},indices={};
- const put=(n,v)=>{if(v===undefined)return null;const k=key(v),p=pools[n]??=[],idx=indices[n]??new Map();if(!idx.has(k)){idx.set(k,p.length);p.push(v);}return idx.get(k);};
+ const put=(n,v)=>{if(v===undefined)return null;const k=key(v),p=pools[n]??=[],idx=indices[n]??=new Map();if(!idx.has(k)){idx.set(k,p.length);p.push(v);}return idx.get(k);};
  const input=i=>({chart:i.chart,question:put("questions",i.question),anchors:put("anchors",i.anchors),rows:i.rows.map(r=>put("rows",r)),empty:put("empty",i.empty),borrow:put("borrow",i.borrow),dayNight:put("dayNight",i.dayNight),other:Object.fromEntries(Object.entries(i).filter(([k])=>!["chart","question","anchors","rows","empty","borrow","dayNight"].includes(k)))});
  const answer=a=>Object.fromEntries(Object.entries(a).map(([k,v])=>[k,put("answer_"+k,v)]));
  return {z:z.z,summary:z.summary,checks:z.checks,runs:z.runs.map(({i,answers,auxiliaries,...r})=>({...r,input:input(i),auxiliaries:put("auxiliaries",auxiliaries),answers:answers.map(answer)})),controls:z.controls.map(({input:i,answers,...r})=>({...r,input:input(i),answers:answers.map(answer)})),pools};
