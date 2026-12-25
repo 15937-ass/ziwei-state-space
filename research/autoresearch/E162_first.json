@@ -1,0 +1,1619 @@
+{
+ "program": "7681b433fe9edc46725781d9d0829b1b125ff6a2",
+ "summary": {
+  "runs": 324,
+  "queries": 972,
+  "checks": 677,
+  "passed": 677,
+  "controls": 29
+ },
+ "failed": [],
+ "unit": [
+  {
+   "name": "joint sufficient fragment",
+   "input": {
+    "originKe": "T",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "T",
+    "tongJi": "F",
+    "natalSunJi": "F",
+    "sheepAtSun": "T",
+    "natalSheepAtSun": "F",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "R177_BASE",
+    "R177_SUN",
+    "C221_CURRENT",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "actual": [
+    "R177_BASE",
+    "R177_SUN",
+    "C221_CURRENT",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "T",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "Tong instead of Sun",
+   "input": {
+    "originKe": "T",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "F",
+    "tongJi": "T",
+    "natalSunJi": "F",
+    "sheepAtSun": "T",
+    "natalSheepAtSun": "F",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "R177_BASE",
+    "R177_TONG",
+    "I109_EXAM",
+    "I109_COMP",
+    "T227_CONTEXT"
+   ],
+   "actual": [
+    "R177_BASE",
+    "R177_TONG",
+    "I109_EXAM",
+    "I109_COMP",
+    "T227_CONTEXT"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "T",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "sheep absent",
+   "input": {
+    "originKe": "T",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "T",
+    "tongJi": "F",
+    "natalSunJi": "F",
+    "sheepAtSun": "F",
+    "natalSheepAtSun": "F",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "R177_BASE",
+    "R177_SUN",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "actual": [
+    "R177_BASE",
+    "R177_SUN",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "sheep unknown",
+   "input": {
+    "originKe": "T",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "T",
+    "tongJi": "F",
+    "natalSunJi": "F",
+    "sheepAtSun": "U",
+    "natalSheepAtSun": "F",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "R177_BASE",
+    "R177_SUN",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "actual": [
+    "R177_BASE",
+    "R177_SUN",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "U",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "Sun outside view",
+   "input": {
+    "originKe": "T",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "T",
+    "tongJi": "F",
+    "natalSunJi": "F",
+    "sheepAtSun": "T",
+    "natalSheepAtSun": "F",
+    "sunSeen": "F",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "R177_BASE",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "actual": [
+    "R177_BASE",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "temple absent",
+   "input": {
+    "originKe": "T",
+    "temple": "F",
+    "maoYangLiang": "T",
+    "sunJi": "T",
+    "tongJi": "F",
+    "natalSunJi": "F",
+    "sheepAtSun": "T",
+    "natalSheepAtSun": "F",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "C221_CURRENT",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "actual": [
+    "C221_CURRENT",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "T",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "original Ke missing",
+   "input": {
+    "originKe": "U",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "T",
+    "tongJi": "F",
+    "natalSunJi": "F",
+    "sheepAtSun": "T",
+    "natalSheepAtSun": "F",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "C221_CURRENT",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "actual": [
+    "C221_CURRENT",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "U",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "U",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "T",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "no Chang",
+   "input": {
+    "originKe": "T",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "T",
+    "tongJi": "F",
+    "natalSunJi": "F",
+    "sheepAtSun": "T",
+    "natalSheepAtSun": "F",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "F"
+   },
+   "expected": [
+    "R177_BASE",
+    "R177_SUN",
+    "C221_CURRENT"
+   ],
+   "actual": [
+    "R177_BASE",
+    "R177_SUN",
+    "C221_CURRENT"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "T",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "F",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "F",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "Ji unknown",
+   "input": {
+    "originKe": "T",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "U",
+    "tongJi": "F",
+    "natalSunJi": "F",
+    "sheepAtSun": "T",
+    "natalSheepAtSun": "F",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "R177_BASE",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "actual": [
+    "R177_BASE",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "T",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "U",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "F",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "U",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  },
+  {
+   "name": "natal Jia fragment",
+   "input": {
+    "originKe": "F",
+    "temple": "T",
+    "maoYangLiang": "T",
+    "sunJi": "F",
+    "tongJi": "F",
+    "natalSunJi": "T",
+    "sheepAtSun": "T",
+    "natalSheepAtSun": "T",
+    "sunSeen": "T",
+    "tongSeen": "T",
+    "sunInOriginal": "T",
+    "tongInOriginal": "T",
+    "intro": "T"
+   },
+   "expected": [
+    "V178_NATAL",
+    "V221_NATAL",
+    "C221_ORIGINAL_SEEN",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "actual": [
+    "V178_NATAL",
+    "V221_NATAL",
+    "C221_ORIGINAL_SEEN",
+    "I109_EXAM",
+    "I109_COMP"
+   ],
+   "answer": [
+    {
+     "id": "R177_BASE",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "原局入庙太阳科的声誉依据；不等于当期名声事件",
+     "evidence": [
+      "originKe",
+      "temple"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_SUN",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "声誉可能招是非口舌；不是全撤声誉",
+     "evidence": [
+      "originKe",
+      "temple",
+      "sunJi",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "R177_TONG",
+     "topic": "reputation",
+     "state": "F",
+     "source": "上177",
+     "meaning": "因声誉烦心、少享受；不改为必失名",
+     "evidence": [
+      "originKe",
+      "temple",
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V178_NATAL",
+     "topic": "context",
+     "state": "T",
+     "source": "上178",
+     "meaning": "原局卯日忌变景的局部实例；不推出运年结果",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "V221_NATAL",
+     "topic": "context",
+     "state": "T",
+     "source": "上221",
+     "meaning": "卯阳梁、太阳忌、羊同躔的原局具体结构",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_CURRENT",
+     "topic": "competition",
+     "state": "F",
+     "source": "上221",
+     "meaning": "运年见变景的竞争倾向；不保证胜利",
+     "evidence": [
+      "maoYangLiang",
+      "sunJi",
+      "sheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "C221_ORIGINAL_SEEN",
+     "topic": "competition",
+     "state": "T",
+     "source": "上221",
+     "meaning": "原局变景被运年见的竞争读法；是否允许跨期直接沿用未定",
+     "evidence": [
+      "maoYangLiang",
+      "natalSunJi",
+      "natalSheepAtSun",
+      "sunSeen"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_EXAM",
+     "topic": "exam",
+     "state": "T",
+     "source": "初109",
+     "meaning": "阳梁会文星的保守考试理由；不保证成绩",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "I109_COMP",
+     "topic": "competition",
+     "state": "T",
+     "source": "初109",
+     "meaning": "同一条文的竞争理由；不由声誉段推出",
+     "evidence": [
+      "intro"
+     ],
+     "event": "U"
+    },
+    {
+     "id": "T227_CONTEXT",
+     "topic": "context",
+     "state": "F",
+     "source": "上227",
+     "meaning": "天同忌情绪性质的背景提示；不自动撤考试或竞争",
+     "evidence": [
+      "tongJi",
+      "tongSeen"
+     ],
+     "event": "U"
+    }
+   ],
+   "pass": true,
+   "contract": "clause truth-table only; not a legal chart"
+  }
+ ]
+}
