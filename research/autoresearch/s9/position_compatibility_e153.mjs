@@ -1,3 +1,4 @@
+import {comparePosition} from './position_reference_e153.mjs';
 import {openCompatibility} from './carrier_compatibility_e149.mjs';
 import {strictRecordEqual as equal} from './answer_audit.mjs';
 const cp=x=>JSON.parse(JSON.stringify(x)),R=Array.from({length:12},(_,i)=>i),K=["禄","权","科","忌"],L=["N","D","Y"],src=x=>typeof x==="string"&&!!x.trim(),site=x=>R.includes(x),unique=x=>x.filter((r,k)=>!x.slice(0,k).some(s=>equal(s,r)));
@@ -43,6 +44,6 @@ export function solvePositionCompatibility(i,t,permission="table"){
 }
 export function openPositionCompatibility(input,t,permission="table"){
  const a=frozen(cp({input,t,permission})),calc=()=>solvePositionCompatibility(a.input,a.t,a.permission),answer=calc();
- const consume=x=>{try{const b=cp(x),pass=equal(b,calc());return {audit:{pass,errors:pass?[]:["position/period answer mismatch"]},answer:pass?frozen(b):null};}catch(e){return {audit:{pass:false,errors:[String(e)]},answer:null};}};
+ const consume=x=>{try{const b=cp(x),same=equal(b,calc()),direct=same&&comparePosition(a.input,b,a.permission).pass,pass=same&&direct;return {audit:{pass,errors:pass?[]:[same?"independent position reference mismatch":"position/period answer mismatch"]},answer:pass?frozen(b):null};}catch(e){return {audit:{pass:false,errors:[String(e)]},answer:null};}};
  return {answer,consume};
 }

@@ -1,3 +1,4 @@
+import {comparePosition as compare} from './position_reference_e153.mjs';
 import {openPositionCompatibility} from './position_compatibility_e153.mjs';
 import {auditFinanceCarriers,financeCarrierInput} from './finance_carrier_e153.mjs';
 import {openExampleA,sourceReceipt} from './example_a_e153.mjs';
@@ -10,47 +11,6 @@ const sort=x=>x.slice().sort(),ids=a=>sort(a.claims.map(c=>c.id)),states=a=>Obje
 const good=x=>typeof x==="string"&&x.trim().length>0;
 const bound=(r,a)=>a&&r.chart===a.chart&&r.layer===a.layer&&r.period===a.period;
 const stateAll=x=>x.includes("C")?"C":x.includes("F")?"F":x.includes("U")?"U":"T";
-// Direct finite reference: enumerate table rows and absolute positions independently. No use of adapter projection,
-// returned compatibility answers, or generated claim IDs as truth. Distinct local observation and period quantifier.
-export function directPosition(i,permission){
- const facts=i.requirements.map((q,index)=>{
- const a=q.binding,valid=a&&a.chart===i.chart&&good(a.source)&&good(q.source)&&K.includes(q.kind)&&q.value!=="F"&&i.anchors.some(x=>bound(x,a)&&good(x.source)&&(x.stem==null||S.includes(x.stem)));
- const raw=i.rows.filter(r=>bound(r,a)&&good(r.source)&&good(r.carrier)&&K.includes(r.kind)&&["T","F"].includes(r.value)&&(r.extent==="period"?(r.site==null):R.includes(r.site)));
- const carriers=[...new Set(raw.map(r=>r.carrier))],global=[];
- for(const k of K)for(const n of carriers){
- const x=raw.filter(r=>r.kind===k&&r.carrier===n);
- if(x.some(r=>r.value==="T"))global.push([k,n,true]);
- if(x.some(r=>r.extent==="period"&&r.value==="F")||R.every(s=>x.some(r=>r.extent!=="period"&&r.site===s&&r.value==="F")))global.push([k,n,false]);
- }
- const anchorStems=i.anchors.filter(r=>bound(r,a)&&good(r.source)&&r.stem!=null&&S.includes(r.stem)).map(r=>r.stem);
- const allowed=[...S].filter((s,j)=>anchorStems.every(x=>x===s)&&global.every(([k,n,v])=>(mnemonic[j][K.indexOf(k)]===n)===v));
- const elig=allowed.map(s=>mnemonic[S.indexOf(s)][K.indexOf(q.kind)]===q.carrier),tableState=!valid?"U":!allowed.length?"C":elig.every(Boolean)?"T":elig.every(x=>!x)?"F":"U";
- const pr=i.physical.filter(r=>r.chart===i.chart&&r.layer==="P"&&r.period==="fixed"&&r.name===q.carrier&&good(r.source)&&R.includes(r.site)&&["T","F"].includes(r.value));
- const positives=new Set(pr.filter(r=>r.value==="T").map(r=>r.site)),excluded=new Set(pr.filter(r=>r.value==="F").map(r=>r.site));
- const physical=R.filter(s=>!excluded.has(s)&&(!positives.size||positives.size===1&&positives.has(s))),site=physical.length===1&&positives.size===1?physical[0]:null;
- const own=raw.filter(r=>r.carrier===q.carrier&&r.kind===q.kind),pos=new Set(own.filter(r=>r.extent!=="period"&&r.value==="T").map(r=>r.site)),neg=new Set(own.filter(r=>r.extent!=="period"&&r.value==="F").map(r=>r.site)),periodNegative=own.some(r=>r.extent==="period"&&r.value==="F")||neg.size===12;
- const candidates=physical.filter(s=>!periodNegative&&!neg.has(s)&&(!pos.size||pos.size===1&&pos.has(s)));
- let state="U";
- if(valid){
-  if(tableState==="C"||physical.length===0||!candidates.length&&(pos.size||tableState==="T"))state="C";
-  else if(tableState==="F"||periodNegative||site!==null&&neg.has(site))state="F";
-  else if(site!==null&&tableState==="T"&&(permission==="table"||pos.has(site)))state="T";
- }
- return {index,state,tableState,physical,site,candidates,periodNegative,observed:state==="T"&&pos.has(site)};
- });
- const scopes=i.requirements.map(r=>r.binding).filter(a=>a&&a.chart===i.chart&&good(a.source)&&i.anchors.some(x=>bound(x,a)&&good(x.source)&&(x.stem==null||S.includes(x.stem))));
- const uniq=[...new Set(scopes.map(x=>x.layer+"/"+x.period))],e=i.relation;let relation=!e&&uniq.length<=1?"not_requested":"U";
- if(e&&e.kind==="contains"&&e.from.layer==="D"&&e.to.layer==="Y"&&uniq.length===2&&uniq.includes("D/"+e.from.period)&&uniq.includes("Y/"+e.to.period)){
- const v=i.links.filter(r=>r.chart===i.chart&&r.kind==="contains"&&r.from.layer===e.from.layer&&r.from.period===e.from.period&&r.to.layer===e.to.layer&&r.to.period===e.to.period&&good(r.source)&&["T","F"].includes(r.value)).map(r=>r.value);
- relation=v.includes("T")?v.includes("F")?"C":"T":v.includes("F")?"F":"U";
- }
- const positionState=facts.length?stateAll(facts.map(f=>f.state)):"U",jointContext=positionState!=="T"?positionState:relation==="not_requested"?"T":relation;
- return {facts,relation,positionState,jointContext};
-}
-function compare(i,a,p){
- const d=directPosition(i,p),actual=a.positionFacts.map((f,index)=>({index,state:f.state,tableState:f.tableState,physical:f.physical.candidates,site:f.physical.knownSite,candidates:f.positionCandidates,periodNegative:f.periodNegative,observed:f.observed}));
- return {pass:eq(actual,d.facts)&&a.relation.state===d.relation&&a.positionState===d.positionState&&a.jointContext===d.jointContext&&a.event==="U"&&a.textIntent==="U"&&a.reachability==="U",expected:d,actual};
-}
 function tables(f,g,e){return {t:{version:"E051/初39",stems:f.stems,kinds:f.kinds,rows:f.rows},ft:{stems:g.stems,mutagen:g.mutagen,flow:e.flowRows,mutagenSource:"E051/初39",flowSource:"E100 CORR-001"}};}
 const req=[{layer:"D",kind:"忌",carrier:"文昌"},{layer:"Y",kind:"忌",carrier:"文曲"}];
 const doc="1cd57c205297f78004c0d59db7cb77b05ecad53313757e55d8f1c78600609e9a";

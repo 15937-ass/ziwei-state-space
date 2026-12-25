@@ -1,5 +1,6 @@
 import {financeAcross,verifyFinance} from './finance_across.mjs';
 import {strictRecordEqual as equal} from './answer_audit.mjs';
+import {isolateVisible} from './scoped_borrow.mjs';
 import {openPositionCompatibility} from './position_compatibility_e153.mjs';
 const cp=x=>JSON.parse(JSON.stringify(x));
 const phases=["N","D","Y"],keys={N:"natal",D:"decade",Y:"annual"},B="子丑寅卯辰巳午未申酉戌亥",major="紫微 天机 太阳 武曲 天同 廉贞 天府 太阴 贪狼 巨门 天相 天梁 七杀 破军".split(" ");
@@ -57,8 +58,9 @@ export function solvePrefix(input,table,carrierTable){
  if(y&&yes("太阳")&&yes("天梁")&&borrowed("太阳")&&borrowed("天梁"))claims.push({id:"Y_BORROW_SUNBEAM",meaning:"年财借入阳梁物理事实",limit:"不等同于作者本例强度",evidence:{sun:positions["太阳"],beam:positions["天梁"],proof:view.proof}});
  const requests=[];if(d)requests.push({layer:"D",kind:"忌",carrier:"文昌"});if(y)requests.push({layer:"Y",kind:"忌",carrier:"文曲"});
  const anchors=Object.values(a.stages).map(s=>s.anchor),requirements=requests.map(q=>({kind:q.kind,carrier:q.carrier,value:"T",source:"caller requested carrier",binding:{chart:authority.chart,layer:q.layer,period:a.stages[q.layer].period,source:a.stages[q.layer].anchor.source}}));
- const physical=Object.values(authority.cells).flatMap(c=>c.rows);
- const rows=authority.overlays.filter(r=>r.chart===authority.chart&&authority.observedSites.includes(r.site)&&anchors.some(a=>a.chart===r.chart&&a.layer===r.layer&&a.period===r.period)&&r.name?.endsWith("化忌")).map(r=>({chart:r.chart,layer:r.layer,period:r.period,kind:"忌",carrier:r.name.slice(0,-2),site:r.site,value:r.value,source:r.source}));
+ const visible=isolateVisible({...authority,question:{goal:"target",center:0,topic:"domain"}});if(!visible.ok)throw Error("visibility");
+ const physical=Object.values(visible.input.cells).flatMap(c=>c.rows);
+ const rows=visible.input.overlays.filter(r=>r.chart===authority.chart&&authority.observedSites.includes(r.site)&&anchors.some(a=>a.chart===r.chart&&a.layer===r.layer&&a.period===r.period)&&r.name?.endsWith("化忌")).map(r=>({chart:r.chart,layer:r.layer,period:r.period,kind:"忌",carrier:r.name.slice(0,-2),site:r.site,value:r.value,source:r.source}));
  const links=authority.timeLinks.map(r=>({chart:r.chart,kind:r.kind,from:{layer:r.fromLayer,period:r.from},to:{layer:r.toLayer,period:r.to},value:r.value,source:r.source}));
  const relation=d&&y?{kind:"contains",from:{layer:"D",period:d.period},to:{layer:"Y",period:y.period}}:null;
  const session=openPositionCompatibility({chart:authority.chart,anchors,requirements,rows,physical,links,relation},carrierTable,"table"),checked=session.consume(session.answer);
