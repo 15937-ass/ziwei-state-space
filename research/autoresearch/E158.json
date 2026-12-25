@@ -1,0 +1,302 @@
+{
+  "experiment": "E158",
+  "input": "3d86689075fb13bbab59c17a96893240891ccd4d",
+  "sourceGroups": 1,
+  "main": {
+    "records": 56,
+    "passed": 56,
+    "controls": 84,
+    "controlsPassed": 84,
+    "attacks": 20,
+    "attacksPassed": 20,
+    "oldRefusal": 56,
+    "naiveUnsafe": 52,
+    "zeroGlobal": 56,
+    "localGeneral": 52,
+    "localForm": 48,
+    "localRelative": 36,
+    "blocked": 56,
+    "adopted": 0,
+    "classification": {
+      "row": {
+        "multiple_different_answers": 16,
+        "not_needed": 28,
+        "unique_hypothesis": 20,
+        "no_one_unit_repair": 12,
+        "multiple_same_answer": 8
+      },
+      "bundle": {
+        "multiple_different_answers": 16,
+        "not_needed": 28,
+        "unique_hypothesis": 24,
+        "no_one_unit_repair": 8,
+        "multiple_same_answer": 8
+      }
+    }
+  },
+  "replay": {
+    "groups": 22,
+    "pairs": 92,
+    "passed": 92,
+    "oldFrozenPass": 92,
+    "restored": 92,
+    "fields": 784,
+    "fieldsPassed": 784,
+    "byKind": {
+      "change": {
+        "n": 132,
+        "passed": 132
+      },
+      "retain": {
+        "n": 644,
+        "passed": 644
+      },
+      "blocked": {
+        "n": 8,
+        "passed": 8
+      }
+    },
+    "forbidden": 4,
+    "forbiddenPassed": 4,
+    "blocked": 8,
+    "blockedPassed": 8,
+    "legacyFailed": 4,
+    "legacyFailedRechecked": 4,
+    "byTopic": {
+      "finance": {
+        "pairs": 12,
+        "passed": 12
+      },
+      "natal": {
+        "pairs": 48,
+        "passed": 48
+      },
+      "limit": {
+        "pairs": 32,
+        "passed": 32
+      }
+    }
+  },
+  "mainFiles": [
+    {
+      "path": "E158_major_ziForm_observed.json",
+      "base": "ziForm",
+      "permission": "observed",
+      "type": "major",
+      "n": 14
+    },
+    {
+      "path": "E158_control_ziForm_observed.json",
+      "base": "ziForm",
+      "permission": "observed",
+      "type": "control",
+      "n": 21
+    },
+    {
+      "path": "E158_major_ziForm_derived.json",
+      "base": "ziForm",
+      "permission": "derived",
+      "type": "major",
+      "n": 14
+    },
+    {
+      "path": "E158_control_ziForm_derived.json",
+      "base": "ziForm",
+      "permission": "derived",
+      "type": "control",
+      "n": 21
+    },
+    {
+      "path": "E158_major_wuForm_observed.json",
+      "base": "wuForm",
+      "permission": "observed",
+      "type": "major",
+      "n": 14
+    },
+    {
+      "path": "E158_control_wuForm_observed.json",
+      "base": "wuForm",
+      "permission": "observed",
+      "type": "control",
+      "n": 21
+    },
+    {
+      "path": "E158_major_wuForm_derived.json",
+      "base": "wuForm",
+      "permission": "derived",
+      "type": "major",
+      "n": 14
+    },
+    {
+      "path": "E158_control_wuForm_derived.json",
+      "base": "wuForm",
+      "permission": "derived",
+      "type": "control",
+      "n": 21
+    }
+  ],
+  "replayFiles": [
+    {
+      "source": "E157_trace_01.json",
+      "path": "E158_replay_01.json",
+      "topic": "finance",
+      "permission": "table",
+      "group": "A"
+    },
+    {
+      "source": "E157_trace_02.json",
+      "path": "E158_replay_02.json",
+      "topic": "finance",
+      "permission": "observed",
+      "group": "A"
+    },
+    {
+      "source": "E157_trace_03.json",
+      "path": "E158_replay_03.json",
+      "topic": "natal",
+      "permission": "observed",
+      "group": "ziForm-ke-cq"
+    },
+    {
+      "source": "E157_trace_04.json",
+      "path": "E158_replay_04.json",
+      "topic": "natal",
+      "permission": "observed",
+      "group": "ziForm-cq-pair"
+    },
+    {
+      "source": "E157_trace_05.json",
+      "path": "E158_replay_05.json",
+      "topic": "natal",
+      "permission": "observed",
+      "group": "ziForm-ke-sun"
+    },
+    {
+      "source": "E157_trace_06.json",
+      "path": "E158_replay_06.json",
+      "topic": "natal",
+      "permission": "derived",
+      "group": "ziForm-ke-cq"
+    },
+    {
+      "source": "E157_trace_07.json",
+      "path": "E158_replay_07.json",
+      "topic": "natal",
+      "permission": "derived",
+      "group": "ziForm-cq-pair"
+    },
+    {
+      "source": "E157_trace_08.json",
+      "path": "E158_replay_08.json",
+      "topic": "natal",
+      "permission": "derived",
+      "group": "ziForm-ke-sun"
+    },
+    {
+      "source": "E157_trace_09.json",
+      "path": "E158_replay_09.json",
+      "topic": "natal",
+      "permission": "observed",
+      "group": "wuForm-ke-cq"
+    },
+    {
+      "source": "E157_trace_10.json",
+      "path": "E158_replay_10.json",
+      "topic": "natal",
+      "permission": "observed",
+      "group": "wuForm-cq-pair"
+    },
+    {
+      "source": "E157_trace_11.json",
+      "path": "E158_replay_11.json",
+      "topic": "natal",
+      "permission": "observed",
+      "group": "wuForm-ke-sun"
+    },
+    {
+      "source": "E157_trace_12.json",
+      "path": "E158_replay_12.json",
+      "topic": "natal",
+      "permission": "derived",
+      "group": "wuForm-ke-cq"
+    },
+    {
+      "source": "E157_trace_13.json",
+      "path": "E158_replay_13.json",
+      "topic": "natal",
+      "permission": "derived",
+      "group": "wuForm-cq-pair"
+    },
+    {
+      "source": "E157_trace_14.json",
+      "path": "E158_replay_14.json",
+      "topic": "natal",
+      "permission": "derived",
+      "group": "wuForm-ke-sun"
+    },
+    {
+      "source": "E157_trace_15.json",
+      "path": "E158_replay_15.json",
+      "topic": "limit",
+      "permission": "observed",
+      "group": "0:D"
+    },
+    {
+      "source": "E157_trace_16.json",
+      "path": "E158_replay_16.json",
+      "topic": "limit",
+      "permission": "observed",
+      "group": "0:Y"
+    },
+    {
+      "source": "E157_trace_17.json",
+      "path": "E158_replay_17.json",
+      "topic": "limit",
+      "permission": "derived",
+      "group": "0:D"
+    },
+    {
+      "source": "E157_trace_18.json",
+      "path": "E158_replay_18.json",
+      "topic": "limit",
+      "permission": "derived",
+      "group": "0:Y"
+    },
+    {
+      "source": "E157_trace_19.json",
+      "path": "E158_replay_19.json",
+      "topic": "limit",
+      "permission": "observed",
+      "group": "6:D"
+    },
+    {
+      "source": "E157_trace_20.json",
+      "path": "E158_replay_20.json",
+      "topic": "limit",
+      "permission": "observed",
+      "group": "6:Y"
+    },
+    {
+      "source": "E157_trace_21.json",
+      "path": "E158_replay_21.json",
+      "topic": "limit",
+      "permission": "derived",
+      "group": "6:D"
+    },
+    {
+      "source": "E157_trace_22.json",
+      "path": "E158_replay_22.json",
+      "topic": "limit",
+      "permission": "derived",
+      "group": "6:Y"
+    }
+  ],
+  "decision": {
+    "global": "preserve old E152 zero-layout gate; no adoption on zero",
+    "local": "separate conditional evidence channel with explicit positive/negative records and evaluated/blocked fields",
+    "repair": "one-unit diagnosis only; exact receipt units vs rows can disagree; no automatic correction",
+    "oldScores": "E157 historical 88/92 and original states remain frozen",
+    "next": "E159 stopping questions per LEAD 18:20"
+  },
+  "environment": "V8 strict Function module adapter; old formula solver plus independent E047 slot reference; native CLI and full CI not executed"
+}
