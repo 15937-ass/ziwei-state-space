@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--exam-query-e154')) {
+if(process.argv.includes('--stop-e155')) {
+ await import('./run_e155.mjs');
+} else if(process.argv.includes('--exam-query-e154')) {
  await import('./run_e154.mjs');
 } else if(process.argv.includes('--position-counterproof')) {
  await import('./run_e153.mjs');
