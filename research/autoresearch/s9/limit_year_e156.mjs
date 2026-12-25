@@ -24,12 +24,13 @@ function mark(i,rows,p,a,name,kind,t){
  const q=at(own,[s]);return {state:q.state==="C"||own.some(r=>r.value==="T"&&r.site!==s)||own.some(r=>r.value==="F"&&r.site===s)?"C":own.some(r=>r.value==="T"&&r.site===s)?"T":"U",rows:own,site:s};
 }
 function geometry(i,p,ctx,ls){
- const c=ctx.a.root,d=area(c),fixed=n=>p.filter(r=>r.name===n),atSite=(n,s)=>at(fixed(n),[s]).state,opp=mod(c+6);
+ const c=ctx.a.root,d=area(c),fixed=n=>p.filter(r=>r.name===n),atSite=(n,s)=>{const a=at(fixed(n),[s]);return a.state==="T"&&!a.positive?"U":a.state;},opp=mod(c+6);
  const native=[3,9].includes(c)?and([atSite("太阳",c),atSite("天梁",c)]):"F";
- const empt=(i.empty??[]).some(r=>r.chart===i.chart&&r.site===c&&r.value==="T"&&good(r.source))&&ls.every(z=>!M.some(n=>pos(z,n)===c));
- const link=(i.borrow??[]).find(r=>r.chart===i.chart&&r.layer===ctx.a.layer&&r.period===ctx.a.period&&r.role==="life"&&r.view===c&&r.sourceSite===opp&&good(r.source));
+ const emptyAt=s=>{const e=(i.empty??[]).filter(r=>r.chart===i.chart&&r.site===s&&good(r.source));return e.some(r=>r.value==="T")&&!e.some(r=>r.value==="F");};
+ const empt=emptyAt(c)&&ls.every(z=>!M.some(n=>pos(z,n)===c));
+ const links=(i.borrow??[]).filter(r=>r.chart===i.chart&&r.layer===ctx.a.layer&&r.period===ctx.a.period&&r.role==="life"&&r.view===c&&good(r.source)),link=links.length&&links.every(r=>r.sourceSite===opp)?links[0]:null;
  const borrowed=[3,9].includes(c)&&empt&&link?and([atSite("太阳",opp),atSite("天梁",opp)]):"U";
- const expanded=ls.map(z=>[...new Set([...d,...d.filter(s=>(i.empty??[]).some(r=>r.chart===i.chart&&r.site===s&&r.value==="T"&&good(r.source))&&!M.some(n=>pos(z,n)===s)).map(s=>mod(s+6))])]);
+ const expanded=ls.map(z=>[...new Set([...d,...d.filter(s=>emptyAt(s)&&!M.some(n=>pos(z,n)===s)).map(s=>mod(s+6))])]);
  return {native,borrowed,link:borrowed==="T"?link:null,domain:d,expanded};
 }
 function conclusions(i,ctx,geometry,h,marks,form,permission){
@@ -42,19 +43,20 @@ function conclusions(i,ctx,geometry,h,marks,form,permission){
  add("INTRO_PERIOD_CHANG",intro,null,a,"初109 文昌会文星的保守子域；无成绩保证；不排除曲及借见");
  const upperDirect=period&&native?marks.currentPattern:period&&borrowed?"U":"X";
  add("UPPER_PERIOD_PATTERN",upperDirect,a,a,"上213–214 同层完整局部星系的有界倾向；不推广到辰戌");
- const inherited=period&&(native||borrowed)&&marks.natalPattern==="T"&&marks.natal.site===(native?a.root:mod(a.root+6))?"U":"X";
- paths.push({id:"UPPER_INHERITANCE",state:inherited,factPeriod:n.period,appliesPeriod:a.period});
+ const inheritanceScope=period&&(native||borrowed),inherited=inheritanceScope?(marks.natalPattern==="C"?"C":marks.natalPattern==="F"?"F":"U"):"X";
+ paths.push({id:"UPPER_INHERITANCE",state:inherited,factLayer:"N",factPeriod:n.period,appliesLayer:a.layer,appliesPeriod:a.period,sourcePattern:inheritanceScope?marks.natalPattern:null,transferPermission:inheritanceScope?"U":"X"});
  if(period&&borrowed)paths.push({id:"BORROW_PERIOD_SCOPE",state:"U",factPeriod:"fixed",appliesPeriod:a.period});
  if(period&&native&&h.chang!=="T"&&h.qu==="T")paths.push({id:"INTRO_QU_ONLY_SCOPE",state:"U",factPeriod:"fixed",appliesPeriod:a.period});
  const base=claims.map(x=>x.id),periodClaim="INTRO_PERIOD_CHANG";
  const methodA=base;
  const methodB=base.filter(id=>!["INTRO_PERIOD_CHANG","UPPER_PERIOD_PATTERN"].includes(id)||h.robust==="T");
  const methodC=period&&native?[...new Set([...base,periodClaim])]:base;
- return {claims,paths,methods:{A:methodA,B:methodB,C:methodC},stop:paths.some(x=>x.state==="U")?"fact_or_text_pending":"bounded",globalConclusion:"U"};
+ const eitherGate=base.filter(id=>!["INTRO_PERIOD_CHANG","UPPER_PERIOD_PATTERN"].includes(id)||h.readings[1]==="T");
+ return {claims,paths,methods:{A:methodA,B:methodB,C:methodC},eitherGate,stop:paths.some(x=>x.state==="U")?"fact_or_text_pending":"bounded",globalConclusion:"U"};
 }
 export function solve(i,permission,t){
  if(!["observed","derived"].includes(permission))throw Error("permission");
- const ctx=context(i),none=gate=>({gate,claims:[],paths:[],methods:{A:[],B:[],C:[]},geometry:null,hour:null,marks:null,form:"U",stop:"scope_or_context",globalConclusion:"U"});
+ const ctx=context(i),none=gate=>({gate,claims:[],paths:[],methods:{A:[],B:[],C:[]},eitherGate:[],geometry:null,hour:null,marks:null,form:"U",stop:"scope_or_context",globalConclusion:"U"});
  if(ctx.gate!=="OK")return none(ctx.gate);
  const rows=admit(i),p=rows.filter(r=>r.layer==="P"&&r.period==="fixed"),ls=layoutsFormula(p);if(!ls.length)return none("C");
  const g=geometry(i,p,ctx,ls),hr=p.filter(r=>CQ.includes(r.name)),hs=R.filter(h=>hr.every(r=>(hour(h,r.name)===r.site)===(r.value==="T"))),sites=n=>permission==="derived"?[...new Set(hs.map(h=>hour(h,n)))]:at(p.filter(r=>r.name===n),R).sites;
@@ -77,7 +79,7 @@ export function reference(i,permission,prior,t){
  if(!zs.length)return {gate:"C",ids:[],readings:null};
  const c=ctx.a.root,d=area(c),native=[3,9].includes(c)&&["太阳","天梁"].every(n=>p.some(r=>r.name===n&&r.site===c&&r.value==="T")&&!p.some(r=>r.name===n&&(r.value==="F"&&r.site===c||r.value==="T"&&r.site!==c)));
  const own=n=>R.filter(s=>p.filter(r=>r.name===n).every(r=>r.value==="T"?s===r.site:s!==r.site)),H={文昌:[10,9,8,7,6,5,4,3,2,1,0,11],文曲:[4,5,6,7,8,9,10,11,0,1,2,3]},hours=R.filter(h=>CQ.every(n=>own(n).includes(H[n][h]))),cs=permission==="derived"?[...new Set(hours.map(h=>H.文昌[h]))]:own("文昌"),qs=permission==="derived"?[...new Set(hours.map(h=>H.文曲[h]))]:own("文曲");
- const ws=permission==="derived"?hours.map(h=>[H.文昌[h],H.文曲[h]]):cs.flatMap(x=>qs.map(y=>[x,y])),extended=zs.map(z=>d.concat(d.filter(s=>(i.empty??[]).some(r=>r.chart===i.chart&&r.site===s&&r.value==="T"&&good(r.source))&&!Object.values(maps[z]).includes(s)).map(s=>mod(s+6))));
+ const ws=permission==="derived"?hours.map(h=>[H.文昌[h],H.文曲[h]]):cs.flatMap(x=>qs.map(y=>[x,y])),extended=zs.map(z=>d.concat(d.filter(s=>(i.empty??[]).some(r=>r.chart===i.chart&&r.site===s&&r.value==="T"&&good(r.source))&&!(i.empty??[]).some(r=>r.chart===i.chart&&r.site===s&&r.value==="F"&&good(r.source))&&!Object.values(maps[z]).includes(s)).map(s=>mod(s+6))));
  const rr=hours.length?[bits(ws.map(w=>d.includes(w[0])&&d.includes(w[1]))),bits(ws.map(w=>d.includes(w[0])||d.includes(w[1]))),bits(extended.flatMap(ds=>ws.map(w=>ds.includes(w[0])&&ds.includes(w[1])))),bits(extended.flatMap(ds=>ws.map(w=>ds.includes(w[0])||ds.includes(w[1]))))]:["C","C","C","C"];
  // Positive claims only. Independent fixed carrier and explicit scoped marker check; no use of solve output.
  const correct=(a,n,k)=>{const s=own(n),expected=t.rows[S.indexOf(a.stem)][K.indexOf(k)];if(s.length!==1||expected!==n||!p.some(r=>r.name===n&&r.value==="T"&&r.site===s[0]))return false;const x=rs.filter(r=>r.layer===a.layer&&r.period===a.period&&r.name.endsWith("化"+k));return x.some(r=>r.name===n+"化"+k&&r.site===s[0]&&r.value==="T")&&!x.some(r=>r.value==="T"&&(r.name!==n+"化"+k||r.site!==s[0])||r.value==="F"&&r.name===n+"化"+k&&r.site===s[0]);};
@@ -106,7 +108,7 @@ function fixture(prior,t,z,h,layer,root,ncycle,view="native"){
  return i;
 }
 export function experiment(prior,t){
- const runs=[],checks=[],pairs=[],regression=[],short=x=>({gate:x.gate,ids:x.claims.map(c=>c.id).sort(),paths:x.paths,methods:x.methods,hour:x.hour,geometry:x.geometry,marks:x.marks?{current:x.marks.current.state,natal:x.marks.natal.state,currentPattern:x.marks.currentPattern,natalPattern:x.marks.natalPattern}:null,globalConclusion:x.globalConclusion});
+ const runs=[],checks=[],pairs=[],regression=[],short=x=>({gate:x.gate,ids:x.claims.map(c=>c.id).sort(),claims:x.claims.map(c=>({...c,evidence:{anchors:c.evidence.anchors,rows:c.evidence.rows,permission:c.evidence.permission,...(c.evidence.geometryRows?{geometryRows:c.evidence.geometryRows,empty:c.evidence.empty}:{})}})),paths:x.paths,methods:x.methods,eitherGate:x.eitherGate,hour:x.hour,geometry:x.geometry,marks:x.marks?{current:x.marks.current.state,natal:x.marks.natal.state,currentPattern:x.marks.currentPattern,natalPattern:x.marks.natalPattern}:null,globalConclusion:x.globalConclusion});
  const evaluate=(i,permission)=>{const s=openLimitYear(i,permission,t,prior),v=s.consume(s.answer);return {audit:v.audit.pass,answer:short(s.answer)};};
  const rec=(id,i,permission)=>{const z=evaluate(i,permission);runs.push({id,permission,input:i,...z});checks.push({id,permission,pass:z.audit});return z.answer;};
  const variants=[
@@ -156,4 +158,51 @@ export function experiment(prior,t){
  const witnesses={AB:runs.find(r=>r.audit&&r.answer.methods.A.includes("INTRO_PERIOD_CHANG")&&!r.answer.methods.B.includes("INTRO_PERIOD_CHANG")&&r.answer.hour.chang==="T"&&r.answer.hour.qu==="F"),AC:runs.find(r=>r.audit&&!r.answer.methods.A.includes("INTRO_PERIOD_CHANG")&&r.answer.methods.C.includes("INTRO_PERIOD_CHANG")&&r.answer.hour.chang==="F"&&r.answer.hour.qu==="F")};
  const counts={A_B:runs.filter(r=>!equal(r.answer.methods.A,r.answer.methods.B)).length,A_C:runs.filter(r=>!equal(r.answer.methods.A,r.answer.methods.C)).length,upperDirect:runs.filter(r=>r.answer.ids.includes("UPPER_PERIOD_PATTERN")).length,inheritancePending:runs.filter(r=>r.answer.paths.some(x=>x.id==="UPPER_INHERITANCE"&&x.state==="U")).length,borrowedPending:runs.filter(r=>r.answer.paths.some(x=>x.id==="BORROW_PERIOD_SCOPE"&&x.state==="U")).length};
  return {summary:{sourceGroups:1,runs:runs.length,checks:checks.length,passed:checks.filter(x=>x.pass).length,pairs:pairs.length,pairsPassed:pairs.filter(x=>x.pass).length,regression:regression.length,regressionPassed:regression.filter(x=>x.pass).length,adversarial:adversarial.length,adversarialPassed:adversarial.filter(x=>x.pass).length,counts},adversarial,legality,witnesses,regression,pairs,runs,failed:checks.filter(x=>!x.pass)};
+}
+
+function evalActual(i,permission,t,p){
+ const s=openLimitYear(i,permission,t,p),v=s.consume(s.answer);return {pass:v.audit.pass,answer:s.answer};
+}
+function minimalWitness(seed,p,t,kind){
+ const pred=i=>{const z=evalActual(i,seed.permission,t,p);if(!z.pass)return false;
+  const a=z.answer,h=a.hour;if(!h||a.geometry.native!=="T")return false;
+  return kind==="AB"?a.methods.A.includes("INTRO_PERIOD_CHANG")&&!a.methods.B.includes("INTRO_PERIOD_CHANG")&&h.chang==="T"&&h.qu==="F":
+    !a.methods.A.includes("INTRO_PERIOD_CHANG")&&a.methods.C.includes("INTRO_PERIOD_CHANG")&&h.chang==="F"&&h.qu==="F"&&h.readings.every(x=>x==="F");};
+ let i=cp(seed.input);for(const field of ["rows","empty"]){for(let j=i[field].length-1;j>=0;j--){const q=cp(i);q[field].splice(j,1);if(pred(q))i=q;}}
+ const singleDeletion=i.rows.map((r,j)=>{const q=cp(i);q.rows.splice(j,1);return {removed:r,retainsDifference:pred(q)};});
+ return {kind,seed:seed.id,permission:seed.permission,input:i,answer:evalActual(i,seed.permission,t,p).answer,singleDeletion,minimal:pred(i)&&singleDeletion.every(x=>!x.retainsDifference)};
+}
+export function boundaries(prior,t,runs){
+ const witness=(kind)=>runs.find(x=>x.audit&&x.input.anchors?.natal?.stem!=="戊"&&x.input.question.layer==="Y"&&x.id.endsWith(":full")&&x.permission==="observed"&&x.answer.geometry?.native==="T"&&(kind==="AB"?x.answer.methods.A.includes("INTRO_PERIOD_CHANG")&&!x.answer.methods.B.includes("INTRO_PERIOD_CHANG")&&x.answer.hour.chang==="T"&&x.answer.hour.qu==="F":!x.answer.methods.A.includes("INTRO_PERIOD_CHANG")&&x.answer.methods.C.includes("INTRO_PERIOD_CHANG")&&x.answer.hour.readings.every(v=>v==="F")));
+ const minimal=[minimalWitness(witness("AB"),prior,t,"AB"),minimalWitness(witness("AC"),prior,t,"AC")];
+ const traces=[],tests=[],attacks=[];
+ const snap=(i,m)=>{const z=evalActual(i,m,t,prior);return {audit:z.pass,claims:z.answer.claims,paths:z.answer.paths,hour:z.answer.hour,geometry:z.answer.geometry,marks:z.answer.marks?{current:z.answer.marks.current.state,natal:z.answer.marks.natal.state,natalPattern:z.answer.marks.natalPattern}:null,globalConclusion:z.answer.globalConclusion};};
+ const has=(a,id)=>a.claims.some(c=>c.id===id);
+ for(const z of [0,6])for(const permission of ["observed","derived"]){
+  const c=z===0?9:3,h=R.find(h=>area(c).includes(hour(h,"文昌"))&&area(c).includes(hour(h,"文曲")));
+  const n=fixture(prior,t,z,h,"N",c,4),n0=snap(n,permission),nc=cp(n),r=nc.rows.find(r=>r.name==="文昌");nc.rows.push({...r,value:"F",source:"same-site counterproof"});const n1=snap(nc,permission),n2=snap(n,permission);
+  traces.push({z,permission,kind:"general retained when necessary premise withdrawn",input:n,changed:nc,steps:[n0,n1,n2],pass:n0.audit&&n1.audit&&n2.audit&&has(n0,"SUN_GENERAL")&&has(n0,"SUN_NECESSARY")&&has(n1,"SUN_GENERAL")&&!has(n1,"SUN_NECESSARY")&&equal(n0,n2)});
+  for(const layer of ["D","Y"]){
+   const i=fixture(prior,t,z,h,layer,c,4),a=snap(i,permission),ke=cp(i),k=ke.rows.find(r=>r.layer==="N"&&r.name==="太阳化科");ke.rows.push({...k,value:"F"});const k1=snap(ke,permission);
+   const counter=cp(i),v=counter.rows.find(r=>r.name==="文昌");counter.rows.push({...v,value:"F"});const b=snap(counter,permission),rest=snap(i,permission);
+   traces.push({z,permission,kind:"period reason independent of natal Ke; Chang counterproof withdraws only period reason",input:i,ke,counter,steps:[a,k1,b,rest],pass:[a,k1,b,rest].every(x=>x.audit)&&has(a,"INTRO_PERIOD_CHANG")&&has(k1,"INTRO_PERIOD_CHANG")&&!has(b,"INTRO_PERIOD_CHANG")&&k1.paths.some(x=>x.id==="UPPER_INHERITANCE"&&x.state==="C")&&equal(a,rest)});
+   // Scope-positive native geometry requires a genuine positive placement, not merely inferred from layout.
+   const missing=cp(i),sun=missing.rows.find(r=>r.layer==="P"&&r.name==="太阳");missing.rows=missing.rows.filter(r=>!(r.layer==="P"&&r.name==="太阳"));for(const s of R.filter(s=>s!==sun.site))missing.rows.push({...sun,site:s,value:"F"});
+   const m=snap(missing,permission);tests.push({z,permission,layer,kind:"no observed native Sun",input:missing,answer:m,pass:m.audit&&!has(m,"INTRO_PERIOD_CHANG")});
+   for(const h2 of R){
+    const j=fixture(prior,t,z,h2,layer,mod(c+6),4,"borrow"),j0=snap(j,permission),j1=cp(j);j1.empty.push({...j1.empty.find(r=>r.site===mod(c+6)),value:"F"});const a1=snap(j1,permission);
+    tests.push({z,permission,layer,kind:"borrow explicit and conflicting empty",h:h2,input:j,changed:j1,answer:j0,changedAnswer:a1,pass:j0.audit&&a1.audit&&j0.geometry.borrowed==="T"&&a1.geometry.borrowed!=="T"&&!has(j0,"INTRO_PERIOD_CHANG")&&!has(a1,"INTRO_PERIOD_CHANG")});
+   }
+  }
+ }
+ const i=minimal[0].input,s=openLimitYear(i,"observed",t,prior);
+ for(const [id,edit] of [["wrong applied period",a=>a.claims[0].appliesPeriod="N1"],["wrong fact layer",a=>a.claims[0].factLayer="Y"],["fabricated evidence",a=>a.claims[0].evidence.rows.push({...a.claims[0].evidence.rows[0],source:"not in input"})],["invent event",a=>a.globalConclusion="T"],["promote inherited",a=>a.paths.find(p=>p.id==="UPPER_INHERITANCE").state="T"]]){
+  const a=cp(s.answer);edit(a);const v=s.consume(a);attacks.push({id,pass:!v.audit.pass&&v.answer===null});
+ }
+ const summary={minimal:minimal.filter(x=>x.minimal).length,minimalTotal:minimal.length,traces:traces.length,tracesPassed:traces.filter(x=>x.pass).length,tests:tests.length,testsPassed:tests.filter(x=>x.pass).length,attacks:attacks.length,attacksPassed:attacks.filter(x=>x.pass).length,allPass:minimal.every(x=>x.minimal)&&traces.every(x=>x.pass)&&tests.every(x=>x.pass)&&attacks.every(x=>x.pass)};
+ return {summary,minimal,traces,tests,attacks};
+}
+export function compactRun(r){
+ const a=r.answer,rows=r.input.rows.map(x=>[x.chart,x.layer,x.period,x.name,x.site,x.value,x.source]),claim=c=>({...c,evidence:{anchors:c.evidence.anchors,rows:c.evidence.rows.map(x=>rows.findIndex(y=>equal(y,[x.chart,x.layer,x.period,x.name,x.site,x.value,x.source]))),permission:c.evidence.permission,...(c.evidence.geometryRows?{geometryRows:c.evidence.geometryRows.map(x=>rows.findIndex(y=>equal(y,[x.chart,x.layer,x.period,x.name,x.site,x.value,x.source]))),empty:c.evidence.empty}:{})}});
+ return {...r,input:{...r.input,rows},answer:{...a,claims:a.claims.map(claim)}};
 }
