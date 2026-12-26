@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--finance-revision-e181')) {
+if(process.argv.includes('--cross-case-deletion-e182')) {
+ await import('./run_e182.mjs');
+} else if(process.argv.includes('--finance-revision-e181')) {
  await import('./run_e181.mjs');
 } else if(process.argv.includes('--dependency-update-e180')) {
  await import('./run_e180.mjs');
