@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--stop-luma-e179')) {
+if(process.argv.includes('--dependency-update-e180')) {
+ await import('./run_e180.mjs');
+} else if(process.argv.includes('--stop-luma-e179')) {
  await import('./run_e179.mjs');
 } else if(process.argv.includes('--scope-luma-e178')) {
  await import('./run_e178.mjs');

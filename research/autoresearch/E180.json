@@ -1,0 +1,49 @@
+{
+  "experiment": "E180",
+  "input": "f7ba519d644c57b9292e02deda1e682ce2f221e0",
+  "summary": {
+    "sourceGroups": 2,
+    "checks": 1023,
+    "passed": 1023,
+    "stats": [
+      {
+        "chart": "figure8",
+        "prefixes": 21,
+        "fields": 126,
+        "exact": 126,
+        "cold": 126,
+        "local": 17,
+        "changed": 17,
+        "kept": 109,
+        "falseWithdrawal": 12,
+        "weakExact": 114,
+        "rejected": 2,
+        "receipts": 28,
+        "sourceOnly": 0
+      },
+      {
+        "chart": "migration-example",
+        "prefixes": 25,
+        "fields": 225,
+        "exact": 225,
+        "cold": 225,
+        "local": 39,
+        "changed": 39,
+        "kept": 186,
+        "falseWithdrawal": 28,
+        "weakExact": 197,
+        "rejected": 1,
+        "receipts": 30,
+        "sourceOnly": 12
+      }
+    ]
+  },
+  "source": "E175/E177/E179 frozen audit; 初39–40、218–219；上114–115、170–171",
+  "environment": "strict V8 source adapter twice equal; native Node CLI/CI/Lean not run",
+  "files": [
+    "E180_first.json",
+    "E180_runs_0.json",
+    "E180_runs_1.json"
+  ],
+  "decision": "retain local direct dependency invalidation with exact source receipts; no whole-sentence flip; next 辛 under LEAD"
+}
