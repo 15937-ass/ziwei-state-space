@@ -26,3 +26,26 @@ node s9/run.mjs --dependency-update-e180 --check
 记录 Node 版本、精确提交、各命令退出状态及真实 stdout；如失败沿 E183 原号修，不修改历史评测。四项全通过且复核管理互斥才接唯一预定 E184 乙。不凭静态接口或 V8 对照越门。
 
 新资料独立语义样本0，事件及净效应U。仅工程修复，未引入新文本许可、现实预测、训练或正式知识。原 CORR-001、E114、E128、#981、E062、S6/S7/S8 及全部 Human Gate 保持。 
+
+
+## 二次续查断点｜原生门仍未运行
+
+固定核对提交：`0e67a304418462c85545cfc822ff9a4c5dfd8097`；分支头未变化，父提交和此前补正保持不变。管理互斥按本轮 PI / 调度端确认已解除；本轮未启动其他任务。
+
+### 原生环境尝试
+- 本地工具链：Node `v22.16.0`、Git `2.47.3`。
+- 唯一一次 `git ls-remote https://github.com/15937-ass/ziwei-state-space.git refs/heads/research/ziwei-autoresearch-pilot` 失败：`Could not resolve host: github.com`（退出 128）。
+- 随后改用授权 GitHub 连接器成功读取固定提交的 Git tree：tree `7fccad54868ebdbd8da87f63aaece96fba7a436a`，2971 个条目，非截断。按四条入口的静态 import 与文件读取依赖，识别出 66 个原生模块、真实输入及冻结对照文件，总计 4,676,212 bytes。
+- 连接器 `fetch_file` 仅返回模型侧文本内容和 Git blob SHA；没有返回本地文件路径或可供容器挂载的文件引用。Files materialize 只接受当前对话/项目/Library 文件引用，不能接收 GitHub fetch 文本。当前容器无 GitHub DNS/网络，也没有可把连接器响应直接写入容器的工具。因此无法在本地临时目录原样落地 66 个文件并逐一核对 Git blob SHA。没有构造不完整副本，也没有把模型侧文本、V8 适配或摘要哈希冒充原生执行。
+- 未运行以下任何一条命令；原生门仍为 BLOCKED：
+```sh
+node s9/run.mjs --same-time-replay-e183 --check
+node s9/run.mjs --scope-luma-e178 --check
+node s9/run.mjs --stop-luma-e179 --check
+node s9/run.mjs --dependency-update-e180 --check
+```
+
+### 断点与恢复条件
+当前没有新实验号、没有新科学结果、没有未提交草稿。E183 的 V8 补正结果仍仅是适配环境结果；E183 原生门未通过。保持 `state.last=E183`、`completed=E001…E183`、唯一 `next=E184 S9 乙`，但 E184 不得启动。恢复时须提供可实际写入临时目录的完整固定提交源码副本（或恢复 GitHub DNS/网络），先逐文件核 blob SHA，再运行上述四条命令并记录退出码和原始 stdout。任何失败均沿 E183 修复，不占新号；四条全过后再依 LEAD 乙接续。
+
+本次仅为工程环境断点记录。S6、S7、S8、CORR-001、E114、E128、#981、E062 及全部 Human Gate 均不变。
