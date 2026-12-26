@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';
 import {canonical} from './core.mjs';
-if(process.argv.includes('--migration-e177')) {
+if(process.argv.includes('--scope-luma-e178')) {
+ await import('./run_e178.mjs');
+} else if(process.argv.includes('--migration-e177')) {
  await import('./run_e177.mjs');
 } else if(process.argv.includes('--natal-lu-e176')) {
  await import('./run_e176.mjs');
