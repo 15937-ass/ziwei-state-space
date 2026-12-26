@@ -1,3 +1,7 @@
+if (process.argv.includes('--same-time-replay-e183')) {
+  await import('./run_e183.mjs');
+  process.exit(0);
+}
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {score} from './regression.mjs';

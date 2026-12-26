@@ -1,0 +1,142 @@
+{
+  "experiment": "E183",
+  "input_commit": "fa097cc28b342c2304fcc29c5513f720a112cb60",
+  "scope": "S9 甲｜图八同一时点重放",
+  "sources": {
+    "E175_fixture": {
+      "path": "E175_fixture.json",
+      "sha": "3a7d5ad68d3d4b2ca8b69341203c2125769f873d"
+    },
+    "E180_runs_0": {
+      "path": "E180_runs_0.json",
+      "sha": "23f1fb924d685d235f73f62a19c046ff64f17ae6"
+    },
+    "E182_fixture": {
+      "path": "E182_fixture.json",
+      "sha": "32316a730f348d83fc6f86af3086eb28aa5619aa"
+    },
+    "E175_legacy": {
+      "files": [
+        {
+          "path": "E167_fixture.json",
+          "sha": "b41c50fe33cd2a7e8dd7efb2afdb2f01004a11ae"
+        },
+        {
+          "path": "E171_runs.json",
+          "sha": "e9d6fbdf6f6c00d88bdf342e0a1a3dcc775150ee"
+        },
+        {
+          "path": "E167_runs.json",
+          "sha": "b38ec8ae90316a5014be1103a9dfcbdc5bb8fe18"
+        },
+        {
+          "path": "E175_runs.json",
+          "sha": "ee8526b0c4ab1932f5cf5872b140faad32cd0c8e"
+        },
+        {
+          "path": "E175_controls.json",
+          "sha": "84f2c93ce2b855484225ed668c0d47cc17e0fb2e"
+        }
+      ],
+      "checks": 312,
+      "scoredFields": 77
+    },
+    "oldEngines": {
+      "E175": "a1a29552345615d26a54b6caae3a083983cb43d6",
+      "E182": "4c18f35823d6a2d3690989a39e5b954ec1bad9a3"
+    }
+  },
+  "effective_periods": {
+    "limit": "both",
+    "annual1980": "Y1980",
+    "activation": "Y1981",
+    "solarJi": "Y1981",
+    "changJi": "Y1981",
+    "limitFlank": "Y1981"
+  },
+  "anchors": {
+    "N": "N8",
+    "D": "D甲寅",
+    "Y1980": {
+      "cycle": 56,
+      "stem": "庚",
+      "branch": "申",
+      "root": 8
+    },
+    "Y1981": {
+      "cycle": 57,
+      "stem": "辛",
+      "branch": "酉",
+      "root": 9
+    }
+  },
+  "dependencies": [
+    {
+      "file": "migration_e177.mjs",
+      "imports": [],
+      "sha": "38e405623e5c5548124ff448526ad8d436ec7ed3"
+    },
+    {
+      "file": "scope_luma_e178.mjs",
+      "imports": [
+        "lu_ma_e175.mjs",
+        "migration_e177.mjs"
+      ],
+      "sha": "3937a43a4e9ee9e202493d03656d8651738873ac"
+    },
+    {
+      "file": "stop_luma_e179.mjs",
+      "imports": [
+        "lu_ma_e175.mjs",
+        "scope_luma_e178.mjs"
+      ],
+      "sha": "9922b0dc9e2631417d854a891183dc1a63634f6b"
+    },
+    {
+      "file": "dependency_update_e180.mjs",
+      "imports": [
+        "lu_ma_e175.mjs",
+        "migration_e177.mjs",
+        "stop_luma_e179.mjs"
+      ],
+      "sha": "7cf8dd4341aa1a40a3a69b1d639b7f7ecc5d4fd8"
+    },
+    {
+      "file": "run_e178.mjs",
+      "imports": [
+        "scope_luma_e178.mjs"
+      ],
+      "sha": "95f3e270e637ee9af505effa8a5aa834392384b3"
+    },
+    {
+      "file": "run_e179.mjs",
+      "imports": [
+        "stop_luma_e179.mjs"
+      ],
+      "sha": "7b622a4488f30449b4591290dcad43273406859d"
+    },
+    {
+      "file": "run_e180.mjs",
+      "imports": [
+        "dependency_update_e180.mjs"
+      ],
+      "sha": "8f98d280bdaf60200e24aa0bd328b4d45c38fcf4"
+    }
+  ],
+  "counts": {
+    "E175_stages": 4,
+    "E175_target_key_orders": 22,
+    "E180_prefixes": 21,
+    "E180_claims": 6,
+    "E182_views": 2,
+    "E182_claims_per_view": 6
+  },
+  "boundaries": {
+    "no_new_textual_license": true,
+    "no_new_semantic_training": true,
+    "independent_semantic_groups": 0,
+    "events": "U",
+    "net_effects": "U",
+    "old_archives_unchanged": true
+  }
+}
