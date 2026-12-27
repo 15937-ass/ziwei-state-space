@@ -1,0 +1,148 @@
+{
+  "experiment": "E184",
+  "summary": {
+    "experiment": "E184",
+    "inputCommit": "f793d10627458c89bf94ba25b5add1f17deaaa14",
+    "fixtureCommit": "0fad0f172cdc769b712e73d129e98afac9dbc206",
+    "auditCommit": "0e59018daff7db2cf4a6c79d6a6dc25ed3e193db",
+    "queries": 23,
+    "rules": 23,
+    "groups": 3,
+    "groupFacts": {
+      "g_01": 14,
+      "g_02": 14,
+      "g_03": 15
+    },
+    "originalItems": {
+      "oldLicensed": 20,
+      "oldSemantic": 19,
+      "oldScopedFact": 1,
+      "structuralOnly": 2,
+      "unlicensedFact": 1,
+      "independentSourceGroups": 0
+    },
+    "sourceGroups": 1,
+    "independentSourceGroups": 0,
+    "independentlyAnchoredSemantic": 17,
+    "semanticReclassifiedAsStructuralPrecondition": 1,
+    "semanticUnverified": 1,
+    "metrics": {
+      "source_only": {
+        "hit": 27,
+        "total": 29,
+        "falsePos": 130,
+        "exactQueries": 0,
+        "meanCandidates": 6.826086956521739
+      },
+      "topic_period": {
+        "hit": 27,
+        "total": 29,
+        "falsePos": 27,
+        "exactQueries": 8,
+        "meanCandidates": 2.347826086956522
+      },
+      "direct": {
+        "hit": 29,
+        "total": 29,
+        "falsePos": 0,
+        "exactQueries": 23,
+        "meanCandidates": 1.3478260869565217
+      }
+    },
+    "controls": {
+      "remove": 20,
+      "blankU": 19,
+      "blankFact": 1,
+      "samePage": 20,
+      "crossCase": 20,
+      "restore": 20,
+      "paraphrase": 19,
+      "paraphraseSkipped": 1
+    },
+    "permutation": {
+      "orderInvariant": true,
+      "keyInvariant": true,
+      "queryOrderInvariant": true
+    },
+    "sameQuestionDifferentEvidence": {
+      "sameQuestion": true,
+      "sameObjectAndTime": true,
+      "factsDiffer": true,
+      "before": [
+        {
+          "key": "r_a9j5",
+          "state": "U",
+          "reason": "MISSING_PREREQUISITE",
+          "needs": [
+            {
+              "layer": "Y",
+              "period": "Y甲子",
+              "name": "太阳化忌",
+              "site": 6
+            }
+          ]
+        },
+        {
+          "key": "r_p6f3",
+          "state": "T",
+          "reason": "SCOPED_TEXT_AND_VISIBLE_FACTS",
+          "needs": []
+        }
+      ],
+      "after": [
+        {
+          "key": "r_a9j5",
+          "state": "T",
+          "reason": "SCOPED_TEXT_AND_VISIBLE_FACTS",
+          "needs": []
+        },
+        {
+          "key": "r_p6f3",
+          "state": "T",
+          "reason": "SCOPED_TEXT_AND_VISIBLE_FACTS",
+          "needs": []
+        }
+      ]
+    },
+    "sameEvidenceDifferentQuestion": {
+      "sameGroup": true,
+      "sameFacts": true,
+      "questionDiffers": true,
+      "finance": [
+        {
+          "key": "r_d4g1",
+          "state": "T",
+          "reason": "SCOPED_TEXT_AND_VISIBLE_FACTS",
+          "needs": []
+        }
+      ],
+      "career": [
+        {
+          "key": "r_u7n4",
+          "state": "FACT_ONLY",
+          "reason": "FACT_NOT_INTERPRETATION",
+          "needs": []
+        }
+      ]
+    },
+    "evidenceUpdate": [
+      "U",
+      "C",
+      "T"
+    ],
+    "gate": {
+      "passed": 8,
+      "total": 8,
+      "allPass": true
+    }
+  },
+  "environment": "V8 functions runtime; native Node CLI not executed in this window",
+  "files": [
+    "E184_fixture.json",
+    "E184_audit.json",
+    "E184_runs.json",
+    "E184_checks.json",
+    "s9/e184_retrieval.mjs",
+    "s9/run_e184.mjs"
+  ]
+}
