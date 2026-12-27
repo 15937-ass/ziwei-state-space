@@ -1,0 +1,204 @@
+{
+  "summary": {
+    "cases": 3,
+    "scenarios": 18,
+    "checks": 25,
+    "passed": 25,
+    "failed": 0,
+    "sourceGroups": 1,
+    "independentSemanticSourceGroups": 0,
+    "baselineBroadGenericRisk": 3,
+    "baselineGenericRuleStates": {
+      "o1": "T",
+      "o2": "F",
+      "o3": "U"
+    },
+    "baselinePermissiveRuleStates": {
+      "o1": "T",
+      "o2": "F",
+      "o3": "T"
+    },
+    "tableDerivations": {
+      "丙": {
+        "stem": "丙",
+        "luSite": 5,
+        "luBranch": "巳",
+        "sheepSite": 6,
+        "sheepBranch": "午",
+        "tuoSite": 4,
+        "tuoBranch": "辰"
+      },
+      "甲": {
+        "stem": "甲",
+        "luSite": 2,
+        "luBranch": "寅",
+        "sheepSite": 3,
+        "sheepBranch": "卯",
+        "tuoSite": 1,
+        "tuoBranch": "丑"
+      }
+    },
+    "baselineCandidateStates": {
+      "o1": "LOCAL_BAD_PATTERN",
+      "o2": "LOCAL_FINANCE_WARNING",
+      "o3": "OBSERVATION_ONLY"
+    },
+    "controls": 15,
+    "semanticOutputs": {
+      "LOCAL_BAD_PATTERN": 1,
+      "LOCAL_FINANCE_WARNING": 1,
+      "OBSERVATION_ONLY": 1
+    }
+  },
+  "checks": [
+    {
+      "pass": true,
+      "name": "broad hypothesis predicts same generic risk for all three cases",
+      "detail": {
+        "aRisk": 3
+      }
+    },
+    {
+      "pass": true,
+      "name": "positive control: direct main-star Hua Ji in explicit clamp",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "case A: auxiliary Hua Ji blocked from generic rule but local text retained",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "year fortune: borrowed cross-layer main-star Hua Ji remains unresolved by general clause",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "source independence boundary",
+      "detail": {
+        "sourceGroups": 1,
+        "independent": 0
+      }
+    },
+    {
+      "pass": true,
+      "name": "initial p39–40 丙年 table derivation independently matches example A natal flanks",
+      "detail": {
+        "stem": "丙",
+        "luSite": 5,
+        "luBranch": "巳",
+        "sheepSite": 6,
+        "sheepBranch": "午",
+        "tuoSite": 4,
+        "tuoBranch": "辰"
+      }
+    },
+    {
+      "pass": true,
+      "name": "initial p39–40 甲年 table derivation independently matches E177 annual flanks",
+      "detail": {
+        "stem": "甲",
+        "luSite": 2,
+        "luBranch": "寅",
+        "sheepSite": 3,
+        "sheepBranch": "卯",
+        "tuoSite": 1,
+        "tuoBranch": "丑"
+      }
+    },
+    {
+      "pass": true,
+      "name": "original p49 and p114 literal is 所来, not 所夹",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "strategy view excludes case IDs, page labels, answer and hypothesis fields",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "E177 borrowed/cross-layer result changes under permissive reading; source leaves boundary unresolved",
+      "detail": {
+        "strict": "U",
+        "permissive": "T"
+      }
+    },
+    {
+      "pass": true,
+      "name": "swap Tianji Hua Ji to Wenchang: broad rule false-positive, scoped/local gate blocks it",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "remove one flank: no complete geometry",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "two stars exist but not on opposite adjacent sides",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "withdraw all text permission: broad geometry-only rule still overclaims, dual gate stops at structure",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "withdraw geometry: source text alone cannot assert current chart relation",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "decade sheep cannot substitute for natal sheep",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "example A one-side deletion blocks clamp interpretation",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "example A geometry survives text withdrawal only as structure",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "unauthorized rewrite 所来→所夹 is rejected by exact-source hash",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "example A text cannot replace missing geometric facts",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "remove annual flow Tuo: no complete year flank",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "year local text withdrawal leaves structure under strict gate; permissive borrowed reading remains unresolved",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "D-to-Y relabel: strict gate blocks; permissive cross-layer reading falsely accepts and is rejected",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "year geometry with all text permission withdrawn remains structure only",
+      "detail": null
+    },
+    {
+      "pass": true,
+      "name": "year fortune text alone cannot establish geometry",
+      "detail": null
+    }
+  ]
+}

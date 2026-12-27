@@ -1,0 +1,234 @@
+{
+  "experiment": "E186",
+  "inputCommit": "fe3bf9c7779af6c173ec7cf2b5af54d12c0deb66",
+  "sourceGroups": 1,
+  "strategyInputContract": {
+    "visible": [
+      "anonymous chart key",
+      "target center palace position and question role",
+      "star identity and main/auxiliary class",
+      "hua-ji mark layer/period/physical position/view position/borrowed flag",
+      "flanking star identity/position/layer/period/value/basis"
+    ],
+    "hidden_until_retrieval": [
+      "case name",
+      "author",
+      "book title",
+      "printed page",
+      "PDF page",
+      "raw target text",
+      "textual interpretation",
+      "hypothesis label",
+      "expected result",
+      "future observations",
+      "prior answers",
+      "source-to-case audit mapping"
+    ],
+    "note": "策略只接收结构事实；来源文字须通过单独的原文读取动作取得。"
+  },
+  "observations": [
+    {
+      "observationKey": "o1",
+      "retrievalKey": "text_fig7",
+      "strategyInput": {
+        "chart": "anon-01",
+        "target": {
+          "centerSite": 5,
+          "centerBranch": "巳",
+          "role": "friends",
+          "viewLayer": "base_chart",
+          "period": "base"
+        },
+        "centerStar": {
+          "name": "天机",
+          "class": "main"
+        },
+        "huaJi": {
+          "present": true,
+          "star": "天机",
+          "layer": "base_chart",
+          "period": "base",
+          "physicalSite": 5,
+          "viewSite": 5,
+          "borrowed": false
+        },
+        "flankScope": "base_chart",
+        "flankFacts": [
+          {
+            "kind": "unordered_pair",
+            "stars": [
+              "擎羊",
+              "陀罗"
+            ],
+            "sites": [
+              4,
+              6
+            ],
+            "layer": "base_chart",
+            "period": "base",
+            "value": "T",
+            "basis": "direct_text"
+          }
+        ],
+        "additionalFacts": [
+          {
+            "name": "火星",
+            "site": 5,
+            "layer": "base_chart",
+            "period": "base",
+            "value": "T",
+            "basis": "direct_text"
+          }
+        ]
+      }
+    },
+    {
+      "observationKey": "o2",
+      "retrievalKey": "text_example_a",
+      "strategyInput": {
+        "chart": "anon-02",
+        "target": {
+          "centerSite": 5,
+          "centerBranch": "巳",
+          "role": "finance",
+          "viewLayer": "D",
+          "period": "D1"
+        },
+        "centerStar": {
+          "name": "文昌",
+          "class": "auxiliary"
+        },
+        "huaJi": {
+          "present": true,
+          "star": "文昌",
+          "layer": "D",
+          "period": "D1",
+          "physicalSite": 5,
+          "viewSite": 5,
+          "borrowed": false
+        },
+        "flankScope": "N",
+        "flankFacts": [
+          {
+            "star": "擎羊",
+            "site": 6,
+            "layer": "N",
+            "period": "N1",
+            "value": "T",
+            "basis": "natal_table_derivation"
+          },
+          {
+            "star": "陀罗",
+            "site": 4,
+            "layer": "N",
+            "period": "N1",
+            "value": "T",
+            "basis": "natal_table_derivation"
+          }
+        ],
+        "additionalFacts": [
+          {
+            "name": "禄存",
+            "site": 5,
+            "layer": "P",
+            "period": "fixed",
+            "value": "T",
+            "basis": "source_text"
+          },
+          {
+            "name": "天机",
+            "site": 11,
+            "layer": "P",
+            "period": "fixed",
+            "value": "T",
+            "basis": "source_text"
+          },
+          {
+            "name": "太阴",
+            "site": 5,
+            "layer": "P",
+            "period": "fixed",
+            "value": "T",
+            "basis": "source_text"
+          }
+        ]
+      }
+    },
+    {
+      "observationKey": "o3",
+      "retrievalKey": "text_year_fortune",
+      "strategyInput": {
+        "chart": "anon-03",
+        "target": {
+          "centerSite": 2,
+          "centerBranch": "寅",
+          "role": "fortune",
+          "viewLayer": "Y",
+          "period": "Y甲子",
+          "occupancy": "empty"
+        },
+        "centerStar": {
+          "name": "天机",
+          "class": "main",
+          "companion": "太阴",
+          "viewMode": "borrowed_from_opposite"
+        },
+        "huaJi": {
+          "present": true,
+          "star": "天机",
+          "layer": "D",
+          "period": "D戊寅-derived",
+          "physicalSite": 8,
+          "viewSite": 2,
+          "borrowed": true
+        },
+        "flankScope": "Y",
+        "flankFacts": [
+          {
+            "star": "流羊",
+            "site": 3,
+            "layer": "Y",
+            "period": "Y甲子",
+            "value": "T",
+            "basis": "year_stem_table_derivation"
+          },
+          {
+            "star": "流陀",
+            "site": 1,
+            "layer": "Y",
+            "period": "Y甲子",
+            "value": "T",
+            "basis": "year_stem_table_derivation"
+          }
+        ],
+        "additionalFacts": [
+          {
+            "name": "空正曜",
+            "site": 2,
+            "layer": "P",
+            "period": "fixed",
+            "value": "T",
+            "basis": "E047_layout"
+          },
+          {
+            "name": "天机",
+            "site": 8,
+            "layer": "P",
+            "period": "fixed",
+            "value": "T",
+            "basis": "E047_layout"
+          },
+          {
+            "name": "太阴",
+            "site": 8,
+            "layer": "P",
+            "period": "fixed",
+            "value": "T",
+            "basis": "E047_layout"
+          }
+        ],
+        "scopeCaveat": "D戊寅为推读；原页干字另存，不作确定原字。"
+      }
+    }
+  ]
+}

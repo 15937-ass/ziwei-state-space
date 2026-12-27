@@ -1,0 +1,216 @@
+{
+  "experiment": "E186",
+  "iterations": [
+    {
+      "version": "first-execution-before-audit-isolation-fix",
+      "environment": {
+        "node": "v22.16.0"
+      },
+      "failure": "The first implementation passed audit quote keys (text_fig7/text_example_a/text_year_fortune) into the decision function and branched on those keys. Although all 19 assertions passed, this leaked case identity into the evaluator and invalidated the strategy-blinding contract.",
+      "preservedSummary": {
+        "experiment": "E186",
+        "summary": {
+          "cases": 3,
+          "scenarios": 17,
+          "checks": 19,
+          "passed": 19,
+          "failed": 0,
+          "sourceGroups": 1,
+          "independentSemanticSourceGroups": 0,
+          "baselineBroadGenericRisk": 3,
+          "baselineGenericRuleStates": {
+            "o1": "T",
+            "o2": "F",
+            "o3": "U"
+          },
+          "baselineCandidateStates": {
+            "o1": "LOCAL_BAD_PATTERN",
+            "o2": "LOCAL_FINANCE_WARNING",
+            "o3": "OBSERVATION_ONLY"
+          },
+          "controls": 14,
+          "semanticOutputs": {
+            "LOCAL_BAD_PATTERN": 1,
+            "LOCAL_FINANCE_WARNING": 1,
+            "OBSERVATION_ONLY": 1
+          },
+          "inputCommit": "fe3bf9c7779af6c173ec7cf2b5af54d12c0deb66",
+          "conclusion": "No universal geometry-to-risk license; preserve geometry and text permission as separate gates. Local statements remain case-scoped."
+        },
+        "hypotheses": {
+          "A": "Complete sheep/tuo flank plus any Hua Ji emits the same generic risk.",
+          "B": "The general clause applies only to a directly centered fourteen-main-star Hua Ji with complete flank and an explicit compatible time scope.",
+          "C": "Geometry is computed independently; semantic output requires exact general or local textual permission and remains bounded to that text."
+        },
+        "sourceBoundary": {
+          "sourceGroups": 1,
+          "independentSemanticSourceGroups": 0,
+          "originalLiteralDistinction": "Pages 49 and 114 read 所来; only Figure 7 explicitly says 所夹.",
+          "timeScope": "Figure 7 base-chart scope is inferred from case context; Example A is N flank + D auxiliary Hua Ji; E177 is Y flank + borrowed D main-star Hua Ji."
+        }
+      },
+      "preservedChecks": {
+        "summary": {
+          "cases": 3,
+          "scenarios": 17,
+          "checks": 19,
+          "passed": 19,
+          "failed": 0,
+          "sourceGroups": 1,
+          "independentSemanticSourceGroups": 0,
+          "baselineBroadGenericRisk": 3,
+          "baselineGenericRuleStates": {
+            "o1": "T",
+            "o2": "F",
+            "o3": "U"
+          },
+          "baselineCandidateStates": {
+            "o1": "LOCAL_BAD_PATTERN",
+            "o2": "LOCAL_FINANCE_WARNING",
+            "o3": "OBSERVATION_ONLY"
+          },
+          "controls": 14,
+          "semanticOutputs": {
+            "LOCAL_BAD_PATTERN": 1,
+            "LOCAL_FINANCE_WARNING": 1,
+            "OBSERVATION_ONLY": 1
+          }
+        }
+      },
+      "failedChecks": []
+    },
+    {
+      "version": "second-execution-after-blinding-fix-before-literal-matcher-fix",
+      "environment": {
+        "node": "v22.16.0"
+      },
+      "failure": "Figure 7 exact-source matcher omitted the printed square brackets around [羊陀夹忌], so the local text license was not recognized. The strict general rule still matched, but the expected case-local label was lost. One of 22 assertions failed.",
+      "summary": {
+        "cases": 3,
+        "scenarios": 18,
+        "checks": 22,
+        "passed": 21,
+        "failed": 1,
+        "sourceGroups": 1,
+        "independentSemanticSourceGroups": 0,
+        "baselineBroadGenericRisk": 3,
+        "baselineGenericRuleStates": {
+          "o1": "T",
+          "o2": "F",
+          "o3": "U"
+        },
+        "baselinePermissiveRuleStates": {
+          "o1": "T",
+          "o2": "F",
+          "o3": "T"
+        },
+        "baselineCandidateStates": {
+          "o1": "GENERIC_RULE_BOUNDED",
+          "o2": "LOCAL_FINANCE_WARNING",
+          "o3": "OBSERVATION_ONLY"
+        },
+        "controls": 15,
+        "semanticOutputs": {
+          "LOCAL_BAD_PATTERN": 1,
+          "LOCAL_FINANCE_WARNING": 1,
+          "OBSERVATION_ONLY": 1
+        }
+      },
+      "failedChecks": [
+        {
+          "pass": false,
+          "name": "positive control: direct main-star Hua Ji in explicit clamp",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "version": "third-execution-after-quote-minimization-before-general-rule-matcher-fix",
+      "environment": {
+        "node": "v22.16.0"
+      },
+      "failure": "After reducing source excerpts to short fragments, the general-rule matcher still required the removed consequence phrase ‘主灾病，倾败’. The exact scope phrase ‘所夹之正曜化忌’ remained, but 5 of 25 assertions failed because the gate was too strict for the minimized excerpt.",
+      "summary": {
+        "cases": 3,
+        "scenarios": 18,
+        "checks": 25,
+        "passed": 20,
+        "failed": 5,
+        "sourceGroups": 1,
+        "independentSemanticSourceGroups": 0,
+        "baselineBroadGenericRisk": 3,
+        "baselineGenericRuleStates": {
+          "o1": "U",
+          "o2": "U",
+          "o3": "U"
+        },
+        "baselinePermissiveRuleStates": {
+          "o1": "U",
+          "o2": "U",
+          "o3": "U"
+        },
+        "tableDerivations": {
+          "丙": {
+            "stem": "丙",
+            "luSite": 5,
+            "luBranch": "巳",
+            "sheepSite": 6,
+            "sheepBranch": "午",
+            "tuoSite": 4,
+            "tuoBranch": "辰"
+          },
+          "甲": {
+            "stem": "甲",
+            "luSite": 2,
+            "luBranch": "寅",
+            "sheepSite": 3,
+            "sheepBranch": "卯",
+            "tuoSite": 1,
+            "tuoBranch": "丑"
+          }
+        },
+        "baselineCandidateStates": {
+          "o1": "LOCAL_BAD_PATTERN",
+          "o2": "LOCAL_FINANCE_WARNING",
+          "o3": "OBSERVATION_ONLY"
+        },
+        "controls": 15,
+        "semanticOutputs": {
+          "LOCAL_BAD_PATTERN": 1,
+          "LOCAL_FINANCE_WARNING": 1,
+          "OBSERVATION_ONLY": 1
+        }
+      },
+      "failedChecks": [
+        {
+          "pass": false,
+          "name": "positive control: direct main-star Hua Ji in explicit clamp",
+          "detail": null
+        },
+        {
+          "pass": false,
+          "name": "case A: auxiliary Hua Ji blocked from generic rule but local text retained",
+          "detail": null
+        },
+        {
+          "pass": false,
+          "name": "E177 borrowed/cross-layer result changes under permissive reading; source leaves boundary unresolved",
+          "detail": {
+            "strict": "U",
+            "permissive": "U"
+          }
+        },
+        {
+          "pass": false,
+          "name": "swap Tianji Hua Ji to Wenchang: geometry remains, generic permission withdrawn",
+          "detail": null
+        },
+        {
+          "pass": false,
+          "name": "year local text withdrawal leaves structure under strict gate; permissive borrowed reading remains unresolved",
+          "detail": null
+        }
+      ]
+    }
+  ]
+}
