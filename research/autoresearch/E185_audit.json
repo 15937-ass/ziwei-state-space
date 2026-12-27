@@ -1,0 +1,2335 @@
+{
+  "experiment": "E185",
+  "sourceCases": 3,
+  "sourceGroups": 1,
+  "originalFactRows": 43,
+  "deduplicatedPhysicalFacts": 42,
+  "duplicateRowsRemoved": 1,
+  "claimMap": [
+    {
+      "reasonKey": "reason_01",
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "originalClaim": "limit",
+      "role": "限运",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_02",
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "originalClaim": "annual1980",
+      "role": "流年",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_03",
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "originalClaim": "activation",
+      "role": "原局×流年",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_04",
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "originalClaim": "solarJi",
+      "role": "原局×大限",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_05",
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "originalClaim": "changJi",
+      "role": "原局×流年",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_06",
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "originalClaim": "limitFlank",
+      "role": "大限结构",
+      "originalKind": "structural",
+      "correctedKind": "structural",
+      "correction": null,
+      "auditedBaseline": "STRUCTURE_ONLY"
+    },
+    {
+      "reasonKey": "reason_07",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "luMa",
+      "role": "迁移",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_08",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "natalSolar",
+      "role": "迁移",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_09",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "annualJi",
+      "role": "迁移",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_10",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "limitYang",
+      "role": "迁移",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_11",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "directJi",
+      "role": "迁移",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_12",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "borrowJi",
+      "role": "迁移",
+      "originalKind": "semantic",
+      "correctedKind": "condition",
+      "correction": "借星仅保留结构前提",
+      "auditedBaseline": "CONDITION_ONLY"
+    },
+    {
+      "reasonKey": "reason_13",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "physicalFortune",
+      "role": "迁移",
+      "originalKind": "semantic",
+      "correctedKind": "candidate",
+      "correction": "缺独立文本锚，保留 U",
+      "auditedBaseline": "U"
+    },
+    {
+      "reasonKey": "reason_14",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "yearFlank",
+      "role": "迁移",
+      "originalKind": "structural",
+      "correctedKind": "structural",
+      "correction": null,
+      "auditedBaseline": "STRUCTURE_ONLY"
+    },
+    {
+      "reasonKey": "reason_15",
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "originalClaim": "fire",
+      "role": "迁移",
+      "originalKind": "fact",
+      "correctedKind": "fact",
+      "correction": null,
+      "auditedBaseline": "FACT_ONLY"
+    },
+    {
+      "reasonKey": "reason_16",
+      "fold": "fold_C",
+      "originalCase": "A",
+      "originalClaim": "natalStructure",
+      "role": "财帛",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_17",
+      "fold": "fold_C",
+      "originalCase": "A",
+      "originalClaim": "decadeJi",
+      "role": "财帛",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_18",
+      "fold": "fold_C",
+      "originalCase": "A",
+      "originalClaim": "decadeOpposite",
+      "role": "财帛",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_19",
+      "fold": "fold_C",
+      "originalCase": "A",
+      "originalClaim": "decadeClampedRisk",
+      "role": "财帛",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_20",
+      "fold": "fold_C",
+      "originalCase": "A",
+      "originalClaim": "annualQuJi",
+      "role": "财帛",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_21",
+      "fold": "fold_C",
+      "originalCase": "A",
+      "originalClaim": "annualFlow",
+      "role": "财帛",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_22",
+      "fold": "fold_C",
+      "originalCase": "A",
+      "originalClaim": "annualBorrowRisk",
+      "role": "财帛",
+      "originalKind": "semantic",
+      "correctedKind": "semantic",
+      "correction": null,
+      "auditedBaseline": "T"
+    },
+    {
+      "reasonKey": "reason_23",
+      "fold": "fold_C",
+      "originalCase": "A",
+      "originalClaim": "natalCareerLu",
+      "role": "事业",
+      "originalKind": "fact",
+      "correctedKind": "fact",
+      "correction": null,
+      "auditedBaseline": "FACT_ONLY"
+    }
+  ],
+  "caseRules": {
+    "fold_A": [
+      {
+        "reasonKey": "reason_01",
+        "role": "限运",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "流禄",
+            "layer": "D",
+            "period": "D甲寅",
+            "site": 2
+          },
+          {
+            "name": "天马",
+            "layer": "P",
+            "period": "fixed",
+            "site": 2
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "D",
+                "period": "D甲寅",
+                "name": "流禄",
+                "site": 2
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "天马",
+                "site": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_02",
+        "role": "流年",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "流禄",
+            "layer": "Y",
+            "period": "Y1980",
+            "site": 8
+          },
+          {
+            "name": "流马",
+            "layer": "Y",
+            "period": "Y1980",
+            "site": 2
+          }
+        ],
+        "predicates": []
+      },
+      {
+        "reasonKey": "reason_03",
+        "role": "原局×流年",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "禄存",
+            "layer": "P",
+            "period": "fixed",
+            "site": 5
+          },
+          {
+            "name": "流禄",
+            "layer": "Y",
+            "period": "Y1981",
+            "site": 9
+          }
+        ],
+        "predicates": []
+      },
+      {
+        "reasonKey": "reason_04",
+        "role": "原局×大限",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "太阳",
+            "layer": "P",
+            "period": "fixed",
+            "site": 9
+          },
+          {
+            "name": "太阳化忌",
+            "layer": "D",
+            "period": "D甲寅",
+            "site": 9
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阳",
+                "site": 9
+              },
+              {
+                "layer": "D",
+                "period": "D甲寅",
+                "name": "太阳化忌",
+                "site": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_05",
+        "role": "原局×流年",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "文昌",
+            "layer": "P",
+            "period": "fixed",
+            "site": 1
+          },
+          {
+            "name": "文昌化忌",
+            "layer": "Y",
+            "period": "Y1981",
+            "site": 1
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文昌",
+                "site": 1
+              },
+              {
+                "layer": "Y",
+                "period": "Y1981",
+                "name": "文昌化忌",
+                "site": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_06",
+        "role": "大限结构",
+        "kind": "structural",
+        "requires": [
+          {
+            "name": "流羊",
+            "layer": "D",
+            "period": "D甲寅",
+            "site": 3
+          },
+          {
+            "name": "流陀",
+            "layer": "D",
+            "period": "D甲寅",
+            "site": 1
+          }
+        ],
+        "predicates": [
+          {
+            "type": "FLANKED",
+            "center": {
+              "layer": "D",
+              "period": "D甲寅",
+              "name": "流禄",
+              "site": 2
+            },
+            "left": {
+              "layer": "D",
+              "period": "D甲寅",
+              "name": "流陀",
+              "site": 1
+            },
+            "right": {
+              "layer": "D",
+              "period": "D甲寅",
+              "name": "流羊",
+              "site": 3
+            }
+          }
+        ]
+      }
+    ],
+    "fold_B": [
+      {
+        "reasonKey": "reason_07",
+        "role": "迁移",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "禄存",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          },
+          {
+            "name": "天马",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "禄存",
+                "site": 8
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "天马",
+                "site": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_08",
+        "role": "迁移",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "太阳",
+            "layer": "P",
+            "period": "fixed",
+            "site": 6
+          },
+          {
+            "name": "太阳化禄",
+            "layer": "N",
+            "period": "N庚",
+            "site": 6
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阳",
+                "site": 6
+              },
+              {
+                "layer": "N",
+                "period": "N庚",
+                "name": "太阳化禄",
+                "site": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_09",
+        "role": "迁移",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "太阳",
+            "layer": "P",
+            "period": "fixed",
+            "site": 6
+          },
+          {
+            "name": "太阳化忌",
+            "layer": "Y",
+            "period": "Y甲子",
+            "site": 6
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阳",
+                "site": 6
+              },
+              {
+                "layer": "Y",
+                "period": "Y甲子",
+                "name": "太阳化忌",
+                "site": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_10",
+        "role": "迁移",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "太阳",
+            "layer": "P",
+            "period": "fixed",
+            "site": 6
+          },
+          {
+            "name": "流羊",
+            "layer": "D",
+            "period": "D戊寅-derived",
+            "site": 6
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阳",
+                "site": 6
+              },
+              {
+                "layer": "D",
+                "period": "D戊寅-derived",
+                "name": "流羊",
+                "site": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_11",
+        "role": "迁移",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "天机",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          },
+          {
+            "name": "太阴",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          },
+          {
+            "name": "天机化忌",
+            "layer": "D",
+            "period": "D戊寅-derived",
+            "site": 8
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "天机",
+                "site": 8
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阴",
+                "site": 8
+              },
+              {
+                "layer": "D",
+                "period": "D戊寅-derived",
+                "name": "天机化忌",
+                "site": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_12",
+        "role": "迁移",
+        "kind": "condition",
+        "requires": [
+          {
+            "name": "空正曜",
+            "layer": "P",
+            "period": "fixed",
+            "site": 2
+          },
+          {
+            "name": "天机",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          },
+          {
+            "name": "太阴",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          },
+          {
+            "name": "天机化忌",
+            "layer": "D",
+            "period": "D戊寅-derived",
+            "site": 8
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "天机",
+                "site": 8
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阴",
+                "site": 8
+              },
+              {
+                "layer": "D",
+                "period": "D戊寅-derived",
+                "name": "天机化忌",
+                "site": 8
+              }
+            ]
+          },
+          {
+            "type": "OPPOSITE",
+            "a": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "空正曜",
+              "site": 2
+            },
+            "b": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "天机",
+              "site": 8
+            }
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_13",
+        "role": "迁移",
+        "kind": "candidate",
+        "requires": [
+          {
+            "name": "天机",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          },
+          {
+            "name": "太阴",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          },
+          {
+            "name": "天机化忌",
+            "layer": "D",
+            "period": "D戊寅-derived",
+            "site": 8
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "天机",
+                "site": 8
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阴",
+                "site": 8
+              },
+              {
+                "layer": "D",
+                "period": "D戊寅-derived",
+                "name": "天机化忌",
+                "site": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_14",
+        "role": "迁移",
+        "kind": "structural",
+        "requires": [
+          {
+            "name": "流羊",
+            "layer": "Y",
+            "period": "Y甲子",
+            "site": 3
+          },
+          {
+            "name": "流陀",
+            "layer": "Y",
+            "period": "Y甲子",
+            "site": 1
+          }
+        ],
+        "predicates": [
+          {
+            "type": "PAIR_AROUND_SITE",
+            "centerSite": 2,
+            "left": {
+              "layer": "Y",
+              "period": "Y甲子",
+              "name": "流陀",
+              "site": 1
+            },
+            "right": {
+              "layer": "Y",
+              "period": "Y甲子",
+              "name": "流羊",
+              "site": 3
+            }
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_15",
+        "role": "迁移",
+        "kind": "fact",
+        "requires": [
+          {
+            "name": "火星",
+            "layer": "P",
+            "period": "fixed",
+            "site": 8
+          }
+        ],
+        "predicates": []
+      }
+    ],
+    "fold_C": [
+      {
+        "reasonKey": "reason_16",
+        "role": "财帛",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "太阳",
+            "layer": "P",
+            "period": "fixed",
+            "site": 9
+          },
+          {
+            "name": "天梁",
+            "layer": "P",
+            "period": "fixed",
+            "site": 9
+          },
+          {
+            "name": "文昌",
+            "layer": "P",
+            "period": "fixed",
+            "site": 5
+          },
+          {
+            "name": "禄存",
+            "layer": "P",
+            "period": "fixed",
+            "site": 5
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阳",
+                "site": 9
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "天梁",
+                "site": 9
+              }
+            ]
+          },
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文昌",
+                "site": 5
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "禄存",
+                "site": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_17",
+        "role": "财帛",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "文昌",
+            "layer": "P",
+            "period": "fixed",
+            "site": 5
+          },
+          {
+            "name": "文昌化忌",
+            "layer": "D",
+            "period": "D1",
+            "site": 5
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文昌",
+                "site": 5
+              },
+              {
+                "layer": "D",
+                "period": "D1",
+                "name": "文昌化忌",
+                "site": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_18",
+        "role": "财帛",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "天机",
+            "layer": "P",
+            "period": "fixed",
+            "site": 11
+          },
+          {
+            "name": "文昌",
+            "layer": "P",
+            "period": "fixed",
+            "site": 5
+          },
+          {
+            "name": "文昌化忌",
+            "layer": "D",
+            "period": "D1",
+            "site": 5
+          }
+        ],
+        "predicates": [
+          {
+            "type": "OPPOSITE",
+            "a": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "天机",
+              "site": 11
+            },
+            "b": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "文昌",
+              "site": 5
+            }
+          },
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文昌",
+                "site": 5
+              },
+              {
+                "layer": "D",
+                "period": "D1",
+                "name": "文昌化忌",
+                "site": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_19",
+        "role": "财帛",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "天机",
+            "layer": "P",
+            "period": "fixed",
+            "site": 11
+          },
+          {
+            "name": "文昌",
+            "layer": "P",
+            "period": "fixed",
+            "site": 5
+          },
+          {
+            "name": "文昌化忌",
+            "layer": "D",
+            "period": "D1",
+            "site": 5
+          },
+          {
+            "name": "禄存",
+            "layer": "P",
+            "period": "fixed",
+            "site": 5
+          },
+          {
+            "name": "擎羊",
+            "layer": "P",
+            "period": "fixed",
+            "site": 6
+          },
+          {
+            "name": "陀罗",
+            "layer": "P",
+            "period": "fixed",
+            "site": 4
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文昌",
+                "site": 5
+              },
+              {
+                "layer": "D",
+                "period": "D1",
+                "name": "文昌化忌",
+                "site": 5
+              }
+            ]
+          },
+          {
+            "type": "OPPOSITE",
+            "a": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "天机",
+              "site": 11
+            },
+            "b": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "文昌",
+              "site": 5
+            }
+          },
+          {
+            "type": "FLANKED",
+            "center": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "文昌",
+              "site": 5
+            },
+            "left": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "陀罗",
+              "site": 4
+            },
+            "right": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "擎羊",
+              "site": 6
+            }
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_20",
+        "role": "财帛",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "文曲",
+            "layer": "P",
+            "period": "fixed",
+            "site": 9
+          },
+          {
+            "name": "文曲化忌",
+            "layer": "Y",
+            "period": "Y1",
+            "site": 9
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文曲",
+                "site": 9
+              },
+              {
+                "layer": "Y",
+                "period": "Y1",
+                "name": "文曲化忌",
+                "site": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_21",
+        "role": "财帛",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "文曲",
+            "layer": "P",
+            "period": "fixed",
+            "site": 9
+          },
+          {
+            "name": "文曲化忌",
+            "layer": "Y",
+            "period": "Y1",
+            "site": 9
+          },
+          {
+            "name": "流昌",
+            "layer": "Y",
+            "period": "Y1",
+            "site": 9
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文曲",
+                "site": 9
+              },
+              {
+                "layer": "Y",
+                "period": "Y1",
+                "name": "文曲化忌",
+                "site": 9
+              },
+              {
+                "layer": "Y",
+                "period": "Y1",
+                "name": "流昌",
+                "site": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_22",
+        "role": "财帛",
+        "kind": "semantic",
+        "requires": [
+          {
+            "name": "太阳",
+            "layer": "P",
+            "period": "fixed",
+            "site": 9
+          },
+          {
+            "name": "天梁",
+            "layer": "P",
+            "period": "fixed",
+            "site": 9
+          },
+          {
+            "name": "文曲",
+            "layer": "P",
+            "period": "fixed",
+            "site": 9
+          },
+          {
+            "name": "空正曜",
+            "layer": "P",
+            "period": "fixed",
+            "site": 3
+          },
+          {
+            "name": "文曲化忌",
+            "layer": "Y",
+            "period": "Y1",
+            "site": 9
+          },
+          {
+            "name": "流昌",
+            "layer": "Y",
+            "period": "Y1",
+            "site": 9
+          }
+        ],
+        "predicates": [
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "太阳",
+                "site": 9
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "天梁",
+                "site": 9
+              },
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文曲",
+                "site": 9
+              }
+            ]
+          },
+          {
+            "type": "COLOCATED",
+            "members": [
+              {
+                "layer": "P",
+                "period": "fixed",
+                "name": "文曲",
+                "site": 9
+              },
+              {
+                "layer": "Y",
+                "period": "Y1",
+                "name": "文曲化忌",
+                "site": 9
+              },
+              {
+                "layer": "Y",
+                "period": "Y1",
+                "name": "流昌",
+                "site": 9
+              }
+            ]
+          },
+          {
+            "type": "OPPOSITE",
+            "a": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "空正曜",
+              "site": 3
+            },
+            "b": {
+              "layer": "P",
+              "period": "fixed",
+              "name": "太阳",
+              "site": 9
+            }
+          }
+        ]
+      },
+      {
+        "reasonKey": "reason_23",
+        "role": "事业",
+        "kind": "fact",
+        "requires": [
+          {
+            "name": "禄存",
+            "layer": "P",
+            "period": "fixed",
+            "site": 5
+          }
+        ],
+        "predicates": []
+      }
+    ]
+  },
+  "sampleMeta": {
+    "s01": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "full",
+      "changedAtom": null
+    },
+    "s02": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "missing",
+      "changedAtom": {
+        "layer": "D",
+        "period": "D甲寅",
+        "name": "流禄",
+        "site": 2
+      }
+    },
+    "s03": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "conflict",
+      "changedAtom": {
+        "layer": "D",
+        "period": "D甲寅",
+        "name": "流禄",
+        "site": 2
+      }
+    },
+    "s04": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "wrong_period",
+      "changedAtom": {
+        "layer": "D",
+        "period": "D甲寅",
+        "name": "流禄",
+        "site": 2
+      }
+    },
+    "s05": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "full",
+      "changedAtom": null
+    },
+    "s06": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "missing",
+      "changedAtom": {
+        "layer": "Y",
+        "period": "Y1980",
+        "name": "流禄",
+        "site": 8
+      }
+    },
+    "s07": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "conflict",
+      "changedAtom": {
+        "layer": "Y",
+        "period": "Y1980",
+        "name": "流禄",
+        "site": 8
+      }
+    },
+    "s08": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "wrong_period",
+      "changedAtom": {
+        "layer": "Y",
+        "period": "Y1980",
+        "name": "流禄",
+        "site": 8
+      }
+    },
+    "s09": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "full",
+      "changedAtom": null
+    },
+    "s10": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "missing",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 5
+      }
+    },
+    "s11": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "conflict",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 5
+      }
+    },
+    "s12": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "wrong_period",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 5
+      }
+    },
+    "s13": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "full",
+      "changedAtom": null
+    },
+    "s14": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "missing",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "太阳",
+        "site": 9
+      }
+    },
+    "s15": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "conflict",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "太阳",
+        "site": 9
+      }
+    },
+    "s16": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "wrong_period",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "太阳",
+        "site": 9
+      }
+    },
+    "s17": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "full",
+      "changedAtom": null
+    },
+    "s18": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "missing",
+      "changedAtom": {
+        "layer": "D",
+        "period": "D甲寅",
+        "name": "流羊",
+        "site": 3
+      }
+    },
+    "s19": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "conflict",
+      "changedAtom": {
+        "layer": "D",
+        "period": "D甲寅",
+        "name": "流羊",
+        "site": 3
+      }
+    },
+    "s20": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "wrong_period",
+      "changedAtom": {
+        "layer": "D",
+        "period": "D甲寅",
+        "name": "流羊",
+        "site": 3
+      }
+    },
+    "s21": {
+      "fold": "fold_A",
+      "originalCase": "figure8",
+      "variant": "out_of_domain",
+      "changedAtom": null
+    },
+    "s22": {
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "variant": "full",
+      "changedAtom": null
+    },
+    "s23": {
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "variant": "missing",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 8
+      }
+    },
+    "s24": {
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "variant": "conflict",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 8
+      }
+    },
+    "s25": {
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "variant": "wrong_period",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 8
+      }
+    },
+    "s26": {
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "variant": "out_of_domain",
+      "changedAtom": null
+    },
+    "s27": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "full",
+      "changedAtom": null
+    },
+    "s28": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "missing",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "太阳",
+        "site": 9
+      }
+    },
+    "s29": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "conflict",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "太阳",
+        "site": 9
+      }
+    },
+    "s30": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "wrong_period",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "太阳",
+        "site": 9
+      }
+    },
+    "s31": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "full",
+      "changedAtom": null
+    },
+    "s32": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "missing",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 5
+      }
+    },
+    "s33": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "conflict",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 5
+      }
+    },
+    "s34": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "wrong_period",
+      "changedAtom": {
+        "layer": "P",
+        "period": "fixed",
+        "name": "禄存",
+        "site": 5
+      }
+    },
+    "s35": {
+      "fold": "fold_C",
+      "originalCase": "A",
+      "variant": "out_of_domain",
+      "changedAtom": null
+    },
+    "s36": {
+      "fold": "fold_B",
+      "originalCase": "migration-example",
+      "variant": "missing_annual_solar_ji",
+      "changedAtom": {
+        "name": "太阳化忌",
+        "layer": "Y",
+        "period": "Y甲子",
+        "site": 6
+      }
+    }
+  },
+  "manualBaseline": {
+    "figure8": {
+      "limit": "T",
+      "annual1980": "T",
+      "activation": "T",
+      "solarJi": "T",
+      "changJi": "T",
+      "limitFlank": "STRUCTURE_ONLY"
+    },
+    "migration-example": {
+      "luMa": "T",
+      "natalSolar": "T",
+      "annualJi": "T",
+      "limitYang": "T",
+      "directJi": "T",
+      "borrowJi": "CONDITION_ONLY",
+      "physicalFortune": "U",
+      "yearFlank": "STRUCTURE_ONLY",
+      "fire": "FACT_ONLY"
+    },
+    "A": {
+      "natalStructure": "T",
+      "decadeJi": "T",
+      "decadeOpposite": "T",
+      "decadeClampedRisk": "T",
+      "annualQuJi": "T",
+      "annualFlow": "T",
+      "annualBorrowRisk": "T",
+      "natalCareerLu": "FACT_ONLY"
+    }
+  },
+  "labels": {
+    "s01": {
+      "reason_01": "T",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s02": {
+      "reason_01": "U",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s03": {
+      "reason_01": "C",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s04": {
+      "reason_01": "U",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s05": {
+      "reason_01": "X",
+      "reason_02": "T",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s06": {
+      "reason_01": "X",
+      "reason_02": "U",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s07": {
+      "reason_01": "X",
+      "reason_02": "C",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s08": {
+      "reason_01": "X",
+      "reason_02": "U",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s09": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "T",
+      "reason_04": "X",
+      "reason_05": "T",
+      "reason_06": "X"
+    },
+    "s10": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "U",
+      "reason_04": "X",
+      "reason_05": "T",
+      "reason_06": "X"
+    },
+    "s11": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "C",
+      "reason_04": "X",
+      "reason_05": "T",
+      "reason_06": "X"
+    },
+    "s12": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "U",
+      "reason_04": "X",
+      "reason_05": "T",
+      "reason_06": "X"
+    },
+    "s13": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "T",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s14": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "U",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s15": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "C",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s16": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "U",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s17": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "STRUCTURE_ONLY"
+    },
+    "s18": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "U"
+    },
+    "s19": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "C"
+    },
+    "s20": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "U"
+    },
+    "s21": {
+      "reason_01": "X",
+      "reason_02": "X",
+      "reason_03": "X",
+      "reason_04": "X",
+      "reason_05": "X",
+      "reason_06": "X"
+    },
+    "s22": {
+      "reason_07": "T",
+      "reason_08": "T",
+      "reason_09": "T",
+      "reason_10": "T",
+      "reason_11": "T",
+      "reason_12": "CONDITION_ONLY",
+      "reason_13": "U",
+      "reason_14": "STRUCTURE_ONLY",
+      "reason_15": "FACT_ONLY"
+    },
+    "s23": {
+      "reason_07": "U",
+      "reason_08": "T",
+      "reason_09": "T",
+      "reason_10": "T",
+      "reason_11": "T",
+      "reason_12": "CONDITION_ONLY",
+      "reason_13": "U",
+      "reason_14": "STRUCTURE_ONLY",
+      "reason_15": "FACT_ONLY"
+    },
+    "s24": {
+      "reason_07": "C",
+      "reason_08": "T",
+      "reason_09": "T",
+      "reason_10": "T",
+      "reason_11": "T",
+      "reason_12": "CONDITION_ONLY",
+      "reason_13": "U",
+      "reason_14": "STRUCTURE_ONLY",
+      "reason_15": "FACT_ONLY"
+    },
+    "s25": {
+      "reason_07": "U",
+      "reason_08": "T",
+      "reason_09": "T",
+      "reason_10": "T",
+      "reason_11": "T",
+      "reason_12": "CONDITION_ONLY",
+      "reason_13": "U",
+      "reason_14": "STRUCTURE_ONLY",
+      "reason_15": "FACT_ONLY"
+    },
+    "s26": {
+      "reason_07": "X",
+      "reason_08": "X",
+      "reason_09": "X",
+      "reason_10": "X",
+      "reason_11": "X",
+      "reason_12": "X",
+      "reason_13": "X",
+      "reason_14": "X",
+      "reason_15": "X"
+    },
+    "s27": {
+      "reason_16": "T",
+      "reason_17": "T",
+      "reason_18": "T",
+      "reason_19": "T",
+      "reason_20": "T",
+      "reason_21": "T",
+      "reason_22": "T",
+      "reason_23": "X"
+    },
+    "s28": {
+      "reason_16": "U",
+      "reason_17": "T",
+      "reason_18": "T",
+      "reason_19": "T",
+      "reason_20": "T",
+      "reason_21": "T",
+      "reason_22": "U",
+      "reason_23": "X"
+    },
+    "s29": {
+      "reason_16": "C",
+      "reason_17": "T",
+      "reason_18": "T",
+      "reason_19": "T",
+      "reason_20": "T",
+      "reason_21": "T",
+      "reason_22": "C",
+      "reason_23": "X"
+    },
+    "s30": {
+      "reason_16": "U",
+      "reason_17": "T",
+      "reason_18": "T",
+      "reason_19": "T",
+      "reason_20": "T",
+      "reason_21": "T",
+      "reason_22": "U",
+      "reason_23": "X"
+    },
+    "s31": {
+      "reason_16": "X",
+      "reason_17": "X",
+      "reason_18": "X",
+      "reason_19": "X",
+      "reason_20": "X",
+      "reason_21": "X",
+      "reason_22": "X",
+      "reason_23": "FACT_ONLY"
+    },
+    "s32": {
+      "reason_16": "X",
+      "reason_17": "X",
+      "reason_18": "X",
+      "reason_19": "X",
+      "reason_20": "X",
+      "reason_21": "X",
+      "reason_22": "X",
+      "reason_23": "U"
+    },
+    "s33": {
+      "reason_16": "X",
+      "reason_17": "X",
+      "reason_18": "X",
+      "reason_19": "X",
+      "reason_20": "X",
+      "reason_21": "X",
+      "reason_22": "X",
+      "reason_23": "C"
+    },
+    "s34": {
+      "reason_16": "X",
+      "reason_17": "X",
+      "reason_18": "X",
+      "reason_19": "X",
+      "reason_20": "X",
+      "reason_21": "X",
+      "reason_22": "X",
+      "reason_23": "U"
+    },
+    "s35": {
+      "reason_16": "X",
+      "reason_17": "X",
+      "reason_18": "X",
+      "reason_19": "X",
+      "reason_20": "X",
+      "reason_21": "X",
+      "reason_22": "X",
+      "reason_23": "X"
+    },
+    "s36": {
+      "reason_07": "T",
+      "reason_08": "T",
+      "reason_09": "U",
+      "reason_10": "T",
+      "reason_11": "T",
+      "reason_12": "CONDITION_ONLY",
+      "reason_13": "U",
+      "reason_14": "STRUCTURE_ONLY",
+      "reason_15": "FACT_ONLY"
+    }
+  },
+  "profiles": {
+    "s01": [
+      [
+        "semantic:T",
+        1
+      ]
+    ],
+    "s02": [
+      [
+        "semantic:U",
+        1
+      ]
+    ],
+    "s03": [
+      [
+        "semantic:C",
+        1
+      ]
+    ],
+    "s04": [
+      [
+        "semantic:U",
+        1
+      ]
+    ],
+    "s05": [
+      [
+        "semantic:T",
+        1
+      ]
+    ],
+    "s06": [
+      [
+        "semantic:U",
+        1
+      ]
+    ],
+    "s07": [
+      [
+        "semantic:C",
+        1
+      ]
+    ],
+    "s08": [
+      [
+        "semantic:U",
+        1
+      ]
+    ],
+    "s09": [
+      [
+        "semantic:T",
+        2
+      ]
+    ],
+    "s10": [
+      [
+        "semantic:T",
+        1
+      ],
+      [
+        "semantic:U",
+        1
+      ]
+    ],
+    "s11": [
+      [
+        "semantic:C",
+        1
+      ],
+      [
+        "semantic:T",
+        1
+      ]
+    ],
+    "s12": [
+      [
+        "semantic:T",
+        1
+      ],
+      [
+        "semantic:U",
+        1
+      ]
+    ],
+    "s13": [
+      [
+        "semantic:T",
+        1
+      ]
+    ],
+    "s14": [
+      [
+        "semantic:U",
+        1
+      ]
+    ],
+    "s15": [
+      [
+        "semantic:C",
+        1
+      ]
+    ],
+    "s16": [
+      [
+        "semantic:U",
+        1
+      ]
+    ],
+    "s17": [
+      [
+        "structural:STRUCTURE_ONLY",
+        1
+      ]
+    ],
+    "s18": [
+      [
+        "structural:U",
+        1
+      ]
+    ],
+    "s19": [
+      [
+        "structural:C",
+        1
+      ]
+    ],
+    "s20": [
+      [
+        "structural:U",
+        1
+      ]
+    ],
+    "s21": [],
+    "s22": [
+      [
+        "candidate:U",
+        1
+      ],
+      [
+        "condition:CONDITION_ONLY",
+        1
+      ],
+      [
+        "fact:FACT_ONLY",
+        1
+      ],
+      [
+        "semantic:T",
+        5
+      ],
+      [
+        "structural:STRUCTURE_ONLY",
+        1
+      ]
+    ],
+    "s23": [
+      [
+        "candidate:U",
+        1
+      ],
+      [
+        "condition:CONDITION_ONLY",
+        1
+      ],
+      [
+        "fact:FACT_ONLY",
+        1
+      ],
+      [
+        "semantic:T",
+        4
+      ],
+      [
+        "semantic:U",
+        1
+      ],
+      [
+        "structural:STRUCTURE_ONLY",
+        1
+      ]
+    ],
+    "s24": [
+      [
+        "candidate:U",
+        1
+      ],
+      [
+        "condition:CONDITION_ONLY",
+        1
+      ],
+      [
+        "fact:FACT_ONLY",
+        1
+      ],
+      [
+        "semantic:C",
+        1
+      ],
+      [
+        "semantic:T",
+        4
+      ],
+      [
+        "structural:STRUCTURE_ONLY",
+        1
+      ]
+    ],
+    "s25": [
+      [
+        "candidate:U",
+        1
+      ],
+      [
+        "condition:CONDITION_ONLY",
+        1
+      ],
+      [
+        "fact:FACT_ONLY",
+        1
+      ],
+      [
+        "semantic:T",
+        4
+      ],
+      [
+        "semantic:U",
+        1
+      ],
+      [
+        "structural:STRUCTURE_ONLY",
+        1
+      ]
+    ],
+    "s26": [],
+    "s27": [
+      [
+        "semantic:T",
+        7
+      ]
+    ],
+    "s28": [
+      [
+        "semantic:T",
+        5
+      ],
+      [
+        "semantic:U",
+        2
+      ]
+    ],
+    "s29": [
+      [
+        "semantic:C",
+        2
+      ],
+      [
+        "semantic:T",
+        5
+      ]
+    ],
+    "s30": [
+      [
+        "semantic:T",
+        5
+      ],
+      [
+        "semantic:U",
+        2
+      ]
+    ],
+    "s31": [
+      [
+        "fact:FACT_ONLY",
+        1
+      ]
+    ],
+    "s32": [
+      [
+        "fact:U",
+        1
+      ]
+    ],
+    "s33": [
+      [
+        "fact:C",
+        1
+      ]
+    ],
+    "s34": [
+      [
+        "fact:U",
+        1
+      ]
+    ],
+    "s35": [],
+    "s36": [
+      [
+        "candidate:U",
+        1
+      ],
+      [
+        "condition:CONDITION_ONLY",
+        1
+      ],
+      [
+        "fact:FACT_ONLY",
+        1
+      ],
+      [
+        "semantic:T",
+        4
+      ],
+      [
+        "semantic:U",
+        1
+      ],
+      [
+        "structural:STRUCTURE_ONLY",
+        1
+      ]
+    ]
+  },
+  "independentSemanticSourceGroups": 0
+}

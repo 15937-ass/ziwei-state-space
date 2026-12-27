@@ -1,0 +1,451 @@
+{
+  "experiment": "E185",
+  "summary": {
+    "experiment": "E185",
+    "inputCommit": "77316d98d796e23c457a6c34834de2b64a424e25",
+    "sourceFixtureCommit": "2a0516b3fbdfb79ca90dc8fc86d274ca93d4513b",
+    "sourceFixtureBlob": "32316a730f348d83fc6f86af3086eb28aa5619aa",
+    "cases": 3,
+    "sourceGroups": 1,
+    "independentSemanticSourceGroups": 0,
+    "originalFactRows": 43,
+    "deduplicatedPhysicalFacts": 42,
+    "duplicateRowsRemoved": 1,
+    "claims": 23,
+    "roles": 8,
+    "samples": 36,
+    "variants": {
+      "full": 8,
+      "missing": 8,
+      "conflict": 8,
+      "wrong_period": 8,
+      "out_of_domain": 3,
+      "missing_annual_solar_ji": 1
+    },
+    "kindCounts": {
+      "semantic": 17,
+      "structural": 2,
+      "condition": 1,
+      "candidate": 1,
+      "fact": 2
+    },
+    "oracle": {
+      "cells": 252,
+      "errors": 0,
+      "allPass": true
+    },
+    "metrics": {
+      "exactCeiling": {
+        "star": {
+          "groups": 8,
+          "upper": 9,
+          "total": 36,
+          "accuracy": 0.25,
+          "errors": 27,
+          "collisionGroups": 3,
+          "collisionSamples": 31
+        },
+        "role": {
+          "groups": 8,
+          "upper": 16,
+          "total": 36,
+          "accuracy": 0.4444444444444444,
+          "errors": 20,
+          "collisionGroups": 8,
+          "collisionSamples": 36
+        },
+        "star_role": {
+          "groups": 16,
+          "upper": 19,
+          "total": 36,
+          "accuracy": 0.5277777777777778,
+          "errors": 17,
+          "collisionGroups": 8,
+          "collisionSamples": 28
+        },
+        "full": {
+          "groups": 36,
+          "upper": 36,
+          "total": 36,
+          "accuracy": 1,
+          "errors": 0,
+          "collisionGroups": 0,
+          "collisionSamples": 0
+        }
+      },
+      "profileCeiling": {
+        "star": {
+          "groups": 8,
+          "upper": 14,
+          "total": 36,
+          "accuracy": 0.3888888888888889,
+          "errors": 22,
+          "collisionGroups": 3,
+          "collisionSamples": 31
+        },
+        "role": {
+          "groups": 8,
+          "upper": 17,
+          "total": 36,
+          "accuracy": 0.4722222222222222,
+          "errors": 19,
+          "collisionGroups": 8,
+          "collisionSamples": 36
+        },
+        "star_role": {
+          "groups": 16,
+          "upper": 20,
+          "total": 36,
+          "accuracy": 0.5555555555555556,
+          "errors": 16,
+          "collisionGroups": 8,
+          "collisionSamples": 28
+        },
+        "full": {
+          "groups": 36,
+          "upper": 36,
+          "total": 36,
+          "accuracy": 1,
+          "errors": 0,
+          "collisionGroups": 0,
+          "collisionSamples": 0
+        }
+      },
+      "constant": {
+        "exact": {
+          "covered": 0,
+          "correct": 0,
+          "total": 36,
+          "accuracy": 0,
+          "tieAbstain": true
+        },
+        "profile": {
+          "covered": 36,
+          "correct": 6,
+          "total": 36,
+          "accuracy": 0.16666666666666666,
+          "tieAbstain": false
+        }
+      },
+      "groupLOO": {
+        "exact": {
+          "star": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0
+          },
+          "role": {
+            "covered": 20,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": 0,
+            "coverage": 0.5555555555555556
+          },
+          "star_role": {
+            "covered": 6,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": 0,
+            "coverage": 0.16666666666666666
+          },
+          "full": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0
+          }
+        },
+        "profile": {
+          "star": {
+            "covered": 22,
+            "total": 36,
+            "correct": 6,
+            "accuracyOnCovered": 0.2727272727272727,
+            "coverage": 0.6111111111111112
+          },
+          "role": {
+            "covered": 22,
+            "total": 36,
+            "correct": 3,
+            "accuracyOnCovered": 0.13636363636363635,
+            "coverage": 0.6111111111111112
+          },
+          "star_role": {
+            "covered": 8,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": 0,
+            "coverage": 0.2222222222222222
+          },
+          "full": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0
+          }
+        }
+      },
+      "caseLOO": {
+        "exact": {
+          "star": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0,
+            "byCase": {
+              "fold_A": {
+                "covered": 0,
+                "total": 21,
+                "correct": 0
+              },
+              "fold_B": {
+                "covered": 0,
+                "total": 6,
+                "correct": 0
+              },
+              "fold_C": {
+                "covered": 0,
+                "total": 9,
+                "correct": 0
+              }
+            }
+          },
+          "role": {
+            "covered": 16,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": 0,
+            "coverage": 0.4444444444444444,
+            "byCase": {
+              "fold_A": {
+                "covered": 1,
+                "total": 21,
+                "correct": 0
+              },
+              "fold_B": {
+                "covered": 6,
+                "total": 6,
+                "correct": 0
+              },
+              "fold_C": {
+                "covered": 9,
+                "total": 9,
+                "correct": 0
+              }
+            }
+          },
+          "star_role": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0,
+            "byCase": {
+              "fold_A": {
+                "covered": 0,
+                "total": 21,
+                "correct": 0
+              },
+              "fold_B": {
+                "covered": 0,
+                "total": 6,
+                "correct": 0
+              },
+              "fold_C": {
+                "covered": 0,
+                "total": 9,
+                "correct": 0
+              }
+            }
+          },
+          "full": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0,
+            "byCase": {
+              "fold_A": {
+                "covered": 0,
+                "total": 21,
+                "correct": 0
+              },
+              "fold_B": {
+                "covered": 0,
+                "total": 6,
+                "correct": 0
+              },
+              "fold_C": {
+                "covered": 0,
+                "total": 9,
+                "correct": 0
+              }
+            }
+          }
+        },
+        "profile": {
+          "star": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0,
+            "byCase": {
+              "fold_A": {
+                "covered": 0,
+                "total": 21,
+                "correct": 0
+              },
+              "fold_B": {
+                "covered": 0,
+                "total": 6,
+                "correct": 0
+              },
+              "fold_C": {
+                "covered": 0,
+                "total": 9,
+                "correct": 0
+              }
+            }
+          },
+          "role": {
+            "covered": 16,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": 0,
+            "coverage": 0.4444444444444444,
+            "byCase": {
+              "fold_A": {
+                "covered": 1,
+                "total": 21,
+                "correct": 0
+              },
+              "fold_B": {
+                "covered": 6,
+                "total": 6,
+                "correct": 0
+              },
+              "fold_C": {
+                "covered": 9,
+                "total": 9,
+                "correct": 0
+              }
+            }
+          },
+          "star_role": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0,
+            "byCase": {
+              "fold_A": {
+                "covered": 0,
+                "total": 21,
+                "correct": 0
+              },
+              "fold_B": {
+                "covered": 0,
+                "total": 6,
+                "correct": 0
+              },
+              "fold_C": {
+                "covered": 0,
+                "total": 9,
+                "correct": 0
+              }
+            }
+          },
+          "full": {
+            "covered": 0,
+            "total": 36,
+            "correct": 0,
+            "accuracyOnCovered": null,
+            "coverage": 0,
+            "byCase": {
+              "fold_A": {
+                "covered": 0,
+                "total": 21,
+                "correct": 0
+              },
+              "fold_B": {
+                "covered": 0,
+                "total": 6,
+                "correct": 0
+              },
+              "fold_C": {
+                "covered": 0,
+                "total": 9,
+                "correct": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "controls": {
+      "conflictPairs": 8,
+      "wrongPeriodPairs": 8,
+      "sameEvidenceDifferentQuestion": {
+        "sameFacts": true,
+        "sameStarSet": true,
+        "differentRole": true,
+        "differentStarRole": true,
+        "differentAnswer": true,
+        "financeProfile": [
+          [
+            "semantic:T",
+            7
+          ]
+        ],
+        "careerProfile": [
+          [
+            "fact:FACT_ONLY",
+            1
+          ]
+        ]
+      },
+      "temporalPair": {
+        "sameStarSet": true,
+        "sameRole": true,
+        "sameStarRole": true,
+        "differentFull": true,
+        "natalSolarBefore": "T",
+        "natalSolarAfter": "T",
+        "annualJiBefore": "T",
+        "annualJiAfter": "U"
+      },
+      "outDomainAllX": true,
+      "orderInvariant": true,
+      "duplicateInvariant": true
+    },
+    "e184StrongControl": {
+      "hit": 29,
+      "total": 29,
+      "falsePos": 0,
+      "exactQueries": 23,
+      "reused": true
+    },
+    "gate": {
+      "passed": 10,
+      "total": 10,
+      "allPass": true
+    },
+    "environment": "V8 functions runtime executed; native Node runner and check_chat.py not executed in this turn."
+  },
+  "environment": "V8 functions runtime executed; native Node runner and check_chat.py not executed in this turn.",
+  "files": [
+    "E185_fixture.json",
+    "E185_audit.json",
+    "E185_runs.json",
+    "E185_checks.json",
+    "s9/e185_representation.mjs",
+    "s9/run_e185.mjs",
+    "reports/167.md"
+  ]
+}
