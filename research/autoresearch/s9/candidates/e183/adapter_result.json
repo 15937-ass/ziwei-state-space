@@ -1,0 +1,886 @@
+{
+  "experiment": "E183",
+  "kind": "isolated_candidate_adapter_result",
+  "input_commit": "173610676fde2595677bd2e52a729930ad58f432",
+  "candidate_base_blob": "21150c1f2d6f8912df0a3d259d6beea0765b4d9d",
+  "input_blobs": {
+    "E175_fixture.json": "3a7d5ad68d3d4b2ca8b69341203c2125769f873d",
+    "E180_runs_0.json": "23f1fb924d685d235f73f62a19c046ff64f17ae6",
+    "E182_fixture.json": "32316a730f348d83fc6f86af3086eb28aa5619aa",
+    "E175_runs.json": "ee8526b0c4ab1932f5cf5872b140faad32cd0c8e",
+    "E175_controls.json": "84f2c93ce2b855484225ed668c0d47cc17e0fb2e"
+  },
+  "summary": {
+    "runtime": "V8 adapter via functions.exec; not native Node",
+    "permutation": {
+      "total": 162,
+      "groups": {
+        "different-source": 54,
+        "exact-duplicate": 54,
+        "blank-source": 54
+      },
+      "legacyFailures": 27,
+      "legacyDenominator": 54
+    },
+    "natalCases": 7,
+    "evidenceCases": 5,
+    "E175": {
+      "fields": 77,
+      "exact": 77,
+      "keyOrders": 22,
+      "keyPass": 22
+    },
+    "E180": {
+      "fields": 126,
+      "exact": 126,
+      "rowOrderChecks": 21,
+      "unreleasedChecks": 21
+    },
+    "E182": {
+      "historical": {
+        "limit": "T",
+        "annual1980": "T",
+        "activation": "X",
+        "solarJi": "X",
+        "changJi": "X",
+        "limitFlank": "X"
+      },
+      "current": {
+        "limit": "T",
+        "annual1980": "X",
+        "activation": "T",
+        "solarJi": "T",
+        "changJi": "T",
+        "limitFlank": "STRUCTURE_ONLY"
+      }
+    },
+    "checks": 38,
+    "passed": 38,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "different-source prefix 1",
+      "pass": true,
+      "detail": {
+        "permutations": 6,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 3
+      }
+    },
+    {
+      "name": "different-source prefix 2",
+      "pass": true,
+      "detail": {
+        "permutations": 24,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 4
+      }
+    },
+    {
+      "name": "different-source prefix 3",
+      "pass": true,
+      "detail": {
+        "permutations": 24,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 4
+      }
+    },
+    {
+      "name": "exact-duplicate prefix 1",
+      "pass": true,
+      "detail": {
+        "permutations": 6,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 3
+      }
+    },
+    {
+      "name": "exact-duplicate prefix 2",
+      "pass": true,
+      "detail": {
+        "permutations": 24,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 4
+      }
+    },
+    {
+      "name": "exact-duplicate prefix 3",
+      "pass": true,
+      "detail": {
+        "permutations": 24,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 4
+      }
+    },
+    {
+      "name": "blank-source prefix 1",
+      "pass": true,
+      "detail": {
+        "permutations": 6,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 3
+      }
+    },
+    {
+      "name": "blank-source prefix 2",
+      "pass": true,
+      "detail": {
+        "permutations": 24,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 4
+      }
+    },
+    {
+      "name": "blank-source prefix 3",
+      "pass": true,
+      "detail": {
+        "permutations": 24,
+        "orderDiff": 0,
+        "oracleDiff": 0,
+        "anchorCount": 4
+      }
+    },
+    {
+      "name": "old evaluator 27/54 reproduction",
+      "pass": true,
+      "detail": {
+        "failures": 27,
+        "denominator": 54
+      }
+    },
+    {
+      "name": "other source cannot impersonate removed target",
+      "pass": true,
+      "detail": {
+        "targetOK": false,
+        "physical": "T",
+        "limit": "T",
+        "annual": "U"
+      }
+    },
+    {
+      "name": "both valid receipts can independently be target",
+      "pass": true,
+      "detail": {
+        "targetA": true,
+        "targetB": true
+      }
+    },
+    {
+      "name": "receipt withdrawal and restoration",
+      "pass": true,
+      "detail": {
+        "withdrawTarget": false,
+        "restoredTarget": true
+      }
+    },
+    {
+      "name": "independent limit survives missing year anchor",
+      "pass": true,
+      "detail": {
+        "targetOK": false,
+        "limit": "T",
+        "annual": "U"
+      }
+    },
+    {
+      "name": "foreign target denied without erasing independent limit",
+      "pass": true,
+      "detail": {
+        "targetOK": false,
+        "limit": "T"
+      }
+    },
+    {
+      "name": "wrong-cycle anchor rejected",
+      "pass": true,
+      "detail": {
+        "state": "U",
+        "targetOK": false
+      }
+    },
+    {
+      "name": "natal base across eval175/evalClaim/eval180",
+      "pass": true,
+      "detail": {
+        "expected": "T",
+        "e175Y1980": [
+          "T",
+          "T",
+          "T",
+          "X",
+          "T"
+        ],
+        "e175Y1981": [
+          "T",
+          "X",
+          "X",
+          "T",
+          "T"
+        ],
+        "sixY1980": {
+          "limit": "T",
+          "annual": "T",
+          "activation": "X",
+          "solarJi": "X",
+          "changJi": "X",
+          "limitFlank": "X"
+        },
+        "sixY1981": {
+          "limit": "T",
+          "annual": "X",
+          "activation": "T",
+          "solarJi": "T",
+          "changJi": "T",
+          "limitFlank": "T"
+        },
+        "directParity": true
+      }
+    },
+    {
+      "name": "natal missing across eval175/evalClaim/eval180",
+      "pass": true,
+      "detail": {
+        "expected": "U",
+        "e175Y1980": [
+          "U",
+          "U",
+          "U",
+          "X",
+          "U"
+        ],
+        "e175Y1981": [
+          "U",
+          "X",
+          "X",
+          "U",
+          "U"
+        ],
+        "sixY1980": {
+          "limit": "U",
+          "annual": "U",
+          "activation": "X",
+          "solarJi": "X",
+          "changJi": "X",
+          "limitFlank": "X"
+        },
+        "sixY1981": {
+          "limit": "U",
+          "annual": "X",
+          "activation": "U",
+          "solarJi": "U",
+          "changJi": "U",
+          "limitFlank": "T"
+        },
+        "directParity": true
+      }
+    },
+    {
+      "name": "natal source lost across eval175/evalClaim/eval180",
+      "pass": true,
+      "detail": {
+        "expected": "U",
+        "e175Y1980": [
+          "U",
+          "U",
+          "U",
+          "X",
+          "U"
+        ],
+        "e175Y1981": [
+          "U",
+          "X",
+          "X",
+          "U",
+          "U"
+        ],
+        "sixY1980": {
+          "limit": "U",
+          "annual": "U",
+          "activation": "X",
+          "solarJi": "X",
+          "changJi": "X",
+          "limitFlank": "X"
+        },
+        "sixY1981": {
+          "limit": "U",
+          "annual": "X",
+          "activation": "U",
+          "solarJi": "U",
+          "changJi": "U",
+          "limitFlank": "T"
+        },
+        "directParity": true
+      }
+    },
+    {
+      "name": "natal conflicting identity across eval175/evalClaim/eval180",
+      "pass": true,
+      "detail": {
+        "expected": "C",
+        "e175Y1980": [
+          "C",
+          "C",
+          "C",
+          "X",
+          "C"
+        ],
+        "e175Y1981": [
+          "C",
+          "X",
+          "X",
+          "C",
+          "C"
+        ],
+        "sixY1980": {
+          "limit": "C",
+          "annual": "C",
+          "activation": "X",
+          "solarJi": "X",
+          "changJi": "X",
+          "limitFlank": "X"
+        },
+        "sixY1981": {
+          "limit": "C",
+          "annual": "X",
+          "activation": "C",
+          "solarJi": "C",
+          "changJi": "C",
+          "limitFlank": "T"
+        },
+        "directParity": true
+      }
+    },
+    {
+      "name": "natal wrong root only across eval175/evalClaim/eval180",
+      "pass": true,
+      "detail": {
+        "expected": "C",
+        "e175Y1980": [
+          "C",
+          "C",
+          "C",
+          "X",
+          "C"
+        ],
+        "e175Y1981": [
+          "C",
+          "X",
+          "X",
+          "C",
+          "C"
+        ],
+        "sixY1980": {
+          "limit": "C",
+          "annual": "C",
+          "activation": "X",
+          "solarJi": "X",
+          "changJi": "X",
+          "limitFlank": "X"
+        },
+        "sixY1981": {
+          "limit": "C",
+          "annual": "X",
+          "activation": "C",
+          "solarJi": "C",
+          "changJi": "C",
+          "limitFlank": "T"
+        },
+        "directParity": true
+      }
+    },
+    {
+      "name": "natal wrong stem only across eval175/evalClaim/eval180",
+      "pass": true,
+      "detail": {
+        "expected": "C",
+        "e175Y1980": [
+          "C",
+          "C",
+          "C",
+          "X",
+          "C"
+        ],
+        "e175Y1981": [
+          "C",
+          "X",
+          "X",
+          "C",
+          "C"
+        ],
+        "sixY1980": {
+          "limit": "C",
+          "annual": "C",
+          "activation": "X",
+          "solarJi": "X",
+          "changJi": "X",
+          "limitFlank": "X"
+        },
+        "sixY1981": {
+          "limit": "C",
+          "annual": "X",
+          "activation": "C",
+          "solarJi": "C",
+          "changJi": "C",
+          "limitFlank": "T"
+        },
+        "directParity": true
+      }
+    },
+    {
+      "name": "natal restored across eval175/evalClaim/eval180",
+      "pass": true,
+      "detail": {
+        "expected": "T",
+        "e175Y1980": [
+          "T",
+          "T",
+          "T",
+          "X",
+          "T"
+        ],
+        "e175Y1981": [
+          "T",
+          "X",
+          "X",
+          "T",
+          "T"
+        ],
+        "sixY1980": {
+          "limit": "T",
+          "annual": "T",
+          "activation": "X",
+          "solarJi": "X",
+          "changJi": "X",
+          "limitFlank": "X"
+        },
+        "sixY1981": {
+          "limit": "T",
+          "annual": "X",
+          "activation": "T",
+          "solarJi": "T",
+          "changJi": "T",
+          "limitFlank": "T"
+        },
+        "directParity": true
+      }
+    },
+    {
+      "name": "observed-only original natal 天马",
+      "pass": true,
+      "detail": {
+        "derived": [
+          "U",
+          "U",
+          "U"
+        ]
+      }
+    },
+    {
+      "name": "missing/restore original natal 天马",
+      "pass": true,
+      "detail": {
+        "missing": [
+          "U",
+          "U"
+        ],
+        "restored": [
+          "T",
+          "T"
+        ]
+      }
+    },
+    {
+      "name": "observed-only 甲寅限流禄",
+      "pass": true,
+      "detail": {
+        "derived": [
+          "U",
+          "U",
+          "U"
+        ]
+      }
+    },
+    {
+      "name": "missing/restore 甲寅限流禄",
+      "pass": true,
+      "detail": {
+        "missing": [
+          "U",
+          "U"
+        ],
+        "restored": [
+          "T",
+          "T"
+        ]
+      }
+    },
+    {
+      "name": "observed-only 庚申年流禄",
+      "pass": true,
+      "detail": {
+        "derived": [
+          "U",
+          "U",
+          "U"
+        ]
+      }
+    },
+    {
+      "name": "missing/restore 庚申年流禄",
+      "pass": true,
+      "detail": {
+        "missing": [
+          "U",
+          "U"
+        ],
+        "restored": [
+          "T",
+          "T"
+        ]
+      }
+    },
+    {
+      "name": "observed-only 庚申年流马",
+      "pass": true,
+      "detail": {
+        "derived": [
+          "U",
+          "U",
+          "U"
+        ]
+      }
+    },
+    {
+      "name": "missing/restore 庚申年流马",
+      "pass": true,
+      "detail": {
+        "missing": [
+          "U",
+          "U"
+        ],
+        "restored": [
+          "T",
+          "T"
+        ]
+      }
+    },
+    {
+      "name": "observed-only 原局禄存",
+      "pass": true,
+      "detail": {
+        "derived": [
+          "U",
+          "U",
+          "U"
+        ]
+      }
+    },
+    {
+      "name": "missing/restore 原局禄存",
+      "pass": true,
+      "detail": {
+        "missing": [
+          "U",
+          "U"
+        ],
+        "restored": [
+          "T",
+          "T"
+        ]
+      }
+    },
+    {
+      "name": "辛酉年禄 table-derived retained",
+      "pass": true,
+      "detail": {
+        "basis": "derived",
+        "eval175": "T",
+        "eval180": "T"
+      }
+    },
+    {
+      "name": "E175 frozen 77 fields",
+      "pass": true,
+      "detail": {
+        "fields": 77,
+        "exact": 77,
+        "rows": 39
+      }
+    },
+    {
+      "name": "E175 frozen 22 key orders",
+      "pass": true,
+      "detail": {
+        "cases": 22,
+        "passed": 22
+      }
+    },
+    {
+      "name": "E180 frozen 21x6",
+      "pass": true,
+      "detail": {
+        "fields": 126,
+        "exact": 126,
+        "rowOrderChecks": 21,
+        "unreleasedChecks": 21
+      }
+    },
+    {
+      "name": "E182 historical/current two-view regression",
+      "pass": true,
+      "detail": {
+        "historical": {
+          "limit": "T",
+          "annual1980": "T",
+          "activation": "X",
+          "solarJi": "X",
+          "changJi": "X",
+          "limitFlank": "X"
+        },
+        "current": {
+          "limit": "T",
+          "annual1980": "X",
+          "activation": "T",
+          "solarJi": "T",
+          "changJi": "T",
+          "limitFlank": "STRUCTURE_ONLY"
+        }
+      }
+    }
+  ],
+  "natalResults": [
+    {
+      "name": "base",
+      "expected": "T",
+      "sixY1980": {
+        "limit": "T",
+        "annual": "T",
+        "activation": "X",
+        "solarJi": "X",
+        "changJi": "X",
+        "limitFlank": "X"
+      },
+      "sixY1981": {
+        "limit": "T",
+        "annual": "X",
+        "activation": "T",
+        "solarJi": "T",
+        "changJi": "T",
+        "limitFlank": "T"
+      }
+    },
+    {
+      "name": "missing",
+      "expected": "U",
+      "sixY1980": {
+        "limit": "U",
+        "annual": "U",
+        "activation": "X",
+        "solarJi": "X",
+        "changJi": "X",
+        "limitFlank": "X"
+      },
+      "sixY1981": {
+        "limit": "U",
+        "annual": "X",
+        "activation": "U",
+        "solarJi": "U",
+        "changJi": "U",
+        "limitFlank": "T"
+      }
+    },
+    {
+      "name": "source lost",
+      "expected": "U",
+      "sixY1980": {
+        "limit": "U",
+        "annual": "U",
+        "activation": "X",
+        "solarJi": "X",
+        "changJi": "X",
+        "limitFlank": "X"
+      },
+      "sixY1981": {
+        "limit": "U",
+        "annual": "X",
+        "activation": "U",
+        "solarJi": "U",
+        "changJi": "U",
+        "limitFlank": "T"
+      }
+    },
+    {
+      "name": "conflicting identity",
+      "expected": "C",
+      "sixY1980": {
+        "limit": "C",
+        "annual": "C",
+        "activation": "X",
+        "solarJi": "X",
+        "changJi": "X",
+        "limitFlank": "X"
+      },
+      "sixY1981": {
+        "limit": "C",
+        "annual": "X",
+        "activation": "C",
+        "solarJi": "C",
+        "changJi": "C",
+        "limitFlank": "T"
+      }
+    },
+    {
+      "name": "wrong root only",
+      "expected": "C",
+      "sixY1980": {
+        "limit": "C",
+        "annual": "C",
+        "activation": "X",
+        "solarJi": "X",
+        "changJi": "X",
+        "limitFlank": "X"
+      },
+      "sixY1981": {
+        "limit": "C",
+        "annual": "X",
+        "activation": "C",
+        "solarJi": "C",
+        "changJi": "C",
+        "limitFlank": "T"
+      }
+    },
+    {
+      "name": "wrong stem only",
+      "expected": "C",
+      "sixY1980": {
+        "limit": "C",
+        "annual": "C",
+        "activation": "X",
+        "solarJi": "X",
+        "changJi": "X",
+        "limitFlank": "X"
+      },
+      "sixY1981": {
+        "limit": "C",
+        "annual": "X",
+        "activation": "C",
+        "solarJi": "C",
+        "changJi": "C",
+        "limitFlank": "T"
+      }
+    },
+    {
+      "name": "restored",
+      "expected": "T",
+      "sixY1980": {
+        "limit": "T",
+        "annual": "T",
+        "activation": "X",
+        "solarJi": "X",
+        "changJi": "X",
+        "limitFlank": "X"
+      },
+      "sixY1981": {
+        "limit": "T",
+        "annual": "X",
+        "activation": "T",
+        "solarJi": "T",
+        "changJi": "T",
+        "limitFlank": "T"
+      }
+    }
+  ],
+  "evidenceResults": [
+    {
+      "name": "original natal 天马",
+      "derived": [
+        "U",
+        "U",
+        "U"
+      ],
+      "missing": [
+        "U",
+        "U"
+      ],
+      "restored": [
+        "T",
+        "T"
+      ]
+    },
+    {
+      "name": "甲寅限流禄",
+      "derived": [
+        "U",
+        "U",
+        "U"
+      ],
+      "missing": [
+        "U",
+        "U"
+      ],
+      "restored": [
+        "T",
+        "T"
+      ]
+    },
+    {
+      "name": "庚申年流禄",
+      "derived": [
+        "U",
+        "U",
+        "U"
+      ],
+      "missing": [
+        "U",
+        "U"
+      ],
+      "restored": [
+        "T",
+        "T"
+      ]
+    },
+    {
+      "name": "庚申年流马",
+      "derived": [
+        "U",
+        "U",
+        "U"
+      ],
+      "missing": [
+        "U",
+        "U"
+      ],
+      "restored": [
+        "T",
+        "T"
+      ]
+    },
+    {
+      "name": "原局禄存",
+      "derived": [
+        "U",
+        "U",
+        "U"
+      ],
+      "missing": [
+        "U",
+        "U"
+      ],
+      "restored": [
+        "T",
+        "T"
+      ]
+    }
+  ],
+  "failures": []
+}
