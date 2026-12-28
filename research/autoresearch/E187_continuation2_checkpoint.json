@@ -1,6 +1,6 @@
 {
   "experiment": "E187",
-  "status": "INCOMPLETE_CONTINUATION2_TRIGGERED",
+  "status": "INCOMPLETE_SOURCE_GROUNDING_GATE_REMAINS",
   "baseline_head": "4102d0955e441d584136b2335d89ea673d2a7f9f",
   "authority": {
     "chat_version": "1.7",
@@ -48,13 +48,26 @@
       "width": 342,
       "height": 330,
       "sha256": "52c4d20de61c5b23687d25b2c3247aed078c0cc261ee42cc502ec14e50884249"
+    },
+    "execution": {
+      "pdf_sha256_reverified": true,
+      "extraction_commands": [
+        "pdfimages -f 109 -l 110 -list",
+        "pdfimages -f 109 -l 110 -j",
+        "pdftotext -f 109 -l 110 -layout",
+        "tesseract fig7.jpg stdout -l HanS+HanT+Latin --psm 6"
+      ],
+      "figure7_semantic_fact_count": 0,
+      "figure8_branch": "U",
+      "note": "原始嵌入图像已重新提取；放大和 OCR 仍不足以恢复完整星名—地支—宫格事实元组。"
     }
   },
   "source_channels": {
     "text_only": {
       "status": "READABLE",
       "strategy_eligible": false,
-      "reason": "图七正文含作者最坏标签、受影响宫位及第二理由，按工作包只能作审计留出；它能复述作者路径，不能证明该起点由一般法则唯一选出。"
+      "reason": "图七正文含作者最坏标签、受影响宫位及第二理由，按工作包只能作审计留出；它能复述作者路径，不能证明该起点由一般法则唯一选出。",
+      "usable_semantic_fact_count": 0
     },
     "figure_only": {
       "status": "PARTIAL_UNREADABLE",
@@ -68,11 +81,17 @@
         "部分煞曜名称与具体落点",
         "完整宫位标记"
       ],
-      "method": "原始 JPEG 提取、放大查看、Tesseract chi_sim+chi_tra+eng PSM6；OCR 输出不能稳定还原星名/位置。"
+      "method": "原始 JPEG 提取、放大查看、Tesseract chi_sim+chi_tra+eng PSM6；OCR 输出不能稳定还原星名/位置。",
+      "usable_semantic_fact_count": 0,
+      "readable_visuals": [
+        "十二宫格框架",
+        "少数较大字形或标记"
+      ]
     },
     "aligned": {
       "status": "PARTIAL_ONLY",
-      "finding": "正文与图格可对齐少数可辨字段；正文补足的字段不能冒充图格独立读取。两路同属图七一个命例，不构成独立语义来源。"
+      "finding": "只可对齐一般观察步骤与格框；正文不能补写成图格独立事实，完整语义事实元组为0。",
+      "usable_semantic_fact_count": 0
     }
   },
   "figure8_same_name_control": {
@@ -93,7 +112,23 @@
       "figure7_fire_bell_structure_restored": false,
       "check_passed": true
     },
-    "limitation": "此项只证明跨图来源隔离；图八命宫具体地支未从低清图可靠读取，故不将其伪装成图七宫位事实，也不声称完成完整几何反控。"
+    "limitation": "此项只证明跨图来源隔离；图八命宫具体地支未从低清图可靠读取，故不将其伪装成图七宫位事实，也不声称完成完整几何反控。",
+    "node_sequential_control": {
+      "runtime": "Node v22.16.0",
+      "input_scope": "unverified legacy candidate mechanics fixture; not source-grounded",
+      "injected_fact": "F8-HUO-命宫",
+      "removed_local_fact": "HUO-巳",
+      "visible_to_all_strategies": true,
+      "rejected_by_all_strategies": true,
+      "A_local_malefic_max_branches": [
+        "丑",
+        "辰",
+        "午"
+      ],
+      "B_fire_bell_restored": false,
+      "C_second_reason": null,
+      "check_passed": true
+    }
   },
   "runner_acceptance_audit": {
     "current_runner": "s9/run_e187.mjs",
@@ -101,7 +136,52 @@
     "issue_2": "C从全局 patterns 枚举两条路径，不是从起点按预算逐步选查。",
     "issue_3": "observation_budget 只是配置字段，没有由每个策略实际消耗并核算。",
     "issue_4": "C001同输入检查为常量 true；C002仅检查 cells.length===12；C016仅对两个字面重复字符串建 Set；C012移除借见后比较一个本来不读取 borrowed_views 的 detector。",
-    "consequence": "23/23只表示当前静态结构检测器的内部回归通过，不能作为三种序贯观察策略已公平比较的验收。"
+    "consequence": "23/23只表示当前静态结构检测器的内部回归通过，不能作为三种序贯观察策略已公平比较的验收。",
+    "continuation2_runner": {
+      "entry": "s9/run_e187_continuation2.mjs",
+      "modules": [
+        "s9/e187_seq_core.mjs",
+        "s9/e187_seq_controls.mjs"
+      ],
+      "fixture": "E187_continuation2_fixture.json",
+      "result": "E187_continuation2_runs.json",
+      "checks": "E187_continuation2_checks.json",
+      "runtime": {
+        "node": "v22.16.0",
+        "platform": "linux",
+        "arch": "x64"
+      },
+      "execution": [
+        "node --check s9/e187_seq_core.mjs",
+        "node --check s9/e187_seq_controls.mjs",
+        "node --check s9/run_e187_continuation2.mjs",
+        "node s9/run_e187_continuation2.mjs"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks_passed": 37,
+      "checks_total": 37,
+      "same_input_permissions_budget": true,
+      "budget": 12,
+      "method_costs": {
+        "A": 12,
+        "B": 7,
+        "C_primary": 8
+      },
+      "zero_budget_control": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "duplicate_fact_id_control": "duplicate HUO-巳 was injected as two raw rows; A/B/C results unchanged after ID deduplication",
+      "withdrawal_control": "WITHDRAW_START_ORDER preserved observed-cell list and fact hash",
+      "deletion_control": "deleting HUAJI-天机-巳 removed the flanked pattern",
+      "limitation": "All strategy mechanics used the frozen legacy candidate structure input, which is not source-grounded by the unreadable Figure 7 cells."
+    }
   },
   "minimum_additional_material": [
     "图七印刷218页未压缩高清图或原始排版文件，须能逐字读取宫位干支、天机化忌、火星、铃星、擎羊、陀罗的直接落点。",
@@ -109,10 +189,20 @@
   ],
   "conclusion": {
     "original_H2": "仅在当前E187_fixture人工构造事实表成立时，巳与酉两条静态路径并列。",
-    "source_grounded_status": "未通过；图七图格事实来源映射错误且部分不可读，策略观察顺序也未按逐步动作/预算实现。",
+    "source_grounded_status": "未通过；图七图格语义事实数为0，图八地支为U。序贯策略机制验收通过，但仅在未获图格认证的旧候选输入上。",
     "experiment_number": "E187保留，不登记完成",
-    "first_unpassed": "续二：修正图像来源；完成正文/图格/对齐分层与图八同名事实反控；将A/B/C实现为逐步观察轨迹并核真实预算。",
+    "first_unpassed": "取得图七印刷218页未压缩高清原图或原始排版文件并可靠转录星名—地支—宫格事实；若需图八火星地支，再取得印刷219页高清图。未取得前保留U，不登记E187完成。",
     "independent_case_sources": 1,
-    "independent_semantic_source_groups": 0
-  }
+    "independent_semantic_source_groups": 0,
+    "corrected_interpretation": {
+      "prior_report169_label": "MULTIPLE_EQUIVALENT_STARTS",
+      "corrected_label": "BIDIRECTIONAL_REACHABILITY_WITH_UNRANKED_STARTS",
+      "bidirectional_reachability": true,
+      "equivalent_priority_proven": false,
+      "first_start_rank_discriminating_observation": null,
+      "note": "{4,6,8} mod 12 symmetry and two reachable paths do not establish equal or ranked starts; seeded route costs differ (6 vs 5) and do not supply authorial priority."
+    }
+  },
+  "continuation2_execution_baseline_head": "32fa742cc4727613b88de9d0a96eca7fbe949227",
+  "continuation2_execution_parent": "4102d0955e441d584136b2335d89ea673d2a7f9f"
 }

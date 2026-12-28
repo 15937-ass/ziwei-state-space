@@ -1,0 +1,1062 @@
+{
+  "experiment": "E187",
+  "continuation": "S9 戊续二",
+  "status": "INCOMPLETE_SOURCE_GROUNDING_GATE_REMAINS",
+  "runtime": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "fairness": {
+    "input_hash": "8844fc46a54221c12caff700c5bcd0a6d09fdf6221e70c4795f15a4339a55b90",
+    "permission_hash": "a83989106730e66045dba547d2c9033e1ee95d013e450caefeac3d6f23496a13",
+    "budget": 12,
+    "same_input": true,
+    "same_permissions": true
+  },
+  "source_channels": {
+    "text_only": {
+      "strategy_eligible": false,
+      "procedure_rule_count": 2,
+      "author_answer_present": true
+    },
+    "figure_only": {
+      "strategy_eligible": false,
+      "usable_semantic_fact_count": 0
+    },
+    "aligned": {
+      "strategy_eligible": false,
+      "usable_semantic_fact_count": 0
+    },
+    "figure8_same_name_fact": {
+      "fact_id": "F8-HUO-命宫",
+      "chart_id": "FIGURE-8",
+      "star": "火星",
+      "palace_role": "命宫",
+      "branch": null,
+      "provenance": "PDF第109页/印刷218页正文对图八的描述；地支不从低清图强推"
+    }
+  },
+  "frame_only_runs": {
+    "text_rules_only": {
+      "facts": 0,
+      "A": 0,
+      "B": 0,
+      "C": null
+    },
+    "figure_only": {
+      "facts": 0,
+      "A": 0,
+      "B": 0,
+      "C": null
+    },
+    "aligned": {
+      "facts": 0,
+      "A": 0,
+      "B": 0,
+      "C": null
+    }
+  },
+  "methods": {
+    "A": {
+      "method": "A",
+      "inputHash": "8844fc46a54221c12caff700c5bcd0a6d09fdf6221e70c4795f15a4339a55b90",
+      "permissionHash": "a83989106730e66045dba547d2c9033e1ee95d013e450caefeac3d6f23496a13",
+      "budget": 12,
+      "counts": {
+        "main": {
+          "max": 2,
+          "branches": [
+            "丑",
+            "寅",
+            "卯",
+            "戌"
+          ]
+        },
+        "malefic": {
+          "max": 1,
+          "branches": [
+            "丑",
+            "辰",
+            "巳",
+            "午"
+          ]
+        },
+        "direct_item_count": {
+          "max": 3,
+          "branches": [
+            "丑"
+          ]
+        }
+      },
+      "observations": 12,
+      "cost": 12,
+      "left": 0,
+      "trace": [
+        {
+          "step": 1,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 0,
+            "branch": "子"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 11,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-子-贪狼"
+          ]
+        },
+        {
+          "step": 2,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 1,
+            "branch": "丑"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 10,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-丑-天同",
+            "MAIN-丑-巨门",
+            "LING-丑"
+          ]
+        },
+        {
+          "step": 3,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 2,
+            "branch": "寅"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 9,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-寅-天相",
+            "MAIN-寅-武曲"
+          ]
+        },
+        {
+          "step": 4,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 3,
+            "branch": "卯"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 8,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-卯-天梁",
+            "MAIN-卯-太阳"
+          ]
+        },
+        {
+          "step": 5,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 4,
+            "branch": "辰"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 7,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-辰-七杀",
+            "FLANK-SITE-辰"
+          ]
+        },
+        {
+          "step": 6,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 5,
+            "branch": "巳"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 6,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-巳-天机",
+            "HUO-巳",
+            "HUAJI-天机-巳"
+          ]
+        },
+        {
+          "step": 7,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 6,
+            "branch": "午"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 5,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-午-紫微",
+            "FLANK-SITE-午"
+          ]
+        },
+        {
+          "step": 8,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 7,
+            "branch": "未"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 4,
+          "reason": "NEW_CELL",
+          "ids": []
+        },
+        {
+          "step": 9,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 8,
+            "branch": "申"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 3,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-申-破军"
+          ]
+        },
+        {
+          "step": 10,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 9,
+            "branch": "酉"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 2,
+          "reason": "NEW_CELL",
+          "ids": []
+        },
+        {
+          "step": 11,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 10,
+            "branch": "戌"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 1,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-戌-天府",
+            "MAIN-戌-廉贞"
+          ]
+        },
+        {
+          "step": 12,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 11,
+            "branch": "亥"
+          },
+          "basis": "A fixed branch order; no unseen-cell access",
+          "legal": true,
+          "cost": 1,
+          "left": 0,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-亥-太阴"
+          ]
+        }
+      ],
+      "duplicates": [],
+      "foreign": []
+    },
+    "B": {
+      "method": "B",
+      "inputHash": "8844fc46a54221c12caff700c5bcd0a6d09fdf6221e70c4795f15a4339a55b90",
+      "permissionHash": "a83989106730e66045dba547d2c9033e1ee95d013e450caefeac3d6f23496a13",
+      "budget": 12,
+      "patterns": [
+        {
+          "id": "HUAJI_FLANKED_BY_YANG_TUO",
+          "site": 5,
+          "branch": "巳",
+          "core": [
+            "HUAJI-天机-巳",
+            "FLANK-SITE-辰",
+            "FLANK-SITE-午",
+            "FLANK-PAIR-羊陀"
+          ],
+          "modifier": [
+            "HUO-巳"
+          ]
+        },
+        {
+          "id": "FIRE_BELL_TRINE_GEOMETRY",
+          "site": 9,
+          "branch": "酉",
+          "core": [
+            "HUO-巳",
+            "LING-丑"
+          ],
+          "modifier": []
+        }
+      ],
+      "first": {
+        "at": {
+          "site": 5,
+          "branch": "巳"
+        },
+        "patterns": [
+          "FIRE_BELL_TRINE_GEOMETRY@酉"
+        ]
+      },
+      "observations": 7,
+      "cost": 7,
+      "left": 5,
+      "trace": [
+        {
+          "step": 1,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 0,
+            "branch": "子"
+          },
+          "basis": "B sequential scan; inspect next cell only",
+          "legal": true,
+          "cost": 1,
+          "left": 11,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-子-贪狼"
+          ]
+        },
+        {
+          "step": 2,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 1,
+            "branch": "丑"
+          },
+          "basis": "B sequential scan; inspect next cell only",
+          "legal": true,
+          "cost": 1,
+          "left": 10,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-丑-天同",
+            "MAIN-丑-巨门",
+            "LING-丑"
+          ]
+        },
+        {
+          "step": 3,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 2,
+            "branch": "寅"
+          },
+          "basis": "B sequential scan; inspect next cell only",
+          "legal": true,
+          "cost": 1,
+          "left": 9,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-寅-天相",
+            "MAIN-寅-武曲"
+          ]
+        },
+        {
+          "step": 4,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 3,
+            "branch": "卯"
+          },
+          "basis": "B sequential scan; inspect next cell only",
+          "legal": true,
+          "cost": 1,
+          "left": 8,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-卯-天梁",
+            "MAIN-卯-太阳"
+          ]
+        },
+        {
+          "step": 5,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 4,
+            "branch": "辰"
+          },
+          "basis": "B sequential scan; inspect next cell only",
+          "legal": true,
+          "cost": 1,
+          "left": 7,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-辰-七杀",
+            "FLANK-SITE-辰"
+          ]
+        },
+        {
+          "step": 6,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 5,
+            "branch": "巳"
+          },
+          "basis": "B sequential scan; inspect next cell only",
+          "legal": true,
+          "cost": 1,
+          "left": 6,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-巳-天机",
+            "HUO-巳",
+            "HUAJI-天机-巳"
+          ]
+        },
+        {
+          "step": 7,
+          "action": "DERIVE_TRINE",
+          "position": {
+            "center": 9,
+            "branch": "酉"
+          },
+          "basis": "observed same-chart 火星/铃星 facts + C12 offsets",
+          "legal": true,
+          "cost": 0,
+          "left": 6,
+          "reason": "SAME_CHART_TRINE",
+          "ids": [
+            "HUO-巳",
+            "LING-丑"
+          ]
+        },
+        {
+          "step": 8,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 6,
+            "branch": "午"
+          },
+          "basis": "B sequential scan; inspect next cell only",
+          "legal": true,
+          "cost": 1,
+          "left": 5,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-午-紫微",
+            "FLANK-SITE-午"
+          ]
+        },
+        {
+          "step": 9,
+          "action": "DERIVE_FLANK_PAIR",
+          "position": [
+            "辰",
+            "午"
+          ],
+          "basis": "two observed marker cells",
+          "legal": true,
+          "cost": 0,
+          "left": 5,
+          "reason": "DERIVED",
+          "ids": []
+        },
+        {
+          "step": 10,
+          "action": "DERIVE_TRINE",
+          "position": {
+            "center": 9,
+            "branch": "酉"
+          },
+          "basis": "observed same-chart 火星/铃星 facts + C12 offsets",
+          "legal": true,
+          "cost": 0,
+          "left": 5,
+          "reason": "SAME_CHART_TRINE",
+          "ids": [
+            "HUO-巳",
+            "LING-丑"
+          ]
+        }
+      ],
+      "duplicates": [],
+      "foreign": [],
+      "support": {
+        "occurrences": 7,
+        "unique_ids": [
+          "HUAJI-天机-巳",
+          "FLANK-SITE-辰",
+          "FLANK-SITE-午",
+          "FLANK-PAIR-羊陀",
+          "HUO-巳",
+          "LING-丑"
+        ],
+        "unique_count": 6,
+        "shared": [
+          "HUO-巳"
+        ]
+      }
+    },
+    "C": {
+      "method": "C",
+      "inputHash": "8844fc46a54221c12caff700c5bcd0a6d09fdf6221e70c4795f15a4339a55b90",
+      "permissionHash": "a83989106730e66045dba547d2c9033e1ee95d013e450caefeac3d6f23496a13",
+      "budget": 12,
+      "start": {
+        "site": 5,
+        "branch": "巳",
+        "pattern": {
+          "id": "HUAJI_FLANKED_BY_YANG_TUO",
+          "site": 5,
+          "branch": "巳",
+          "core": [
+            "HUAJI-天机-巳",
+            "FLANK-SITE-辰",
+            "FLANK-SITE-午",
+            "FLANK-PAIR-羊陀"
+          ],
+          "modifier": [
+            "HUO-巳"
+          ]
+        }
+      },
+      "second": {
+        "id": "FIRE_BELL_TRINE_GEOMETRY",
+        "site": 9,
+        "branch": "酉",
+        "core": [
+          "HUO-巳",
+          "LING-丑"
+        ],
+        "modifier": []
+      },
+      "first_second_reason": {
+        "trigger": {
+          "site": 6,
+          "branch": "午"
+        },
+        "step": 7,
+        "target": {
+          "site": 9,
+          "branch": "酉"
+        },
+        "evidence": [
+          "HUAJI-天机-巳",
+          "FLANK-SITE-辰",
+          "FLANK-SITE-午",
+          "FLANK-PAIR-羊陀",
+          "HUO-巳",
+          "LING-丑"
+        ]
+      },
+      "first_affected_confirmation": {
+        "site": 9,
+        "branch": "酉",
+        "offset": 4,
+        "step": 10
+      },
+      "withdrawal": {
+        "before": {
+          "seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            9
+          ],
+          "facts": "345730bda4f1403c847f9399078cea942567fe15731d5c86d58b755603a25954"
+        },
+        "after": {
+          "seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            9
+          ],
+          "facts": "345730bda4f1403c847f9399078cea942567fe15731d5c86d58b755603a25954"
+        },
+        "unchanged": true
+      },
+      "reverse": {
+        "id": "HUAJI_FLANKED_BY_YANG_TUO",
+        "site": 5,
+        "branch": "巳",
+        "core": [
+          "HUAJI-天机-巳",
+          "FLANK-SITE-辰",
+          "FLANK-SITE-午",
+          "FLANK-PAIR-羊陀"
+        ],
+        "modifier": [
+          "HUO-巳"
+        ]
+      },
+      "ranking": {
+        "bidirectional_reachability": true,
+        "priority_status": "UNRANKED",
+        "first_start_rank_discriminating_observation": null
+      },
+      "withdrawal_preserved": true,
+      "observed_before_withdraw": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "fact_hash_before_withdraw": "921e054161d00d75d88ff43174402ce5e1281fbe03e39996dad3d0facbd0f320",
+      "primary_cost": 8,
+      "observations": 8,
+      "cost": 8,
+      "left": 4,
+      "trace": [
+        {
+          "step": 1,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 0,
+            "branch": "子"
+          },
+          "basis": "C R1: inspect next cell for transformed main star",
+          "legal": true,
+          "cost": 1,
+          "left": 11,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-子-贪狼"
+          ]
+        },
+        {
+          "step": 2,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 1,
+            "branch": "丑"
+          },
+          "basis": "C R1: inspect next cell for transformed main star",
+          "legal": true,
+          "cost": 1,
+          "left": 10,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-丑-天同",
+            "MAIN-丑-巨门",
+            "LING-丑"
+          ]
+        },
+        {
+          "step": 3,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 2,
+            "branch": "寅"
+          },
+          "basis": "C R1: inspect next cell for transformed main star",
+          "legal": true,
+          "cost": 1,
+          "left": 9,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-寅-天相",
+            "MAIN-寅-武曲"
+          ]
+        },
+        {
+          "step": 4,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 3,
+            "branch": "卯"
+          },
+          "basis": "C R1: inspect next cell for transformed main star",
+          "legal": true,
+          "cost": 1,
+          "left": 8,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-卯-天梁",
+            "MAIN-卯-太阳"
+          ]
+        },
+        {
+          "step": 5,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 4,
+            "branch": "辰"
+          },
+          "basis": "C R1: inspect next cell for transformed main star",
+          "legal": true,
+          "cost": 1,
+          "left": 7,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-辰-七杀",
+            "FLANK-SITE-辰"
+          ]
+        },
+        {
+          "step": 6,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 5,
+            "branch": "巳"
+          },
+          "basis": "C R1: inspect next cell for transformed main star",
+          "legal": true,
+          "cost": 1,
+          "left": 6,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-巳-天机",
+            "HUO-巳",
+            "HUAJI-天机-巳"
+          ]
+        },
+        {
+          "step": 7,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 6,
+            "branch": "午"
+          },
+          "basis": "C R1: verify adjacent flank position",
+          "legal": true,
+          "cost": 1,
+          "left": 5,
+          "reason": "NEW_CELL",
+          "ids": [
+            "MAIN-午-紫微",
+            "FLANK-SITE-午"
+          ]
+        },
+        {
+          "step": 8,
+          "action": "DERIVE_FLANK_PAIR",
+          "position": [
+            "辰",
+            "午"
+          ],
+          "basis": "two observed marker cells",
+          "legal": true,
+          "cost": 0,
+          "left": 5,
+          "reason": "DERIVED",
+          "ids": []
+        },
+        {
+          "step": 9,
+          "action": "DERIVE_TRINE",
+          "position": {
+            "center": 9,
+            "branch": "酉"
+          },
+          "basis": "observed same-chart 火星/铃星 facts + C12 offsets",
+          "legal": true,
+          "cost": 0,
+          "left": 5,
+          "reason": "SAME_CHART_TRINE",
+          "ids": [
+            "HUO-巳",
+            "LING-丑"
+          ]
+        },
+        {
+          "step": 10,
+          "action": "OBSERVE_CELL",
+          "position": {
+            "site": 9,
+            "branch": "酉"
+          },
+          "basis": "C R2: confirm first affected position",
+          "legal": true,
+          "cost": 1,
+          "left": 4,
+          "reason": "NEW_CELL",
+          "ids": []
+        },
+        {
+          "step": 11,
+          "action": "WITHDRAW_START_ORDER",
+          "position": {
+            "from": "巳",
+            "to": "酉"
+          },
+          "basis": "order only; retain observed facts",
+          "legal": true,
+          "cost": 0,
+          "left": 4,
+          "reason": "ORDER_WITHDRAWAL_ONLY",
+          "ids": []
+        },
+        {
+          "step": 12,
+          "action": "DERIVE_FLANK_PAIR",
+          "position": [
+            "辰",
+            "午"
+          ],
+          "basis": "two observed marker cells",
+          "legal": true,
+          "cost": 0,
+          "left": 4,
+          "reason": "DERIVED",
+          "ids": []
+        }
+      ],
+      "duplicates": [],
+      "foreign": [],
+      "support": {
+        "occurrences": 11,
+        "unique_ids": [
+          "HUAJI-天机-巳",
+          "FLANK-SITE-辰",
+          "FLANK-SITE-午",
+          "FLANK-PAIR-羊陀",
+          "HUO-巳",
+          "LING-丑"
+        ],
+        "unique_count": 6
+      }
+    }
+  },
+  "seeded_routes": {
+    "forward": {
+      "seed": "巳",
+      "start": "巳",
+      "second": "FIRE_BELL_TRINE_GEOMETRY",
+      "first": {
+        "site": 9,
+        "branch": "酉",
+        "offset": 4,
+        "completed_after": {
+          "site": 1,
+          "branch": "丑"
+        }
+      },
+      "seen": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        11
+      ],
+      "cost": 6,
+      "left": 6
+    },
+    "reverse": {
+      "seed": "酉",
+      "start": "酉",
+      "second": "HUAJI_FLANKED_BY_YANG_TUO",
+      "first": {
+        "site": 5,
+        "branch": "巳",
+        "offset": 8,
+        "completed_after_flank_verification": true
+      },
+      "seen": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cost": 5,
+      "left": 7
+    },
+    "offsets": {
+      "fromSi": [
+        9,
+        11,
+        1
+      ],
+      "fromYou": [
+        1,
+        3,
+        5
+      ]
+    },
+    "priority": "UNRANKED; bidirectional reachability is not equivalent priority"
+  },
+  "controls": {
+    "zero_budget": [
+      {
+        "method": "A",
+        "observations": 0,
+        "cost": 0,
+        "left": 0,
+        "counts": {
+          "main": {
+            "max": 0,
+            "branches": []
+          },
+          "malefic": {
+            "max": 0,
+            "branches": []
+          },
+          "direct_item_count": {
+            "max": 0,
+            "branches": []
+          }
+        },
+        "patterns": []
+      },
+      {
+        "method": "B",
+        "observations": 0,
+        "cost": 0,
+        "left": 0,
+        "counts": null,
+        "patterns": []
+      },
+      {
+        "method": "C",
+        "observations": 0,
+        "cost": 0,
+        "left": 0,
+        "counts": null,
+        "patterns": []
+      }
+    ],
+    "duplicate_id": {
+      "raw_occurrences": 2,
+      "A": {
+        "unchanged": true
+      },
+      "B": {
+        "unchanged": true
+      },
+      "C": {
+        "unchanged": true
+      },
+      "baseline_support": {
+        "occurrences": 7,
+        "unique_ids": [
+          "HUAJI-天机-巳",
+          "FLANK-SITE-辰",
+          "FLANK-SITE-午",
+          "FLANK-PAIR-羊陀",
+          "HUO-巳",
+          "LING-丑"
+        ],
+        "unique_count": 6,
+        "shared": [
+          "HUO-巳"
+        ]
+      },
+      "duplicate_support": {
+        "occurrences": 7,
+        "unique_ids": [
+          "HUAJI-天机-巳",
+          "FLANK-SITE-辰",
+          "FLANK-SITE-午",
+          "FLANK-PAIR-羊陀",
+          "HUO-巳",
+          "LING-丑"
+        ],
+        "unique_count": 6,
+        "shared": [
+          "HUO-巳"
+        ]
+      }
+    },
+    "figure8_same_name": {
+      "fact": {
+        "id": "F8-HUO-命宫",
+        "chart_id": "FIGURE-8",
+        "kind": "malefic",
+        "star": "火星",
+        "site": null,
+        "role": "命宫",
+        "branch": null
+      },
+      "A": {
+        "visible": true,
+        "rejected": [
+          "F8-HUO-命宫"
+        ],
+        "branches": [
+          "丑",
+          "辰",
+          "午"
+        ]
+      },
+      "B": {
+        "visible": true,
+        "rejected": [
+          "F8-HUO-命宫"
+        ],
+        "patterns": [
+          "HUAJI_FLANKED_BY_YANG_TUO"
+        ]
+      },
+      "C": {
+        "visible": true,
+        "rejected": [
+          "F8-HUO-命宫"
+        ],
+        "second": null
+      },
+      "pass": true
+    },
+    "delete_fact_vs_withdrawal": {
+      "deleted": "HUAJI-天机-巳",
+      "start": null,
+      "second": null,
+      "removed": true
+    }
+  },
+  "source_limitations": {
+    "figure7_semantic_fact_count": 0,
+    "figure8_branch": "U",
+    "minimum_additional_material": [
+      "图七印刷218页未压缩高清原图或原始排版文件，须能逐字读取宫位干支、天机化忌、火星、铃星、擎羊、陀罗的直接落点。",
+      "如需核实图八同名火星的准确地支，提供图八印刷219页高清原图；否则仅保留正文所载命宫火星同度，地支为 U。"
+    ]
+  },
+  "checks": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0,
+    "failed_ids": []
+  }
+}

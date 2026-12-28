@@ -1,0 +1,327 @@
+{
+  "experiment": "E187",
+  "continuation": "S9 戊续二",
+  "baseline_head": "32fa742cc4727613b88de9d0a96eca7fbe949227",
+  "source": {
+    "work": "王亭之《中州派紫微斗数初级讲义》",
+    "pdf_sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+    "figure7": {
+      "pdf_page": 109,
+      "printed_page": 218,
+      "object_id": 3520,
+      "width": 319,
+      "height": 278,
+      "sha256": "d8aaf2048276d77db7a943f44bcf17e169f1c7a752c6598d14e323d92980dfc8"
+    },
+    "figure6_wrong_asset": {
+      "pdf_page": 109,
+      "object_id": 3519,
+      "width": 329,
+      "height": 332,
+      "sha256": "e2c96c3a205d9d526f363068fd8366c033b372dded86caafc493984591cdc8df"
+    },
+    "figure8": {
+      "pdf_page": 110,
+      "printed_page": 219,
+      "object_id": 3550,
+      "width": 342,
+      "height": 330,
+      "sha256": "52c4d20de61c5b23687d25b2c3247aed078c0cc261ee42cc502ec14e50884249"
+    }
+  },
+  "source_channels": {
+    "text_only": {
+      "status": "READABLE_AUDIT_ONLY",
+      "strategy_eligible": false,
+      "procedure": [
+        "先找出明显较好或较坏的宫位。",
+        "再追踪起点影响的三方位置，检查第二理由。"
+      ],
+      "audit_only_content": "正文同时给出图七的作者起点、受影响位置和第二理由，故可复述作者路径，但不能作为独立策略的可见输入。",
+      "reason": "作者结论与一般观察法则同处正文；若将结论送入策略，构成答案泄漏。"
+    },
+    "figure_only": {
+      "status": "PARTIAL_UNREADABLE",
+      "strategy_eligible": false,
+      "readable_visuals": [
+        "十二宫格框架",
+        "少数较大字形或标记"
+      ],
+      "unreliable_visuals": [
+        "全部小字星名",
+        "部分煞曜名称及落点",
+        "完整宫位标记"
+      ],
+      "usable_semantic_fact_count": 0,
+      "reason": "无法可靠转录完整的星名—地支—宫格事实元组；放大与中文 OCR 均未解决。"
+    },
+    "aligned": {
+      "status": "PARTIAL_ONLY",
+      "strategy_eligible": false,
+      "alignable": [
+        "正文一般观察步骤",
+        "图格框架"
+      ],
+      "not_alignable": [
+        "正文答案与图格独立字形",
+        "不清晰煞曜的直接落点"
+      ],
+      "usable_semantic_fact_count": 0,
+      "reason": "正文可补充审计，但不能补写成图格独立观察；两路对齐仍没有足够的可追溯语义事实。"
+    }
+  },
+  "figure8_same_name_fact": {
+    "fact_id": "F8-HUO-命宫",
+    "chart_id": "FIGURE-8",
+    "star": "火星",
+    "palace_role": "命宫",
+    "branch": null,
+    "provenance": "PDF第109页/印刷218页正文对图八的描述；地支不从低清图强推"
+  },
+  "post_run_text_audit": {
+    "visibility": "POST_RUN_ONLY",
+    "author_initial_branch": "巳",
+    "author_affected_branches": [
+      "酉",
+      "亥",
+      "丑"
+    ],
+    "author_second_branch": "酉",
+    "note": "只用于运行后核对作者叙述，不得进入策略观察器。"
+  },
+  "mechanics_fixture": {
+    "status": "UNVERIFIED_LEGACY_CANDIDATE_INPUT_NOT_SOURCE_GROUNDED",
+    "source_fixture_path": "research/autoresearch/E187_fixture.json#/strategyInput",
+    "source_fixture_blob_sha": "44ba3f1ed205f4d8eae46b6122c33bf21a6b1e8f",
+    "chart_id": "F7-ANON-01",
+    "time_layer": "natal",
+    "cells": [
+      {
+        "site": 0,
+        "branch": "子",
+        "facts": [
+          {
+            "id": "MAIN-子-贪狼",
+            "kind": "main_star",
+            "star": "贪狼"
+          }
+        ]
+      },
+      {
+        "site": 1,
+        "branch": "丑",
+        "facts": [
+          {
+            "id": "MAIN-丑-天同",
+            "kind": "main_star",
+            "star": "天同"
+          },
+          {
+            "id": "MAIN-丑-巨门",
+            "kind": "main_star",
+            "star": "巨门"
+          },
+          {
+            "id": "LING-丑",
+            "kind": "malefic",
+            "star": "铃星"
+          }
+        ]
+      },
+      {
+        "site": 2,
+        "branch": "寅",
+        "facts": [
+          {
+            "id": "MAIN-寅-天相",
+            "kind": "main_star",
+            "star": "天相"
+          },
+          {
+            "id": "MAIN-寅-武曲",
+            "kind": "main_star",
+            "star": "武曲"
+          }
+        ]
+      },
+      {
+        "site": 3,
+        "branch": "卯",
+        "facts": [
+          {
+            "id": "MAIN-卯-天梁",
+            "kind": "main_star",
+            "star": "天梁"
+          },
+          {
+            "id": "MAIN-卯-太阳",
+            "kind": "main_star",
+            "star": "太阳"
+          }
+        ]
+      },
+      {
+        "site": 4,
+        "branch": "辰",
+        "facts": [
+          {
+            "id": "MAIN-辰-七杀",
+            "kind": "main_star",
+            "star": "七杀"
+          },
+          {
+            "id": "FLANK-SITE-辰",
+            "kind": "malefic_marker",
+            "star": "羊陀未分配成员"
+          }
+        ]
+      },
+      {
+        "site": 5,
+        "branch": "巳",
+        "facts": [
+          {
+            "id": "MAIN-巳-天机",
+            "kind": "main_star",
+            "star": "天机"
+          },
+          {
+            "id": "HUO-巳",
+            "kind": "malefic",
+            "star": "火星"
+          },
+          {
+            "id": "HUAJI-天机-巳",
+            "kind": "transformation",
+            "star": "天机",
+            "value": "化忌"
+          }
+        ]
+      },
+      {
+        "site": 6,
+        "branch": "午",
+        "facts": [
+          {
+            "id": "MAIN-午-紫微",
+            "kind": "main_star",
+            "star": "紫微"
+          },
+          {
+            "id": "FLANK-SITE-午",
+            "kind": "malefic_marker",
+            "star": "羊陀未分配成员"
+          }
+        ]
+      },
+      {
+        "site": 7,
+        "branch": "未",
+        "facts": []
+      },
+      {
+        "site": 8,
+        "branch": "申",
+        "facts": [
+          {
+            "id": "MAIN-申-破军",
+            "kind": "main_star",
+            "star": "破军"
+          }
+        ]
+      },
+      {
+        "site": 9,
+        "branch": "酉",
+        "facts": []
+      },
+      {
+        "site": 10,
+        "branch": "戌",
+        "facts": [
+          {
+            "id": "MAIN-戌-天府",
+            "kind": "main_star",
+            "star": "天府"
+          },
+          {
+            "id": "MAIN-戌-廉贞",
+            "kind": "main_star",
+            "star": "廉贞"
+          }
+        ]
+      },
+      {
+        "site": 11,
+        "branch": "亥",
+        "facts": [
+          {
+            "id": "MAIN-亥-太阴",
+            "kind": "main_star",
+            "star": "太阴"
+          }
+        ]
+      }
+    ],
+    "flank_pair": {
+      "fact_id": "FLANK-PAIR-羊陀",
+      "sites": [
+        4,
+        6
+      ],
+      "members": [
+        "擎羊",
+        "陀罗"
+      ],
+      "assignment": "unordered"
+    },
+    "geometry": {
+      "modulus": 12,
+      "trine_offsets": [
+        4,
+        8
+      ],
+      "opposite_offset": 6,
+      "affected_order_offsets": [
+        4,
+        6,
+        8
+      ]
+    },
+    "permissions": {
+      "allowed_actions": [
+        "OBSERVE_CELL",
+        "DERIVE_TRINE",
+        "DERIVE_FLANK_PAIR",
+        "WITHDRAW_START_ORDER",
+        "OBSERVE_FOREIGN_SOURCE_FACT"
+      ],
+      "allowed_fact_kinds": [
+        "main_star",
+        "malefic",
+        "malefic_marker",
+        "transformation"
+      ],
+      "forbidden": [
+        "author_labels",
+        "author_affected_list",
+        "post_event_result",
+        "borrowed_view_as_direct_fact",
+        "duplicate_fact_as_independent_support"
+      ],
+      "time_layers": [
+        "natal"
+      ]
+    },
+    "observation_budget": {
+      "max_unique_cells": 12,
+      "max_total_cost": 12,
+      "cell_read_cost": 1,
+      "geometry_derivation_cost": 0
+    }
+  },
+  "minimum_additional_material": [
+    "图七印刷218页未压缩高清原图或原始排版文件，须能逐字读取宫位干支、天机化忌、火星、铃星、擎羊、陀罗的直接落点。",
+    "如需核实图八同名火星的准确地支，提供图八印刷219页高清原图；否则仅保留正文所载命宫火星同度，地支为 U。"
+  ]
+}
