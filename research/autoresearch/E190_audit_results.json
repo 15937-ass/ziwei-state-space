@@ -1,0 +1,90 @@
+{
+  "experiment": "E190",
+  "audit_status": "BLOCKED_NEEDS_LEAD_REVIEW",
+  "baseline_commit": "35e17bf6af0b3e2fd93498f95d49d6c7f59f12e8",
+  "source_pdf": {
+    "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+    "printed_pages": [
+      39,
+      40,
+      218
+    ],
+    "pdf_pages": [
+      20,
+      109
+    ],
+    "figure_grid_semantic_facts": 0
+  },
+  "archived_checks": {
+    "recorded_passed": 45,
+    "recorded_total": 45,
+    "raw_stdout_present": false,
+    "raw_stderr_present": false,
+    "exit_codes_present": false,
+    "process_level_replay_proven": false
+  },
+  "node_minimal_audit": {
+    "runtime": "v22.16.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "command": "node --check /tmp/e190_audit.mjs && node /tmp/e190_audit.mjs",
+    "exit_code": 0,
+    "script_sha256": "cd9a75e5f126a46cb305b864ef889faca70f2be26b1ad562108856a74a6a683a",
+    "tests": [
+      {
+        "name": "sourcePeriod invalidation",
+        "dirty": [],
+        "incremental_ids": [
+          "Y83-TIANJI-JI-SI"
+        ],
+        "cold_ids": [],
+        "match": false
+      },
+      {
+        "name": "invalid-to-valid recovery",
+        "dirty": [],
+        "incremental_ids": [],
+        "cold_ids": [
+          "Y83-TIANJI-JI-SI"
+        ],
+        "match": false
+      },
+      {
+        "name": "id-only invalidation",
+        "dirty": [],
+        "incremental_ids": [
+          "Y83-TIANJI-JI-SI"
+        ],
+        "cold_ids": [
+          "Y83-TIANJI-RENAMED"
+        ],
+        "match": false
+      },
+      {
+        "name": "conflicting health-position order",
+        "forward": {
+          "health_site": 4,
+          "root": 9
+        },
+        "reversed": {
+          "health_site": 5,
+          "root": 10
+        },
+        "status": "order-dependent"
+      }
+    ]
+  },
+  "full_original_runner": {
+    "node_check_executed": false,
+    "run_e190_executed": false,
+    "shared_entrypoint_executed": false,
+    "reason": "固定 H 的完整源码与依赖闭包未能在本地容器落地；本轮只对照原函数的最小 Node 反例。"
+  },
+  "code_findings": [
+    "fact key omits id and sourcePeriod while admit gates on sourcePeriod===period",
+    "position selects first health row with Array.find and does not surface conflicting placements",
+    "Y82 flowLifeRoleCheck is tautological for valid sites"
+  ],
+  "state_unchanged": true,
+  "e191_started": false
+}
