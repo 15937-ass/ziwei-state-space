@@ -1,0 +1,64 @@
+{
+  "experiment": "E190",
+  "baseline": "b41f374561b43b1b619efc1fc3a4c4d07c5dd7c9",
+  "source": {
+    "file": "王亭之《中州派紫微斗数初级讲义》.pdf",
+    "sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a2",
+    "pdfPageCount": 113,
+    "printedPage": 218,
+    "pdfPage": 109,
+    "layout": "PDF109为横向双页，右页对应印刷218；正文可读。",
+    "figure7": {
+      "imageObject": 3520,
+      "dimensions": [319,278],
+      "sha256": "d8aaf2048276d77db7a943f44bcf17e169f1c7a752c6598d14e323d92980dfc8",
+      "semanticFactsUsed": 0,
+      "reason": "延用E187冻结判断：低清图格不足以独立确认完整星曜—地支—宫格元组；没有用OCR补造落点。"
+    },
+    "textFacts": [
+      {"id":"T1","content":"最坏的丁巳宫是壬戌流年的命宫。","fields":{"period":"Y壬戌","role":"life","physicalBranch":"巳"},"status":"explicit_text"},
+      {"id":"T2","content":"翌年癸亥年的疾厄宫；戊辰宫为流年疾厄宫。","fields":{"period":"Y癸亥","role":"health","physicalBranch":"辰","unresolvedStarScope":{"name":"擎羊","site":"辰","status":"U"}},"status":"explicit_palace_and_co-location; qingyang_scope_U"},
+      {"id":"T3","content":"壬戌年武曲化忌，在甲寅宫来会照。","fields":{"period":"Y壬戌","name":"武曲化忌","physicalBranch":"寅"},"status":"explicit_text"},
+      {"id":"T4","content":"癸亥年受到未宫文昌流化忌、巳宫天机化忌会照。","fields":{"period":"Y癸亥","positions":{"文昌化忌":"未","天机化忌":"巳"}},"status":"explicit_text"},
+      {"id":"T5","content":"癸亥年疾厄宫会合‘壬戌宫’的廉贞、天府与天刑。","fields":{"period":"Y癸亥","referenceToken":"壬戌宫"},"status":"ambiguous_reference_U"}
+    ],
+    "excluded": ["金属刀伤等事件断语","翌年事件结果","图七低清图格的猜测性星曜落点"]
+  },
+  "reuseAudit": {
+    "E138": {"resultSha":"8b8bfbe07d4600fa2263a1d1f817e10d05d6dae2","moduleSha":"315f6990624538eda26eebdb8d2474002c9d5731","reused":"explicit source-linked relative-year relation; sexagenary cycle congruence validates a supplied relation but does not invent one","notReused":"E138 fixture's annual life root = year branch is explicitly scoped to its E116 partial-chart example and is not treated as a universal flow-life-palace rule"},
+    "E149": {"resultSha":"8c7ee8f212d9ae0494317f46736a187550861d09","moduleSha":"f15280f94c7d0b0d483a1f9524833b028547dd55","reused":"layer + period is part of identity; evidence is admitted only within anchored scopes"},
+    "E175": {"moduleSha":"a1a29552345615d26a54b6caae3a083983cb43d6","reused":"roleAt(root, site) = roles[(root-site+12)%12], roles ordered life, sibling, spouse, children, finance, health, migration, friend, career, property, fortune, parents"},
+    "E180": {"resultSha":"593c42104786522ae9c02f119c0e24f4d47f6b78","moduleSha":"7cf8dd4341aa1a40a3a69b1d639b7f7ecc5d4fd8","reused":"dependency-local invalidation compared against an independently rebuilt cold result"},
+    "E189": {"reportSha":"e5461e79bbf36d5a3ac9d3bdf1c5d516429dedc1","reused":"same chart context; D辛酉 stem/root and D流羊戌、D流陀申 are carried as already audited facts, not recomputed as a new result"}
+  },
+  "independentComputation": {
+    "sexagenaryIndexConvention": "甲子=0; 壬戌=58; 癸亥=59; no Gregorian year conversion",
+    "yearBranchRoots": {"Y壬戌":{"cycle":58,"branch":"戌","site":10},"Y癸亥":{"cycle":59,"branch":"亥","site":11}},
+    "flowRolePositions": {"Y壬戌":{"role":"life","branch":"巳","site":5,"basis":"explicit text"},"Y癸亥":{"role":"health","branch":"辰","site":4,"basis":"explicit text"},"Y癸亥_life_root":{"branch":"酉","site":9,"basis":"inverse E175 role mapping from health palace"}},
+    "minimumConflictInterpretation": "If yearBranchRoot and flowLifeRoot are forced into one field, each year yields a minimal conflict. They are separate coordinates, so the correct model splits them rather than choosing one calendar method."
+  },
+  "ambiguity": {
+    "token": "壬戌宫",
+    "candidate1": "Y壬戌 annual life-role reference, physically at巳",
+    "candidate2": "fixed physical palace 壬戌, physically at戌",
+    "status": "U",
+    "reason": "the low-resolution figure is not admitted as semantic evidence, and the readable prose does not supply a typed identity for this reference",
+    "additionalScopeAmbiguity": {
+      "token": "此擎羊为大限擎羊冲动",
+      "candidateA": "戊辰宫有固定/原局擎羊，D辛酉流羊在戌以辰戌对宫关系冲动它",
+      "candidateB": "此擎羊就是D辛酉流羊，但正文位置辰与初39表推及E189核定的戌不一致",
+      "status": "U",
+      "reason": "同一星曜身份未被原文明确类型化，图格不可独立读出；保留条件路径，不强选。"
+    }
+  },
+  "limits": {
+    "sourceGroups": 1,
+    "independentSemanticSourceGroups": 0,
+    "independentPreferenceTest": false,
+    "figureGridSemanticFacts": 0,
+    "birthCycleReconstructed": false,
+    "gregorianDateReconstructed": false,
+    "eventAssessment": false,
+    "realWorldPrediction": false
+  }
+}
