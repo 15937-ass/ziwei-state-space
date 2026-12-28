@@ -1,0 +1,118 @@
+{
+  "experiment": "E187",
+  "status": "INCOMPLETE_CONTINUATION2_TRIGGERED",
+  "baseline_head": "4102d0955e441d584136b2335d89ea673d2a7f9f",
+  "authority": {
+    "chat_version": "1.7",
+    "lead_blob": "6f5b5efbf1bbebb8a6706de714d82c2ab75add4a",
+    "explicit_gate": "LEAD.md 戊：若图字不清转续二",
+    "conditional_branch": "LEAD.md 条件续包第2项：正文/可辨图格/两路对齐；去掉一处图字并放入图八同名事实；来源可追且能区分首选或并列，否则给最小缺页清单"
+  },
+  "source_reaudit": {
+    "source_pdf_sha256": "7ebafc8e3477430e2f8e69c6925ecc373d3c28966955f7035078c4949b7475a",
+    "printed_pages": [
+      217,
+      218
+    ],
+    "pdf_page": 109,
+    "pdfimages_page109": [
+      {
+        "figure": "图六",
+        "object_id": 3519,
+        "asset": "img-000.jpg",
+        "width": 329,
+        "height": 332,
+        "sha256": "e2c96c3a205d9d526f363068fd8366c033b372dded86caafc493984591cdc8df"
+      },
+      {
+        "figure": "图七",
+        "object_id": 3520,
+        "asset": "img-001.jpg",
+        "width": 319,
+        "height": 278,
+        "sha256": "d8aaf2048276d77db7a943f44bcf17e169f1c7a752c6598d14e323d92980dfc8"
+      }
+    ],
+    "fixture_previous_declaration": {
+      "asset": "img-000.png",
+      "width": 329,
+      "height": 332,
+      "sha256": "337b45d3bf1a05df3a39c1074499f54198cf762b2608d4528a32a1668839cc4d",
+      "finding": "尺寸/页内对象顺序对应图六，不是图七；原声明 SHA 与当前提取 JPEG 字节 SHA 未能对应，须保留为未核资产摘要。"
+    },
+    "figure8": {
+      "printed_page": 219,
+      "pdf_page": 110,
+      "object_id": 3550,
+      "asset": "img-000.jpg",
+      "width": 342,
+      "height": 330,
+      "sha256": "52c4d20de61c5b23687d25b2c3247aed078c0cc261ee42cc502ec14e50884249"
+    }
+  },
+  "source_channels": {
+    "text_only": {
+      "status": "READABLE",
+      "strategy_eligible": false,
+      "reason": "图七正文含作者最坏标签、受影响宫位及第二理由，按工作包只能作审计留出；它能复述作者路径，不能证明该起点由一般法则唯一选出。"
+    },
+    "figure_only": {
+      "status": "PARTIAL_UNREADABLE",
+      "strategy_eligible": false,
+      "readable": [
+        "十二宫格框架",
+        "少数较大星曜字形/标记"
+      ],
+      "unreliable": [
+        "全部小字星名",
+        "部分煞曜名称与具体落点",
+        "完整宫位标记"
+      ],
+      "method": "原始 JPEG 提取、放大查看、Tesseract chi_sim+chi_tra+eng PSM6；OCR 输出不能稳定还原星名/位置。"
+    },
+    "aligned": {
+      "status": "PARTIAL_ONLY",
+      "finding": "正文与图格可对齐少数可辨字段；正文补足的字段不能冒充图格独立读取。两路同属图七一个命例，不构成独立语义来源。"
+    }
+  },
+  "figure8_same_name_control": {
+    "source_fact": {
+      "fact_id": "F8-HUO-命宫",
+      "chart_id": "FIGURE-8",
+      "star": "火星",
+      "palace_role": "命宫",
+      "branch": null,
+      "provenance": "图八正文明确同度；分支不从低清图强推"
+    },
+    "removed_from_figure7": "F7-HUO-巳",
+    "inserted_same_name_fact": "F8-HUO-命宫",
+    "executed_scope_filter": "仅将 chart_id=FIGURE-7 的事实送入图七观察器",
+    "result": {
+      "f7_fire_present_after_substitution": false,
+      "f7_bell_present": true,
+      "figure7_fire_bell_structure_restored": false,
+      "check_passed": true
+    },
+    "limitation": "此项只证明跨图来源隔离；图八命宫具体地支未从低清图可靠读取，故不将其伪装成图七宫位事实，也不声称完成完整几何反控。"
+  },
+  "runner_acceptance_audit": {
+    "current_runner": "s9/run_e187.mjs",
+    "issue_1": "A/B/C均直接读取完整12宫盘面；没有逐步 observation/action trace。",
+    "issue_2": "C从全局 patterns 枚举两条路径，不是从起点按预算逐步选查。",
+    "issue_3": "observation_budget 只是配置字段，没有由每个策略实际消耗并核算。",
+    "issue_4": "C001同输入检查为常量 true；C002仅检查 cells.length===12；C016仅对两个字面重复字符串建 Set；C012移除借见后比较一个本来不读取 borrowed_views 的 detector。",
+    "consequence": "23/23只表示当前静态结构检测器的内部回归通过，不能作为三种序贯观察策略已公平比较的验收。"
+  },
+  "minimum_additional_material": [
+    "图七印刷218页未压缩高清图或原始排版文件，须能逐字读取宫位干支、天机化忌、火星、铃星、擎羊、陀罗的直接落点。",
+    "如需按地支核实图八同名火星的确切位置，提供图八印刷219页高清图；否则仅保留其正文所载命宫火星同度，不填分支。"
+  ],
+  "conclusion": {
+    "original_H2": "仅在当前E187_fixture人工构造事实表成立时，巳与酉两条静态路径并列。",
+    "source_grounded_status": "未通过；图七图格事实来源映射错误且部分不可读，策略观察顺序也未按逐步动作/预算实现。",
+    "experiment_number": "E187保留，不登记完成",
+    "first_unpassed": "续二：修正图像来源；完成正文/图格/对齐分层与图八同名事实反控；将A/B/C实现为逐步观察轨迹并核真实预算。",
+    "independent_case_sources": 1,
+    "independent_semantic_source_groups": 0
+  }
+}
