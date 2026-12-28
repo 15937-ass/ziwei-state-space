@@ -1,0 +1,409 @@
+{
+  "experiment": "E187",
+  "title": "S9 戊｜图七从哪个宫开始看，能否由已见证据决定",
+  "baseline_head": "6e3f76d51951404363cadb1faa926ec01f99f95f",
+  "source": {
+    "work": "王亭之《中州派紫微斗数初级讲义》",
+    "print_pages": [
+      217,
+      218
+    ],
+    "pdf_page": 109,
+    "figure": "图七",
+    "image": {
+      "width": 329,
+      "height": 332,
+      "sha256": "337b45d3bf1a05df3a39c1074499f54198cf762b2608d4528a32a1668839cc4d"
+    }
+  },
+  "lineage": {
+    "E047": {
+      "path": "research/autoresearch/E047.json",
+      "sha": "b94b27ab48dbee697d176c508e3445142670520a",
+      "layout": "z=午"
+    },
+    "E145": {
+      "path": "research/autoresearch/E145.json",
+      "sha": "35001a3230fd75341de541dcaa544d8060a0482f",
+      "metrics": {
+        "oldChecks": 185,
+        "oldPassed": 185,
+        "cases": 27,
+        "prefixCount": 577,
+        "hiddenTests": 3300,
+        "hiddenPass": 3300,
+        "hiddenChanged": 3131,
+        "hiddenAuditPass": 3300,
+        "legacyRawDiff": 275,
+        "legacyMutationDiff": 1364,
+        "refChecks": 577,
+        "refPassed": 577,
+        "legal": 577,
+        "policies": {
+          "adaptive": {
+            "cases": 27,
+            "projectionMatches": 27,
+            "reasonMatches": 25,
+            "decisionMatches": 27,
+            "cost": 35,
+            "cells": 32,
+            "rows": 31,
+            "calls": 62
+          },
+          "ascending": {
+            "cases": 27,
+            "projectionMatches": 27,
+            "reasonMatches": 25,
+            "decisionMatches": 27,
+            "cost": 35,
+            "cells": 32,
+            "rows": 31,
+            "calls": 62
+          },
+          "descending": {
+            "cases": 27,
+            "projectionMatches": 27,
+            "reasonMatches": 25,
+            "decisionMatches": 27,
+            "cost": 35,
+            "cells": 32,
+            "rows": 31,
+            "calls": 62
+          },
+          "static": {
+            "cases": 27,
+            "projectionMatches": 27,
+            "reasonMatches": 27,
+            "decisionMatches": 27,
+            "cost": 40,
+            "cells": 37,
+            "rows": 42,
+            "calls": 67
+          },
+          "staticStop": {
+            "cases": 27,
+            "projectionMatches": 27,
+            "reasonMatches": 25,
+            "decisionMatches": 27,
+            "cost": 36,
+            "cells": 33,
+            "rows": 31,
+            "calls": 63
+          },
+          "full": {
+            "cases": 27,
+            "projectionMatches": 27,
+            "reasonMatches": 27,
+            "decisionMatches": 27,
+            "cost": 234,
+            "cells": 109,
+            "rows": 129,
+            "calls": 261
+          }
+        },
+        "probes": 21,
+        "auditAttacks": 22,
+        "auditAttacksDetected": 22,
+        "checks": 5429,
+        "passed": 5429
+      }
+    },
+    "E186": {
+      "path": "research/autoresearch/E186_fixture.json",
+      "sha": "71b4ebffa4d7985e0d20de598844bbab321cd944"
+    }
+  },
+  "observationRules": [
+    {
+      "id": "R1",
+      "text": "先找一个明显较好或较坏的宫位。",
+      "gap": "没有多个候选的优先级。"
+    },
+    {
+      "id": "R2",
+      "text": "再追踪该起点受影响的三方位置，检查第二理由。",
+      "gap": "没有第二理由独立性的阈值。"
+    }
+  ],
+  "permissions": {
+    "allowed": [
+      "匿名盘面事实",
+      "直接星曜与化曜",
+      "三合及对宫几何",
+      "结构搜索"
+    ],
+    "forbidden": [
+      "具体最坏标签",
+      "作者受影响名单",
+      "后文大限",
+      "事后事件结果",
+      "借见作直接落星",
+      "重复事实计数"
+    ],
+    "time_layers": [
+      "本命盘"
+    ]
+  },
+  "strategyInput": {
+    "chart_id": "F7-ANON-01",
+    "anonymized": true,
+    "time_layer": "natal",
+    "branch_index": {
+      "子": 0,
+      "丑": 1,
+      "寅": 2,
+      "卯": 3,
+      "辰": 4,
+      "巳": 5,
+      "午": 6,
+      "未": 7,
+      "申": 8,
+      "酉": 9,
+      "戌": 10,
+      "亥": 11
+    },
+    "palaceCells": [
+      {
+        "site": 0,
+        "branch": "子",
+        "direct_main_stars": [
+          "贪狼"
+        ],
+        "direct_malefics": [],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-子-贪狼"
+        ]
+      },
+      {
+        "site": 1,
+        "branch": "丑",
+        "direct_main_stars": [
+          "天同",
+          "巨门"
+        ],
+        "direct_malefics": [
+          "铃星"
+        ],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-丑-天同",
+          "MAIN-丑-巨门",
+          "LING-丑"
+        ]
+      },
+      {
+        "site": 2,
+        "branch": "寅",
+        "direct_main_stars": [
+          "天相",
+          "武曲"
+        ],
+        "direct_malefics": [],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-寅-天相",
+          "MAIN-寅-武曲"
+        ]
+      },
+      {
+        "site": 3,
+        "branch": "卯",
+        "direct_main_stars": [
+          "天梁",
+          "太阳"
+        ],
+        "direct_malefics": [],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-卯-天梁",
+          "MAIN-卯-太阳"
+        ]
+      },
+      {
+        "site": 4,
+        "branch": "辰",
+        "direct_main_stars": [
+          "七杀"
+        ],
+        "direct_malefics": [
+          "羊陀未分配成员"
+        ],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-辰-七杀",
+          "FLANK-SITE-辰"
+        ]
+      },
+      {
+        "site": 5,
+        "branch": "巳",
+        "direct_main_stars": [
+          "天机"
+        ],
+        "direct_malefics": [
+          "火星"
+        ],
+        "transformations": [
+          "天机化忌"
+        ],
+        "fact_ids": [
+          "MAIN-巳-天机",
+          "HUO-巳",
+          "HUAJI-天机-巳"
+        ]
+      },
+      {
+        "site": 6,
+        "branch": "午",
+        "direct_main_stars": [
+          "紫微"
+        ],
+        "direct_malefics": [
+          "羊陀未分配成员"
+        ],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-午-紫微",
+          "FLANK-SITE-午"
+        ]
+      },
+      {
+        "site": 7,
+        "branch": "未",
+        "direct_main_stars": [],
+        "direct_malefics": [],
+        "transformations": [],
+        "fact_ids": []
+      },
+      {
+        "site": 8,
+        "branch": "申",
+        "direct_main_stars": [
+          "破军"
+        ],
+        "direct_malefics": [],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-申-破军"
+        ]
+      },
+      {
+        "site": 9,
+        "branch": "酉",
+        "direct_main_stars": [],
+        "direct_malefics": [],
+        "transformations": [],
+        "fact_ids": []
+      },
+      {
+        "site": 10,
+        "branch": "戌",
+        "direct_main_stars": [
+          "天府",
+          "廉贞"
+        ],
+        "direct_malefics": [],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-戌-天府",
+          "MAIN-戌-廉贞"
+        ]
+      },
+      {
+        "site": 11,
+        "branch": "亥",
+        "direct_main_stars": [
+          "太阴"
+        ],
+        "direct_malefics": [],
+        "transformations": [],
+        "fact_ids": [
+          "MAIN-亥-太阴"
+        ]
+      }
+    ],
+    "flank_pair": {
+      "fact_id": "FLANK-PAIR-羊陀",
+      "stars": [
+        "擎羊",
+        "陀罗"
+      ],
+      "sites": [
+        4,
+        6
+      ],
+      "assignment": "unordered"
+    },
+    "borrowed_views": [
+      {
+        "fact_id": "BORROW-未-丑",
+        "destination": "未",
+        "source": "丑",
+        "stars": [
+          "天同",
+          "巨门"
+        ],
+        "direct_placement": false
+      },
+      {
+        "fact_id": "BORROW-酉-卯",
+        "destination": "酉",
+        "source": "卯",
+        "stars": [
+          "天梁",
+          "太阳"
+        ],
+        "direct_placement": false
+      }
+    ],
+    "relations": {
+      "modulus": 12,
+      "trine_offsets": [
+        4,
+        8
+      ],
+      "opposite_offset": 6,
+      "affected_order_offsets": [
+        4,
+        6,
+        8
+      ]
+    },
+    "observation_budget": {
+      "max_unique_palace_reads_per_strategy": 12,
+      "max_total_palace_reads_per_strategy": 12
+    }
+  },
+  "methodDefinitions": {
+    "flanked": "正曜化忌所在宫两侧为擎羊、陀罗；只描述几何。",
+    "fireBell": "某宫两个三合位置分别有火星、铃星；只描述关系。"
+  },
+  "hiddenAudit": {
+    "visibility": "post_run_only",
+    "author_initial_branch": "巳",
+    "author_initial_label": "最坏",
+    "author_affected_branches": [
+      "酉",
+      "亥",
+      "丑"
+    ],
+    "author_second_branch": "酉",
+    "case_specific_text": [
+      "命盘中最坏的宫位是丁巳宫（即交友宫）。",
+      "受该宫影响的三个位置为辛酉、癸亥、乙丑。",
+      "辛酉位置另与乙丑铃星相会，形成火铃双飞蝴蝶。"
+    ],
+    "excluded": [
+      "后文大限",
+      "事后事件与结果"
+    ]
+  },
+  "sourceGroups": [
+    {
+      "id": "SOURCE-GROUP-FIG7",
+      "case_count": 1,
+      "independent_semantic_source_count": 0
+    }
+  ]
+}

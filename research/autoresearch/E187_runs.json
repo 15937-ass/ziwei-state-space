@@ -1,0 +1,210 @@
+{
+  "experiment": "E187",
+  "baseline_head": "6e3f76d51951404363cadb1faa926ec01f99f95f",
+  "input_fingerprint": "d5bd1685",
+  "permissions_fingerprint": "9a10d56d",
+  "same_input_same_permissions": true,
+  "observation_budget": {
+    "max_unique_cells": 12,
+    "methods": {
+      "A": 12,
+      "B": 12,
+      "C": 12
+    }
+  },
+  "methods": {
+    "A": {
+      "maxima": {
+        "main_star_count": {
+          "max": 2,
+          "branches": [
+            "丑",
+            "寅",
+            "卯",
+            "戌"
+          ]
+        },
+        "malefic_count": {
+          "max": 1,
+          "branches": [
+            "丑",
+            "辰",
+            "巳",
+            "午"
+          ]
+        },
+        "direct_name_count": {
+          "max": 3,
+          "branches": [
+            "丑"
+          ]
+        }
+      },
+      "unique_start": null
+    },
+    "B": {
+      "patterns": [
+        {
+          "id": "HUAJI_FLANKED_BY_YANG_TUO",
+          "branch": "巳",
+          "site": 5,
+          "core_fact_ids": [
+            "HUAJI-天机-巳",
+            "FLANK-SITE-辰",
+            "FLANK-SITE-午",
+            "FLANK-PAIR-羊陀"
+          ],
+          "modifier_fact_ids": [
+            "HUO-巳"
+          ]
+        },
+        {
+          "id": "FIRE_BELL_TRINE_GEOMETRY",
+          "branch": "酉",
+          "site": 9,
+          "trine_sites": [
+            1,
+            5
+          ],
+          "core_fact_ids": [
+            "HUO-巳",
+            "LING-丑"
+          ],
+          "modifier_fact_ids": []
+        }
+      ],
+      "candidate_branches": [
+        "巳",
+        "酉"
+      ],
+      "unique_start": null
+    },
+    "C": {
+      "routes": [
+        {
+          "start_branch": "巳",
+          "start_structure": "HUAJI_FLANKED_BY_YANG_TUO",
+          "affected_branches": [
+            "酉",
+            "亥",
+            "丑"
+          ],
+          "affected_relations": [
+            {
+              "branch": "酉",
+              "relation": "TRINE",
+              "offset": 4
+            },
+            {
+              "branch": "亥",
+              "relation": "OPPOSITE",
+              "offset": 6
+            },
+            {
+              "branch": "丑",
+              "relation": "TRINE",
+              "offset": 8
+            }
+          ],
+          "second_branch": "酉",
+          "second_structure": "FIRE_BELL_TRINE_GEOMETRY",
+          "core_fact_overlap": [],
+          "narrative_fact_overlap": [
+            "HUO-巳"
+          ]
+        },
+        {
+          "start_branch": "酉",
+          "start_structure": "FIRE_BELL_TRINE_GEOMETRY",
+          "affected_branches": [
+            "丑",
+            "卯",
+            "巳"
+          ],
+          "affected_relations": [
+            {
+              "branch": "丑",
+              "relation": "TRINE",
+              "offset": 4
+            },
+            {
+              "branch": "卯",
+              "relation": "OPPOSITE",
+              "offset": 6
+            },
+            {
+              "branch": "巳",
+              "relation": "TRINE",
+              "offset": 8
+            }
+          ],
+          "second_branch": "巳",
+          "second_structure": "HUAJI_FLANKED_BY_YANG_TUO",
+          "core_fact_overlap": [],
+          "narrative_fact_overlap": []
+        }
+      ],
+      "candidate_start_branches": [
+        "巳",
+        "酉"
+      ],
+      "unique_start": null,
+      "author_order_reachable": true,
+      "reverse_route_reachable": true
+    }
+  },
+  "controls": {
+    "delete_flank": {
+      "辰": [
+        "FIRE_BELL_TRINE_GEOMETRY"
+      ],
+      "午": [
+        "FIRE_BELL_TRINE_GEOMETRY"
+      ]
+    },
+    "delete_fire": true,
+    "delete_bell": true,
+    "remove_borrowing": true,
+    "withdraw_initial_observation": {
+      "alternative_start": "酉",
+      "second_branch": "巳",
+      "order_necessary": false
+    },
+    "delete_initial_facts": true,
+    "restore_deleted_fact": {
+      "delete_changed": true,
+      "restore_exact": true
+    },
+    "duplicate_fact_reuse": {
+      "fact_id": "HUO-巳",
+      "occurrences": 2,
+      "unique_occurrences": 1
+    }
+  },
+  "support_atom_analysis": {
+    "core_fact_overlap": [],
+    "narrative_overlap": [
+      "HUO-巳"
+    ],
+    "fire_bell_fact_atoms": [
+      "HUO-巳",
+      "LING-丑"
+    ],
+    "fire_bell_is_one_composite_structure": true
+  },
+  "source_independence": {
+    "case_source_groups": 1,
+    "independent_semantic_source_groups": 0
+  },
+  "conclusion": {
+    "type": "MULTIPLE_EQUIVALENT_STARTS",
+    "candidate_start_branches": [
+      "巳",
+      "酉"
+    ],
+    "author_sequence_reachable": true,
+    "unique_start_proven": false,
+    "start_order_dependency": false,
+    "final_structure_fact_dependency": true
+  }
+}
