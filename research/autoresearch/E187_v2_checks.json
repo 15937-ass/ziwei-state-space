@@ -1,0 +1,366 @@
+{
+  "experiment": "E187",
+  "baseline_head": "6d19256d2a3dad6850c16616b9162177988ef07f",
+  "summary": {
+    "checks": 51,
+    "passed": 51,
+    "failed": 0,
+    "budgetRuns": 78,
+    "e186Scenarios": 18,
+    "adversarialControls": 22
+  },
+  "checks": [
+    {
+      "id": "all_budget_runs_present",
+      "pass": true,
+      "detail": {
+        "runs": 78,
+        "expected": 78
+      }
+    },
+    {
+      "id": "budget_accounting_all_runs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "same_budget_and_target_contract",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "same_input_permissions_within_mode",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "budget7_derivable_not_confirmed",
+      "pass": true,
+      "detail": {
+        "derived": {
+          "site": 9,
+          "afterObservationCount": 7,
+          "visibleFactKeys": [
+            "fk-54dbb2ee7c16",
+            "fk-5668f93d4d7b",
+            "fk-5b413ffc1236",
+            "fk-5c921a0b01cb",
+            "fk-6345017364b6",
+            "fk-74618042476a",
+            "fk-924ee4521b37",
+            "fk-b39452e531a0",
+            "fk-be73ac1d9968",
+            "fk-c0f2b5748dfa",
+            "fk-cc63883e274f",
+            "fk-da4fac86d952",
+            "fk-da51fdd23a00",
+            "fk-dd466c4abd64",
+            "fk-eccf4ba4c6f3"
+          ]
+        },
+        "direct": null,
+        "observations": 7
+      }
+    },
+    {
+      "id": "budget8_direct_confirmation_recovered",
+      "pass": true,
+      "detail": {
+        "direct": {
+          "site": 9,
+          "afterObservationCount": 8,
+          "receiptKey": "rc-9-8"
+        },
+        "observations": 8
+      }
+    },
+    {
+      "id": "autonomous_target_stop_costs",
+      "pass": true,
+      "detail": {
+        "A": 10,
+        "B": 10,
+        "C": 8
+      }
+    },
+    {
+      "id": "given_start_same_target_stop",
+      "pass": true,
+      "detail": [
+        {
+          "method": "A",
+          "cost": 10,
+          "confirmation": {
+            "site": 9,
+            "afterObservationCount": 10,
+            "receiptKey": "rc-9-10"
+          }
+        },
+        {
+          "method": "B",
+          "cost": 10,
+          "confirmation": {
+            "site": 9,
+            "afterObservationCount": 10,
+            "receiptKey": "rc-9-10"
+          }
+        },
+        {
+          "method": "C",
+          "cost": 5,
+          "confirmation": {
+            "site": 9,
+            "afterObservationCount": 5,
+            "receiptKey": "rc-9-5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cold_recalculation_matches_incremental",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "zero_budget_no_receipt_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "permission_revoke_and_restore",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "unauthorized_withdrawal_noop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "observe_permission_revoke_restore",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "flank_permission_revoke_restore",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "hidden_identity_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "hidden_source_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "marker_and_prefilled_pair_not_witness",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "wrong_chart_same_site_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "wrong_cell_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "wrong_period_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "wrong_layer_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "same_id_conflict_quarantined",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "identical_duplicate_deduplicated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "left_flank_deletion_blocks",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "right_flank_deletion_blocks",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "fire_deletion_blocks_trine",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "bell_deletion_blocks_trine",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "figure8_unknown_branch_foreign",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "figure8_same_site_foreign",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "restore_recovers_pattern",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "withdrawal_vs_deletion_distinct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "source_channels_no_semantic_result",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "source_empty_denominator_combined_once",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "single_source_injection_isolated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "observer_api_hides_answers_sources_and_fingerprints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "legacy_budget7_bug_reproduced",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "legacy_zero_budget_no_receipt_bug_reproduced",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "legacy_unauthorized_withdraw_bug_reproduced",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "legacy_marker_pair_bug_reproduced",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_18_scenarios_revalidated",
+      "pass": true,
+      "detail": {
+        "scenarios": 18,
+        "passed": 18,
+        "failed": 0,
+        "sourceGroups": 1,
+        "independentSemanticSourceGroups": 0
+      }
+    },
+    {
+      "id": "E186_positive_controls_preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_cross_period_borrowed_rule_stays_U",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_scope_withdrawal_blocks_residue",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_scope_period_role_and_receipt_revalidated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_source_registry_preserves_single_source_group",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_case_chart_role_and_layer_preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_duplicate_and_counterevidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_restore_recovers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "E186_all_three_case_mutation_matrix",
+      "pass": true,
+      "detail": {
+        "o1_withdraw_blocks": true,
+        "o1_delete_blocks": true,
+        "o1_wrong_period_blocks": true,
+        "o1_wrong_role_blocks": true,
+        "o1_duplicate_preserves": true,
+        "o1_counterevidence_conflicts": true,
+        "o1_restore_recovers": true,
+        "o1_stale_receipt_blocks": true,
+        "o2_withdraw_blocks": true,
+        "o2_delete_blocks": true,
+        "o2_wrong_period_blocks": true,
+        "o2_wrong_role_blocks": true,
+        "o2_duplicate_preserves": true,
+        "o2_counterevidence_conflicts": true,
+        "o2_restore_recovers": true,
+        "o2_stale_receipt_blocks": true,
+        "o3_withdraw_blocks": true,
+        "o3_delete_blocks": true,
+        "o3_wrong_period_blocks": true,
+        "o3_wrong_role_blocks": true,
+        "o3_duplicate_preserves": true,
+        "o3_counterevidence_conflicts": true,
+        "o3_restore_recovers": true,
+        "o3_stale_receipt_blocks": true
+      }
+    },
+    {
+      "id": "nonidentifiability_two_completions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "grid_gap_and_rank_gap_separated",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}
