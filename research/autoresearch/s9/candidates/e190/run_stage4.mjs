@@ -1,0 +1,18 @@
+import {readFileSync} from 'node:fs';
+import * as core from './cold.mjs';
+import * as fixture from './source_catalog.mjs';
+import * as gate from './fixed_authority.mjs';
+import * as candidate from './stage4.mjs';
+import {layoutResolution} from './constraints.mjs';
+import {stage3} from './stage3_controls.mjs';
+import {stage4} from './stage4_controls.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const slots=JSON.parse(read('../../../E047.json')).slots;
+const result=stage4(candidate,fixture,slots,{...gate,...core,layoutResolution});
+const facade={fixedCold:(input,slots)=>{const {rules,anchorStatus,carrierPosition,...legacy}=candidate.evaluate({...input,rules:candidate.ruleCatalog},slots);return legacy}};
+const reg=stage3(core,facade,fixture,slots,layoutResolution);
+result.regression={summary:reg.summary,failures:reg.checks.filter(c=>!c.pass).map(c=>({name:c.name,actual:reg.objects[c.actual],expected:reg.objects[c.expected]}))};
+const output=JSON.stringify(result,null,2)+'\n';
+if(process.argv.includes('--check')&&read('../../../E190_correction_stage4_science.json')!==output)throw Error('E190 stage4 science archive mismatch');
+process.stdout.write(output);
+if(result.summary.checks!==result.summary.passed||reg.summary.checks!==reg.summary.passed)process.exitCode=1;
