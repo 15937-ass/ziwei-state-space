@@ -1,0 +1,336 @@
+{
+  "experiment": "E190",
+  "kind": "native_frozen_audit_not_new_experiment",
+  "inputCommit": "e10f2df018821abf70ccfa776a5cacfdab372ff0",
+  "managementBaseline": "695689b27e3ac9c54b15f3ca3ffa262a55f53461",
+  "actualThisWindow": {
+    "environment": {
+      "node": "v22.16.0",
+      "platform": "linux",
+      "architecture": "x64",
+      "git": "2.47.3"
+    },
+    "access": {
+      "gitLsRemoteExit": 128,
+      "error": "Could not resolve host: github.com",
+      "connector": "fixed commit fetch; transferred exact text to isolated /tmp copy and git hash-object verified"
+    },
+    "inputs": {
+      "s9/e190_temporal.mjs": "8c1537713b70aa822d5be979c41892d8747c9afb",
+      "s9/run_e190.mjs": "df8dc7b669473c81b4cd8093a9a028aab9d57b60",
+      "E190_fixture.json": "36a49fe8a81e0a6db3a6cef657841d239c43eda5"
+    },
+    "syntax": [
+      {
+        "command": "node --check s9/e190_temporal.mjs",
+        "exit": 0
+      },
+      {
+        "command": "node --check s9/run_e190.mjs",
+        "exit": 0
+      }
+    ],
+    "direct": {
+      "command": "node s9/run_e190.mjs",
+      "exit": 0,
+      "passed": 45,
+      "checks": 45,
+      "stdoutSHA256": "42d25be1f537bb3905bee9d0c4c9d89628c634b93d819d40abf0233779c01cb4",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pid": null
+    },
+    "frozenOutputs": {
+      "E190_runs.json": {
+        "blob": "3073b099d1c8ae2084823a9583e8ce40cb77fd90",
+        "sha256": "b4b0d88cbf5b050727094796e10b3b0f87f0dbb0549ad6ba083c2f759ed89dd9"
+      },
+      "E190_checks.json": {
+        "blob": "0e8db466a0bfe186f4f0a5ba0b746f1e71ca6b0c",
+        "sha256": "7885a3426cdb33e52533b8c78782bf606781bfdf1104afb98ce6d1e4e1f12e98"
+      },
+      "E190_first.json": {
+        "blob": "023a18ada8724c1425fdd07f6414c0adac6fd052",
+        "sha256": "a6b28073b0c52692e54a404143650c9ed7c084327c04039a557474180bf95d5e"
+      }
+    },
+    "processes": [
+      {
+        "label": "old-check1",
+        "command": "node s9/run_e190.mjs --check",
+        "pid": 620,
+        "exit": 0,
+        "stdoutSHA256": "42d25be1f537bb3905bee9d0c4c9d89628c634b93d819d40abf0233779c01cb4",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 2365,
+        "stderrBytes": 0
+      },
+      {
+        "label": "old-check2",
+        "command": "node s9/run_e190.mjs --check",
+        "pid": 631,
+        "exit": 0,
+        "stdoutSHA256": "42d25be1f537bb3905bee9d0c4c9d89628c634b93d819d40abf0233779c01cb4",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 2365,
+        "stderrBytes": 0
+      },
+      {
+        "label": "old-missing-first",
+        "command": "node s9/run_e190.mjs --check",
+        "pid": 642,
+        "exit": 0,
+        "stdoutSHA256": "42d25be1f537bb3905bee9d0c4c9d89628c634b93d819d40abf0233779c01cb4",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 2365,
+        "stderrBytes": 0
+      },
+      {
+        "label": "old-corrupt-runs",
+        "command": "node s9/run_e190.mjs --check",
+        "pid": 653,
+        "exit": 1,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "8d9d9358c332e2af0aeee65ee8531fab06bd3e97c7fdd87fd91b150711703187",
+        "stdoutBytes": 0,
+        "stderrBytes": 13317
+      },
+      {
+        "label": "old55-syntax",
+        "command": "node --check old55.mjs",
+        "pid": 664,
+        "exit": 0,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 0,
+        "stderrBytes": 0
+      },
+      {
+        "label": "old55",
+        "command": "node old55.mjs",
+        "pid": 671,
+        "exit": 0,
+        "stdoutSHA256": "2144ffb4944bab5779ed38bef148e9b63238f19b5cbcb7bf68cc16586975b0d8",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 8888,
+        "stderrBytes": 0
+      },
+      {
+        "label": "old-write-denied",
+        "command": "node --permission --allow-fs-read='*' s9/run_e190.mjs --check",
+        "pid": null,
+        "exit": 1,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "b113cb05e7d15c2c8f5fbdeac2ef721c99a048b59570f5e0bc7dceca8fdb8c18",
+        "stdoutBytes": 0,
+        "stderrBytes": 627
+      }
+    ],
+    "oldCheck": {
+      "mtimeBeforeNs": "1000000000",
+      "mtimeAfterNs": "1798519583103562001",
+      "allThreeBytesUnchanged": true,
+      "allThreeMtimeChanged": true,
+      "missingFirstRecreated": true,
+      "corruptionPreserved": true,
+      "permissionError": "ERR_ACCESS_DENIED FileSystemWrite E190_runs.json (run_e190.mjs:22:38)",
+      "historicalFilesUnchangedRemote": true
+    },
+    "old55": {
+      "scope": "fixed old fixture only; activity IDs not semantic support",
+      "instrumentation": "copy exact old module in temp, append export {updater,cold,position}; no function body modification",
+      "scriptSha256": "7a78dc754b47d42511b0fc07c8699939dc612599c459cf41747ee206b40175ad",
+      "caseOrder": [
+        "P-LIANZHEN-SI",
+        "P-TIANFU-SI",
+        "P-TIANXING-SI",
+        "P-ZIWEI-CHEN",
+        "D-LIUYANG-XU",
+        "D-LIUTUO-SHEN",
+        "Y82-LIUTUO-XU",
+        "Y82-WUQU-JI-YIN",
+        "Y83-WENCHANG-JI-WEI",
+        "Y83-TIANJI-JI-SI",
+        "Y83-TANLANG-JI-UNKNOWN"
+      ],
+      "groups": {
+        "sourcePeriod": {
+          "n": 11,
+          "incrementalErrorMask": "11111100111",
+          "coldErrorMask": "00000000000",
+          "incrementalWrong": 9,
+          "coldWrong": 0,
+          "first": "P-LIANZHEN-SI",
+          "dirty": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "restore": {
+          "n": 11,
+          "incrementalErrorMask": "11111100111",
+          "coldErrorMask": "00000000000",
+          "incrementalWrong": 9,
+          "coldWrong": 0,
+          "first": "P-LIANZHEN-SI",
+          "dirty": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "id": {
+          "n": 11,
+          "incrementalErrorMask": "11111100111",
+          "coldErrorMask": "00000000000",
+          "incrementalWrong": 9,
+          "coldWrong": 0,
+          "first": "P-LIANZHEN-SI",
+          "dirty": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "delete": {
+          "n": 11,
+          "incrementalErrorMask": "00000000000",
+          "coldErrorMask": "00000000000",
+          "incrementalWrong": 0,
+          "coldWrong": 0,
+          "first": null,
+          "dirty": [
+            "persistent",
+            "persistent",
+            "persistent",
+            "persistent",
+            "persistent",
+            "persistent",
+            "",
+            "",
+            "annual",
+            "annual",
+            "annual"
+          ]
+        },
+        "order": {
+          "n": 11,
+          "incrementalErrorMask": "00000000000",
+          "coldErrorMask": "00000000000",
+          "incrementalWrong": 0,
+          "coldWrong": 0,
+          "first": null,
+          "dirty": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      },
+      "total": 55,
+      "incrementalWrong": 27,
+      "coldWrong": 0,
+      "positionConflict": {
+        "forward": 9,
+        "reverse": 10
+      }
+    },
+    "stage4ArchiveRead": {
+      "blob": "0889008a649552c395222d9aed960dea6f6d9097",
+      "sha256": "471df4013bf054bd38693aa267efb7a500ca592738cdf2ce7ce60a20f74f52f3",
+      "bytes": 614891,
+      "checks": 91,
+      "passed": 91,
+      "regressionChecks": 649,
+      "regressionPassed": 649,
+      "sourceGroups": 1,
+      "independentSemanticGroups": 0,
+      "figureGridFacts": 0,
+      "activeSupportA": [
+        7,
+        6
+      ],
+      "activeSupportB": [
+        6,
+        5
+      ],
+      "shaMethod": "connector UTF-8 bytes, independent JS SHA256; not stage4 execution"
+    },
+    "staticStage4Entry": "run.mjs dispatches stage4 before historical flag; run_stage4.mjs reads E047 and archive, writes only stdout, throws on missing or mismatch. 13 module dependency import/write-token inspection is textual not process evidence."
+  },
+  "reportedByDot": {
+    "provenance": "PI-provided independent cloud native handoff; no raw process logs or PIDs supplied to this window; not executed here",
+    "inputCommit": "e10f2df018821abf70ccfa776a5cacfdab372ff0",
+    "node": "v24.24.0",
+    "verifiedFiles": 15,
+    "syntaxPassed": 13,
+    "syntaxTotal": 13,
+    "directExit": 0,
+    "commonTwoIndependentExit": [
+      0,
+      0
+    ],
+    "allThreeStdoutSHA256": "471df4013bf054bd38693aa267efb7a500ca592738cdf2ce7ce60a20f74f52f3",
+    "archiveSHA256": "471df4013bf054bd38693aa267efb7a500ca592738cdf2ce7ce60a20f74f52f3",
+    "checks": 91,
+    "regression": 649,
+    "missingArchiveExit": 1,
+    "missingArchiveRecreated": false,
+    "corruptArchiveExit": 1,
+    "corruptArchiveOverwritten": false,
+    "beforeAfter15FileHashesUnchanged": true,
+    "checker": {
+      "command": "python3 -B check_chat.py --seen-last E190",
+      "verifiedDependencies": 8,
+      "exit": 0,
+      "modified": false
+    },
+    "old55": {
+      "total": 55,
+      "incrementalWrong": 27,
+      "coldWrong": 0
+    },
+    "unverified": "Same-byte writes are not excluded by unchanged hashes; no write-denied run supplied. Checker executed at input H only."
+  },
+  "remaining": {
+    "stage4WriteDeniedCommand": "node --permission --allow-fs-read='*' s9/run.mjs --year-reason-transition-e190-stage4 --check",
+    "expectedExit": 0,
+    "expectedStdoutSHA256": "471df4013bf054bd38693aa267efb7a500ca592738cdf2ce7ce60a20f74f52f3",
+    "reason": "old negative control proved identical bytes can conceal writes. Actual permission-denied stage4 process not yet run in this window or reported by Dot.",
+    "finalChecker": "python3 -B check_chat.py --seen-last E190",
+    "noNewExperiment": true,
+    "doNotStartE187orE191": true
+  }
+}
