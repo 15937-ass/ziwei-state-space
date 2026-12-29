@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import * as core from './cold.mjs';
+import * as fixture from './source_catalog.mjs';
+import * as gate from './fixed_authority.mjs';
+import {layoutResolution} from './constraints.mjs';
+import {stage3} from './stage3_controls.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const science=stage3(core,gate,fixture,JSON.parse(read('../../../E047.json')).slots,layoutResolution);
+const output=JSON.stringify(science,null,2)+'\n';
+if(process.argv.includes('--check')&&read('../../../E190_correction_stage3_science.json')!==output)throw Error('E190 stage3 science archive mismatch');
+process.stdout.write(output);
+if(science.summary.checks!==science.summary.passed)process.exitCode=1;

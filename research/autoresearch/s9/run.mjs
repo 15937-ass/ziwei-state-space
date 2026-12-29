@@ -12,6 +12,8 @@ if(process.argv.includes('--cross-case-deletion-e182')) {
  await import('./run_e181.mjs');
 } else if(process.argv.includes('--dependency-update-e180')) {
  await import('./run_e180.mjs');
+} else if(process.argv.includes('--year-reason-transition-e190-stage3')) {
+ await import('./candidates/e190/run_stage3.mjs');
 } else if(process.argv.includes('--year-reason-transition-e190-corrected')) {
  await import('./candidates/e190/run_cold.mjs');
 } else if(process.argv.includes('--year-reason-transition-e190')) {
